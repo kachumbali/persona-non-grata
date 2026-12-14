@@ -4,6 +4,8 @@ import { relationshipState } from "./relationships";
 
 export interface TalkChoice extends ChoiceGate {
   label: string;
+  /** DP for a practical commitment; ordinary conversation defaults to free. */
+  dp?: 0 | 1;
   next?: string;
   result?: string;
   trust?: number;
@@ -24,6 +26,8 @@ export interface TalkNode {
 }
 export interface Topic {
   id: string;
+  /** Display-only narrative framing before the character speaks. */
+  context?: string;
   start: string;
   nodes: Record<string, TalkNode>;
 }
@@ -46,6 +50,11 @@ export function pickTopic(
   if (!pool.length) return undefined;
   const seed = [...npcId].reduce((n, c) => n + c.charCodeAt(0), 0) + day * 4 + block;
   return pool[seed % pool.length];
+}
+
+/** Follow-up questions and casual replies are free; only authored commitments spend DP. */
+export function conversationDp(choice: TalkChoice): 0 | 1 {
+  return choice.next ? 0 : (choice.dp ?? 0);
 }
 
 /** Trust colours how they greet you. */

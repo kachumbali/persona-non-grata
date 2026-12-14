@@ -3,7 +3,7 @@ import { computeStats } from "../rules";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { campaign, type StoryChoice } from "../rules";
-import { moodOpener, pickTopic, splitEffects, type TalkChoice } from "../dialogues";
+import { conversationDp, moodOpener, pickTopic, splitEffects, type TalkChoice } from "../dialogues";
 import { useGame } from "../store";
 import { capacityLedger, staffDuty, STAFF_DP } from "../economy";
 import { Portrait } from "./Portrait";
@@ -49,25 +49,25 @@ export function Conversation() {
         REPUTATIONS.find((rep) => rep.id === id)?.greeting?.["neutral"],
     )
     .find(Boolean);
-  const text =
-    (isStart ? (greeting ?? reputationGreeting ?? moodOpener(trust, npc.traits)) : "") +
-    current.text.replace("{line}", npc.line);
+  const mood = isStart ? (greeting ?? reputationGreeting ?? moodOpener(trust, npc.traits)) : "";
+  const spoken = current.text.replace("{line}", npc.line);
   const choose = (choice: TalkChoice) => {
     if (choice.next) {
       setNode(choice.next);
       return;
     }
     const { meters, energy, cash } = splitEffects(choice.effects);
+    const dp = conversationDp(choice);
     const ok = g.queue({
       id: `conversation-${npc.id}-${topic?.id ?? "general"}`,
       kind: "dialogue",
-      timeCost: 1,
+      timeCost: dp,
       cashCost: cash || undefined,
       source: `Conversation with ${npc.name}`,
       text: choice.result ?? "Conversation completed.",
       effects: meters,
       worker: npc.id,
-      overload,
+      overload: dp > 0 && overload,
       dialogueTopic: topic ? `${npc.id}:${topic.id}` : undefined,
       flag: choice.flag,
       favour: choice.favour,
@@ -91,7 +91,7 @@ export function Conversation() {
     });
     setNotice(
       ok
-        ? `${choice.result ?? "Agreed."} (Takes effect at the end of this block.)`
+        ? `${choice.result ?? "The exchange is noted."} (${dp ? "1 DP committed" : "No DP spent"}; takes effect at the end of this block.)`
         : useGame.getState().planError,
     );
   };
@@ -110,13 +110,22 @@ export function Conversation() {
             Leave ✕
           </Button>
         </div>
+        {topic?.context && (
+          <p className="my-2 text-sm italic text-muted-foreground">{topic.context}</p>
+        )}
+        {mood && <p className="my-2 text-sm italic text-muted-foreground">{mood.trim()}</p>}
+        <p className="my-2 font-serif">“{spoken}”</p>
         {staff && (
           <div
             className="my-2 rounded border border-border bg-muted p-2 text-sm"
             aria-label={`${npc.name} workload`}
           >
+            <p>
+              Casual replies are free. Choices marked <strong>1 DP</strong> commit you and{" "}
+              {npc.name.split(" ")[0]} to practical work.
+            </p>
             {g.block === 3 ? (
-              <p>Off duty this evening.</p>
+              <p>Off duty this evening; casual replies remain free.</p>
             ) : (
               <p>
                 <strong>Routine work:</strong> {staffDuty(npc.id)} · {ledger?.baseline ?? 0} of{" "}
@@ -128,11 +137,14 @@ export function Conversation() {
                 <strong>Already assigned:</strong> {assigned.map((p) => p.source).join(", ")}.
               </p>
             )}
-            {g.block !== 3 && (ledger?.used ?? 0) >= STAFF_DP && (
-              <p className="text-destructive">
-                Fully booked: remove an existing assignment before scheduling a conversation.
-              </p>
-            )}
+            {g.block !== 3 &&
+              (ledger?.used ?? 0) >= STAFF_DP &&
+              (current.choices as TalkChoice[]).some((choice) => conversationDp(choice) > 0) && (
+                <p className="text-destructive">
+                  Fully booked for practical work: remove an existing assignment, or choose a free
+                  reply.
+                </p>
+              )}
             {g.block !== 3 && (ledger?.free ?? 0) < 1 && (ledger?.used ?? 0) < STAFF_DP && (
               <label className="mt-1 flex items-start gap-2">
                 <input
@@ -140,13 +152,12 @@ export function Conversation() {
                   checked={overload}
                   onChange={(e) => setOverload(e.target.checked)}
                 />
-                Allow this conversation to displace routine work (backlog, fatigue and goodwill
-                costs).
+                Allow a 1-DP practical choice to displace routine work (backlog, fatigue and
+                goodwill costs). Free replies do not need this.
               </label>
             )}
           </div>
         )}
-        <p className="my-2 font-serif">“{text}”</p>
         {(campaign().gossip ?? [])
           .filter(
             (item) =>
@@ -252,7 +263,7 @@ export function Conversation() {
                 })
               }
             >
-              Smile and nod · 1 DP
+              Smile and nod · Free
             </Button>
           )}
         {notice ? (
@@ -290,8 +301,8 @@ export function Conversation() {
                     ? " · risky attempt"
                     : ""}
                   {c.next
-                    ? ""
-                    : ` · 1 DP${c.effects?.["money"] ? ` · ƒ${-c.effects["money"]}` : ""}`}
+                    ? " · Free"
+                    : ` · ${conversationDp(c) ? "1 DP" : "Free"}${c.effects?.["money"] ? ` · ƒ${-c.effects["money"]}` : ""}`}
                 </Button>
               ))}
           </div>

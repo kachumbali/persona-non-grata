@@ -62,6 +62,7 @@ export const TEXT_LIMITS = {
   choiceLabel: 12,
   choiceResult: 30,
   dialogueText: 30,
+  dialogueContext: 35,
   emailSubject: 10,
   emailBody: 40,
   emailOptionText: 30,
@@ -258,6 +259,7 @@ function buildSchemas(strict: boolean) {
   });
   const talkChoice = obj({
     label: str,
+    dp: opt(z.union([z.literal(0), z.literal(1)])),
     next: opt(str),
     result: opt(str),
     trust: opt(num),
@@ -276,6 +278,7 @@ function buildSchemas(strict: boolean) {
     z.array(
       obj({
         id: str,
+        context: opt(str),
         start: str,
         nodes: z.record(str, obj({ text: str, choices: z.array(talkChoice) })),
       }),
@@ -1534,6 +1537,13 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
       );
       topics.forEach((topic, i) => {
         const tp: Part[] = [npc, i];
+        limit(
+          topic.context,
+          TEXT_LIMITS.dialogueContext,
+          f,
+          [...tp, "context"],
+          "Dialogue context",
+        );
         const nodeNames = Object.keys(topic.nodes);
         if (!topic.nodes[topic.start])
           error(
@@ -1554,6 +1564,8 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
           node.choices.forEach((c, j) => {
             const cp = [...np, "choices", j];
             checkGate(c, f, cp);
+            if ((c.favour || (c.effects?.["money"] ?? 0) < 0) && c.dp !== 1)
+              error(f, pathOf([...cp, "dp"]), "Practical dialogue commitments must cost 1 DP");
             setFlag(c.flag, f, pathOf([...cp, "flag"]));
             refCheck(characterIds, "character id", c.pairTarget, f, pathOf([...cp, "pairTarget"]));
             refCheck(

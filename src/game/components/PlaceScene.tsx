@@ -10,7 +10,7 @@ import golf from "@/assets/scenes/golf-club.png";
 import city from "@/assets/port-hesperia.jpg";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { campaign, pairKey } from "../rules";
+import { campaign, locationStories, pairKey } from "../rules";
 import { useGame } from "../store";
 import { SPOTS } from "./CityMap";
 import { Conversation } from "./Conversation";
@@ -82,6 +82,17 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
   const people = campaign().characters.filter((c) => c.location === g.location);
   const spot = SPOTS[g.location] ?? { x: 50, y: 50 };
   const atmosphere = place?.atmosphere?.[PLACE_BLOCKS[g.block] ?? "morning"];
+  const placeLeads = locationStories(
+    g.day,
+    g.completedEvents,
+    g.storyOutcomes,
+    campaign().events as import("../rules").StoryEvent[],
+    g.storyFlags,
+  ).filter(
+    (lead) =>
+      lead.location === g.location &&
+      (lead.id !== "fuel-quay" || g.storyFlags.includes("fuel-lead")),
+  );
   return (
     <section className="embassy-window bg-card" aria-label={place?.name}>
       <div className="retro-titlebar justify-between">
@@ -285,12 +296,25 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
           </div>
         </section>
       )}
-      <p className="px-3 py-2 text-sm">
-        {place?.description}{" "}
-        {atEmbassy
-          ? "Click your PC, the fax, or a colleague."
-          : "Click someone to talk, or follow a lead if one is available. Your BlockBerry keeps mail within reach (bottom right)."}
-      </p>
+      <div className="space-y-2 px-3 py-3 text-sm" aria-label="Location briefing">
+        <p>{place?.description}</p>
+        <p className="text-muted-foreground">
+          {atEmbassy
+            ? "The PC holds mail, staff assignments and mission planning; Capital’s secure fax is here too. Talking is free unless your reply commits to practical work."
+            : `${place?.work}. Speak to people without spending DP unless you choose a practical commitment; use Appointments for meetings, coffee, meals and the hospitality budget.`}
+        </p>
+        {!atEmbassy && people.length > 0 && (
+          <p className="text-muted-foreground">
+            <strong className="text-foreground">Here now:</strong>{" "}
+            {people.map((c) => `${c.name}, ${c.role}`).join("; ")}.
+          </p>
+        )}
+        {placeLeads.length > 0 && (
+          <p>
+            <strong>Open business:</strong> {placeLeads.map((lead) => lead.title).join(" · ")}.
+          </p>
+        )}
+      </div>
       {atmosphere && <p className="px-3 pb-2 text-sm italic text-muted-foreground">{atmosphere}</p>}
       <Conversation />
 

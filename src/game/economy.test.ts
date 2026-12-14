@@ -92,6 +92,12 @@ describe("Chapter 1 time and money", () => {
     expect(useGame.getState().colleagues["pavel"]?.fatigue).toBe(28);
     expect(useGame.getState().meters.confidence).toBe(54);
   });
+  it("routine conversations consume neither player DP nor colleague capacity", () => {
+    const first = action("routine-one", { kind: "dialogue", worker: "pavel", timeCost: 0 });
+    const second = action("routine-two", { kind: "dialogue", worker: "pavel", timeCost: 0 });
+    expect(participantTime(first, "pavel", 0)).toBe(0);
+    expect(validatePlan([first, second], 0, initialEconomy())).toBeNull();
+  });
   it("allows a later explicitly authorised conversation to displace routine work", () => {
     const first = action("first", { kind: "dialogue", worker: "pavel" });
     const second = action("second", { kind: "dialogue", worker: "pavel", overload: true });

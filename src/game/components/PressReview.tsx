@@ -46,6 +46,10 @@ export function PressReview({ onClose }: { onClose: () => void }) {
         Press review · Day {g.day} ·{" "}
         {g.pressCompiler === "press" ? "compiled by Lucien Falk" : "compiled by Maxim (intern)"}
       </h2>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        Yesterday’s decisions become today’s public problems. Read for reaction, rumours and early
+        warnings; marked clippings can reveal practical leads for the visit.
+      </p>
       <div className="mt-3 grid gap-3">
         {items.map((c) => {
           const copy = hostLevel < 2 && c.maxim ? { ...c, ...c.maxim } : c;

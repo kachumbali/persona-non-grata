@@ -81,18 +81,19 @@ If the second test is doubtful, change more. If it still reads as a specific rea
 
 Based on the existing content (measured in words).
 
-| Item                 | Limit | Existing max        |
-| -------------------- | ----- | ------------------- |
-| Event `title`        | 6     | 7                   |
-| Event `text`         | 60    | 70 (most are 20-30) |
-| Choice `label`       | 12    | 11                  |
-| Choice `result`      | 30    | 27                  |
-| Dialogue node `text` | 30    |                     |
-| Email `subject`      | 10    |                     |
-| Email `body`         | 40    | 29                  |
-| Email option `text`  | 30    |                     |
-| Press `headline`     | 6     | 5                   |
-| Press `body`         | 40    | 33                  |
+| Item                     | Limit | Existing max        |
+| ------------------------ | ----- | ------------------- |
+| Event `title`            | 6     | 7                   |
+| Event `text`             | 60    | 70 (most are 20-30) |
+| Choice `label`           | 12    | 11                  |
+| Choice `result`          | 30    | 27                  |
+| Dialogue topic `context` | 35    |                     |
+| Dialogue node `text`     | 30    |                     |
+| Email `subject`          | 10    |                     |
+| Email `body`             | 40    | 29                  |
+| Email option `text`      | 30    |                     |
+| Press `headline`         | 6     | 5                   |
+| Press `body`             | 40    | 33                  |
 
 Shorter is nearly always funnier. Put the joke at the end of the sentence.
 

@@ -8,7 +8,14 @@ import { eligible, type ChoiceGate } from "../character";
 import { dueInvitations, type Invitation, type InvitationResponse } from "../calendar";
 import { activeChapter } from "../chapters";
 import { demarches, statusOf, tick } from "../demarche";
-import { pickTopic, splitEffects, topicsFor, type TalkChoice, type Topic } from "../dialogues";
+import {
+  conversationDp,
+  pickTopic,
+  splitEffects,
+  topicsFor,
+  type TalkChoice,
+  type Topic,
+} from "../dialogues";
 import { availableFunds, capacityLedger, playerCapacity, playerTime, STAFF_DP } from "../economy";
 import { clippings, type Clipping } from "../press";
 import {
@@ -579,16 +586,17 @@ export class Player {
           break;
         }
         const { meters, energy, cash } = splitEffects(choice.effects);
+        const dp = conversationDp(choice);
         const queued = this.queueWithOverload((overload) => ({
           id: pendingId,
           kind: "dialogue",
-          timeCost: 1,
+          timeCost: dp,
           cashCost: cash || undefined,
           source: `Conversation with ${npc.name}${topic ? ` · ${topic.id}` : ""}`,
           text: choice.result ?? "Conversation completed.",
           effects: meters,
           worker: npc.id,
-          overload,
+          overload: dp > 0 && overload,
           dialogueTopic: topic ? topicKey : undefined,
           flag: choice.flag,
           favour: choice.favour,

@@ -127,6 +127,10 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
           <div className="bb-screen">
             {tab === "status" ? (
               <div className="space-y-2 text-sm">
+                <p className="text-muted-foreground">
+                  Your position at a glance. Goodwill shapes the ending; energy, composure and
+                  alcohol change how much DP you have for the current block.
+                </p>
                 {g.block === 0 && g.pressDay === g.day && onOpenPress && (
                   <Button
                     size="sm"
@@ -216,6 +220,10 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
               </div>
             ) : (
               <div className="space-y-3">
+                <p className="text-sm text-muted-foreground">
+                  Routine mail follows you on the BlockBerry; Capital’s secure fax stays at the
+                  embassy. The original posting briefing remains here for reference.
+                </p>
                 <Button
                   variant="outline"
                   className="h-auto w-full justify-start whitespace-normal text-left"

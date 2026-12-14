@@ -125,9 +125,16 @@ export function CityMap({ onEnter }: { onEnter: () => void }) {
           );
         })}
       </div>
-      <p className="px-3 py-2 text-sm">
-        Enter where you are or choose a destination. Travelling elsewhere costs {TRAVEL_DP} DP.
-      </p>
+      <div className="space-y-1 px-3 py-2 text-sm text-muted-foreground">
+        <p>
+          Your embassy holds the office and secure fax; the ministry, residences, clubs and agencies
+          hold the people who can make the Minister’s visit happen.
+        </p>
+        <p>
+          Enter where you are, or travel elsewhere for {TRAVEL_DP} DP. Invitations and story leads
+          appear beside the relevant places.
+        </p>
+      </div>
       <AlertDialog open={!!target} onOpenChange={(o) => !o && setTarget(null)}>
         <AlertDialogContent className="retro-builder">
           <AlertDialogHeader>

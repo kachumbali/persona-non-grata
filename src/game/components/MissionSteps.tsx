@@ -23,6 +23,12 @@ export function MissionSteps({ compact = false }: { compact?: boolean }) {
   const ctx = stepContext(g);
   return (
     <div>
+      {!compact && (
+        <p className="mb-2 text-sm text-muted-foreground">
+          The Minister arrives on Day 15. Each requirement needs several steps; setbacks can reverse
+          them, and reopening a step spends its cost again.
+        </p>
+      )}
       <p className="mb-2 text-xs">
         Owed to you:{" "}
         {Object.entries(g.favours.owedToYou)

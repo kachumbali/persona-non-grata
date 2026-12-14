@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickTopic, splitEffects, topicsFor } from "./dialogues";
+import { conversationDp, pickTopic, splitEffects, topicsFor } from "./dialogues";
 import { campaign } from "./rules";
 
 describe("character dialogues", () => {
@@ -16,6 +16,25 @@ describe("character dialogues", () => {
     const [a, b] = topicsFor("pavel") as [import("./dialogues").Topic, import("./dialogues").Topic];
     for (let block = 0; block < 4; block++)
       expect(pickTopic("pavel", 1, block, [`pavel:${a.id}`])?.id).toBe(b.id);
+  });
+  it("every topic frames the scene before the spoken line", () => {
+    for (const character of campaign().characters)
+      for (const topic of topicsFor(character.id))
+        expect(topic.context?.length).toBeGreaterThan(20);
+  });
+  it("follow-up questions are free", () => {
+    const followUp = topicsFor("anselm")[0]!.nodes["a"]!.choices.find((choice) => choice.next)!;
+    expect(conversationDp(followUp)).toBe(0);
+  });
+  it("routine replies are free", () => {
+    const routine = topicsFor("anselm")[0]!.nodes["a"]!.choices.find(
+      (choice) => choice.label === "Suggest the speech needs a stronger plot",
+    )!;
+    expect(conversationDp(routine)).toBe(0);
+  });
+  it("practical dialogue commitments cost one DP", () => {
+    const action = topicsFor("anselm")[0]!.nodes["a"]!.choices.find((choice) => choice.dp === 1)!;
+    expect(conversationDp(action)).toBe(1);
   });
   it("money in a dialogue becomes a cash cost", () => {
     expect(splitEffects({ money: -400, goodwill: 2 })).toEqual({

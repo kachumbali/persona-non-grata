@@ -10,6 +10,11 @@ export function GoodwillDashboard() {
   return (
     <section aria-label="Goodwill dashboard" className="mb-4 border-y-2 border-border bg-card py-3">
       <h2 className="retro-titlebar">Mission Watch · Capital & Host Country</h2>
+      <p className="px-3 pt-3 text-sm text-muted-foreground">
+        Capital judges the embassy; the host judges your credibility here. Both relationships affect
+        your ending, and the history records the actual consequences of decisions and missed
+        instructions.
+      </p>
       <div className="grid gap-4 p-3 md:grid-cols-3">
         {(
           [

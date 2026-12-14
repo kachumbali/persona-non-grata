@@ -57,6 +57,11 @@ export function CharacterBuilder() {
       <div className="retro-builder">
         <div className="retro-titlebar">Personnel Department · New posting</div>
         <div className="retro-builder-body">
+          <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+            The Ambassador is away, and you are the deputy about to inherit the in-tray. Choose the
+            person Capital is sending, including the flaw the Personnel Directorate has underlined.
+            Background and language choices can surface in later conversations.
+          </p>
           <section className="paper p-5">
             <h2 className="retro-section-heading mb-4 font-bold">1. Identity</h2>
             <div className="identity-fields gap-2">

@@ -10,7 +10,13 @@ export function WhoIsWho() {
   const people = campaign().characters.filter((c) => g.metPeople.includes(c.id));
   return (
     <section aria-label="Who is who" className="space-y-4 text-sm">
-      {!people.length && <p>You have not met anyone yet.</p>}
+      <p className="text-muted-foreground">
+        Your notebook records only people you have met, where to find them and what you have
+        learned. Trust can change greetings, practical help and willingness to accept assignments.
+      </p>
+      {!people.length && (
+        <p>You have not met anyone yet. Visit a place and speak to someone to start the file.</p>
+      )}
       {campaign()
         .locations.filter((l) => people.some((p) => p.location === l.id))
         .map((place) => (

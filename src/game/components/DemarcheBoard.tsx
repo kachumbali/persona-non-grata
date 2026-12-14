@@ -56,7 +56,10 @@ export function DemarcheBoard() {
       className="min-w-0 border-t-2 border-border bg-card p-3 text-sm"
     >
       <h2 className="text-xl font-bold">Démarche board</h2>
-      <p>Capital’s instructions, deadlines and delivery reports.</p>
+      <p>
+        Capital’s instructions arrive with deadlines and a preferred approach. Choose a route to
+        schedule the work; quality, late delivery and who helps you all enter the final report.
+      </p>
       {!items.length ? (
         <p className="mt-2 text-muted-foreground">No instructions have arrived.</p>
       ) : (

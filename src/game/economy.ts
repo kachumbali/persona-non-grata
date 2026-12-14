@@ -109,7 +109,7 @@ export function participantTime(p: PendingDecision, id: string, block: number): 
   if (p.worker !== id && p.partner !== id) return 0;
   if (p.languageLesson && p.worker === id) return 1;
   if (p.kind === "social") return block === 3 ? 0 : (p.guestTime ?? 1);
-  if (p.kind === "dialogue") return block === 3 ? 0 : 1;
+  if (p.kind === "dialogue") return playerTime(p) > 0 && block !== 3 ? 1 : 0;
   return 2;
 }
 // Four baseline DP daily, with two free DP distributed across office blocks.

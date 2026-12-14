@@ -42,6 +42,11 @@ export function Debrief() {
           <p className="mt-3 font-serif">{result.cable}</p>
           {result.variant && <p className="mt-2">{result.variant}</p>}
           {g.character && <Portrait portrait={g.character.portrait} size={64} />}
+          <p className="mt-3 text-sm text-muted-foreground">
+            The posting is over. Capital weighs the visit, both goodwill relationships and your
+            personal record; the notes below explain this outcome rather than simply awarding a
+            score.
+          </p>
         </header>
         <section>
           <h2 className="text-xl font-bold">{file.heading}</h2>

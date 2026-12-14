@@ -60,6 +60,11 @@ export function TitleScreen({ onNew, onLoad }: { onNew: () => void; onLoad: () =
           <p className="font-mono text-2xl">
             {chapter.label} · {chapter.title}
           </p>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Fifteen working days. One absent Ambassador. One ministerial visit that must not notice
+            either. Continue a career or begin a new posting; your three slots keep the whole
+            diplomatic record.
+          </p>
           {notice && (
             <div className="mt-6 border-l-2 border-destructive pl-3 text-left" role="alert">
               <p className="text-sm">{notice}</p>

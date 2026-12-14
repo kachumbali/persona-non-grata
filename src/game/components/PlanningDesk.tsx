@@ -156,6 +156,11 @@ export function PlanningDesk() {
           Mission Standing {g.score} · Available {money(availableFunds(g.economy, g.pending))}
         </span>
       </div>
+      <p className="border-b border-border px-3 py-2 text-sm text-muted-foreground">
+        Choose mission work for yourself or a colleague, and arrange hospitality around the fixed
+        social times. Assignments resolve together when the block ends; staff capacity and available
+        funds are checked before anything is committed.
+      </p>
       <ResourceDesk />
       <div className="grid border-b border-border sm:grid-cols-4">
         {blocks().map((b, i) => (

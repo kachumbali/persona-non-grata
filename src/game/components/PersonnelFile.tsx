@@ -25,6 +25,10 @@ export function PersonnelFile() {
   const stats = computeStats(c.traits, c.statDrift);
   return (
     <section aria-label="Personnel file" className="space-y-3 text-sm">
+      <p className="text-muted-foreground">
+        Capital’s running assessment: the history you arrived with, what this posting has changed,
+        and the habits colleagues have noticed.
+      </p>
       <div>
         <strong>
           {c.title} {c.name}

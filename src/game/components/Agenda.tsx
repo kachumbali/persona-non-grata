@@ -66,6 +66,10 @@ export function Agenda() {
   return (
     <section aria-label="Agenda" className="space-y-2 text-sm">
       <h2 className="font-bold">Today · Day {g.day}</h2>
+      <p className="text-muted-foreground">
+        Your queue shows what happens when each block ends. Appointments and travel appear here too,
+        so check the day before committing your last DP.
+      </p>
       {blocks().map((_, index) => (
         <BlockAgenda key={index} index={index} />
       ))}
