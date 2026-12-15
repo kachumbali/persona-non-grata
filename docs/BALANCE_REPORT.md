@@ -1,6 +1,23 @@
 # Balance report: Port Hesperia
 
-## Conversation costs and scene context (14 December 2026)
+## Remembered conversation choices (15 December 2026)
+
+Measured after U-05: eight existing dialogue choices now create optional location scenes on the following day, with Who is who reminders and saved flag dates. This matrix covers 306 runs (6 bots, 17 builds, 3 seeds) through the real store. The reduced and full simulation thresholds pass.
+
+| Bot          | Endings                                          | Missions completed |
+| ------------ | ------------------------------------------------ | -----------------: |
+| careful      | promoted 50, cancelled 1                         |              50/51 |
+| socialiser   | ambassador 41, replaced 6, promoted 3, retired 1 |              50/51 |
+| reckless     | PNG 20, replaced 31                              |               0/51 |
+| ignorer      | replaced 51                                      |               0/51 |
+| press-reader | promoted 51                                      |              51/51 |
+| newcomer     | promoted 50, cancelled 1                         |              50/51 |
+
+Six of the eight new scenes were reached in this matrix; `callback-protocol-coffee` and `callback-ruth-claim` were not. Dedicated tests cover all eight source-to-scene links, and a browser playthrough covers Anselm's choice, reminder, next-day scene and resolution. The new scenes account for two of the four events unseen in the full matrix; the other two are the pre-existing Asteria coffee follow-up and golf favour call.
+
+There were no route lock-outs, no plans refused during `advance()`, and no mission failure caused by a step's money requirement. The optional scene effects change endings slightly: careful moves from 51 promotions to 50 promotions and one cancellation; socialiser moves from 42 ambassador, 7 replaced and 2 promoted to the row above.
+
+## Earlier conversation costs and scene context (14 December 2026)
 
 Measured after making follow-up questions and routine replies free, while keeping 136 practical dialogue commitments at 1 DP. The chapter also gained authored framing for all 50 topics and short explanations across the map, places and record panels. This matrix covers 306 runs (6 bots, 17 builds, 3 seeds) through the real store. Reproduce with `npm run sim`; the complete CI thresholds pass with `npm run sim:check`.
 
@@ -340,19 +357,19 @@ Simulated playthroughs: chapter port-hesperia-2006, 306 runs (6 bots x 17 builds
 
 == Languages per bot ==
 
-careful: {"level":3.2941176470588234,"level2ByDay10":1,"lessons":{"sola":0,"tutor":3,"fixer":0},"attempts":0,"errors":0,"sat":51,"passed":33,"failed":18}
-socialiser: {"level":3,"level2ByDay10":1,"lessons":{"sola":0,"tutor":0,"fixer":26.313725490196077},"attempts":2.196078431372549,"errors":0.39215686274509803,"sat":0,"passed":0,"failed":0}
+careful: {"level":3.372549019607843,"level2ByDay10":1,"lessons":{"sola":0,"tutor":3,"fixer":0},"attempts":0,"errors":0,"sat":51,"passed":35,"failed":16}
+socialiser: {"level":3,"level2ByDay10":1,"lessons":{"sola":0,"tutor":0,"fixer":25.764705882352942},"attempts":2.3333333333333335,"errors":0.43137254901960786,"sat":0,"passed":0,"failed":0}
 reckless: {"level":2,"level2ByDay10":1,"lessons":{"sola":0,"tutor":0,"fixer":0},"attempts":13.117647058823529,"errors":5.568627450980392,"sat":0,"passed":0,"failed":0}
 ignorer: {"level":0,"level2ByDay10":0,"lessons":{"sola":0,"tutor":0,"fixer":0},"attempts":0,"errors":0,"sat":0,"passed":0,"failed":0}
-press-reader: {"level":3.8627450980392157,"level2ByDay10":1,"lessons":{"sola":0,"tutor":6.1568627450980395,"fixer":0},"attempts":0,"errors":0,"sat":51,"passed":44,"failed":7}
-newcomer: {"level":3.215686274509804,"level2ByDay10":1,"lessons":{"sola":0,"tutor":3,"fixer":0},"attempts":0,"errors":0,"sat":51,"passed":31,"failed":20}
+press-reader: {"level":3.843137254901961,"level2ByDay10":1,"lessons":{"sola":0,"tutor":6.1568627450980395,"fixer":0},"attempts":0,"errors":0,"sat":51,"passed":43,"failed":8}
+newcomer: {"level":3.176470588235294,"level2ByDay10":1,"lessons":{"sola":0,"tutor":3,"fixer":0},"attempts":0,"errors":0,"sat":51,"passed":30,"failed":21}
 
 == Endings per bot ==
 
 bot           runs       png   replaced  cancelled  retired  ambassador   promoted
 ------------  ----  --------  ---------  ---------  -------  ----------  ---------
-careful         51         .          .          .        .           .  51 (100%)
-socialiser      51         .    7 (14%)          .        .    42 (82%)     2 (4%)
+careful         51         .          .     1 (2%)        .           .   50 (98%)
+socialiser      51         .    6 (12%)          .   1 (2%)    41 (80%)     3 (6%)
 reckless        51  20 (39%)   31 (61%)          .        .           .          .
 ignorer         51         .  51 (100%)          .        .           .          .
 press-reader    51         .          .          .        .           .  51 (100%)
@@ -361,32 +378,32 @@ newcomer        51         .          .     1 (2%)        .           .   50 (98
 == Personnel records and debriefs ==
 
 careful: reputations {"known-to-fax":51,"team-europe":51,"envoy":51,"credit-taker":28,"reply-all":6}; quirks {"annex-reader":51,"recovering-replyall":2}; stat drift {"charm":37,"gravitas":29}
-socialiser: reputations {"team-europe":51,"rule-bender":41,"gossip":51,"known-to-fax":51,"absent":16,"debtor":51,"host":44,"credit-taker":41,"reply-all":4,"expediter":25,"biscuit-hawk":10,"capital-pleaser":4}; quirks {"annex-reader":51,"over-explainer":8,"quiet-source":46,"morning-after":23,"owe-corps":20,"dispatches":3,"incident-prone":2}; stat drift {"charm":-24,"gravitas":26}
+socialiser: reputations {"team-europe":51,"rule-bender":37,"gossip":51,"known-to-fax":51,"absent":15,"debtor":51,"host":44,"credit-taker":41,"reply-all":4,"biscuit-hawk":11,"expediter":17,"capital-pleaser":4}; quirks {"annex-reader":51,"over-explainer":7,"quiet-source":46,"morning-after":20,"owe-corps":23,"reliable-host":1,"dispatches":3,"incident-prone":2}; stat drift {"charm":-19,"gravitas":26}
 reckless: reputations {"host":49,"capital-pleaser":27,"rule-bender":46,"biscuit-hawk":9,"protocol":1}; quirks {"annex-reader":51,"morning-after":44,"dispatches":2,"over-explainer":18}; stat drift {"charm":-31,"gravitas":7}
 ignorer: reputations {"absent":51}; quirks {}; stat drift {}
 press-reader: reputations {"known-to-fax":51,"team-europe":51,"gossip":51,"credit-taker":29,"debtor":51,"envoy":51,"reply-all":6}; quirks {"annex-reader":51,"quiet-source":51,"owe-corps":51}; stat drift {"gravitas":79,"charm":32}
-newcomer: reputations {"credit-taker":18,"team-europe":51,"known-to-fax":51,"envoy":51,"reply-all":6}; quirks {"annex-reader":51,"recovering-replyall":1}; stat drift {"charm":23,"gravitas":30}
-Reputations by build: {"liver":{"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":7,"rule-bender":3,"gossip":6,"absent":6,"debtor":6,"host":4,"capital-pleaser":2,"biscuit-hawk":1},"replyall":{"reply-all":10,"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":8,"gossip":6,"debtor":6,"rule-bender":6,"expediter":1,"host":5,"capital-pleaser":1,"absent":3},"punctual":{"team-europe":12,"known-to-fax":12,"credit-taker":9,"envoy":9,"gossip":6,"debtor":6,"host":6,"rule-bender":5,"expediter":1,"biscuit-hawk":3,"capital-pleaser":3,"absent":3},"brussels":{"known-to-fax":12,"team-europe":12,"credit-taker":7,"envoy":9,"gossip":6,"host":6,"debtor":6,"rule-bender":5,"biscuit-hawk":2,"expediter":1,"absent":3},"demarche":{"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":4,"rule-bender":6,"gossip":6,"debtor":6,"host":6,"expediter":2,"capital-pleaser":1,"absent":3},"namedrop":{"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":6,"gossip":6,"host":6,"debtor":6,"rule-bender":4,"expediter":2,"capital-pleaser":2,"biscuit-hawk":1,"absent":3},"cuisine":{"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":5,"host":6,"gossip":6,"debtor":6,"rule-bender":4,"biscuit-hawk":1,"expediter":1,"capital-pleaser":3,"absent":3},"novelist":{"credit-taker":9,"known-to-fax":12,"team-europe":12,"envoy":9,"host":6,"gossip":6,"debtor":6,"absent":6,"rule-bender":6,"expediter":3,"protocol":1,"capital-pleaser":1,"biscuit-hawk":1},"sideevents":{"team-europe":12,"known-to-fax":12,"credit-taker":8,"envoy":9,"gossip":6,"debtor":6,"absent":6,"rule-bender":5,"host":3,"expediter":1,"capital-pleaser":2},"eyesopen":{"team-europe":12,"known-to-fax":12,"credit-taker":9,"envoy":9,"host":6,"gossip":6,"debtor":6,"rule-bender":6,"biscuit-hawk":3,"expediter":3,"capital-pleaser":3,"absent":3},"ngo":{"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":5,"gossip":6,"debtor":6,"host":6,"rule-bender":5,"expediter":2,"capital-pleaser":1,"biscuit-hawk":1,"absent":3},"false-friend":{"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":5,"rule-bender":5,"gossip":6,"biscuit-hawk":2,"debtor":6,"host":5,"expediter":2,"capital-pleaser":2,"absent":3},"old-textbook":{"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":5,"host":6,"debtor":6,"gossip":6,"rule-bender":6,"absent":5,"expediter":2,"capital-pleaser":1},"ear-accents":{"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":7,"host":6,"debtor":6,"gossip":6,"rule-bender":5,"expediter":2,"absent":5,"capital-pleaser":2},"mixed-social":{"credit-taker":4,"known-to-fax":12,"team-europe":12,"envoy":9,"rule-bender":5,"gossip":6,"absent":6,"debtor":6,"host":4,"expediter":1},"mixed-staff":{"reply-all":12,"team-europe":12,"known-to-fax":12,"credit-taker":9,"envoy":9,"host":6,"rule-bender":6,"gossip":6,"debtor":6,"biscuit-hawk":3,"capital-pleaser":4,"expediter":1,"absent":3},"mixed-formal":{"team-europe":12,"known-to-fax":12,"credit-taker":9,"envoy":9,"gossip":6,"host":6,"debtor":6,"rule-bender":5,"capital-pleaser":3,"biscuit-hawk":1,"absent":3}}
-Epithets: {"The diplomat who annotated every annex.":33,"The diplomat who shared the credit in triplicate.":107,"The diplomat who arrived before the agenda.":3,"The diplomat who trusted the supplier’s receipt.":26,"The diplomat who attended the side event.":10,"The diplomat who mentioned the Commissioner.":3,"The diplomat who kept the reception open.":6,"The diplomat who revised the official account.":5,"The diplomat who slept through the meeting unnoticed.":4,"The diplomat who could not pass a ministry.":6,"The diplomat who shared a confidence.":50,"The diplomat who registered the final toast.":4,"The diplomat who chose the louder briefing.":29,"The diplomat who copied the entire service.":6,"The diplomat who negotiated with the canapé.":5,"The diplomat who declared a family interest.":3,"The diplomat who left the fax to mature.":6}
-Promotion-board appearances: {"ines":78,"development":92,"pavel":109,"anselm":131,"sola":229,"protocol":105,"bianca":64,"maxim":34,"eu":32,"golf":21,"journalist":10,"press":13}
+newcomer: reputations {"credit-taker":21,"team-europe":51,"known-to-fax":51,"envoy":51,"reply-all":6}; quirks {"annex-reader":51,"recovering-replyall":1}; stat drift {"charm":23,"gravitas":29}
+Reputations by build: {"liver":{"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":7,"rule-bender":3,"gossip":6,"absent":6,"debtor":6,"host":4,"capital-pleaser":2,"biscuit-hawk":1},"replyall":{"reply-all":11,"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":8,"gossip":6,"host":6,"debtor":6,"biscuit-hawk":1,"rule-bender":5,"capital-pleaser":1,"absent":3},"punctual":{"team-europe":12,"known-to-fax":12,"credit-taker":10,"envoy":9,"gossip":6,"debtor":6,"rule-bender":5,"expediter":1,"host":6,"biscuit-hawk":3,"capital-pleaser":3,"absent":3},"brussels":{"known-to-fax":12,"team-europe":12,"credit-taker":8,"envoy":9,"gossip":6,"host":6,"debtor":6,"rule-bender":5,"expediter":1,"biscuit-hawk":2,"absent":3},"demarche":{"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":5,"host":6,"gossip":6,"debtor":6,"rule-bender":6,"capital-pleaser":1,"absent":3},"namedrop":{"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":6,"biscuit-hawk":2,"debtor":6,"gossip":6,"host":6,"rule-bender":3,"expediter":1,"capital-pleaser":1,"absent":3},"cuisine":{"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":4,"host":6,"gossip":6,"debtor":6,"rule-bender":4,"expediter":1,"capital-pleaser":3,"absent":3},"novelist":{"credit-taker":9,"known-to-fax":12,"team-europe":12,"envoy":9,"host":6,"gossip":6,"debtor":6,"absent":6,"rule-bender":6,"expediter":2,"protocol":1,"capital-pleaser":1,"biscuit-hawk":1},"sideevents":{"team-europe":12,"known-to-fax":12,"credit-taker":8,"envoy":9,"gossip":6,"debtor":6,"absent":6,"rule-bender":5,"host":3,"expediter":1,"capital-pleaser":2},"eyesopen":{"team-europe":12,"known-to-fax":12,"credit-taker":9,"envoy":9,"host":6,"gossip":6,"debtor":6,"rule-bender":5,"biscuit-hawk":4,"expediter":2,"capital-pleaser":3,"absent":3},"ngo":{"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":6,"host":6,"gossip":6,"debtor":6,"rule-bender":5,"expediter":1,"absent":4,"capital-pleaser":1,"biscuit-hawk":1},"false-friend":{"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":5,"rule-bender":4,"gossip":6,"biscuit-hawk":1,"debtor":6,"host":4,"capital-pleaser":2,"absent":3},"old-textbook":{"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":6,"host":6,"gossip":6,"debtor":6,"rule-bender":6,"expediter":2,"absent":4,"capital-pleaser":1},"ear-accents":{"known-to-fax":12,"team-europe":12,"envoy":9,"credit-taker":6,"host":6,"debtor":6,"gossip":6,"rule-bender":5,"expediter":2,"absent":4,"capital-pleaser":2},"mixed-social":{"credit-taker":4,"known-to-fax":12,"team-europe":12,"envoy":9,"rule-bender":5,"gossip":6,"absent":6,"debtor":6,"host":4,"expediter":1},"mixed-staff":{"reply-all":11,"team-europe":12,"known-to-fax":12,"credit-taker":9,"envoy":9,"host":6,"rule-bender":6,"gossip":6,"debtor":6,"biscuit-hawk":3,"capital-pleaser":5,"expediter":2,"absent":3},"mixed-formal":{"team-europe":12,"known-to-fax":12,"credit-taker":9,"envoy":9,"host":6,"gossip":6,"debtor":6,"rule-bender":5,"capital-pleaser":3,"biscuit-hawk":1,"absent":3}}
+Epithets: {"The diplomat who annotated every annex.":36,"The diplomat who shared the credit in triplicate.":106,"The diplomat who trusted the supplier’s receipt.":26,"The diplomat who attended the side event.":9,"The diplomat who mentioned the Commissioner.":4,"The diplomat who kept the reception open.":6,"The diplomat who revised the official account.":5,"The diplomat who arrived before the agenda.":2,"The diplomat who shared a confidence.":54,"The diplomat who signed above the signature.":1,"The diplomat who registered the final toast.":2,"The diplomat who chose the louder briefing.":29,"The diplomat who copied the entire service.":6,"The diplomat who could not pass a ministry.":5,"The diplomat who negotiated with the canapé.":4,"The diplomat who declared a family interest.":3,"The diplomat who left the fax to mature.":6,"The diplomat who slept through the meeting unnoticed.":2}
+Promotion-board appearances: {"ines":80,"development":90,"pavel":105,"sola":227,"anselm":128,"protocol":105,"maxim":39,"press":23,"bianca":58,"eu":36,"golf":15,"journalist":11,"port-officer":1}
 
 == Relationships and gossip per run ==
 
 bot           state changes  pairs changed  learned  passed  held  false acted  scenes
 ------------  -------------  -------------  -------  ------  ----  -----------  ------
-careful                16.3            6.1      6.7     0.0   6.7          0.0     9.0
-socialiser             32.5           14.8     10.0     9.6   0.4          4.8     9.9
+careful                16.2            6.1      6.7     0.0   6.7          0.0     9.0
+socialiser             32.4           14.5      9.8     9.4   0.4          4.6     9.9
 reckless                4.2            2.6      0.0     0.0   0.0          0.0     2.5
 ignorer                 4.1            0.0      0.0     0.0   0.0          0.0     5.1
-press-reader           23.2           14.7     10.5    10.5   0.0          6.0     9.0
-newcomer               15.7            5.7      6.9     0.0   6.9          0.0     9.0
+press-reader           23.1           14.5     10.5    10.5   0.0          6.0     9.0
+newcomer               15.6            5.7      6.9     0.0   6.9          0.0     9.0
 
 == Démarche deliveries and outcomes ==
 
 bot           self  colleague   eu  note  good  adequate  failed  missed  incidents
 ------------  ----  ---------  ---  ----  ----  --------  ------  ------  ---------
 careful        102        204    0   102   306       102       0       0          0
-socialiser       0          0  355     0   254       101       0       0          0
+socialiser       0          0  356     0   254       102       0       0          0
 reckless         0         82    0     0     0         0      82       0         52
 ignorer          0          0    0     0     0         0       0     147          0
 press-reader   102        204    0   102   306       102       0       0          0
@@ -396,8 +413,8 @@ newcomer       102        204    0   102   306       102       0       0        
 
 bot           official  favour  money   eu  knowledge  favours owed  good tasks  adequate tasks  route changes
 ------------  --------  ------  -----  ---  ---------  ------------  ----------  --------------  -------------
-careful            408       0      0    0          0             0         204               0              0
-socialiser          35     187     73  100          0             8         156              47             57
+careful            407       0      0    0          0             0         203               0              0
+socialiser          36     197     64  100          0             5         157              46             58
 reckless             0       0     48    0          0            27           0               0              0
 ignorer              0       0      0    0          0             0           0               0              0
 press-reader       153       0      0  199         56             0         204               0             51
@@ -409,7 +426,7 @@ task       good  adequate
 clearance   204         0
 lounge      204         0
 programme   204         0
-security    155        47
+security    155        46
 
 == Endings per trait build (all bots) ==
 
@@ -418,22 +435,22 @@ build         runs      png  replaced  cancelled  retired  ambassador  promoted
 liver           18   1 (6%)   6 (33%)          .        .     2 (11%)   9 (50%)
 replyall        18        .   7 (39%)          .        .     2 (11%)   9 (50%)
 punctual        18   1 (6%)   5 (28%)          .        .     2 (11%)  10 (56%)
-brussels        18   1 (6%)   6 (33%)          .        .     2 (11%)   9 (50%)
+brussels        18   1 (6%)   5 (28%)          .        .     3 (17%)   9 (50%)
 demarche        18        .   6 (33%)          .        .     3 (17%)   9 (50%)
 namedrop        18  2 (11%)   4 (22%)          .        .     3 (17%)   9 (50%)
 cuisine         18        .   6 (33%)          .        .     3 (17%)   9 (50%)
 novelist        18  3 (17%)   3 (17%)          .        .     3 (17%)   9 (50%)
 sideevents      18   1 (6%)   6 (33%)          .        .     2 (11%)   9 (50%)
 eyesopen        18        .   6 (33%)          .        .     3 (17%)   9 (50%)
-ngo             18  3 (17%)   3 (17%)          .        .     3 (17%)   9 (50%)
+ngo             18  3 (17%)   4 (22%)          .        .     2 (11%)   9 (50%)
 false-friend    18   1 (6%)   5 (28%)          .        .     3 (17%)   9 (50%)
 old-textbook    18        .   6 (33%)          .        .     3 (17%)   9 (50%)
-ear-accents     18  2 (11%)   5 (28%)          .        .     2 (11%)   9 (50%)
-mixed-social    18  2 (11%)   6 (33%)     1 (6%)        .      1 (6%)   8 (44%)
-mixed-staff     18   1 (6%)   5 (28%)          .        .     3 (17%)   9 (50%)
-mixed-formal    18  2 (11%)   4 (22%)          .        .     2 (11%)  10 (56%)
+ear-accents     18  2 (11%)   4 (22%)          .        .     3 (17%)   9 (50%)
+mixed-social    18  2 (11%)   6 (33%)    2 (11%)        .      1 (6%)   7 (39%)
+mixed-staff     18   1 (6%)   5 (28%)          .   1 (6%)     2 (11%)   9 (50%)
+mixed-formal    18  2 (11%)   4 (22%)          .        .      1 (6%)  11 (61%)
 
-Most lopsided builds: punctual promoted 56%, mixed-formal promoted 56%, liver promoted 50%, replyall promoted 50%, brussels promoted 50%
+Most lopsided builds: mixed-formal promoted 61%, punctual promoted 56%, liver promoted 50%, replyall promoted 50%, brussels promoted 50%
 
 == Endings per trait build (careful, socialiser and press-reader only) ==
 
@@ -442,86 +459,87 @@ build         runs  png  replaced  cancelled  retired  ambassador  promoted
 liver            9    .   1 (11%)          .        .     2 (22%)   6 (67%)
 replyall         9    .   1 (11%)          .        .     2 (22%)   6 (67%)
 punctual         9    .         .          .        .     2 (22%)   7 (78%)
-brussels         9    .   1 (11%)          .        .     2 (22%)   6 (67%)
+brussels         9    .         .          .        .     3 (33%)   6 (67%)
 demarche         9    .         .          .        .     3 (33%)   6 (67%)
 namedrop         9    .         .          .        .     3 (33%)   6 (67%)
 cuisine          9    .         .          .        .     3 (33%)   6 (67%)
 novelist         9    .         .          .        .     3 (33%)   6 (67%)
 sideevents       9    .   1 (11%)          .        .     2 (22%)   6 (67%)
 eyesopen         9    .         .          .        .     3 (33%)   6 (67%)
-ngo              9    .         .          .        .     3 (33%)   6 (67%)
+ngo              9    .   1 (11%)          .        .     2 (22%)   6 (67%)
 false-friend     9    .         .          .        .     3 (33%)   6 (67%)
 old-textbook     9    .         .          .        .     3 (33%)   6 (67%)
-ear-accents      9    .   1 (11%)          .        .     2 (22%)   6 (67%)
-mixed-social     9    .   2 (22%)          .        .     1 (11%)   6 (67%)
-mixed-staff      9    .         .          .        .     3 (33%)   6 (67%)
-mixed-formal     9    .         .          .        .     2 (22%)   7 (78%)
+ear-accents      9    .         .          .        .     3 (33%)   6 (67%)
+mixed-social     9    .   2 (22%)    1 (11%)        .     1 (11%)   5 (56%)
+mixed-staff      9    .         .          .  1 (11%)     2 (22%)   6 (67%)
+mixed-formal     9    .         .          .        .     1 (11%)   8 (89%)
 
 == Day reached (15 = played to the end) ==
 
 bot           mean  min  max
 ------------  ----  ---  ---
 careful         15   15   15
-socialiser    14.8   13   15
+socialiser    14.9   13   15
 reckless       3.9    3    6
 ignorer        6.1    6    8
 press-reader    15   15   15
 newcomer        15   15   15
-all           11.6    3   15
+all           11.7    3   15
 
 == Trait moments per run (trait-tagged choices taken), by build and bot ==
 
 build          all  careful  socialiser  reckless  ignorer  press-reader  newcomer
 ------------  ----  -------  ----------  --------  -------  ------------  --------
-liver            6        6        17.7       0.7        0           6.7         5
-replyall       2.7      2.7         8.3         0        0             2       3.3
-punctual       4.9      2.3        20.7       0.7        0             1       4.7
-brussels       2.3      3.3         7.3         0        0           1.3       1.7
-demarche       2.9      2.3           8         2        0             3         2
-namedrop       4.3      4.3        14.3         0        0           3.7       3.7
-cuisine        2.8      2.7         8.3         0        0           2.7         3
-novelist       3.3        4           9         0        0             3       3.7
-sideevents     1.4      1.3           4         0        0           0.3       2.7
-eyesopen       7.6      4.7          33         0        0           3.3       4.3
-ngo            4.5      3.7          15       0.7        0           3.3       4.3
-false-friend   2.2      1.7           8         0        0             1       2.7
-old-textbook   2.2      2.3         7.7         0        0             2       1.3
-ear-accents    3.9        4        11.7         0        0             3       4.7
-mixed-social   7.7      8.7        19.3       0.7        0             8       9.7
-mixed-staff   10.1      6.3        39.7       0.7        0           7.3       6.7
-mixed-formal   7.4      3.3        25.3         3        0             9       3.7
+liver          6.2        6        17.7       0.7        0           7.3       5.3
+replyall       2.7        3         7.3         0        0           2.3       3.7
+punctual       4.3      1.7        18.7       0.7        0             1       3.7
+brussels       2.1      3.3           6         0        0           1.3         2
+demarche       2.8      2.7         7.7         2        0           2.7         2
+namedrop       4.9      3.3          19         0        0           3.3         4
+cuisine        2.6      2.7         8.7         0        0             2       2.3
+novelist       2.7      3.3         6.3         0        0             3       3.7
+sideevents     1.6      1.3           4         0        0           1.3       2.7
+eyesopen       7.4      4.7        32.7         0        0             3       4.3
+ngo            4.8      3.7        14.7       0.7        0           3.3       6.3
+false-friend   1.7      1.3           5         0        0             1       2.7
+old-textbook   1.9      2.3           6         0        0           1.7       1.3
+ear-accents    3.6      4.3        10.7         0        0           3.3         3
+mixed-social   7.6        8        19.3       0.7        0           7.7       9.7
+mixed-staff   10.7      6.3          45       0.7        0             6       6.3
+mixed-formal   7.2      3.7        23.7         3        0             9         4
 
 == Trait coverage (runs of builds that include the trait) ==
 
 trait         gated choices  ever offered  ever taken  offered/run  taken/run
 ------------  -------------  ------------  ----------  -----------  ---------
-brussels                  6             6           6          3.7        2.3
-cuisine                   6             6           6          2.9        2.1
-demarche                  6             6           6          3.5        2.8
-ear-accents               5             5           5          3.4        1.9
-eyesopen                  5             5           5          3.9        2.7
-false-friend              5             5           5          3.1        2.2
-liver                    14            14          14          8.1        4.1
-namedrop                  8             8           8          3.8        1.9
-ngo                       6             6           6          3.9        2.1
-novelist                  6             6           6          2.8        1.9
-old-textbook              5             5           5          3.2        2.2
-punctual                  6             6           6          4.7        1.9
-replyall                  8             8           8          5.2        2.9
-sideevents                5             5           5          1.8        1.0
+brussels                  6             6           6          3.6        2.2
+cuisine                   6             6           6          2.9        2.0
+demarche                  6             6           6          3.2        2.7
+ear-accents               5             5           5          3.2        1.8
+eyesopen                  5             5           5          4.1        2.7
+false-friend              5             5           5          2.3        1.7
+liver                    14            14          14          8.1        4.2
+namedrop                  8             8           8          4.2        2.1
+ngo                       6             6           6          3.9        2.3
+novelist                  6             6           6          2.9        2.1
+old-textbook              5             5           5          2.8        1.9
+punctual                  6             6           6          4.3        1.5
+replyall                  8             8           8          5.1        3.0
+sideevents                5             5           5          1.9        1.1
 
 == Content never reached ==
 
-Authored: 48 story events, 50 dialogue topics, 28 emails, 7 invitations, 63 clippings, 493 choices.
-Story events never seen (2):
+Authored: 56 story events, 50 dialogue topics, 28 emails, 7 invitations, 63 clippings, 509 choices.
+Story events never seen (4):
   event:asteria-coffee-followup
+  event:callback-protocol-coffee
+  event:callback-ruth-claim
   event:call-in-golf
 Dialogue topics never seen: none
 Emails never seen: none
 Invitations never seen: none
-Press clippings never seen (17):
+Press clippings never seen (16):
   press:fuel-bought
-  press:consequence-sideevents
   press:consequence-double
   press:consequence-cold
   press:consequence-ruth
@@ -537,15 +555,20 @@ Press clippings never seen (17):
   press:reputation-expediter
   press:reputation-protocol
   press:reputation-host
-Choices never offered (15):
+Choices never offered (20):
   choice:event:eu-budget-share-meeting:reputation-biscuit-hawk
   choice:event:eu-clean-port:reputation-capital-pleaser
   choice:event:clean-port-national-host:reputation-absent
   choice:event:staff-sola-elise:reputation-envoy
   choice:event:staff-sola-consult-followup:reputation-expediter
+  choice:event:staff-sola-instruct-followup:reputation-reply-all
   choice:event:staff-sola-pause-followup:reputation-protocol
   choice:event:asteria-coffee-followup:compromise
   choice:event:asteria-coffee-followup:credit
+  choice:event:callback-protocol-coffee:witness
+  choice:event:callback-protocol-coffee:ordinary
+  choice:event:callback-ruth-claim:correct
+  choice:event:callback-ruth-claim:stand
   choice:event:call-in-golf:honour
   choice:event:call-in-golf:refuse
   choice:dialogue:protocol:stamps:a:5
@@ -553,12 +576,11 @@ Choices never offered (15):
   choice:dialogue:eu-germany:annex:a:2
   choice:dialogue:eu-germany:annex:a:3
   choice:dialogue:eu-germany:novel:a:2
-Choices never taken (offered or not) (37):
+Choices never taken (offered or not) (39):
   choice:event:eu-budget-share-meeting:reputation-biscuit-hawk
   choice:event:eu-clean-port:reputation-capital-pleaser
   choice:event:clean-port-accept-host:reputation-rule-bender
   choice:event:clean-port-national-host:reputation-absent
-  choice:event:clean-port-shared-host:reputation-debtor
   choice:event:staff-sola-elise:reputation-envoy
   choice:event:staff-sola-consult-followup:reputation-expediter
   choice:event:staff-sola-instruct-followup:reputation-reply-all
@@ -566,6 +588,10 @@ Choices never taken (offered or not) (37):
   choice:event:asteria-coffee-followup:compromise
   choice:event:asteria-coffee-followup:credit
   choice:event:fuel-quay:buy
+  choice:event:callback-protocol-coffee:witness
+  choice:event:callback-protocol-coffee:ordinary
+  choice:event:callback-ruth-claim:correct
+  choice:event:callback-ruth-claim:stand
   choice:event:call-in-golf:honour
   choice:event:call-in-golf:refuse
   choice:event:web-repair:side
@@ -574,20 +600,17 @@ Choices never taken (offered or not) (37):
   choice:event:web-allies:side
   choice:event:web-dinner:side
   choice:dialogue:protocol:stamps:a:5
-  choice:dialogue:protocol:stamps:b:0
-  choice:dialogue:protocol:stamps:b:1
   choice:dialogue:protocol:seating:a:5
-  choice:dialogue:journalist:drinks:a:0
-  choice:dialogue:golf:caddie:b:0
-  ... and 12 more
-Only counting the shipped game seed: 2 events, 0 topics, 18 choices never seen.
+  choice:dialogue:fixer:lounge:b:0
+  ... and 14 more
+Only counting the shipped game seed: 4 events, 0 topics, 20 choices never seen.
 
 == Blocks with nothing to decide per run (no mail, episode, invitation, lead or mission step waiting) ==
 
 bot           mean  min  max
 ------------  ----  ---  ---
 careful        8.0    7    9
-socialiser     6.7    3   12
+socialiser     6.6    3   12
 reckless       1.3    0    4
 ignorer          0    0    0
 press-reader   8.4    5   10
@@ -599,7 +622,7 @@ all            5.2    0   12
 bot           mean  min  max
 ------------  ----  ---  ---
 careful        0.9    0    2
-socialiser     9.6    4   17
+socialiser     9.5    4   17
 reckless       3.7    2    6
 ignorer       12.1   12   14
 press-reader   3.4    0    8
@@ -621,12 +644,12 @@ all            1.3    0    4
 
 bot           HQ asked  HQ lost  host asked  host lost  HQ at 95  host at 95  HQ mean day  HQ before D12  host before D12  either before D12
 ------------  --------  -------  ----------  ---------  --------  ----------  -----------  -------------  ---------------  -----------------
-careful          147.5     57.8        87.4       34.2      100%        100%          6.2           100%              94%               100%
-socialiser       107.5        0        57.6        0.7        6%         22%            6             6%               8%                14%
+careful          148.1     57.4        88.5       35.4      100%        100%          6.3           100%              94%               100%
+socialiser       108.5        0        59.0        1.2        6%         27%          6.7             6%              10%                16%
 reckless          22.7        0         2.2          0        0%          0%            -             0%               0%                 0%
 ignorer              6        0           0          0        0%          0%            -             0%               0%                 0%
-press-reader     171.7     55.3        84.7       23.3      100%         94%          6.4           100%              67%               100%
-newcomer         142.7     51.1        86.0       30.0      100%        100%          7.1           100%             100%               100%
+press-reader     172.2     55.1        84.8       23.4      100%         94%          6.4           100%              67%               100%
+newcomer         143.0     50.8        86.6       30.6      100%        100%          7.2           100%             100%               100%
 
 == Mails marked ignored, by reason and day (mean per run) ==
 
@@ -640,8 +663,8 @@ bot skipped it, DP left     .     .     .  .  .  .  .  .  .   .   .   .   .   . 
 socialiser:
 reason                      1     2     3  4     5     6     7     8     9    10    11    12    13    14    15  total
 --------------------------  -  ----  ----  -  ----  ----  ----  ----  ----  ----  ----  ----  ----  ----  ----  -----
-fax, away from the embassy  .     .  0.31  .     .     .  0.31  0.71     .  0.67     .     .  0.18     .     .   2.18
-no DP left                  .  0.98  0.25  .  0.22  0.47  0.04  1.29  0.92  1.31  0.47  0.37  0.78  0.22  0.08   7.41
+fax, away from the embassy  .     .  0.33  .     .     .  0.24  0.73     .  0.73     .     .  0.16     .     .   2.18
+no DP left                  .  0.98  0.24  .  0.22  0.49  0.04  1.27  1.00  1.25  0.41  0.41  0.80  0.18  0.08   7.37
 issued this block           .     .     .  .     .     .     .     .     .     .     .     .     .     .     .      0
 bot skipped it, DP left     .     .     .  .     .     .     .     .     .     .     .     .     .     .     .      0
 reckless:
@@ -662,7 +685,7 @@ press-reader:
 reason                      1     2     3     4  5  6  7  8  9  10    11  12    13  14  15  total
 --------------------------  -  ----  ----  ----  -  -  -  -  -  --  ----  --  ----  --  --  -----
 fax, away from the embassy  .     .     .     .  .  .  .  .  .   .     .   .     .   .   .      0
-no DP left                  .  1.53  0.67  0.04  .  .  .  .  .   .  0.24   .  0.90   .   .   3.37
+no DP left                  .  1.53  0.67  0.04  .  .  .  .  .   .  0.24   .  0.88   .   .   3.35
 issued this block           .     .     .     .  .  .  .  .  .   .     .   .     .   .   .      0
 bot skipped it, DP left     .     .     .     .  .  .  .  .  .   .     .   .     .   .   .      0
 newcomer:
@@ -687,18 +710,18 @@ all              0    0    0
 Idle blocks (of 4) by day, careful / socialiser / press-reader runs:
 day     1  2    3    4    5    6  7    8    9  10  11   12   13   14   15
 ----  ---  -  ---  ---  ---  ---  -  ---  ---  --  --  ---  ---  ---  ---
-idle  0.7  0  0.4  0.5  1.6  1.8  0  0.0  0.1   0   0  0.3  0.3  1.2  1.0
+idle  0.7  0  0.4  0.5  1.6  1.8  0  0.0  0.1   0   0  0.3  0.3  1.1  1.0
 
 Blocks with no mail, episode, invitation or lead waiting (mission steps not counted):
 bot           mean  min  max
 ------------  ----  ---  ---
-careful       22.7   20   26
-socialiser    16.6    9   22
+careful       22.3   19   26
+socialiser    16.5    9   21
 reckless       2.3    1    5
 ignorer          1    1    1
-press-reader  22.8   18   25
-newcomer      22.5   20   26
-all           14.6    1   26
+press-reader  22.5   17   25
+newcomer      22.2   19   26
+all           14.5    1   26
 
 Same, by day, careful / socialiser / press-reader runs:
 day   1    2    3    4    5    6    7    8    9   10   11   12   13   14   15
@@ -708,11 +731,11 @@ idle  1  0.5  0.6  0.7  1.8  1.8  0.7  2.3  2.8  1.0  2.0  1.6  1.1  1.8  1.0
 Blocks in which the bot itself queued nothing:
 bot           mean  min  max
 ------------  ----  ---  ---
-careful       13.9    8   22
+careful       13.7    6   22
 socialiser       0    0    0
 reckless         0    0    0
 ignorer       21.2   20   27
-press-reader   8.5    4   13
+press-reader   8.5    4   14
 newcomer      15.7    9   23
 all            9.9    0   27
 
@@ -721,7 +744,7 @@ all            9.9    0   27
 bot           mean  min  max
 ------------  ----  ---  ---
 careful         10   10   10
-socialiser    10.0   10   11
+socialiser    10.1   10   11
 reckless       2.8    1    5
 ignorer        5.1    5    7
 press-reader    11   11   11
@@ -732,7 +755,7 @@ Same, but ordinary mail arriving in the block also counts as time-bound:
 bot           mean  min  max
 ------------  ----  ---  ---
 careful         12   12   12
-socialiser    14.5   13   15
+socialiser    14.4   13   15
 reckless       3.8    3    6
 ignorer        6.1    6    8
 press-reader    13   13   13
@@ -744,40 +767,41 @@ all           10.2    3   15
 bot            mean    min    max
 ------------  -----  -----  -----
 careful        7890   7750   8250
-socialiser     6874   5460   8020
+socialiser     6922   5460   7970
 reckless       8511   6680   9940
 ignorer       10000  10000  10000
 press-reader   7997   7500   8900
-newcomer       8415   8250   9000
-all            8281   5460  10000
+newcomer       8420   8250   9000
+all            8290   5460  10000
 
 Lowest funds above the reserves (visit reserves and mission steps):
 bot           mean   min   max
 ------------  ----  ----  ----
 careful       1590  1450  1950
-socialiser    1257   -40  2210
+socialiser    1305   -40  2170
 reckless      1345   260  2540
 ignorer       2600  2600  2600
 press-reader  1614  1350  2100
-newcomer      2113  1950  2600
-all           1753   -40  2600
+newcomer      2118  1950  2600
+all           1762   -40  2600
 
 == Mission ==
 
-Careful bot confirmed all mission tasks in 100% of runs.
-Runs that ended with the mission unfinished: 104 of 306; of those, reached the final day unfinished: 1.
+Careful bot confirmed all mission tasks in 98% of runs.
+Runs that ended with the mission unfinished: 105 of 306; of those, reached the final day unfinished: 2.
 Runs that left the mission unfinished after a step was refused for lack of money: 0.
 
 Day the mission was completed (runs that completed it; the chapter has 13 steps):
 bot           completed  mean day  earliest  latest  steps done
 ------------  ---------  --------  --------  ------  ----------
-careful            100%        14        14      14          13
+careful             98%        14        14      14        13.0
 socialiser          98%        13        13      13        13.0
 reckless             0%         -         -       -         3.4
 ignorer              0%         -         -       -           2
 press-reader       100%        14        14      14          13
 newcomer            98%        14        14      14        13.0
 all                 66%      13.8        13      14         9.6
+  careful/mixed-social/seed2: 3/4 tasks
   newcomer/mixed-social/seed1: 3/4 tasks
 
 == Refusals and stalls ==
@@ -786,15 +810,15 @@ advance() refused a plan 0 times.
 Work that stalled per run: careful 0, socialiser 0, reckless 6.0, ignorer 0, press-reader 0, newcomer 0
 Most common refusals the bots hit:
   1518 x You have only 0 DP this block.
-  1436 x You have only 3 DP this block.
-  1232 x You have only 4 DP this block.
-  630 x You have only 2 DP this block.
-  580 x You cannot afford the time or money to attend.
-  338 x You have only 5 DP this block.
+  1471 x You have only 3 DP this block.
+  1233 x You have only 4 DP this block.
+  577 x You cannot afford the time or money to attend.
+  567 x You have only 2 DP this block.
+  329 x You have only 5 DP this block.
+  326 x Colleagues are off duty; dinner is social, not an extra work shift.
   320 x Not yet: Motorcade and escort for the new arrival time (needs the route reconnaissance).
-  300 x Colleagues are off duty; dinner is social, not an extra work shift.
 
-(306 runs in 54.9s)
+(306 runs in 26.6s)
 
 == First-day measurement (U-02): gentler first day off (before) vs on (after) ==
 bot          first day   runs  HQ at end of Day 1  ignored/run  ignored D1  replaced<D10  removed<D10  endings

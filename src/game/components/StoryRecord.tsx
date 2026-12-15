@@ -5,10 +5,14 @@ export function StoryRecord({
   outcomes,
   completed,
   day,
+  flags = [],
+  flagDays = {},
 }: {
   outcomes: Record<string, StoryOutcome>;
   completed: string[];
   day: number;
+  flags?: string[];
+  flagDays?: Record<string, number>;
 }) {
   const entries = (campaign().events as StoryEvent[]).flatMap((event) => {
     const outcome = outcomes[event.id];
@@ -17,7 +21,7 @@ export function StoryRecord({
     const response = outcome.status === "missed" ? "No response" : (choice?.label ?? "Responded");
     return [{ event, response }];
   });
-  const openLeads = locationStories(day, completed, outcomes);
+  const openLeads = locationStories(day, completed, outcomes, campaign().events, flags, flagDays);
   if (!entries.length && !openLeads.length) return null;
   return (
     <details className="mt-5 border-t border-border pt-4 text-left" aria-label="Side-story record">

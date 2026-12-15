@@ -500,6 +500,7 @@ describe("saves from before the steps", () => {
     expect(useGame.persist.getOptions().version).toBe(17);
     expect(migrated.favours).toEqual({ owedToYou: {}, youOwe: {} });
     expect(migrated.knownFacts).toEqual([]);
+    expect(migrated.storyFlagDays).toEqual({});
     expect(migrated.stepQualities["clearance"]?.["protocol-stamp"]).toBe("good");
   });
   it("merges a slot saved without steps the same way", () => {

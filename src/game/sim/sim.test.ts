@@ -219,8 +219,9 @@ describe("simulated playthroughs", () => {
     // target: no story event, dialogue topic or choice that no run reaches.
     // NOT met today in this reduced matrix: 1 story event, 1 topic, about 50 choices and 11
     // press clippings are never offered (the full `npm run sim` matrix reaches more).
-    // Reputation-gated choices and the socialiser's expedited security route alter the reduced sample; six events remain unseen.
-    expect(report.neverSeen.events.length).toBeLessThanOrEqual(6);
+    // Reputation-gated choices alter the reduced sample. U-05 adds eight optional follow-ups whose
+    // source choices not every bot picks; their links have dedicated tests. Eleven events are unseen.
+    expect(report.neverSeen.events.length).toBeLessThanOrEqual(11);
     // Mission-first scheduling and replacement quirks change the reduced sample; ten topics are unseen.
     expect(report.neverSeen.topics.length).toBeLessThanOrEqual(10);
     // Keep the prior bound for old choices; language and its three new traits need separate coverage.

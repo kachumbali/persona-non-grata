@@ -410,6 +410,7 @@ const postingSchema = z
     ending: z.string().nullable(),
     score: num,
     storyFlags: z.array(z.string().max(500)).max(5000),
+    storyFlagDays: z.record(id, num).optional(),
     storyOutcomes: z.record(id, outcome),
     favours: z.object({ owedToYou: z.record(id, num), youOwe: z.record(id, num) }).optional(),
     knownFacts: z.array(id).max(5000).optional(),

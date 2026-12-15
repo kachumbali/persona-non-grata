@@ -2205,6 +2205,293 @@
       "requiresFlag": "fuel-lead"
     },
     {
+      "id": "callback-anselm-quotation",
+      "title": "The promised quotation",
+      "npc": "anselm",
+      "location": "embassy",
+      "text": "Anselm arrives with a reception draft and one sentence illuminated in gold. 'You promised to quote me. I have made the quotation easier to lift out. And harder to miss.'",
+      "minDay": 1,
+      "requiresFlag": "promise-anselm-quote",
+      "daysAfterFlag": 1,
+      "choices": [
+        {
+          "id": "quote",
+          "label": "Quote him, gold lettering and all",
+          "effects": {
+            "confidence": -1,
+            "morale": 2
+          },
+          "trust": 4,
+          "result": "Anselm watches the audience write down his name. Capital asks why the footnote is brighter than the policy.",
+          "counts": ["credit"]
+        },
+        {
+          "id": "edit",
+          "label": "Use the sentence; remove his name",
+          "effects": {
+            "confidence": 1
+          },
+          "trust": -3,
+          "result": "The sentence survives without its promising young voice. Anselm notes the edit in a growing private annexe.",
+          "counts": ["formal"]
+        }
+      ]
+    },
+    {
+      "id": "callback-sola-translation",
+      "title": "A translation, voluntarily",
+      "npc": "sola",
+      "location": "embassy",
+      "text": "Sola brings an Ombrazian inspection notice that arrived without an English summary. 'I could translate it now. Nobody has attached a novel, a menu or a declaration of love. You kept your rule.'",
+      "minDay": 1,
+      "requiresFlag": "sola-translation-boundary",
+      "daysAfterFlag": 1,
+      "choices": [
+        {
+          "id": "translate",
+          "label": "Yes, translate the inspection notice",
+          "effects": {
+            "goodwill": 1
+          },
+          "trust": 2,
+          "teaches": "port-control",
+          "result": "Sola identifies Mira's inspection timetable and the office that really controls it. The motorcade briefing can now use that knowledge.",
+          "counts": ["formal"]
+        },
+        {
+          "id": "queue",
+          "label": "Send it through the normal queue",
+          "effects": {
+            "confidence": 1
+          },
+          "trust": -2,
+          "result": "The notice enters the correct queue. Capital approves the procedure; the inspection timetable remains in Ombrazian for now.",
+          "counts": ["formal"]
+        }
+      ]
+    },
+    {
+      "id": "callback-pavel-priorities",
+      "title": "The temporary airport file",
+      "npc": "pavel",
+      "location": "embassy",
+      "text": "Pavel has recovered an airport file from beneath a stationery catalogue. 'Since ministers come and go, I filed it with temporary phenomena. Your arrival checklist is under Thunderstorms, 1998.'",
+      "minDay": 1,
+      "requiresFlag": "pavel-ministers-temporary",
+      "daysAfterFlag": 1,
+      "choices": [
+        {
+          "id": "apologise",
+          "label": "Apologise and reconstruct the file together",
+          "effects": {
+            "confidence": 1,
+            "morale": 1
+          },
+          "trust": 4,
+          "result": "Pavel restores the file, then labels the stapler Permanent, unlike some principals. You are both quietly pleased.",
+          "counts": ["formal"]
+        },
+        {
+          "id": "insist",
+          "label": "Tell him the Minister still comes first",
+          "effects": {
+            "confidence": 2,
+            "morale": -1
+          },
+          "trust": -3,
+          "result": "The airport file returns to the correct pile. The stapler receives its own incident number and a more senior status.",
+          "counts": ["formal"]
+        }
+      ]
+    },
+    {
+      "id": "callback-elise-well",
+      "title": "The repaired pump returns",
+      "npc": "un",
+      "location": "un",
+      "text": "Amara reports that the repaired pump has changed the project visit. Local engineers will rearrange the site and explain what failed, if the programme gives residents time to answer questions too.",
+      "minDay": 1,
+      "requiresFlag": "elise-repair-well",
+      "daysAfterFlag": 1,
+      "choices": [
+        {
+          "id": "community",
+          "flag": "development-voices",
+          "label": "Make time for the community",
+          "effects": {
+            "goodwill": 2,
+            "confidence": -1
+          },
+          "trust": 3,
+          "contact": "development",
+          "contactTrust": 4,
+          "result": "The engineers join the programme and residents receive real speaking time. Capital's tidy photograph becomes less certain.",
+          "counts": ["formal"]
+        },
+        {
+          "id": "timetable",
+          "flag": "development-speeches",
+          "label": "Keep the ministerial timetable",
+          "effects": {
+            "confidence": 2,
+            "goodwill": -1
+          },
+          "trust": -2,
+          "contact": "development",
+          "contactTrust": -3,
+          "result": "The original timetable survives. The repaired pump will appear in the photograph; its users will watch from behind it.",
+          "counts": ["credit"]
+        }
+      ]
+    },
+    {
+      "id": "callback-bianca-attache",
+      "title": "Attaché eats the route",
+      "npc": "bianca",
+      "location": "embassy",
+      "text": "Attaché has eaten the motorcade route map. Bianca holds the surviving corner and a length of confiscated ribbon. 'The goat remains operationally effective. The map is now more conceptual.'",
+      "minDay": 1,
+      "requiresFlag": "bianca-attache-goat",
+      "daysAfterFlag": 1,
+      "choices": [
+        {
+          "id": "recover",
+          "label": "Recover the goat and redraw the route",
+          "effects": {
+            "goodwill": 1,
+            "morale": 2
+          },
+          "trust": 3,
+          "result": "Bianca retrieves Attaché and redraws the route from memory. The goat receives a smaller map marked Do not eat.",
+          "counts": ["formal"]
+        },
+        {
+          "id": "outrider",
+          "label": "Replace the goat with an outrider",
+          "effects": {
+            "confidence": 1,
+            "goodwill": -1
+          },
+          "trust": -2,
+          "result": "A motorcycle replaces Attaché. Bianca approves the engine; the rural roadblocks request clarification about the goat.",
+          "counts": ["formal"]
+        }
+      ]
+    },
+    {
+      "id": "callback-protocol-coffee",
+      "title": "An exceptional coffee ring",
+      "npc": "protocol",
+      "location": "ministry",
+      "text": "Ndao has shown the coffee ring to the committee. They will accept it as an exceptional tradition if a senior official witnesses the arrangement. Ordinary procedure remains available, naturally.",
+      "minDay": 1,
+      "requiresFlag": "protocol-coffee-tradition",
+      "daysAfterFlag": 1,
+      "choices": [
+        {
+          "id": "witness",
+          "label": "Ask Ndao to witness the exception",
+          "favour": {
+            "character": "protocol",
+            "delta": 1
+          },
+          "effects": {
+            "goodwill": 1
+          },
+          "trust": 2,
+          "result": "Ndao signs beside the ring with magnificent restraint. You may call in his favour for a later protocol arrangement.",
+          "counts": ["formal"]
+        },
+        {
+          "id": "ordinary",
+          "label": "Request the ordinary review instead",
+          "effects": {
+            "confidence": 1,
+            "goodwill": -1
+          },
+          "trust": -1,
+          "result": "The file returns to ordinary procedure. Capital approves; the coffee ring loses its brief bid for institutional recognition.",
+          "counts": ["formal"]
+        }
+      ]
+    },
+    {
+      "id": "callback-lucien-vibes",
+      "title": "MinisterialVibes, explained",
+      "npc": "press",
+      "location": "embassy",
+      "text": "#MinisterialVibes is trending beside a photograph of the embassy cat. Ruth wants to know whether this is the visit's official message. Legal has suggested #OfficialStatementPending again.",
+      "minDay": 1,
+      "requiresFlag": "lucien-ministerial-vibes",
+      "daysAfterFlag": 1,
+      "choices": [
+        {
+          "id": "background",
+          "flag": "press-background",
+          "label": "Give Ruth the real background",
+          "effects": {
+            "confidence": 1,
+            "goodwill": 1
+          },
+          "trust": 2,
+          "contact": "journalist",
+          "contactTrust": 3,
+          "result": "Ruth trades the cat caption for a useful account of the preparations. Lucien keeps the hashtag as a commemorative asset.",
+          "counts": ["formal"]
+        },
+        {
+          "id": "correction",
+          "flag": "press-correction",
+          "label": "Let Legal issue a correction",
+          "effects": {
+            "confidence": -1,
+            "goodwill": 1
+          },
+          "trust": -1,
+          "contact": "journalist",
+          "contactTrust": 1,
+          "result": "Legal clarifies that vibes are not policy. Ruth prints the correction beside the cat, which remains mysteriously persuasive.",
+          "counts": ["credit"]
+        }
+      ]
+    },
+    {
+      "id": "callback-ruth-claim",
+      "title": "Paragraph three",
+      "npc": "journalist",
+      "location": "pressclub",
+      "text": "Ruth's paragraph three says diplomats submit claims instead of paying. Beside the draft sits your shared bill, photographed for accuracy. 'Would you like to revise the quote, or the arithmetic?'",
+      "minDay": 1,
+      "requiresFlag": "ruth-expense-claim",
+      "daysAfterFlag": 1,
+      "choices": [
+        {
+          "id": "correct",
+          "flag": "press-correction",
+          "label": "Correct the expense claim on record",
+          "effects": {
+            "confidence": -1,
+            "goodwill": 1
+          },
+          "trust": 3,
+          "result": "You pay your share and correct the quote. Ruth removes paragraph three but keeps the receipt as a supporting document.",
+          "counts": ["credit"]
+        },
+        {
+          "id": "stand",
+          "flag": "press-doubledown",
+          "label": "Stand by the claim",
+          "effects": {
+            "confidence": -2,
+            "goodwill": -1
+          },
+          "trust": -3,
+          "result": "Ruth adds your confirmation beneath the photograph. Paragraph four now concerns the processing time for diplomatic expenses.",
+          "counts": ["formal"]
+        }
+      ]
+    },
+    {
       "id": "call-in-protocol",
       "channel": "call",
       "title": "Ndao calls in a favour",

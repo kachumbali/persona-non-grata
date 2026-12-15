@@ -15,6 +15,21 @@ describe("Who is who", () => {
     expect(screen.getByText(/Wants: \?/)).toBeInTheDocument();
     expect(screen.queryByText("Pavel Oskarsen", { selector: "strong" })).not.toBeInTheDocument();
   });
+  it("shows who remembers a choice and when the follow-up arrives", () => {
+    useGame
+      .getState()
+      .start({ title: "Mx", name: "Tester", portrait: "diplomat-1", bio: "", traits: [] });
+    useGame.setState({
+      day: 2,
+      storyFlags: ["promise-anselm-quote"],
+      storyFlagDays: { "promise-anselm-quote": 2 },
+    });
+    render(<WhoIsWho />);
+    const reminders = screen.getByLabelText("Remembered choices");
+    expect(reminders).toHaveTextContent("Anselm Voss-Rietveld");
+    expect(reminders).toHaveTextContent("The promised quotation");
+    expect(reminders).toHaveTextContent("From Day 3 at Embassy");
+  });
   it("shows the bio of a met person", () => {
     useGame
       .getState()

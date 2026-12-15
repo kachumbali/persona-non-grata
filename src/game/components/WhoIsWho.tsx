@@ -1,5 +1,5 @@
 import { activeChapter } from "../chapters";
-import { pairKey, campaign } from "../rules";
+import { pairKey, campaign, rememberedStories } from "../rules";
 import { npcTraits, relationshipState } from "../relationships";
 import { useGame } from "../store";
 import { Portrait } from "./Portrait";
@@ -8,12 +8,43 @@ import { Portrait } from "./Portrait";
 export function WhoIsWho() {
   const g = useGame();
   const people = campaign().characters.filter((c) => g.metPeople.includes(c.id));
+  const remembered = rememberedStories(
+    g.day,
+    g.completedEvents,
+    g.storyOutcomes,
+    g.storyFlags,
+    g.storyFlagDays,
+  );
   return (
     <section aria-label="Who is who" className="space-y-4 text-sm">
       <p className="text-muted-foreground">
         Your notebook records only people you have met, where to find them and what you have
         learned. Trust can change greetings, practical help and willingness to accept assignments.
       </p>
+      {remembered.length > 0 && (
+        <section className="border border-border bg-muted p-2" aria-label="Remembered choices">
+          <h3 className="font-bold text-lg">Remembered choices</h3>
+          <p className="mb-2 text-muted-foreground">
+            These people are acting on what you told them. Follow up at the named place.
+          </p>
+          <ul className="space-y-1">
+            {remembered.map(({ event, availableDay, ready }) => {
+              const person = campaign().characters.find((c) => c.id === event.npc);
+              const place = campaign().locations.find((l) => l.id === event.location);
+              const queued = g.pending.some((p) => p.eventId === event.id);
+              return (
+                <li key={event.id}>
+                  <strong>{person?.name ?? event.npc}</strong> · {event.title} ·{" "}
+                  {ready
+                    ? `Waiting at ${place?.name ?? event.location}`
+                    : `From Day ${availableDay} at ${place?.name ?? event.location}`}
+                  {queued ? " · response scheduled" : ""}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
       {!people.length && (
         <p>You have not met anyone yet. Visit a place and speak to someone to start the file.</p>
       )}

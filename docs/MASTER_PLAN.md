@@ -148,6 +148,13 @@ Finish every system inside the one chapter that exists, then test it with five p
   - A 'newcomer' bot in the simulation that plays Day 1 like a first-time player.
 - Done when: A first-time player who follows the checklist is not replaced before Day 10 in at least 90% of simulated runs, and can always see what is waiting and where.
 
+### U-05 Remembered conversation choices (done)
+
+- Type: Writing and code · Size: M · Depends on: U-04 (merged)
+- Goal: Selected dialogue choices return as character-led scenes, so social decisions create anticipation and practical consequences instead of ending only as trust changes.
+- Work: Eight existing choices set story flags; delayed location leads become available on a later day; the Who is who notebook shows who remembers, what is pending and where to follow up; saves retain the day each choice resolved.
+- Done when: A choice cannot trigger its follow-up in the same block, the follow-up is visible and playable the next day, old saves remain playable, and the official mission route stays open.
+
 ### U-03 Briefings: the first one, and one every morning
 
 - Type: Screens · Size: M · Depends on: U-01, U-02

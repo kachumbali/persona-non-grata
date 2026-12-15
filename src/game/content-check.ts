@@ -185,6 +185,7 @@ function buildSchemas(strict: boolean) {
     remoteText: opt(str),
     requires: opt(str),
     requiresFlag: opt(str),
+    daysAfterFlag: opt(int.min(0).max(30)),
     requiresChoice: opt(obj({ eventId: str, choiceId: str })),
     relationshipGate: opt(
       obj({
@@ -1403,6 +1404,12 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
         else if (e.requires === e.id) error(f, at("requires"), "Event requires itself");
       }
       readFlag(e.requiresFlag, f, at("requiresFlag"));
+      if (e.daysAfterFlag !== undefined && (!e.requiresFlag || !e.location))
+        error(
+          f,
+          at("daysAfterFlag"),
+          "A delayed follow-up needs requiresFlag and a location so it cannot arrive early",
+        );
       if (e.requiresChoice) {
         // Invitations record outcomes in the same namespace as story events.
         const { eventId, choiceId } = e.requiresChoice;

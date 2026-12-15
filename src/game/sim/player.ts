@@ -727,6 +727,7 @@ export class Player {
       s.storyOutcomes,
       campaign().events as StoryEvent[],
       s.storyFlags,
+      s.storyFlagDays,
     ).filter((lead) => lead.id !== "fuel-quay" || s.storyFlags.includes("fuel-lead"));
   }
   leadsHere(): StoryEvent[] {

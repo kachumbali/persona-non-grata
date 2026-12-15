@@ -21,7 +21,14 @@ export function DiplomaticCalendar() {
     !(campaign().events as StoryEvent[]).find((event) => event.id === scheduled.id)?.location
       ? scheduled
       : undefined;
-  const leads = locationStories(g.day, g.completedEvents, g.storyOutcomes);
+  const leads = locationStories(
+    g.day,
+    g.completedEvents,
+    g.storyOutcomes,
+    campaign().events,
+    g.storyFlags,
+    g.storyFlagDays,
+  );
   const invitations = visibleInvitations(g.day, g.block, g.storyOutcomes);
   const colleague = capacityLedger(
     g.pending,

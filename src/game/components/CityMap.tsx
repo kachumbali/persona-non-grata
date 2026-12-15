@@ -39,7 +39,14 @@ export function CityMap({ onEnter }: { onEnter: () => void }) {
     playerCapacity(g.character, g.energy, g.composure, g.alcohol, g.hangover).total -
     g.pending.reduce((n, p) => n + playerTime(p), 0);
   const invitations = visibleInvitations(g.day, g.block, g.storyOutcomes);
-  const leads = locationStories(g.day, g.completedEvents, g.storyOutcomes);
+  const leads = locationStories(
+    g.day,
+    g.completedEvents,
+    g.storyOutcomes,
+    campaign().events,
+    g.storyFlags,
+    g.storyFlagDays,
+  );
   const committed = g.pending.find(
     (p) => p.eventId && activeChapter().invitations.some((i) => i.id === p.eventId),
   );

@@ -31,6 +31,10 @@ Each person has two or three authored NPC traits and a chapter-specific want. A 
 
 Gossip is stored as known facts, with authored sources, subjects, knowers, sensitivity and reliability. Conversation, receptions, press and overhearing can reveal it. The player can keep it, pass it to a listener or deny it to its subject; false or half-true items cost Capital goodwill when passed. A subject can hear about a disclosure later. The supplier rumour opens an additional clean-port démarche approach. Relationship-gated episodes can change ties between other people, including a two-step repair; ignoring a dispute can worsen it. These side stories never gate the visit mission.
 
+## Remembered conversation choices
+
+Selected dialogue choices set a story flag when the block resolves. An authored location lead with `requiresFlag` and `daysAfterFlag` continues that choice on a later day; `storyFlagDays` records the resolution day in the posting save, while old saves keep already-earned leads available. The Who is who notebook names the person, the remembered choice, the place and the first available day. These follow-ups can teach mission facts, grant favours, change relationships or create complications, but remain optional and never remove the mission's official route.
+
 ## Evolving personnel file and debrief
 
 Resolved choices can increment authored counters. Reputations are earned at thresholds, affect greetings, unlock optional choices and can appear in the next press review; the oldest active reputation is replaced when a fourth is earned. A posting also produces at most three earned quirks, triggered by counters, sustained reputations or flags. A quirk can change stats or cure a starting trait. Selected high-stakes decisions can drift one stat by one point. Counters belong to the posting; earned quirks, cures, stat drift and active reputations are saved with the career and apply immediately and in later postings. Personnel Directorate amendments are available on the secure fax.

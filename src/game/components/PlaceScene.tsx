@@ -88,6 +88,7 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
     g.storyOutcomes,
     campaign().events as import("../rules").StoryEvent[],
     g.storyFlags,
+    g.storyFlagDays,
   ).filter(
     (lead) =>
       lead.location === g.location &&

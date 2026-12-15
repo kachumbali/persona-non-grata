@@ -3,7 +3,14 @@ import { computeStats } from "../rules";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { campaign, type StoryChoice } from "../rules";
-import { conversationDp, moodOpener, pickTopic, splitEffects, type TalkChoice } from "../dialogues";
+import {
+  conversationDp,
+  moodOpener,
+  pickTopic,
+  splitEffects,
+  topicsFor,
+  type TalkChoice,
+} from "../dialogues";
 import { useGame } from "../store";
 import { capacityLedger, staffDuty, STAFF_DP } from "../economy";
 import { Portrait } from "./Portrait";
@@ -30,7 +37,14 @@ export function Conversation() {
       .map((flag) => flag.slice("dialogue:".length)),
     ...g.pending.flatMap((p) => (p.dialogueTopic ? [p.dialogueTopic] : [])),
   ];
-  const topic = pickTopic(npc.id, g.day, g.block, done);
+  const pendingTopic = g.pending
+    .map((p) => p.dialogueTopic)
+    .find((key) => key?.startsWith(`${npc.id}:`))
+    ?.slice(npc.id.length + 1);
+  // Keep showing the exchange that was just queued instead of switching to the next fresh topic.
+  const topic = pendingTopic
+    ? topicsFor(npc.id).find((item) => item.id === pendingTopic)
+    : pickTopic(npc.id, g.day, g.block, done);
   const generic = campaign().dialogue as Record<string, { text: string; choices: StoryChoice[] }>;
   const current = topic ? topic.nodes[node || topic.start] : generic[node || "opening"];
   if (!current) return null;

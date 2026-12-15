@@ -354,6 +354,8 @@ export type StoryEvent = {
   remoteText?: string;
   requires?: string;
   requiresFlag?: string;
+  /** Days after the required choice flag resolves before this location lead becomes available. */
+  daysAfterFlag?: number;
   requiresChoice?: { eventId: string; choiceId: string };
   relationshipGate?: { a: string; b: string; states?: RelationshipState[]; tag?: string };
   onMiss?: { text: string; effects: Effects; pair?: number; pairTarget?: string };
@@ -374,22 +376,41 @@ export function storyPrerequisitesMet(
         outcomes[event.requiresChoice.eventId]?.choice === event.requiresChoice.choiceId))
   );
 }
-/** Stories that reached their deadline before they could be offered are recorded once. */
+/** The first day a story can be offered, or null while its required flag is absent. */
+export function storyAvailableDay(
+  event: Pick<StoryEvent, "minDay" | "requiresFlag" | "daysAfterFlag">,
+  day: number,
+  flags: string[],
+  flagDays: Record<string, number> = {},
+): number | null {
+  if (!event.requiresFlag) return event.minDay;
+  if (!flags.includes(event.requiresFlag)) return null;
+  const resolvedDay = flagDays[event.requiresFlag];
+  // Saves from before flag dates keep their already-earned leads available.
+  const delayedDay = resolvedDay === undefined ? day : resolvedDay + (event.daysAfterFlag ?? 0);
+  return Math.max(event.minDay, delayedDay);
+}
+
+/** Stories that reached their deadline after becoming available are recorded once. */
 export function expiredStories(
   events: StoryEvent[],
   day: number,
   completed: string[],
   outcomes: Record<string, StoryOutcome>,
   flags: string[] = [],
+  flagDays: Record<string, number> = {},
 ): StoryEvent[] {
-  return events.filter(
-    (event) =>
-      (!event.requiresFlag || flags.includes(event.requiresFlag)) &&
+  return events.filter((event) => {
+    const availableDay = storyAvailableDay(event, day, flags, flagDays);
+    return (
+      availableDay !== null &&
+      availableDay <= day &&
       event.expiresDay !== undefined &&
-      event.expiresDay < day &&
+      Math.max(event.expiresDay, availableDay) < day &&
       !completed.includes(event.id) &&
-      storyPrerequisitesMet(event, completed, outcomes),
-  );
+      storyPrerequisitesMet(event, completed, outcomes)
+    );
+  });
 }
 /** Location leads remain available until resolved or expired. */
 export function locationStories(
@@ -398,16 +419,48 @@ export function locationStories(
   outcomes: Record<string, StoryOutcome>,
   events: StoryEvent[] = campaign().events,
   flags: string[] = [],
+  flagDays: Record<string, number> = {},
 ): StoryEvent[] {
-  return events.filter(
-    (event) =>
+  return events.filter((event) => {
+    const availableDay = storyAvailableDay(event, day, flags, flagDays);
+    return (
       !!event.location &&
-      (!event.requiresFlag || flags.includes(event.requiresFlag)) &&
-      event.minDay <= day &&
-      (event.expiresDay === undefined || day <= event.expiresDay) &&
+      availableDay !== null &&
+      availableDay <= day &&
+      (event.expiresDay === undefined || day <= Math.max(event.expiresDay, availableDay)) &&
       !completed.includes(event.id) &&
-      storyPrerequisitesMet(event, completed, outcomes),
-  );
+      storyPrerequisitesMet(event, completed, outcomes)
+    );
+  });
+}
+
+export interface RememberedStory {
+  event: StoryEvent;
+  availableDay: number;
+  ready: boolean;
+}
+
+/** Delayed choices the player has caused, including those not yet available to follow up. */
+export function rememberedStories(
+  day: number,
+  completed: string[],
+  outcomes: Record<string, StoryOutcome>,
+  flags: string[],
+  flagDays: Record<string, number> = {},
+  events: StoryEvent[] = campaign().events,
+): RememberedStory[] {
+  return events.flatMap((event) => {
+    if (
+      event.daysAfterFlag === undefined ||
+      !event.requiresFlag ||
+      !flags.includes(event.requiresFlag) ||
+      completed.includes(event.id) ||
+      !storyPrerequisitesMet(event, completed, outcomes)
+    )
+      return [];
+    const availableDay = storyAvailableDay(event, day, flags, flagDays);
+    return availableDay === null ? [] : [{ event, availableDay, ready: availableDay <= day }];
+  });
 }
 /** Select one to three available events; a day can be quiet when all stories are complete. */
 export function dailyEvents(

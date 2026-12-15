@@ -129,6 +129,7 @@
             },
             {
               "label": "I'll quote you at the reception. Promise.",
+              "flag": "promise-anselm-quote",
               "result": "Anselm glows. He will remember this promise. Forever.",
               "trust": 7,
               "pair": 0,
@@ -241,6 +242,7 @@
             },
             {
               "label": "Pavel, the Minister lands in days.",
+              "flag": "pavel-ministers-temporary",
               "result": "'Ministers come and go,' says Pavel. 'The stapler was permanent.'",
               "trust": -5,
               "pair": 0,
@@ -431,6 +433,7 @@
             },
             {
               "label": "From now on, translations go through me, in writing.",
+              "flag": "sola-translation-boundary",
               "result": "The queue at Sola's desk shrinks to almost bearable.",
               "trust": 7,
               "pair": 0,
@@ -737,6 +740,7 @@
           "choices": [
             {
               "label": "Then we repair it before the visit. Quietly.",
+              "flag": "elise-repair-well",
               "result": "A real repair. No banner. Elise almost cries. Your budget almost cries too.",
               "trust": 9,
               "pair": 0,
@@ -971,6 +975,7 @@
           "choices": [
             {
               "label": "Keep the goat. Lose the decoys.",
+              "flag": "bianca-attache-goat",
               "result": "A sensible compromise. The goat is named 'Attaché'.",
               "trust": 5,
               "pair": 0,
@@ -1260,6 +1265,7 @@
             },
             {
               "label": "#MinisterialVibes. Go.",
+              "flag": "lucien-ministerial-vibes",
               "result": "It trends in Ombrazia. Mostly as a joke. Still counts.",
               "trust": 6,
               "pair": 0,
@@ -1836,6 +1842,7 @@
           "choices": [
             {
               "label": "Then let's honour the coffee as tradition.",
+              "flag": "protocol-coffee-tradition",
               "result": "Ndao almost smiles. Almost. The coffee ring is accepted 'exceptionally'.",
               "trust": 5,
               "pair": 0,
@@ -2287,6 +2294,7 @@
             },
             {
               "label": "Diplomats never pay. We submit claims.",
+              "flag": "ruth-expense-claim",
               "result": "Ruth writes that down. It will be paragraph three.",
               "trust": -5,
               "pair": 0,

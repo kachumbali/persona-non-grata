@@ -200,6 +200,8 @@ export interface GameState {
   events: StoryEvent[];
   completedEvents: string[];
   storyFlags: string[];
+  /** Posting day on which each choice flag first resolved; old saves may have no entry. */
+  storyFlagDays: Record<string, number>;
   pressSeen: string[];
   pressDay: number;
   pressIds: string[];
@@ -322,6 +324,7 @@ const initialState = () => {
     events: dailyEvents(1, seed, []),
     completedEvents: [],
     storyFlags: [],
+    storyFlagDays: {} as Record<string, number>,
     pressSeen: [],
     pressDay: 0,
     pressIds: [],
@@ -1058,6 +1061,7 @@ export const useGame = create<GameState>()(
           results: LogEntry[] = [],
           completedEvents = [...s.completedEvents],
           storyFlags = [...s.storyFlags],
+          storyFlagDays = { ...s.storyFlagDays },
           storyOutcomes = { ...s.storyOutcomes };
         const favours = structuredClone(s.favours);
         const knownFacts = [...s.knownFacts];
@@ -1848,7 +1852,10 @@ export const useGame = create<GameState>()(
             for (let i = storyFlags.length - 1; i >= 0; i--)
               if (storyFlags[i]?.startsWith("menu-")) storyFlags.splice(i, 1);
           }
-          if (p.flag && !storyFlags.includes(p.flag)) storyFlags.push(p.flag);
+          if (p.flag && !storyFlags.includes(p.flag)) {
+            storyFlags.push(p.flag);
+            storyFlagDays[p.flag] = s.day;
+          }
           if (p.dialogueTopic && !storyFlags.includes(`dialogue:${p.dialogueTopic}`))
             storyFlags.push(`dialogue:${p.dialogueTopic}`);
           if (
@@ -2096,6 +2103,7 @@ export const useGame = create<GameState>()(
             completedEvents,
             storyOutcomes,
             storyFlags,
+            storyFlagDays,
           )) {
             completedEvents.push(event.id);
             storyOutcomes[event.id] = { status: "missed" };
@@ -2288,6 +2296,7 @@ export const useGame = create<GameState>()(
           log: [...s.log, ...results],
           completedEvents,
           storyFlags,
+          storyFlagDays,
           storyOutcomes,
           ending,
           events:
@@ -2433,6 +2442,7 @@ export const useGame = create<GameState>()(
           colleagues: old.colleagues ?? initialColleagues(),
           relationships: { ...initialState().relationships, ...(old.relationships ?? {}) },
           storyOutcomes,
+          storyFlagDays: old.storyFlagDays ?? {},
           events:
             old.events ??
             dailyEvents(old.day ?? 1, old.seed ?? seed, old.completedEvents ?? [], storyOutcomes),
@@ -2490,6 +2500,7 @@ export const useGame = create<GameState>()(
           setbacksApplied: old.setbacksApplied ?? setbacksBefore(old.day ?? 1),
           colleagues: { ...initialColleagues(), ...(old.colleagues ?? {}) },
           relationships: { ...initialState().relationships, ...(old.relationships ?? {}) },
+          storyFlagDays: old.storyFlagDays ?? {},
         };
       },
       partialize: (s) =>

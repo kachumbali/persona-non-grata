@@ -181,6 +181,11 @@ describe("content checker catches mistakes", () => {
       has(check(pack), "error", "campaign.json", "events[0].choices[0].requiresTrait"),
     ).toHaveLength(1);
   });
+  it("a delayed follow-up needs a flag and a location", () => {
+    const pack = fresh();
+    pack.campaign.events[0]!.daysAfterFlag = 1;
+    expect(has(check(pack), "error", "campaign.json", "events[0].daysAfterFlag")).toHaveLength(1);
+  });
   it("flag that is read but never set", () => {
     const pack = fresh();
     pack.campaign.events[0]!.requiresFlag = "never-set-anywhere";
