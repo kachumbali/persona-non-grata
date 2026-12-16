@@ -23,6 +23,7 @@ import {
   campaign,
   computeStats,
   hospitalityCost,
+  hospitalityScene,
   locationStories,
   emails,
   missionTasks,
@@ -522,17 +523,26 @@ export class Player {
           ? 1
           : 2;
     const trust = socialTrust(guestId, venueId, false);
+    const sceneView = guestId ? hospitalityScene(guestId, venueId, s.storyFlags) : undefined;
+    const choices = sceneView?.scene.choices ?? [];
+    const choice = choices.length
+      ? choices[(s.seed + s.day + s.block) % choices.length]
+      : undefined;
     const ok = this.queueWithOverload((overload) => ({
       id: "social",
       kind: "social",
       source: block.social,
       text: guestId
-        ? `${block.social} with ${guest?.name} at ${venue?.name}: ${trust > 0 ? "a warmer relationship" : "an uncomfortable outing"}. Hospitality cost ${cost}.`
+        ? `${block.social} with ${guest?.name} at ${venue?.name}: ${choice?.result ?? (trust > 0 ? "a warmer relationship" : "an uncomfortable outing")}. Hospitality cost ${cost}.`
         : `${block.social} alone. Some welcome quiet.`,
       effects: {},
       cashCost: cost,
       timeCost: time,
       venue: venueId,
+      socialScene:
+        sceneView && choice ? { scene: sceneView.scene.id, choice: choice.id } : undefined,
+      flag: choice?.flag,
+      teaches: choice?.teaches,
       drinks: venueId !== "embassy" && drinks,
       overload,
       worker: guestId || undefined,

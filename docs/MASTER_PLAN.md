@@ -155,6 +155,13 @@ Finish every system inside the one chapter that exists, then test it with five p
 - Work: Eight existing choices set story flags; delayed location leads become available on a later day; the Who is who notebook shows who remembers, what is pending and where to follow up; saves retain the day each choice resolved.
 - Done when: A choice cannot trigger its follow-up in the same block, the follow-up is visible and playable the next day, old saves remain playable, and the official mission route stays open.
 
+### U-06 Character-specific hospitality scenes (done)
+
+- Type: Writing and code · Size: M · Depends on: U-05 (merged)
+- Goal: Coffee, lunch and dinner produce memorable character encounters instead of only a generic trust result, without making social play numerically stronger.
+- Work: Give Ketu, Pavel and Ruth one first outing and one follow-up each; follow-up text responds to the first reply and earlier conversation flags. Replies are included in the outing's existing DP and hospitality cost, and the venue remains mechanically unchanged.
+- Done when: Each reply produces its authored result immediately and in the round report, the second outing remembers the first, completed scenes return to the generic social flow, saves and simulations preserve the same costs and trust rules, and content validation catches broken scene links.
+
 ### U-03 Briefings: the first one, and one every morning
 
 - Type: Screens · Size: M · Depends on: U-01, U-02

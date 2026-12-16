@@ -13,6 +13,7 @@ import {
   type ChapterManifest,
   type ChapterPack,
   type DemarchePack,
+  type HospitalityScene,
   type PressData,
 } from "./chapters/types";
 import { parseStepRef } from "./mission";
@@ -63,6 +64,9 @@ export const TEXT_LIMITS = {
   choiceResult: 30,
   dialogueText: 30,
   dialogueContext: 35,
+  hospitalityTitle: 8,
+  hospitalityContext: 40,
+  hospitalityText: 40,
   emailSubject: 10,
   emailBody: 40,
   emailOptionText: 30,
@@ -558,9 +562,26 @@ function buildSchemas(strict: boolean) {
       lateFuel: obj({ protectedFlag: str, cost: num }),
     }),
   });
+  const hospitality = z.array(
+    obj({
+      id: str,
+      guest: str,
+      stage: z.enum(["first", "followup"]),
+      title: str,
+      context: str,
+      text: str,
+      completionFlag: opt(str),
+      variants: opt(z.array(obj({ requiresFlag: str, context: str, text: str }))),
+      choices: z
+        .array(obj({ id: str, label: str, result: str, flag: opt(str), teaches: opt(str) }))
+        .min(2)
+        .max(4),
+    }),
+  );
   return {
     manifest,
     campaign,
+    hospitality,
     dialogues,
     emails,
     invitations,
@@ -666,6 +687,7 @@ const globalSchemas = {
 const FILE_NAMES: Record<keyof ChapterPack, string> = {
   manifest: "chapter.json",
   campaign: "campaign.json",
+  hospitality: "hospitality.json",
   dialogues: "dialogues.json",
   emails: "emails.json",
   invitations: "invitations.json",
@@ -876,6 +898,8 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
   // Chapter files.
   const manifest = parseFile("manifest", pack.manifest, add) as ChapterManifest | undefined;
   const campaign = parseFile("campaign", pack.campaign, add) as Campaign | undefined;
+  const hospitality = parseFile("hospitality", pack.hospitality, add) as
+    HospitalityScene[] | undefined;
   const dialogues = parseFile("dialogues", pack.dialogues, add) as
     Record<string, Topic[]> | undefined;
   const emails = parseFile("emails", pack.emails, add) as Email[] | undefined;
@@ -961,6 +985,8 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
     for (const topic of topics)
       for (const node of Object.values(topic.nodes))
         for (const choice of node.choices) if (choice.teaches) taughtFacts.add(choice.teaches);
+  for (const scene of hospitality ?? [])
+    for (const choice of scene.choices) if (choice.teaches) taughtFacts.add(choice.teaches);
   for (const email of emails ?? [])
     for (const choice of Object.values(email.options))
       if (choice?.teaches) taughtFacts.add(choice.teaches);
@@ -2087,6 +2113,82 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
     }
   }
 
+  // Hospitality scenes are short two-outing arcs; code reads the completion and variant flags.
+  if (hospitality) {
+    const f = F.hospitality;
+    duplicates(
+      hospitality,
+      (scene) => scene.id,
+      (i, id) => error(f, pathOf([i, "id"]), `Duplicate hospitality scene id "${id}"`),
+    );
+    duplicates(
+      hospitality,
+      (scene) => `${scene.guest}:${scene.stage}`,
+      (i, id) => error(f, pathOf([i, "guest"]), `Duplicate hospitality stage "${id}"`),
+    );
+    hospitality.forEach((scene, i) => {
+      const at = (...parts: Part[]) => pathOf([i, ...parts]);
+      refCheck(characterIds, "character id", scene.guest, f, at("guest"));
+      needText(scene.title, f, [i, "title"], "hospitality title");
+      needText(scene.context, f, [i, "context"], "hospitality context");
+      needText(scene.text, f, [i, "text"], "hospitality text");
+      limit(scene.title, TEXT_LIMITS.hospitalityTitle, f, [i, "title"], "Hospitality title");
+      limit(
+        scene.context,
+        TEXT_LIMITS.hospitalityContext,
+        f,
+        [i, "context"],
+        "Hospitality context",
+      );
+      limit(scene.text, TEXT_LIMITS.hospitalityText, f, [i, "text"], "Hospitality text");
+      readFlag(scene.completionFlag, f, at("completionFlag"));
+      if (scene.stage === "first" && scene.completionFlag)
+        error(f, at("completionFlag"), "A first outing is completed by its social: flag");
+      if (scene.stage === "followup" && !scene.completionFlag)
+        error(f, at("completionFlag"), "A follow-up needs a completion flag");
+      for (const [j, variant] of (scene.variants ?? []).entries()) {
+        readFlag(variant.requiresFlag, f, at("variants", j, "requiresFlag"));
+        needText(variant.context, f, [i, "variants", j, "context"], "variant context");
+        needText(variant.text, f, [i, "variants", j, "text"], "variant text");
+        limit(
+          variant.context,
+          TEXT_LIMITS.hospitalityContext,
+          f,
+          [i, "variants", j, "context"],
+          "Hospitality variant context",
+        );
+        limit(
+          variant.text,
+          TEXT_LIMITS.hospitalityText,
+          f,
+          [i, "variants", j, "text"],
+          "Hospitality variant text",
+        );
+      }
+      duplicates(
+        scene.choices,
+        (choice) => choice.id,
+        (j, id) => error(f, at("choices", j, "id"), `Duplicate hospitality choice id "${id}"`),
+      );
+      scene.choices.forEach((choice, j) => {
+        const path = [i, "choices", j];
+        needText(choice.label, f, [...path, "label"], "hospitality choice label");
+        needText(choice.result, f, [...path, "result"], "hospitality choice result");
+        limit(choice.label, TEXT_LIMITS.choiceLabel, f, [...path, "label"], "Choice label");
+        limit(choice.result, TEXT_LIMITS.choiceResult, f, [...path, "result"], "Choice result");
+        setFlag(choice.flag, f, pathOf([...path, "flag"]));
+        if (scene.stage === "first" && !choice.flag)
+          error(f, pathOf([...path, "flag"]), "A first-outing reply needs a remembered flag");
+        if (scene.stage === "followup" && choice.flag !== scene.completionFlag)
+          error(
+            f,
+            pathOf([...path, "flag"]),
+            "Every follow-up reply must set the scene's completion flag",
+          );
+      });
+    });
+  }
+
   // Payoffs and the smaller files.
   if (payoffs) {
     const f = F.conversationPayoffs;
@@ -2255,6 +2357,8 @@ export type ChapterReport = {
   characters: number;
   locations: number;
   venues: number;
+  hospitalityScenes: number;
+  hospitalityChoices: number;
   storyEvents: number;
   storyChoices: number;
   dialogueTopics: number;
@@ -2298,6 +2402,8 @@ export function chapterReport(pack: ChapterPack): ChapterReport {
     characters: pack.campaign.characters.length,
     locations: pack.campaign.locations.length,
     venues: pack.campaign.venues.length,
+    hospitalityScenes: pack.hospitality.length,
+    hospitalityChoices: pack.hospitality.reduce((sum, scene) => sum + scene.choices.length, 0),
     storyEvents: events.length,
     storyChoices,
     dialogueTopics: topics.length,
@@ -2317,6 +2423,8 @@ export function formatReport(r: ChapterReport): string {
     ["characters", r.characters],
     ["locations", r.locations],
     ["venues", r.venues],
+    ["outings", r.hospitalityScenes],
+    ["outing replies", r.hospitalityChoices],
     ["story events", r.storyEvents],
     ["story choices", r.storyChoices],
     ["dialogue topics", r.dialogueTopics],

@@ -97,6 +97,7 @@ const fixture: ChapterPack = {
     dialogue: {},
     events: [],
   },
+  hospitality: [],
   dialogues: {},
   emails: [],
   invitations: [],

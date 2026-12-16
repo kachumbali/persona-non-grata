@@ -27,6 +27,8 @@ describe("content checker on the real chapter", () => {
   it("reports counts", () => {
     const report = chapterReport(fresh());
     expect(report.characters).toBeGreaterThan(0);
+    expect(report.hospitalityScenes).toBe(portHesperia2006.hospitality.length);
+    expect(report.hospitalityChoices).toBeGreaterThan(0);
     expect(report.storyEvents).toBe(portHesperia2006.campaign.events.length);
     expect(Object.keys(report.taggedByTrait).length).toBeGreaterThan(0);
   });
@@ -467,5 +469,23 @@ describe("content checker on character bios and place substance", () => {
     expect(
       has(warnings, "warning", "campaign.json", "locations[0].atmosphere.morning"),
     ).toHaveLength(1);
+  });
+});
+
+describe("content checker on hospitality scenes", () => {
+  it("rejects unknown guests, dangling memory flags and incomplete follow-ups", () => {
+    const pack = fresh();
+    pack.hospitality[0]!.guest = "nobody";
+    const followup = pack.hospitality.find((scene) => scene.stage === "followup")!;
+    followup.choices[0]!.flag = "wrong-completion";
+    followup.variants![0]!.requiresFlag = "never-set";
+    const errors = check(pack).filter((finding) => finding.level === "error");
+    expect(
+      errors.some((finding) => finding.message.includes('Unknown character id "nobody"')),
+    ).toBe(true);
+    expect(errors.some((finding) => finding.message.includes("completion flag"))).toBe(true);
+    expect(errors.some((finding) => finding.message.includes('Flag "never-set" is read'))).toBe(
+      true,
+    );
   });
 });

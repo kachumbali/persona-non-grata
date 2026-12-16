@@ -284,6 +284,31 @@ export interface CampaignVenue {
   cost: number;
   description: string;
 }
+export interface HospitalityChoice {
+  id: string;
+  label: string;
+  result: string;
+  flag?: string;
+  teaches?: string;
+}
+export interface HospitalityVariant {
+  requiresFlag: string;
+  context: string;
+  text: string;
+}
+export interface HospitalityScene {
+  id: string;
+  guest: string;
+  stage: "first" | "followup";
+  title: string;
+  context: string;
+  text: string;
+  /** Set by every follow-up reply; after it resolves, ordinary hospitality resumes. */
+  completionFlag?: string;
+  /** Alternative framing selected from earlier dialogue or hospitality choices. */
+  variants?: HospitalityVariant[];
+  choices: HospitalityChoice[];
+}
 export interface CampaignLocation {
   id: string;
   name: string;
@@ -362,6 +387,7 @@ export interface EmbassyData {
 export interface ChapterPack {
   manifest: ChapterManifest;
   campaign: Campaign;
+  hospitality: HospitalityScene[];
   dialogues: Record<string, Topic[]>;
   emails: Email[];
   invitations: Invitation[];

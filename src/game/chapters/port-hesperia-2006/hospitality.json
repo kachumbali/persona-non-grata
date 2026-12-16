@@ -1,0 +1,250 @@
+[
+  {
+    "id": "ketu-first-service",
+    "guest": "ketu",
+    "stage": "first",
+    "title": "Soup with conditions",
+    "context": "Halfway through the soup at {venue}, a courier delivers the Minister’s dietary instructions. Ketu reads the page, then turns it over to check for a punchline.",
+    "text": "No garlic, no gluten and no foreign words. I have renamed the bouillabaisse ‘Food (hot)’. The fish has asked for a transfer.",
+    "variants": [
+      {
+        "requiresFlag": "menu-garlic",
+        "context": "At {venue}, Ketu produces the Minister’s dietary instructions and your earlier promise to defend her cooking. The soup arrives before either of you can retreat.",
+        "text": "You told me to cook what I like. The Minister’s office has replied with a page of things it does not like."
+      },
+      {
+        "requiresFlag": "menu-strict",
+        "context": "At {venue}, Ketu serves the soup with a copy of your instruction to follow the dietary list exactly. She has underlined ‘exactly’.",
+        "text": "You asked for the list exactly. I have prepared Food (hot). The soup is considering a formal protest."
+      }
+    ],
+    "choices": [
+      {
+        "id": "flavour",
+        "label": "Tell her to cook with conviction",
+        "result": "Ketu restores the garlic. The Minister’s office receives a menu whose footnote merely says ‘Aromatics have been engaged’.",
+        "flag": "outing-ketu-flavour"
+      },
+      {
+        "id": "strict",
+        "label": "Make the list literally edible",
+        "result": "Ketu serves Food (hot), followed by Food (cold). She describes the courses with the enthusiasm of a customs declaration.",
+        "flag": "outing-ketu-strict"
+      },
+      {
+        "id": "aliases",
+        "label": "Give every ingredient a diplomatic alias",
+        "result": "Garlic becomes ‘aromatic liaison’. Ketu objects to the dishonesty, then asks whether it should be accredited.",
+        "flag": "outing-ketu-alias"
+      }
+    ]
+  },
+  {
+    "id": "ketu-second-service",
+    "guest": "ketu",
+    "stage": "followup",
+    "completionFlag": "outing-ketu-followup",
+    "title": "The menu returns",
+    "context": "On your second outing at {venue}, Ketu arrives with a revised menu and the original instructions folded into a very small square.",
+    "text": "Capital has praised the clarity of the menu. I am deciding whether that is a compliment.",
+    "variants": [
+      {
+        "requiresFlag": "outing-ketu-flavour",
+        "context": "Ketu returns to {venue} with your defence of flavour stapled to the Minister’s latest query. The staple is administrative, not culinary.",
+        "text": "The Minister’s office asks whether the aromatics are fully briefed. I said they are impossible to control."
+      },
+      {
+        "requiresFlag": "outing-ketu-strict",
+        "context": "Ketu returns to {venue} carrying two identical bowls and a look of considerable professional restraint.",
+        "text": "Capital wants another meal of Food (hot). You have created a house speciality, and I would like you to eat it."
+      },
+      {
+        "requiresFlag": "outing-ketu-alias",
+        "context": "At {venue}, Ketu unveils an accreditation form for the aromatic liaison. The garlic has been photographed for its badge.",
+        "text": "The aromatic liaison has received a visa. Unfortunately, the gluten-free attaché has discovered the bouillabaisse."
+      }
+    ],
+    "choices": [
+      {
+        "id": "cooking",
+        "label": "Back Ketu’s actual cooking",
+        "result": "Ketu bins the euphemisms and serves lunch. The menu retains one footnote: ‘No further guidance, please’.",
+        "flag": "outing-ketu-followup"
+      },
+      {
+        "id": "compromise",
+        "label": "Ask for a bilingual compromise",
+        "result": "Ketu writes ‘soup’ in two languages and crosses out both. The delegation receives a very good lunch and no explanation.",
+        "flag": "outing-ketu-followup"
+      },
+      {
+        "id": "evaluation",
+        "label": "Suggest a formal menu evaluation",
+        "result": "Ketu evaluates your suggestion by placing the bill in front of you. Lunch, at least, remains excellent.",
+        "flag": "outing-ketu-followup"
+      }
+    ]
+  },
+  {
+    "id": "pavel-first-service",
+    "guest": "pavel",
+    "stage": "first",
+    "title": "Hospitality, itemised",
+    "context": "At {venue}, Pavel aligns the bill with the table edge. The coffee has been entered under ‘temporary representation’, with a footnote for the cup.",
+    "text": "One coffee for Administration. One for the temporary principal. No charge yet for the missing stapler.",
+    "variants": [
+      {
+        "requiresFlag": "pavel-ministers-temporary",
+        "context": "At {venue}, Pavel aligns the bill with the table edge. Since you called ministers temporary, a second column has appeared in red pencil.",
+        "text": "One cup, temporarily ministerial, and one red stapler, permanently absent. I have opened a hospitality line for the search."
+      }
+    ],
+    "choices": [
+      {
+        "id": "allowance",
+        "label": "Approve a stapler recovery allowance",
+        "result": "Pavel issues Receipt No. 1 for an allowance of zero. ‘At last,’ he says, ‘a realistic procurement envelope’.",
+        "flag": "outing-pavel-allowance"
+      },
+      {
+        "id": "bill",
+        "label": "Ask for the bill, not a memoir",
+        "result": "Pavel removes three historical annexes from the bill. The stapler paragraph stays, printed in red.",
+        "flag": "outing-pavel-bill"
+      },
+      {
+        "id": "investigation",
+        "label": "Offer to share the investigation",
+        "result": "Pavel gives you a duplicate receipt for the missing stapler. It records nothing spent and considerable concern.",
+        "flag": "outing-pavel-investigation"
+      }
+    ]
+  },
+  {
+    "id": "pavel-second-service",
+    "guest": "pavel",
+    "stage": "followup",
+    "completionFlag": "outing-pavel-followup",
+    "title": "The red stapler account",
+    "context": "Pavel meets you at {venue} with the hospitality ledger. The missing stapler now has a reference number and a small column for developments.",
+    "text": "There has been administrative progress. I should warn you that this is not the same as finding it.",
+    "variants": [
+      {
+        "requiresFlag": "outing-pavel-allowance",
+        "context": "At {venue}, Pavel opens the zero-allowance file. An auditor has queried the absence of expenditure; Pavel has kept a receipt for the query.",
+        "text": "The recovery allowance remains underspent. Administration has asked whether we can carry the zero into the next financial year."
+      },
+      {
+        "requiresFlag": "outing-pavel-bill",
+        "context": "Pavel returns to {venue} with the bill recovered from its annexes. The red stapler paragraph has been adopted as a standing item.",
+        "text": "You wanted the bill without the memoir. The memoir has accordingly become a separate publication."
+      },
+      {
+        "requiresFlag": "outing-pavel-investigation",
+        "context": "At {venue}, Pavel lays your duplicate receipt beside a new statement from Maxim. Something red has been laminated.",
+        "text": "Maxim remembers laminating something red. He cannot find the checklist. I have recorded this as a promising deterioration."
+      }
+    ],
+    "choices": [
+      {
+        "id": "complete",
+        "label": "Declare the inquiry administratively complete",
+        "result": "Pavel closes the meeting, not the case. The stapler receives a new file number and its own hospitality subheading.",
+        "flag": "outing-pavel-followup"
+      },
+      {
+        "id": "evidence",
+        "label": "Ask Maxim to unlaminate the evidence",
+        "result": "Maxim produces a red laminating pouch. Pavel notes that progress has taken the shape of further stationery.",
+        "flag": "outing-pavel-followup"
+      },
+      {
+        "id": "annex",
+        "label": "Pay for coffee and accept the annex",
+        "result": "Pavel accepts payment and issues a receipt for the receipt. You are now financially involved in the investigation.",
+        "flag": "outing-pavel-followup"
+      }
+    ]
+  },
+  {
+    "id": "ruth-first-service",
+    "guest": "journalist",
+    "stage": "first",
+    "title": "Terms of engagement",
+    "context": "Ruth has chosen a table at {venue} with a clear view of the room. Her recorder is off. Her notebook is open, which she does not consider the same thing.",
+    "text": "I have a rumour about the Minister’s motorcade. You can hear it as background, or deny it for tomorrow’s edition.",
+    "variants": [
+      {
+        "requiresFlag": "ruth-expense-claim",
+        "context": "At {venue}, Ruth places your old remark about expense claims beside the bill. Her recorder is off; the receipt is very much on the record.",
+        "text": "Before we start: ‘Diplomats never pay. We submit claims.’ I have brought the receipt. It has its own paragraph."
+      }
+    ],
+    "choices": [
+      {
+        "id": "background",
+        "label": "Take the rumour as background",
+        "result": "Ruth names the supplier asking about the motorcade. ‘Background means you knew before it was printed,’ she explains.",
+        "flag": "outing-ruth-background"
+      },
+      {
+        "id": "denial",
+        "label": "Offer a precise, printable denial",
+        "result": "Ruth writes down your denial, then asks which part is precise. The recorder remains off. Her eyebrow does not.",
+        "flag": "outing-ruth-denial"
+      },
+      {
+        "id": "biscuits",
+        "label": "Trade the biscuit scandal instead",
+        "result": "Ruth accepts the 17.6% biscuit formula as payment. The motorcade rumour is postponed until after the chocolate annex.",
+        "flag": "outing-ruth-biscuits"
+      }
+    ]
+  },
+  {
+    "id": "ruth-second-service",
+    "guest": "journalist",
+    "stage": "followup",
+    "completionFlag": "outing-ruth-followup",
+    "title": "A correction, of sorts",
+    "context": "Ruth returns to {venue} with a folded proof page. Your last answer has been marked ‘usable’, which appears to be an editorial warning.",
+    "text": "Good news: I checked what you told me. Less good news: it made the story longer.",
+    "variants": [
+      {
+        "requiresFlag": "outing-ruth-background",
+        "context": "At {venue}, Ruth slides over a supplier invoice and your background rumour, now adorned with three immaculate sources.",
+        "text": "Your background checked out. The supplier has now offered a quote about your purchasing procedures."
+      },
+      {
+        "requiresFlag": "outing-ruth-denial",
+        "context": "Ruth meets you at {venue} with tomorrow’s headline: ‘Embassy Denies Everything Before Lunch’. She has left space for a qualification.",
+        "text": "Your denial was precise enough to print and broad enough to worry me. Would you like to narrow it down?"
+      },
+      {
+        "requiresFlag": "outing-ruth-biscuits",
+        "context": "Ruth arrives at {venue} with the biscuit column and a note from Celeste disputing the chocolate share. The motorcade story has been postponed.",
+        "text": "Three EU missions want a biscuit correction. Celeste says your chocolate methodology lacks transparency."
+      }
+    ],
+    "choices": [
+      {
+        "id": "detail",
+        "label": "Give her one verifiable detail",
+        "result": "Ruth exchanges the motorcade rumour for the confirmed arrival time. She calls it journalism; you call it damage limitation.",
+        "flag": "outing-ruth-followup"
+      },
+      {
+        "id": "correction",
+        "label": "Ask for a correction over coffee",
+        "result": "Ruth corrects the smallest possible noun. The remaining paragraph is now technically accurate and considerably worse.",
+        "flag": "outing-ruth-followup"
+      },
+      {
+        "id": "parrot",
+        "label": "Admit the parrot knows the password",
+        "result": "Ruth laughs and closes the notebook. ‘That one stays between us. The cat, however, is still a source.’",
+        "flag": "outing-ruth-followup"
+      }
+    ]
+  }
+]

@@ -76,6 +76,7 @@ import {
   delegationSucceeds,
   emails,
   expiredStories,
+  hospitalityScene,
   initialColleagues,
   lastDay,
   pairKey,
@@ -397,6 +398,28 @@ export function resolveStep(s: GameState, decision: PendingDecision): PendingDec
   return { ...decision, step: step.id, stepCost, cashCost: base + stepCost };
 }
 
+/** Resolve an authored social reply from content rather than trusting effects supplied by the UI. */
+function resolveSocialScene(s: GameState, requested: PendingDecision): PendingDecision | string {
+  if (!requested.socialScene) return requested;
+  if (requested.kind !== "social" || !requested.worker || !requested.venue)
+    return "That reply does not belong to a social outing.";
+  const view = hospitalityScene(requested.worker, requested.venue, s.storyFlags);
+  const choice = view?.scene.choices.find((item) => item.id === requested.socialScene?.choice);
+  if (view?.scene.id !== requested.socialScene.scene || !choice)
+    return "That exchange has changed. Choose the reply again.";
+  const name =
+    campaign().characters.find((person) => person.id === requested.worker)?.name ??
+    requested.worker;
+  const venue =
+    campaign().venues.find((item) => item.id === requested.venue)?.name ?? requested.venue;
+  return {
+    ...requested,
+    text: `${requested.source} with ${name} at ${venue}: ${choice.result} Hospitality cost ${money(requested.cashCost ?? 0)}.`,
+    flag: choice.flag,
+    teaches: choice.teaches,
+  };
+}
+
 /** The checks a queued decision must pass, as pure data: the plan it would make, or why not. */
 type QueueResult =
   { plan: PendingDecision[]; error?: undefined } | { error: string; plan?: undefined };
@@ -507,7 +530,9 @@ export function checkQueue(
   ) {
     return { error: "That gossip or listener is not available here." };
   }
-  const stepped = resolveStep(s, requested);
+  const social = resolveSocialScene(s, requested);
+  if (typeof social === "string") return { error: social };
+  const stepped = resolveStep(s, social);
   if (typeof stepped === "string") {
     return { error: stepped };
   }
@@ -845,6 +870,7 @@ export const useGame = create<GameState>()(
                   p.demarcheId ||
                   p.eventId ||
                   p.special ||
+                  p.socialScene ||
                   (p.task &&
                     (p.step ? stepDone(s.missionSteps, p.task, p.step) : s.visit[p.task])) ||
                   p.remainingBlocks,

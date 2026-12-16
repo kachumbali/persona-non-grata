@@ -89,6 +89,9 @@ Based on the existing content (measured in words).
 | Choice `result`          | 30    | 27                  |
 | Dialogue topic `context` | 35    |                     |
 | Dialogue node `text`     | 30    |                     |
+| Hospitality `title`      | 8     |                     |
+| Hospitality `context`    | 40    |                     |
+| Hospitality `text`       | 40    |                     |
 | Email `subject`          | 10    |                     |
 | Email `body`             | 40    | 29                  |
 | Email option `text`      | 30    |                     |

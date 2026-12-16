@@ -1,6 +1,6 @@
 import type { ChoiceGate } from "./character";
 import { activeChapter } from "./chapters";
-import type { ChapterManifest, EndingText } from "./chapters/types";
+import type { ChapterManifest, EndingText, HospitalityScene } from "./chapters/types";
 import traitsData from "./data/traits.json";
 import quirksData from "./data/earned-quirks.json";
 import { relationshipState, type RelationshipState } from "./relationships";
@@ -288,6 +288,8 @@ export interface PendingDecision {
   service?: "express" | "driver" | undefined;
   location?: string | undefined;
   venue?: string | undefined;
+  /** The authored reply included in this social outing, validated against the chapter pack. */
+  socialScene?: { scene: string; choice: string } | undefined;
   remainingBlocks?: number | undefined;
   special?: "supplement" | undefined;
   formal?: boolean | undefined;
@@ -507,6 +509,42 @@ export function relationshipGateMet(event: StoryEvent, relationships: Relationsh
     (!gate.tag || !!authored?.tags?.includes(gate.tag))
   );
 }
+export interface HospitalitySceneView {
+  scene: HospitalityScene;
+  context: string;
+  text: string;
+}
+
+/**
+ * The authored exchange available for this outing. The first reply resolves before `social:` is
+ * set; the follow-up remains available until one of its replies sets its completion flag. Older
+ * saves with an outing but no first-reply flag use the follow-up's default framing.
+ */
+export function hospitalityScene(
+  guestId: string,
+  venueId: string,
+  storyFlags: string[],
+): HospitalitySceneView | undefined {
+  const scenes = activeChapter().hospitality.filter((scene) => scene.guest === guestId);
+  const scene = !storyFlags.includes(`social:${guestId}`)
+    ? scenes.find((item) => item.stage === "first")
+    : scenes.find(
+        (item) =>
+          item.stage === "followup" &&
+          item.completionFlag &&
+          !storyFlags.includes(item.completionFlag),
+      );
+  if (!scene) return undefined;
+  const variant = scene.variants?.find((item) => storyFlags.includes(item.requiresFlag));
+  const venue = campaign().venues.find((item) => item.id === venueId)?.name ?? venueId;
+  const format = (text: string) => text.replaceAll("{venue}", venue);
+  return {
+    scene,
+    context: format(variant?.context ?? scene.context),
+    text: format(variant?.text ?? scene.text),
+  };
+}
+
 export function hospitalityCost(venueId: string, guestCount: number, block: number): number {
   const venue = campaign().venues.find((v) => v.id === venueId);
   if (!venue) return 0;

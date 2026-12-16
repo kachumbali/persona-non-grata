@@ -8,6 +8,7 @@ import {
   blocks,
   campaign,
   hospitalityCost,
+  hospitalityScene,
   pairKey,
   socialTrust,
   missionTasks,
@@ -27,6 +28,8 @@ import {
 } from "../mission";
 import { ResourceDesk } from "./ResourceDesk";
 import { LanguageExam } from "./LanguageExam";
+import { HospitalityScene } from "./HospitalityScene";
+import type { HospitalityChoice } from "../chapters/types";
 import { BlockAgenda, CommitmentLine } from "./Agenda";
 import {
   availableFunds,
@@ -50,12 +53,14 @@ export function PlanningDesk() {
   const [overload, setOverload] = useState(false);
   const [service, setService] = useState<"none" | "express" | "driver">("none");
   const [notice, setNotice] = useState("");
+  const [socialResult, setSocialResult] = useState("");
   const [routeInterpreter, setRouteInterpreter] = useState("");
   const [languageTeacher, setLanguageTeacher] = useState("sola");
   const [lessonLanguage, setLessonLanguage] = useState("host");
   useEffect(() => {
     setNotice("");
-  }, [g.block, g.day]);
+    setSocialResult("");
+  }, [g.block, g.day, guest, venue]);
   const block = blocks()[g.block] ?? blocks()[0];
   const location = campaign().locations.find((l) => l.id === g.location) ?? campaign().locations[0];
   const usedTime = g.pending.reduce((n, p) => n + playerTime(p), 0);
@@ -74,6 +79,8 @@ export function PlanningDesk() {
       : g.block === 1 && !guest && venue === "embassy"
         ? 1
         : 2;
+  const guestPerson = campaign().characters.find((person) => person.id === guest);
+  const outing = guest ? hospitalityScene(guest, venue, g.storyFlags) : undefined;
   const step = nextStep(g.missionSteps, task);
   const route =
     step?.routes?.find((r) => r.id === routeId) ?? step?.routes?.find((r) => r.kind === "official");
@@ -146,6 +153,40 @@ export function PlanningDesk() {
     });
     setNotice(
       ok ? "Assignment scheduled. Results arrive next round." : useGame.getState().planError,
+    );
+  };
+  const queueSocial = (choice?: HospitalityChoice) => {
+    const trust = socialTrust(guest, venue, workDinner && g.block === 3);
+    const name = guestPerson?.name;
+    const venueName = campaign().venues.find((item) => item.id === venue)?.name;
+    const ok = g.queue({
+      id: "social",
+      kind: "social",
+      source: block.social,
+      text: guest
+        ? `${block.social} with ${name} at ${venueName}: ${choice?.result ?? (trust > 0 ? "a warmer relationship" : "an uncomfortable outing")}. Hospitality cost ${money(cost)}.`
+        : `${block.social} alone. Some welcome quiet.`,
+      effects: {},
+      cashCost: cost,
+      timeCost: socialTime,
+      venue,
+      socialScene: outing && choice ? { scene: outing.scene.id, choice: choice.id } : undefined,
+      flag: choice?.flag,
+      teaches: choice?.teaches,
+      drinks: venue !== "embassy" && drinks,
+      overload,
+      worker: guest || undefined,
+      trust,
+      energy: g.block === 1 || g.block === 3 ? 12 : 5,
+      composure: guest ? 2 : 8,
+    });
+    setSocialResult(ok && choice ? choice.result : "");
+    setNotice(
+      ok
+        ? choice
+          ? `Outing scheduled: ${socialTime} DP and ${money(cost)}. The reply adds no DP.`
+          : "Social occasion scheduled."
+        : useGame.getState().planError,
     );
   };
   return (
@@ -544,38 +585,28 @@ export function PlanningDesk() {
                 Discuss work at dinner (colleagues resent overtime)
               </label>
             )}
-            <Button
-              className="mt-2 h-auto whitespace-normal py-2"
-              variant="outline"
-              onClick={() => {
-                const trust = socialTrust(guest, venue, workDinner && g.block === 3);
-                const name = campaign().characters.find((c) => c.id === guest)?.name;
-                const ok = g.queue({
-                  id: "social",
-                  kind: "social",
-                  source: block.social,
-                  text: guest
-                    ? `${block.social} with ${name} at ${campaign().venues.find((v) => v.id === venue)?.name}: ${trust > 0 ? "a warmer relationship" : "an uncomfortable outing"}. Hospitality cost ${money(cost)}.`
-                    : `${block.social} alone. Some welcome quiet.`,
-                  effects: {},
-                  cashCost: cost,
-                  timeCost: socialTime,
-                  venue,
-                  drinks: venue !== "embassy" && drinks,
-                  overload,
-                  worker: guest || undefined,
-                  trust,
-                  energy: g.block === 1 || g.block === 3 ? 12 : 5,
-                  composure: guest ? 2 : 8,
-                });
-                setNotice(ok ? "Social occasion scheduled." : useGame.getState().planError);
-              }}
-            >
-              <Users className="size-4" />
-              {guest
-                ? `Invite · ${socialTime} DP · ${money(cost)}`
-                : `Eat / drink alone · ${socialTime} DP · ${money(cost)}`}
-            </Button>
+            {outing && guestPerson ? (
+              <HospitalityScene
+                view={outing}
+                name={guestPerson.name}
+                portrait={guestPerson.portrait}
+                dp={socialTime}
+                cost={money(cost)}
+                result={socialResult}
+                onChoose={queueSocial}
+              />
+            ) : (
+              <Button
+                className="mt-2 h-auto whitespace-normal py-2"
+                variant="outline"
+                onClick={() => queueSocial()}
+              >
+                <Users className="size-4" />
+                {guest
+                  ? `Invite · ${socialTime} DP · ${money(cost)}`
+                  : `Eat / drink alone · ${socialTime} DP · ${money(cost)}`}
+              </Button>
+            )}
           </div>
         </div>
       </div>
@@ -600,7 +631,13 @@ export function PlanningDesk() {
                 size="icon"
                 aria-label={`Remove ${p.source}`}
                 title="Remove commitment"
-                onClick={() => g.removeDecision(p.id)}
+                onClick={() => {
+                  g.removeDecision(p.id);
+                  if (p.kind === "social") {
+                    setSocialResult("");
+                    setNotice("Social occasion removed from this block.");
+                  }
+                }}
               >
                 <Trash2 className="size-4" />
               </Button>
