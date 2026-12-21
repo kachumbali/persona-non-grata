@@ -17,6 +17,7 @@ import { activeChapter } from "../chapters";
 import { agendaItems, describeCommitment } from "../agenda";
 import { playerTime, playerCapacity } from "../economy";
 import { visibleInvitations } from "../calendar";
+import { closedText, nowPhrase, peopleAt } from "../presence";
 import { TRAVEL_DP, useGame } from "../store";
 
 // Hotspot positions (% of the painting) for each campaign location.
@@ -55,6 +56,11 @@ export function CityMap({ onEnter }: { onEnter: () => void }) {
     ? { what: described.what, where: described.where ?? "BlockBerry", day: g.day, block: g.block }
     : agendaItems(g, activeChapter()).find((item) => item.urgent);
   const dest = campaign().locations.find((l) => l.id === target);
+  // Travel is immediate: the player arrives in the current block.
+  const whoIsIn = (id: string) => {
+    const names = peopleAt(id, g.block).map((c) => c.name);
+    return names.length ? `in: ${names.join(", ")}` : closedText(id, g.block);
+  };
   const travel = () => {
     if (!target) return;
     if (g.move(target, taxiLesson)) {
@@ -94,7 +100,7 @@ export function CityMap({ onEnter }: { onEnter: () => void }) {
               className="map-spot"
               data-here={here}
               style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
-              aria-label={`${here ? `Enter ${l.name} (you are here)` : `Travel to ${l.name}`}${invitation ? ` · invitation Day ${invitation.day} ${blocks()[invitation.block]?.name}` : ""}${lead ? ` · story lead: ${lead.title}` : ""}`}
+              aria-label={`${here ? `Enter ${l.name} (you are here)` : `Travel to ${l.name}`} · ${whoIsIn(l.id)}${invitation ? ` · invitation Day ${invitation.day} ${blocks()[invitation.block]?.name}` : ""}${lead ? ` · story lead: ${lead.title}` : ""}`}
             >
               {here && <MapPin className="map-pin size-9" aria-hidden />}
               <span className="map-label">
@@ -127,6 +133,7 @@ export function CityMap({ onEnter }: { onEnter: () => void }) {
                   ? ` · invitation Day ${invitation.day} ${blocks()[invitation.block]?.name}`
                   : ""}
                 {lead ? " · story lead" : ""}
+                <span className="block text-xs text-muted-foreground">{whoIsIn(location.id)}</span>
               </span>
             </Button>
           );
@@ -148,6 +155,16 @@ export function CityMap({ onEnter }: { onEnter: () => void }) {
             <AlertDialogTitle>Travel to {dest?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
               {dest?.description} The trip costs {TRAVEL_DP} DP. You have {left} DP left this block.
+              {target && (
+                <span className="mt-2 block text-foreground">
+                  You arrive {nowPhrase(g.block)}.{" "}
+                  {peopleAt(target, g.block).length
+                    ? `In then: ${peopleAt(target, g.block)
+                        .map((c) => c.name)
+                        .join(", ")}.`
+                    : `Nobody is in: ${closedText(target, g.block)}.`}
+                </span>
+              )}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <label className="flex items-center gap-2 text-sm">

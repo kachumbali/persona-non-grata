@@ -23,6 +23,7 @@ import { DemarcheBoard } from "./DemarcheBoard";
 import { Portrait } from "./Portrait";
 import { activeChapter } from "../chapters";
 import { PLACE_BLOCKS } from "../chapters/types";
+import { absentFrom, awayText, isPresent, nowPhrase, peopleAt } from "../presence";
 import { relationshipState } from "../relationships";
 import { badgeLabel, waitingItems } from "../inbox";
 import { useUi } from "../ui";
@@ -79,7 +80,8 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
   const atEmbassy = g.location === "embassy";
   const atEu = g.location === "eu";
   const representation = activeChapter().euRepresentation;
-  const people = campaign().characters.filter((c) => c.location === g.location);
+  const people = peopleAt(g.location, g.block);
+  const absent = absentFrom(g.location, g.block);
   const spot = SPOTS[g.location] ?? { x: 50, y: 50 };
   const atmosphere = place?.atmosphere?.[PLACE_BLOCKS[g.block] ?? "morning"];
   const placeLeads = locationStories(
@@ -94,6 +96,9 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
       lead.location === g.location &&
       (lead.id !== "fuel-quay" || g.storyFlags.includes("fuel-lead")),
   );
+  const openLeads = placeLeads.filter((lead) => isPresent(lead.npc, g.block));
+  const waitingLeads = placeLeads.filter((lead) => !isPresent(lead.npc, g.block));
+  const nameOf = (id: string) => campaign().characters.find((c) => c.id === id)?.name ?? id;
   return (
     <section className="embassy-window bg-card" aria-label={place?.name}>
       <div className="retro-titlebar justify-between">
@@ -207,7 +212,7 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
             <span className="map-label">Appointments</span>
           </button>
         )}
-        {atEu && (
+        {atEu && people.length > 0 && (
           <button
             type="button"
             className="scene-hotspot"
@@ -267,7 +272,7 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
           </div>
         )}
       </div>
-      {atEu && (
+      {atEu && people.length > 0 && (
         <section
           ref={rosterRef}
           className="border-b border-border p-3"
@@ -310,11 +315,28 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
             {people.map((c) => `${c.name}, ${c.role}`).join("; ")}.
           </p>
         )}
-        {placeLeads.length > 0 && (
+        {!people.length && absent.length > 0 && (
           <p>
-            <strong>Open business:</strong> {placeLeads.map((lead) => lead.title).join(" · ")}.
+            <strong>Nobody is here {nowPhrase(g.block)}.</strong>
           </p>
         )}
+        {absent.length > 0 && (
+          <p className="text-muted-foreground">
+            <strong className="text-foreground">Not here now:</strong>{" "}
+            {absent.map((c) => `${c.name} (${awayText(c.id, g.block)})`).join("; ")}.
+          </p>
+        )}
+        {openLeads.length > 0 && (
+          <p>
+            <strong>Open business:</strong> {openLeads.map((lead) => lead.title).join(" · ")}.
+          </p>
+        )}
+        {waitingLeads.map((lead) => (
+          <p key={lead.id}>
+            <strong>{nameOf(lead.npc)}</strong> has business with you ({lead.title}):{" "}
+            {awayText(lead.npc, g.block)}.
+          </p>
+        ))}
       </div>
       {atmosphere && <p className="px-3 pb-2 text-sm italic text-muted-foreground">{atmosphere}</p>}
       <Conversation />
