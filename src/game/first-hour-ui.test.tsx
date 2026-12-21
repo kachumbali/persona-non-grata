@@ -68,15 +68,16 @@ describe("badges", () => {
   });
 });
 
-describe("the arrival notice", () => {
-  it("lists what is waiting on every block and opens the fax or the PC", () => {
+describe("what is waiting, under the header", () => {
+  const panel = () => screen.getByRole("region", { name: "What now?" });
+
+  it("lists what would be ignored and opens the fax", () => {
     at(1, 1);
     render(<GameScreen />);
-    expect(screen.getByLabelText("Waiting")).toHaveTextContent(
-      "Waiting: 2 faxes from Capital · 1 mail on the PC.",
-    );
+    expect(panel()).toHaveTextContent("Read 2 faxes from Capital");
+    expect(panel()).toHaveTextContent("Read 1 mail on the PC");
     expect(useUi.getState().request).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "2 faxes from Capital" }));
+    fireEvent.click(within(panel()).getByRole("button", { name: /faxes from Capital/ }));
     expect(screen.getByText(/SECURE FAX/)).toBeInTheDocument();
     expect(useGame.getState().firstHour.opened).toContain("fax");
   });
@@ -89,19 +90,18 @@ describe("the arrival notice", () => {
     expect(useUi.getState().request).toBeNull();
   });
 
-  it("says a fax can only be read at the embassy when the player is elsewhere", () => {
+  it("says a fax is read at the embassy when the player is elsewhere", () => {
     at(1, 1, { location: "ministry" });
     render(<GameScreen />);
-    const line = screen.getByLabelText("Waiting");
-    expect(line).toHaveTextContent("the fax can only be read at the embassy");
-    expect(screen.queryByRole("button", { name: /faxes from Capital/ })).toBeNull();
-    expect(within(line).getByRole("button", { name: "1 mail on the BlockBerry" })).toBeTruthy();
+    expect(panel()).toHaveTextContent("The fax is read at the embassy");
+    expect(within(panel()).getByRole("button", { name: /Return to the embassy: 2 faxes/ }));
+    expect(within(panel()).getByRole("button", { name: /1 mail on the BlockBerry/ }));
   });
 
-  it("is absent when nothing waits, and never blocks an interruption", () => {
+  it("drops the mail once answered, and never blocks an interruption", () => {
     at(1, 1, { handled: Object.fromEntries(chapter.emails.map((e) => [e.id, "reply"])) });
     render(<GameScreen />);
-    expect(screen.queryByLabelText("Waiting")).toBeNull();
+    expect(panel()).not.toHaveTextContent(/fax|mail on/);
     expect(screen.getByText("Interruption")).toBeInTheDocument();
   });
 });
@@ -138,6 +138,8 @@ describe("the first-day checklist", () => {
     render(<GameScreen />);
     fireEvent.click(screen.getByRole("button", { name: "Dismiss briefing" }));
     const list = screen.getByLabelText("First-day checklist");
+    expect(within(list).queryAllByRole("listitem")).toHaveLength(0);
+    fireEvent.click(within(list).getByRole("button", { name: /First day: 0 of 5 done/ }));
     expect(within(list).getAllByRole("listitem")).toHaveLength(5);
     expect(done()).toEqual([]);
     act(() => state().markFirstHour("fax"));
@@ -158,6 +160,24 @@ describe("the first-day checklist", () => {
     expect(done()).toEqual(["fax", "pc", "colleague"]);
     act(() => state().advance());
     expect(done()).toContain("end-block");
+  });
+
+  it("says one line when finished, and goes away with the next block", () => {
+    render(<GameScreen />);
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss briefing" }));
+    fireEvent.click(screen.getByRole("button", { name: "Skip" }));
+    act(() => {
+      useGame.setState({
+        firstHour: { opened: ["fax", "pc"], dismissed: false },
+        missionSteps: { ...useGame.getState().missionSteps, clearance: ["note-verbale"] },
+        todayPlans: { 0: [{ id: "c", kind: "dialogue", source: "", text: "", effects: {} }] },
+      });
+      at(1, 1);
+    });
+    expect(screen.getByRole("status")).toHaveTextContent("Five of five");
+    act(() => at(1, 2));
+    expect(screen.queryByLabelText("First-day checklist")).toBeNull();
+    expect(useGame.getState().character?.firstHourDone).toBe(true);
   });
 
   it("is dismissed for good, and never returns in that career", () => {

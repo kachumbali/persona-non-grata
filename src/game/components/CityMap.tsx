@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MapPin } from "lucide-react";
 import city from "@/assets/port-hesperia.jpg";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,7 @@ import { playerTime, playerCapacity } from "../economy";
 import { visibleInvitations } from "../calendar";
 import { closedText, nowPhrase, peopleAt } from "../presence";
 import { TRAVEL_DP, useGame } from "../store";
+import { useUi } from "../ui";
 
 // Hotspot positions (% of the painting) for each campaign location.
 export const SPOTS: Record<string, { x: number; y: number }> = {
@@ -36,6 +37,13 @@ export function CityMap({ onEnter }: { onEnter: () => void }) {
   const [target, setTarget] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [taxiLesson, setTaxiLesson] = useState(false);
+  const request = useUi((u) => u.request);
+  useEffect(() => {
+    if (request?.target !== "travel" || !request.id) return;
+    setError("");
+    if (request.id !== g.location) setTarget(request.id);
+    useUi.getState().clear();
+  }, [request, g.location]);
   const left =
     playerCapacity(g.character, g.energy, g.composure, g.alcohol, g.hangover).total -
     g.pending.reduce((n, p) => n + playerTime(p), 0);

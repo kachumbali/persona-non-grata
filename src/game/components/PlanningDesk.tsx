@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useUi } from "../ui";
 import { activeChapter } from "../chapters";
 import { gateLabel, withInterpreter } from "../character";
 import { InterpreterSelect } from "./InterpreterSelect";
@@ -61,6 +62,15 @@ export function PlanningDesk() {
     setNotice("");
     setSocialResult("");
   }, [g.block, g.day, guest, venue]);
+  const focus = useUi((u) => u.taskFocus);
+  const taskSelect = useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    if (!focus) return;
+    setTask(focus.task);
+    setWorker(focus.worker);
+    useUi.getState().clearTask();
+    window.setTimeout(() => taskSelect.current?.scrollIntoView?.({ block: "center" }), 50);
+  }, [focus]);
   const block = blocks()[g.block] ?? blocks()[0];
   const location = campaign().locations.find((l) => l.id === g.location) ?? campaign().locations[0];
   const usedTime = g.pending.reduce((n, p) => n + playerTime(p), 0);
@@ -266,6 +276,7 @@ export function PlanningDesk() {
               <label className="text-sm">
                 Visit arrangement
                 <select
+                  ref={taskSelect}
                   aria-label="Visit arrangement"
                   value={task}
                   onChange={(e) => setTask(e.target.value as VisitTask)}

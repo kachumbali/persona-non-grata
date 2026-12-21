@@ -6,7 +6,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { blocks, lastDay, missionTasks, type VisitTask } from "../rules";
+import { blocks, lastDay } from "../rules";
 
 import { activeChapter } from "../chapters";
 import { useGame } from "../store";
@@ -21,7 +21,9 @@ import { Interruption } from "./Interruption";
 import { PressReview } from "./PressReview";
 import { PostingBriefing } from "./PostingBriefing";
 import { MissionSteps } from "./MissionSteps";
-import { ArrivalNotice, FirstDayChecklist } from "./FirstHour";
+import { FirstDayChecklist } from "./FirstHour";
+import { WhatNow } from "./WhatNow";
+import { missionPace, type ActionTarget } from "../next-actions";
 import { useUi } from "../ui";
 import { player, trackFor } from "../music";
 import {
@@ -62,6 +64,46 @@ export function GameScreen({ onMenu }: { onMenu?: () => void }) {
   if (!c) return null;
   const chapter = activeChapter().manifest;
   if (g.ending) return <Debrief />;
+  const pace = missionPace(g, activeChapter());
+  const scrollTo = (selector: string) =>
+    window.setTimeout(
+      () => document.querySelector(selector)?.scrollIntoView?.({ block: "center" }),
+      50,
+    );
+  const go = (target: ActionTarget) => {
+    const ui = useUi.getState();
+    switch (target.kind) {
+      case "event":
+        // The pop-up is reopened by its own red button, which is there once it has been put off.
+        document.querySelector<HTMLButtonElement>(".interrupt-badge")?.click();
+        return;
+      case "fax":
+      case "pc":
+      case "demarches":
+        setView("place");
+        ui.open(target.kind);
+        return;
+      case "tasks":
+        setView("place");
+        ui.openTask({ task: target.task, worker: target.worker });
+        return;
+      case "travel":
+        setView("city");
+        ui.open("travel", target.location);
+        return;
+      case "place":
+        setView("place");
+        scrollTo(".place-scene");
+        return;
+      case "talk":
+        setView("place");
+        g.selectNpc(target.npc);
+        scrollTo('[aria-label="Conversation"]');
+        return;
+      default:
+        ui.open(target.kind);
+    }
+  };
 
   return (
     <main className="mx-auto max-w-7xl retro-game px-3 py-4 sm:px-5">
@@ -167,28 +209,11 @@ export function GameScreen({ onMenu }: { onMenu?: () => void }) {
           }}
         />
       )}
-      <ArrivalNotice
-        onOpen={(part) => {
-          if (part.key === "fax" || part.key === "pc") setView("place");
-          useUi
-            .getState()
-            .open(
-              part.key === "fax"
-                ? "fax"
-                : part.key === "pc"
-                  ? "pc"
-                  : part.key === "invitation"
-                    ? "phone-diary"
-                    : "phone-mail",
-            );
-        }}
-      />
+      <WhatNow onGo={go} />
       <FirstDayChecklist />
-      <details className="paper mb-4 p-3">
+      <details className="paper mb-4 px-3 py-2 text-sm">
         <summary className="cursor-pointer font-bold">
-          Ministerial visit ·{" "}
-          {Object.keys(missionTasks()).filter((key) => g.visit[key as VisitTask]).length}/
-          {Object.keys(missionTasks()).length} confirmed · Day {lastDay()} arrival
+          Ministerial visit · {pace.done} of {pace.total} steps · {pace.text}
         </summary>
         <div className="mt-2">
           <MissionSteps compact />

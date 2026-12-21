@@ -46,6 +46,7 @@ use the editor.
 - Phone mail uses Mailbox's single-pane mode with explicit inbox/back navigation; office mail and fax retain their two-pane layout so the phone reader gets the full available width.
 - Who is where when lives in src/game/presence.ts (character `hours` in campaign.json, table in docs/PLACES.md); never list people by `location` alone when the block matters.
 - What is waiting (which mail is on which device, what will be marked ignored at the end of the block, the first-day grace) lives in the pure src/game/inbox.ts, with the first-day checklist in src/game/first-hour.ts; badges, the arrival line and the end-of-block confirmation only render it, and the store's advance() uses the same predicates (`isFax`, `neverIgnored`, `inFirstDayGrace` in rules.ts).
+- “What now?” suggestions are built in the pure src/game/next-actions.ts from the store’s own checks (`checkQueue`); a new kind of activity needs an entry there and a `useUi` target that opens it.
 - Posting briefing copy is authored in JSON and rendered by one shared email reader for the arrival popup and permanent BlockBerry inbox entry, so both remain consistent without becoming a timed instruction.
 - The career (identity, background indexes, results, legacy flags) lives in src/game/career.ts and persists in three save slots managed by src/game/saves.ts; `useGame` only holds the active posting, so add career-level data to `Career` and posting-level data to the game state, and keep export codes validated by the zod schemas in career.ts.
 
