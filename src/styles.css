@@ -497,7 +497,8 @@
 }
 .place-scene {
   position: relative;
-  overflow: hidden;
+  /* Clip, not hidden: focusing somebody at the edge must not scroll the room sideways. */
+  overflow: clip;
 }
 .scene-hotspot {
   position: absolute;
@@ -835,6 +836,35 @@
 }
 .interrupt-badge {
   bottom: 96px;
+}
+@media (max-width: 639px) {
+  .interrupt-badge {
+    bottom: 160px;
+  }
+  /* More people than fit scroll within their own row, never the painted room behind them. */
+  .scene-people {
+    left: 16%;
+    right: 10%;
+    justify-content: flex-start;
+    gap: 4px;
+    padding-top: 6px;
+    overflow-x: auto;
+  }
+  .scene-person {
+    flex: none;
+    pointer-events: auto;
+  }
+  .scene-person:first-child {
+    margin-left: auto;
+  }
+  .scene-person:last-child {
+    margin-right: auto;
+  }
+}
+/* The close button of a window sits on its dark title bar. */
+[role="dialog"]:has(.retro-titlebar) > button:last-child {
+  color: var(--primary-foreground);
+  opacity: 1;
 }
 
 /* Unread counts: strong when answering matters this block, quiet when it is merely unread. */

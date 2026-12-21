@@ -300,7 +300,7 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
         </section>
       )}
       <AlertDialog open={confirmEnd} onOpenChange={setConfirmEnd}>
-        <AlertDialogContent>
+        <AlertDialogContent className="retro-builder max-h-[calc(100dvh-2rem)] w-[calc(100%-1rem)] overflow-y-auto bg-card text-card-foreground">
           <AlertDialogHeader>
             <AlertDialogTitle>Still awaiting a response</AlertDialogTitle>
             <AlertDialogDescription>

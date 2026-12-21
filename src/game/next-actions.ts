@@ -7,18 +7,21 @@ import { agendaItems } from "./agenda";
 import type { ChapterPack } from "./chapters";
 import type { MissionStep } from "./chapters/types";
 import { demarches, statusOf, tick } from "./demarche";
-import { playerCapacity, playerTime } from "./economy";
+import { doneTopics, pickTopic } from "./dialogues";
+import { money, playerCapacity, playerTime } from "./economy";
 import { firstDayChecklist } from "./first-hour";
 import { arrivalParts, countNoun, waitingItems, type Waiting } from "./inbox";
 import { nextStep, stepContext, stepLabel, stepsOf, stepStatus } from "./mission";
 import {
   delegationSucceeds,
+  hospitalityCost,
+  hospitalityScene,
   locationStories,
   rememberedStories,
   type PendingDecision,
   type StoryEvent,
 } from "./rules";
-import { isPresent } from "./presence";
+import { isPresent, peopleAt } from "./presence";
 import { checkQueue, TRAVEL_DP, type GameState } from "./store";
 
 export type ActionTarget =
@@ -29,6 +32,7 @@ export type ActionTarget =
   | { kind: "phone-diary" }
   | { kind: "demarches" }
   | { kind: "tasks"; task: string; worker: string }
+  | { kind: "social"; guest: string; venue: string }
   | { kind: "travel"; location: string }
   | { kind: "place" }
   | { kind: "talk"; npc: string }
@@ -244,6 +248,73 @@ function mailActions(
   });
 }
 
+/** One person in the room who still has a topic of their own. */
+function talkAction(g: GameState, chapter: ChapterPack): NextAction[] {
+  const done = doneTopics(g);
+  const person = peopleAt(g.location, g.block).find(
+    (c) =>
+      !g.pending.some((p) => p.dialogueTopic?.startsWith(`${c.id}:`)) &&
+      pickTopic(c.id, g.day, g.block, done),
+  );
+  if (!person) return [];
+  const newcomer =
+    g.day === 1 &&
+    g.location === chapter.manifest.officeLocation &&
+    !firstDayChecklist(g, chapter).find((i) => i.id === "colleague")?.done;
+  return [
+    {
+      id: `talk-${person.id}`,
+      title: `Have a word with ${person.name}`,
+      why: newcomer
+        ? "Colleagues know things. Casual replies are free."
+        : "There is something new to discuss. Casual replies are free.",
+      target: { kind: "talk", npc: person.id },
+    },
+  ];
+}
+
+const DINNER_DP = 2;
+
+/** An evening invitation the store would accept: a guest with a scene of their own comes first. */
+function dinnerAction(g: GameState, chapter: ChapterPack, left: number): NextAction[] {
+  if (g.block !== 3 || left < DINNER_DP || g.pending.some((p) => p.kind === "social")) return [];
+  const { characters, venues } = chapter.campaign;
+  const trust = (id: string) => g.colleagues[id]?.trust ?? 50;
+  const scene = (id: string) => !!hospitalityScene(id, venues[0]!.id, g.storyFlags);
+  const guests = characters
+    .filter((c) => scene(c.id) || c.location === chapter.manifest.officeLocation)
+    .sort((a, b) => Number(scene(b.id)) - Number(scene(a.id)) || trust(a.id) - trust(b.id));
+  for (const guest of guests)
+    for (const venue of [...venues].sort((a, b) => a.cost - b.cost)) {
+      const cost = hospitalityCost(venue.id, 1, g.block);
+      if (!guest.likes.includes(venue.setting)) continue;
+      const plan = checkQueue(g, {
+        id: "social",
+        kind: "social",
+        source: chapter.manifest.blocks[g.block]!.social,
+        text: "",
+        effects: {},
+        cashCost: cost,
+        timeCost: DINNER_DP,
+        venue: venue.id,
+        worker: guest.id,
+      }).plan;
+      if (!plan) continue;
+      return [
+        {
+          id: `dinner-${guest.id}`,
+          title: `Dine with ${guest.name} at ${venue.name}`,
+          why: scene(guest.id)
+            ? "Some things are only said over food."
+            : "A place they like. They will trust you more.",
+          cost: `${DINNER_DP} DP, ${money(cost)}`,
+          target: { kind: "social", guest: guest.id, venue: venue.id },
+        },
+      ];
+    }
+  return [];
+}
+
 export function nextActions(g: GameState, chapter: ChapterPack): NextAction[] {
   if (!g.character || g.ending) return [];
   const manifest = chapter.manifest;
@@ -428,24 +499,9 @@ export function nextActions(g: GameState, chapter: ChapterPack): NextAction[] {
       ];
     });
 
-  // g. Day 1: one colleague.
-  const talk: NextAction[] = [];
-  if (
-    g.day === 1 &&
-    atOffice &&
-    !firstDayChecklist(g, chapter).find((i) => i.id === "colleague")?.done
-  ) {
-    const person = chapter.campaign.characters.find(
-      (c) => c.location === office && isPresent(c.id, g.block),
-    );
-    if (person)
-      talk.push({
-        id: `talk-${person.id}`,
-        title: `Have a word with ${person.name}`,
-        why: "Colleagues know things. Casual replies are free.",
-        target: { kind: "talk", npc: person.id },
-      });
-  }
+  // g. Someone here with something new to say, and in the evening somebody to dine with.
+  const company: NextAction[] =
+    g.day < manifest.days ? [...talkAction(g, chapter), ...dinnerAction(g, chapter, left)] : [];
 
   const urgent = [...popups, ...due];
   const rest: NextAction[] = [
@@ -453,11 +509,12 @@ export function nextActions(g: GameState, chapter: ChapterPack): NextAction[] {
     ...steps.map(({ since: _since, ...action }) => action),
     ...instructions,
     ...leads,
-    ...talk,
+    ...company,
   ];
 
   // h. Nothing left to spend, or nothing to spend it on.
-  if (left === 0 || urgent.length + rest.length === 0) {
+  const pressing = urgent.length + rest.length - company.length;
+  if (left === 0 || pressing === 0) {
     const unanswered =
       waiting.fax.urgent.length +
       waiting.pc.urgent.length +
@@ -465,7 +522,8 @@ export function nextActions(g: GameState, chapter: ChapterPack): NextAction[] {
       agendaItems(g, chapter).filter((i) => i.urgent && i.day === g.day && i.block === g.block)
         .length;
     const block = blockName(g.block).toLowerCase();
-    urgent.push({
+    // With time in hand, company comes first and going home is the alternative.
+    (left === 0 ? urgent : rest).push({
       id: "end-block",
       title: `End the ${block}`,
       why: unanswered
@@ -474,7 +532,9 @@ export function nextActions(g: GameState, chapter: ChapterPack): NextAction[] {
           ? `${manifest.missionActor} arrives today. There is nothing else to arrange.`
           : left === 0
             ? "Your DP are all planned. Time does the rest."
-            : "Nothing pressing fits the time you have left.",
+            : company.length
+              ? "Nothing pressing is left. Time in hand is lost with the block."
+              : "Nothing pressing fits the time you have left.",
       target: { kind: "end-block" },
     });
   }

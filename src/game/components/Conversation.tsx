@@ -7,6 +7,7 @@ import { campaign, type PendingDecision, type StoryChoice } from "../rules";
 import { describeConsequences } from "../aftermath";
 import {
   conversationDp,
+  doneTopics,
   idleLine,
   missionPointer,
   moodOpener,
@@ -38,12 +39,7 @@ export function Conversation() {
   }, [g.selectedNpc, g.block]);
   const npc = campaign().characters.find((c) => c.id === g.selectedNpc);
   if (!npc) return null;
-  const done = [
-    ...g.storyFlags
-      .filter((flag) => flag.startsWith("dialogue:"))
-      .map((flag) => flag.slice("dialogue:".length)),
-    ...g.pending.flatMap((p) => (p.dialogueTopic ? [p.dialogueTopic] : [])),
-  ];
+  const done = doneTopics(g);
   const pendingTopic = g.pending
     .map((p) => p.dialogueTopic)
     .find((key) => key?.startsWith(`${npc.id}:`))

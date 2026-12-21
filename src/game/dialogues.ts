@@ -65,6 +65,17 @@ export function pickTopic(
   return fresh[seed % fresh.length];
 }
 
+/** Topics already settled, or being settled in this block's plan, as `npc:topic`. */
+export const doneTopics = (s: {
+  storyFlags: string[];
+  pending: { dialogueTopic?: string | undefined }[];
+}): string[] => [
+  ...s.storyFlags
+    .filter((flag) => flag.startsWith("dialogue:"))
+    .map((flag) => flag.slice("dialogue:".length)),
+  ...s.pending.flatMap((p) => (p.dialogueTopic ? [p.dialogueTopic] : [])),
+];
+
 /** The small talk of a character with no new topic, warm or cool by trust. */
 export function idleLine(npcId: string, trust: number): string | undefined {
   const lines = activeChapter().idle?.[npcId];

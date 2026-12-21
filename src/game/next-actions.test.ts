@@ -106,6 +106,39 @@ describe("next actions", () => {
     expect(list[0]!.why).toContain("arrives today");
   });
 
+  it("offers company in a quiet evening before going home", () => {
+    at(3, 3, { handled: allRead(), missionSteps: emptyProgress() });
+    const list = nextActions(useGame.getState(), chapter);
+    const dinner = list.findIndex((a) => a.target.kind === "social");
+    const end = list.findIndex((a) => a.id === "end-block");
+    expect(list.some((a) => a.id.startsWith("talk-"))).toBe(true);
+    expect(dinner).toBeGreaterThanOrEqual(0);
+    if (end >= 0) expect(end).toBeGreaterThan(dinner);
+  });
+
+  it("offers dinner once, first to someone with a scene of their own", () => {
+    at(3, 3, { handled: allRead() });
+    const dinner = () =>
+      nextActions(useGame.getState(), chapter).find((a) => a.target.kind === "social");
+    const first = dinner()!.target;
+    if (first.kind !== "social") throw new Error("not a dinner");
+    expect(chapter.hospitality.map((s) => s.guest)).toContain(first.guest);
+    useGame.setState({ pending: [{ ...busy(1), kind: "social" }] });
+    expect(dinner()).toBeUndefined();
+  });
+
+  it("suggests only people who are in and still have a topic", () => {
+    at(3, 0, { location: "bar" });
+    expect(ids().some((id) => id.startsWith("talk-"))).toBe(false);
+    at(3, 1, { location: "bar" });
+    const talk = ids().find((id) => id.startsWith("talk-"))!;
+    const npc = talk.slice("talk-".length);
+    useGame.setState({
+      storyFlags: chapter.dialogues[npc]!.map((topic) => `dialogue:${npc}:${topic.id}`),
+    });
+    expect(ids()).not.toContain(talk);
+  });
+
   it("says nothing once the posting has ended", () => {
     useGame.setState({ ending: "promoted" });
     expect(ids()).toEqual([]);

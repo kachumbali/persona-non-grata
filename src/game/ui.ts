@@ -16,20 +16,31 @@ export interface TaskFocus {
   task: string;
   worker: string;
 }
+/** The guest and venue the diary's hospitality section opens with. */
+export interface SocialFocus {
+  guest: string;
+  venue: string;
+}
 interface UiState {
   request: { target: OpenTarget; n: number; id?: string | undefined } | null;
   taskFocus: TaskFocus | null;
+  socialFocus: SocialFocus | null;
   open: (target: OpenTarget, id?: string) => void;
   openTask: (focus: TaskFocus) => void;
+  openSocial: (focus: SocialFocus) => void;
   clear: () => void;
   clearTask: () => void;
+  clearSocial: () => void;
 }
 let counter = 0;
 export const useUi = create<UiState>((set) => ({
   request: null,
   taskFocus: null,
+  socialFocus: null,
   open: (target, id) => set({ request: { target, n: ++counter, id } }),
   openTask: (taskFocus) => set({ taskFocus, request: { target: "tasks", n: ++counter } }),
+  openSocial: (socialFocus) => set({ socialFocus, request: { target: "tasks", n: ++counter } }),
   clear: () => set({ request: null }),
   clearTask: () => set({ taskFocus: null }),
+  clearSocial: () => set({ socialFocus: null }),
 }));

@@ -2783,7 +2783,7 @@
       "start": "a",
       "nodes": {
         "a": {
-          "text": "At the last EU meeting I counted twenty-six cups and twenty-seven delegations. Somebody was not consulted. I have my suspicions.",
+          "text": "At the last EU meeting I counted one cup fewer than delegations. Somebody was not consulted. I have my suspicions.",
           "choices": [
             {
               "label": "Offer to bring an extra pot next time.",

@@ -87,6 +87,10 @@ export function GameScreen({ onMenu }: { onMenu?: () => void }) {
         setView("place");
         ui.openTask({ task: target.task, worker: target.worker });
         return;
+      case "social":
+        setView("place");
+        ui.openSocial({ guest: target.guest, venue: target.venue });
+        return;
       case "travel":
         setView("city");
         ui.open("travel", target.location);

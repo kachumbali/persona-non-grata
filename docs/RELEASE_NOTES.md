@@ -1,5 +1,24 @@
 # Release notes
 
+## Meaningful choices, 21 December 2026
+
+Player feedback: still a bit lost, people in the wrong places, dialogues that led nowhere.
+
+### What changed for players
+
+- **"What now?"** sits under the header with up to three next steps, each a button that takes you straight there. In a quiet evening it suggests somebody to talk to or dine with.
+- **People keep hours.** Nobody is talked to, sent to or met where they are not. Closed offices say when they open. The bar fills from midday.
+- **Conversations have consequences.** The game lists what a reply changes before you leave. Practical help makes a mission step cheaper. Many choices come back one to three days later.
+- **Finished topics no longer repeat.** People with nothing new make small talk, warmer or cooler depending on trust.
+- **The end of a block explains itself:** causes first, then the rest.
+- **236 lines rewritten** for sharper, more varied jokes. Running gags now escalate instead of repeating.
+- **Phones:** everyone in a room can be reached by swiping the row of portraits, and the red pop-up button no longer covers your Diplo-Points.
+
+### Known and accepted
+
+- **Attentive play is still too safe.** Balance still waits for human playtests.
+- **A choice on the last days** may have no time left to come back.
+
 ## Stabilization, 17 November 2026
 
 A feature freeze to make the existing game consistent and dependable. No new systems were added.

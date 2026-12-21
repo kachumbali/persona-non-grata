@@ -73,6 +73,15 @@ export function PlanningDesk() {
     useUi.getState().clearTask();
     window.setTimeout(() => taskSelect.current?.scrollIntoView?.({ block: "center" }), 50);
   }, [focus]);
+  const socialFocus = useUi((u) => u.socialFocus);
+  const guestSelect = useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    if (!socialFocus) return;
+    setGuest(socialFocus.guest);
+    setVenue(socialFocus.venue);
+    useUi.getState().clearSocial();
+    window.setTimeout(() => guestSelect.current?.scrollIntoView?.({ block: "center" }), 50);
+  }, [socialFocus]);
   const block = blocks()[g.block] ?? blocks()[0];
   const location = campaign().locations.find((l) => l.id === g.location) ?? campaign().locations[0];
   const usedTime = g.pending.reduce((n, p) => n + playerTime(p), 0);
@@ -548,6 +557,7 @@ export function PlanningDesk() {
             <h3 className="text-xl">{block.social} · whom will you invite?</h3>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               <select
+                ref={guestSelect}
                 aria-label="Social guest"
                 className="w-full border border-input bg-muted p-2 text-sm"
                 value={guest}

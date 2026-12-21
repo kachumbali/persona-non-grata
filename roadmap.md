@@ -55,3 +55,8 @@
 - [x] Q-09: confirm routine-duty displacement in colleague pop-ups.
 
 - [x] X-01 (partial): offline music-loop generator and MP3 masters; the rest of the package remains open.
+- [x] P-01: opening hours and presence; nobody appears where they should not be (docs/audit/P-01.md).
+- [x] P-02: conversations with consequences: groundwork, delayed reactions, small talk instead of repeats.
+- [x] P-03: "What now?" panel, first-day line, block recap with causes.
+- [x] P-04: humor pass and escalating running gags (docs/audit/P-04.md).
+- [x] P-05: company in quiet evenings, readable confirmations, phone layout of rooms.
