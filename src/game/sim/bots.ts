@@ -2,7 +2,7 @@
  * Bot habits. Each bot is a function of the live game: `plan` looks at the current block through a
  * Player (which mirrors what the screens offer) and queues decisions. The runner then advances.
  */
-import { peopleAt } from "../presence";
+import { isPresent, peopleAt } from "../presence";
 import { campaign } from "../rules";
 import { activeChapter } from "../chapters";
 import { drawExam } from "../languages";
@@ -49,7 +49,7 @@ function missionWork(
       ok = p.delegateTask(task, worker);
       if (ok) break;
     }
-    if (!ok && o.self && p.freeDP() >= (step.dp ?? 2)) ok = p.selfTask(task);
+    if (!ok && o.self && p.freeDP() >= p.stepDp(task)) ok = p.selfTask(task);
     if (ok) done++;
   }
   return done;
@@ -260,11 +260,15 @@ export const reckless: Bot = {
     const s = p.s;
     p.skipPress();
     p.handleDemarche("reckless");
-    // The golf club, where the Minister is up at every hour and can be offended at leisure.
-    const haunt = "golf";
-    if (p.freeDP() >= 2 && p.s.location !== haunt && p.s.day <= 10) p.travel(haunt);
-    const target = p.peopleHere()[0];
-    if (p.freeDP() >= 1 && p.s.location === haunt && target) p.converse(target, "risky");
+    // Nobody repeats a topic, so it starts at the ministry and moves on to whoever still has one.
+    const town = ["ministry", "golf", "eu", "bar", "pressclub", "un"].find((place) =>
+      campaign().characters.some(
+        (c) => c.location === place && isPresent(c.id, p.s.block) && p.hasTopic(c.id),
+      ),
+    );
+    if (town && p.freeDP() >= 2 && p.s.location !== town && p.s.day <= 10) p.travel(town);
+    if (p.s.location !== p.office)
+      for (const id of p.peopleHere()) if (p.freeDP() >= 1) p.converse(id, "risky");
     const source = (campaign().gossip ?? [])
       .filter((item) => item.day <= p.s.day && !p.s.knownFacts.includes(`gossip:${item.id}`))
       .sort((a, b) => b.sensitivity - a.sensitivity)

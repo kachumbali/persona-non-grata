@@ -842,3 +842,18 @@ newcomer     after         51                63.0         2.76        2.00      
 first-timer  before        51                34.7         4.75        4.00            0%           0%  promoted 51
 first-timer  after         51                40.9         4.75        4.00            0%           0%  promoted 51
 ```
+
+## P-02: dialogue consequences
+
+Conversations now leave groundwork, favours, facts and delayed aftermaths, and finished topics no longer repeat. Ending shares, `npm run sim` (51 runs per bot):
+
+| Bot          | Main ending before           | After                        |
+| ------------ | ---------------------------- | ---------------------------- |
+| careful      | promoted 98%                 | promoted 98%                 |
+| socialiser   | ambassador 80%, replaced 12% | ambassador 75%, replaced 12% |
+| reckless     | replaced 61%, png 39%        | replaced 53%, png 47%        |
+| ignorer      | replaced 100%                | replaced 100%                |
+| press-reader | promoted 100%                | promoted 100%                |
+| newcomer     | promoted 98%                 | promoted 100%                |
+
+The reckless bot used to hear the same protocol topics again and again, which supplied most of its mistranslations and host offence. It now moves on to whoever still has a topic (one conversation a block); without that it was replaced in 98% of runs and failed the full-matrix mistranslation floor. It is at the edge of the 8-point tolerance, so watch it when content changes. No threshold was changed.

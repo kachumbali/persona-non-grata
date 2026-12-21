@@ -18,6 +18,7 @@ import {
   type PendingDecision,
   type StoryEvent,
 } from "./rules";
+import { isPresent } from "./presence";
 import { checkQueue, TRAVEL_DP, type GameState } from "./store";
 
 export type ActionTarget =
@@ -40,10 +41,6 @@ export interface NextAction {
   cost?: string | undefined;
   target: ActionTarget;
 }
-
-/** Whether a person can be reached in a block. Opening hours plug in here. */
-export type Available = (characterId: string, block: number) => boolean;
-const always: Available = () => true;
 
 /** Instructions due within this many blocks count as near their deadline. */
 const NEAR_DEADLINE = 8;
@@ -247,11 +244,7 @@ function mailActions(
   });
 }
 
-export function nextActions(
-  g: GameState,
-  chapter: ChapterPack,
-  available: Available = always,
-): NextAction[] {
+export function nextActions(g: GameState, chapter: ChapterPack): NextAction[] {
   if (!g.character || g.ending) return [];
   const manifest = chapter.manifest;
   const office = manifest.officeLocation;
@@ -325,6 +318,7 @@ export function nextActions(
       if (
         !recipient ||
         recipient.location === g.location ||
+        !isPresent(recipient.id, g.block) ||
         !d.routes.some((r) => r.kind === "self") ||
         !canTravel ||
         left < TRAVEL_DP + 1
@@ -411,7 +405,7 @@ export function nextActions(
       (lead) =>
         (lead.id !== "fuel-quay" || g.storyFlags.includes("fuel-lead")) &&
         !g.pending.some((p) => p.eventId === lead.id) &&
-        available(lead.npc, g.block),
+        isPresent(lead.npc, g.block),
     )
     .sort((a, b) => (a.expiresDay ?? manifest.days) - (b.expiresDay ?? manifest.days))
     .flatMap((lead): NextAction[] => {
@@ -442,7 +436,7 @@ export function nextActions(
     !firstDayChecklist(g, chapter).find((i) => i.id === "colleague")?.done
   ) {
     const person = chapter.campaign.characters.find(
-      (c) => c.location === office && available(c.id, g.block),
+      (c) => c.location === office && isPresent(c.id, g.block),
     );
     if (person)
       talk.push({

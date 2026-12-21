@@ -16,6 +16,7 @@ import {
   type VisitTask,
 } from "../rules";
 import { useGame } from "../store";
+import { groundworkBy, groundworkDp } from "../groundwork";
 import {
   nextStep,
   routeContext,
@@ -33,6 +34,7 @@ import { HospitalityScene } from "./HospitalityScene";
 import type { HospitalityChoice } from "../chapters/types";
 import { BlockAgenda, CommitmentLine } from "./Agenda";
 import {
+  firstName,
   availableFunds,
   capacityLedger,
   money,
@@ -98,7 +100,10 @@ export function PlanningDesk() {
     ? stepStatus(stepContext(g), task, step.id)
     : { state: "done" };
   const stepDp = route?.dp ?? step?.dp ?? 2;
-  const workTime = route ? route.dp : service === "express" ? Math.max(1, stepDp - 1) : stepDp;
+  const fullTime = route ? route.dp : service === "express" ? Math.max(1, stepDp - 1) : stepDp;
+  const workTime = step ? groundworkDp(fullTime, g.storyFlags, task, step.id) : fullTime;
+  const helper = step ? groundworkBy(g.storyFlags, task, step.id) : undefined;
+  const groundwork = `groundwork${helper ? ` with ${firstName(helper)}` : " done"}`;
   const serviceCost = service === "express" ? 250 : service === "driver" ? 150 : 0;
   const addWork = () => {
     if (!location) return;
@@ -156,6 +161,7 @@ export function PlanningDesk() {
       effects: { confidence: 3 },
       // The step's own cost is added by the store and drawn from the mission reserve.
       cashCost: self && !route ? serviceCost : 0,
+      service: self && !route && service === "express" ? "express" : undefined,
       timeCost: self ? workTime : 0,
       overload,
       score: 2,
@@ -319,7 +325,7 @@ export function PlanningDesk() {
                       state.state === "undiscovered" ? "?" : `${gateLabel(item)}${item.label}`;
                     const detail =
                       state.state === "available"
-                        ? `${item.dp} DP · ${money(item.cash)} · ${item.days} ${item.days === 1 ? "day" : "days"}`
+                        ? `${groundworkDp(item.dp, g.storyFlags, task, step.id)} DP · ${money(item.cash)} · ${item.days} ${item.days === 1 ? "day" : "days"}`
                         : state.state === "blocked"
                           ? state.reason
                           : state.state;
@@ -339,7 +345,13 @@ export function PlanningDesk() {
                     <strong>Next step:</strong> {stepLabel(step, task, g.setbacksApplied)} ·{" "}
                     {stepState.state === "blocked"
                       ? stepState.reason
-                      : `${worker === "self" ? `${workTime} DP` : "colleague with the skill"}${
+                      : `${
+                          worker !== "self"
+                            ? "colleague with the skill"
+                            : workTime < fullTime
+                              ? `${fullTime} → ${workTime} DP · ${groundwork}`
+                              : `${workTime} DP`
+                        }${
                           (route?.cash ?? stepCash(step, task, g.setbacksApplied))
                             ? ` · ${money(route?.cash ?? stepCash(step, task, g.setbacksApplied))} from ${route?.fromGeneralFunds ? "general funds" : "the mission reserve"}`
                             : ""

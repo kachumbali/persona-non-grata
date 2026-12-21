@@ -102,6 +102,9 @@ export const INTERNAL_FLAG_PREFIXES = [
   "dialogue:",
   "reward:",
   "last-language-speaker:",
+  "groundwork:",
+  "groundwork-by:",
+  "aftermath:",
 ] as const;
 export const isLegacyFlag = (flag: string) =>
   !INTERNAL_FLAG_PREFIXES.some((prefix) => flag.startsWith(prefix));
