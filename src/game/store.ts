@@ -37,6 +37,8 @@ import {
 import { create } from "zustand";
 import { activeChapter, activeChapterId, DEFAULT_CHAPTER_ID } from "./chapters";
 import { dueInvitations } from "./calendar";
+import { AFTERMATH_PREFIX, describeOutcome, dueAftermaths, stepName } from "./aftermath";
+import { addGroundwork, groundworkDp, hasGroundwork, spendGroundwork } from "./groundwork";
 import {
   applySetbacks,
   emptyProgress,
@@ -384,7 +386,7 @@ export function resolveStep(s: GameState, decision: PendingDecision): PendingDec
       statDrift: route.statDrift ?? decision.statDrift,
       step: step.id,
       route: route.id,
-      timeCost: route.dp,
+      timeCost: groundworkDp(route.dp, s.storyFlags, decision.task, step.id),
       cashCost: cash,
       stepCost: route.fromGeneralFunds ? 0 : route.cash,
     };
@@ -395,7 +397,13 @@ export function resolveStep(s: GameState, decision: PendingDecision): PendingDec
   if (trustBlock) return `${label}: in person it ${trustBlock}. Send a colleague with the skill.`;
   const stepCost = stepCash(step, decision.task, s.setbacksApplied);
   const base = decision.cashCost ?? Math.max(0, -(decision.effects.budget ?? 0) * 100);
-  return { ...decision, step: step.id, stepCost, cashCost: base + stepCost };
+  const queued = { ...decision, step: step.id, stepCost, cashCost: base + stepCost };
+  if (decision.kind !== "work" || decision.worker) return queued;
+  if (!hasGroundwork(s.storyFlags, decision.task, step.id)) return queued;
+  // Worked out from the step, so that a screen cannot take the reduction twice.
+  const ordinary = step.dp ?? 2;
+  const dp = decision.service === "express" ? Math.max(1, ordinary - 1) : ordinary;
+  return { ...queued, timeCost: groundworkDp(dp, s.storyFlags, decision.task, step.id) };
 }
 
 /** Resolve an authored social reply from content rather than trusting effects supplied by the UI. */
@@ -1106,19 +1114,12 @@ export const useGame = create<GameState>()(
           text: string,
           effects: Effects,
           kind: GoodwillChange["kind"] = "Outcome",
+          at: { day: number; time: number } = { day: s.day, time: s.minute },
         ) => {
           const before = meters;
           meters = applyEffects(before, effects);
-          history.push(
-            recordGoodwillChange(before, meters, {
-              day: s.day,
-              time: s.minute,
-              source,
-              text,
-              kind,
-            }),
-          );
-          results.push({ day: s.day, time: s.minute, text });
+          history.push(recordGoodwillChange(before, meters, { ...at, source, text, kind }));
+          results.push({ ...at, text });
         };
         const completeStep = (
           task: string,
@@ -1128,6 +1129,7 @@ export const useGame = create<GameState>()(
         ) => {
           if (stepDone(missionSteps, task, step)) return;
           missionSteps[task] = [...(missionSteps[task] ?? []), step];
+          spendGroundwork(storyFlags, task, step);
           stepQualities[task] = { ...stepQualities[task], [step]: quality };
           economy.missionReserve = missionReserve(missionSteps);
           if (taskComplete(missionSteps, task)) {
@@ -1839,6 +1841,15 @@ export const useGame = create<GameState>()(
             favours.owedToYou[character] = Math.max(0, (favours.owedToYou[character] ?? 0) + delta);
           }
           if (success && p.teaches && !knownFacts.includes(p.teaches)) knownFacts.push(p.teaches);
+          if (success && p.groundwork) {
+            addGroundwork(storyFlags, p.groundwork, p.worker);
+            if (stepDone(missionSteps, p.groundwork.task, p.groundwork.step))
+              results.push({
+                day: s.day,
+                time: s.minute,
+                text: `${stepName(p.groundwork)} is already done. The groundwork is kept in case it is reopened.`,
+              });
+          }
           if (p.emailId && p.recall && p.emailAction === "replyall")
             storyFlags.push(`trait-accident:replyall:${p.emailId}`);
           if (
@@ -2142,6 +2153,38 @@ export const useGame = create<GameState>()(
               `${event.onMiss?.text ?? `The opportunity passed: ${event.title}.`}${stats.deniability !== 3 ? ` (Plausible Deniability: missed penalties ${(3 - stats.deniability) * 10 > 0 ? "+" : ""}${(3 - stats.deniability) * 10}%)` : ""}`,
               missedEffects(event.onMiss?.effects ?? {}, stats.deniability),
             );
+          }
+        }
+        // What was said some days ago comes back, once, at the start of a day.
+        if (!ending && day !== s.day) {
+          const at = { day, time: blocks()[0]?.time ?? 480 };
+          for (const item of dueAftermaths(
+            activeChapter().aftermaths ?? [],
+            storyFlags,
+            storyFlagDays,
+            day,
+          )) {
+            storyFlags.push(`${AFTERMATH_PREFIX}${item.flag}`);
+            const changes = describeOutcome(item, missionSteps);
+            record(
+              item.source,
+              changes.length ? `${item.text} (${changes.join("; ")}.)` : item.text,
+              item.effects ?? {},
+              "Outcome",
+              at,
+            );
+            for (const [who, delta] of Object.entries(item.trust ?? {})) {
+              const person = colleagues[who];
+              if (person) person.trust = clamp(person.trust + delta);
+            }
+            if (item.favour) {
+              const { character: who, delta } = item.favour;
+              favours.owedToYou[who] = Math.max(0, (favours.owedToYou[who] ?? 0) + delta);
+            }
+            if (item.teaches && !knownFacts.includes(item.teaches)) knownFacts.push(item.teaches);
+            if (item.groundwork) addGroundwork(storyFlags, item.groundwork);
+            ending = pickEnding(meters, false, visit);
+            if (ending) break;
           }
         }
         const minute = blocks()[block]?.time ?? 480;

@@ -48,7 +48,7 @@ function missionWork(
       ok = p.delegateTask(task, worker);
       if (ok) break;
     }
-    if (!ok && o.self && p.freeDP() >= (step.dp ?? 2)) ok = p.selfTask(task);
+    if (!ok && o.self && p.freeDP() >= p.stepDp(task)) ok = p.selfTask(task);
     if (ok) done++;
   }
   return done;
@@ -259,8 +259,13 @@ export const reckless: Bot = {
     const s = p.s;
     p.skipPress();
     p.handleDemarche("reckless");
-    if (p.freeDP() >= 2 && p.s.location !== "ministry" && p.s.day <= 10) p.travel("ministry");
-    if (p.freeDP() >= 1 && p.s.location === "ministry") p.converse("protocol", "risky");
+    // Nobody repeats a topic, so it starts at the ministry and moves on to whoever still has one.
+    const town = ["ministry", "golf", "eu", "bar", "pressclub", "un"].find((place) =>
+      campaign().characters.some((c) => c.location === place && p.hasTopic(c.id)),
+    );
+    if (town && p.freeDP() >= 2 && p.s.location !== town && p.s.day <= 10) p.travel(town);
+    if (p.s.location !== p.office)
+      for (const id of p.peopleHere()) if (p.freeDP() >= 1 && p.converse(id, "risky")) break;
     const source = (campaign().gossip ?? [])
       .filter((item) => item.day <= p.s.day && !p.s.knownFacts.includes(`gossip:${item.id}`))
       .sort((a, b) => b.sensitivity - a.sensitivity)

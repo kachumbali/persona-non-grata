@@ -1,3 +1,4 @@
+import type { Aftermath } from "../aftermath";
 import type { Invitation } from "../calendar";
 import type { ChoiceGate } from "../character";
 import type { Topic } from "../dialogues";
@@ -399,4 +400,8 @@ export interface ChapterPack {
   euRepresentation: Record<string, string>;
   mailChoices: Record<string, Partial<Record<Action, string>>>;
   demarches: DemarchePack;
+  /** Delayed consequences of conversation choices (see aftermath.ts). */
+  aftermaths?: Aftermath[];
+  /** Small talk for a character with no new topic, by character id. */
+  idle?: Record<string, { warm: string; cool: string }>;
 }

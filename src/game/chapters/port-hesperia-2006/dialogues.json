@@ -14,6 +14,7 @@
             },
             {
               "label": "Cut it to one page. Ministers read like toddlers.",
+              "flag": "anselm-one-page",
               "result": "Anselm sulks, then produces a crisp single page. It is annoyingly good.",
               "trust": -2,
               "pair": 0,
@@ -24,6 +25,7 @@
             },
             {
               "label": "Brilliant. Send it straight to Capital under your name.",
+              "flag": "anselm-eleven-pages",
               "result": "Capital receives eleven pages signed by you and written by a junior. Someone in HQ laughs out loud.",
               "trust": 6,
               "pair": 0,
@@ -119,7 +121,8 @@
           "choices": [
             {
               "label": "Keep one quote. Delete your name. Growth.",
-              "result": "Anselm accepts the edit like a man surrendering a kidney.",
+              "groundwork": { "task": "programme", "step": "first-draft" },
+              "result": "Anselm accepts the edit like a man surrendering a kidney. What survives is the skeleton of a very good programme draft.",
               "trust": 2,
               "pair": 0,
               "score": 2,
@@ -154,7 +157,8 @@
           "choices": [
             {
               "label": "Absolutely not. Ask Marcel what 'imports' means.",
-              "result": "Anselm stays ashore and looks the yacht up on Chercheur. He goes pale.",
+              "teaches": "port-control",
+              "result": "Anselm stays ashore and asks Marcel. He goes pale, then reports who really controls the port inspections.",
               "trust": -1,
               "pair": 0,
               "score": 2,
@@ -164,6 +168,7 @@
             },
             {
               "label": "Go, but take Ruth Vale as a witness.",
+              "flag": "anselm-yacht-witness",
               "result": "Ruth gets a scoop about canapés. Nothing illegal. Officially.",
               "trust": 4,
               "pair": 0,
@@ -176,7 +181,9 @@
             },
             {
               "label": "Bring me a cocktail umbrella.",
-              "result": "You approved a yacht party. HQ will love the photos.",
+              "flag": "anselm-yacht-umbrella",
+              "groundwork": { "task": "lounge", "step": "reservation" },
+              "result": "You approved a yacht party. The importer has a friend at the airport, and the friend has a lounge.",
               "trust": 5,
               "pair": 0,
               "score": 0,
@@ -230,6 +237,7 @@
             },
             {
               "label": "I'll order you a new one. Today.",
+              "flag": "pavel-new-stapler",
               "result": "A procurement form is born. It needs three signatures. Pavel is visibly touched.",
               "trust": 6,
               "pair": 0,
@@ -321,6 +329,7 @@
           "choices": [
             {
               "label": "Let's declare it a security incident. Formally.",
+              "flag": "pavel-stapler-incident",
               "result": "Pavel files the incident report with deep satisfaction. Morale soars in Administration.",
               "trust": 8,
               "pair": 0,
@@ -332,6 +341,7 @@
             },
             {
               "label": "Let it go. Like the six ambassadors.",
+              "flag": "pavel-let-it-go",
               "result": "Pavel stares at you for exactly as long as an ambassador's term.",
               "trust": -3,
               "pair": 0,
@@ -353,7 +363,8 @@
           "choices": [
             {
               "label": "What did ambassador three do wrong?",
-              "result": "He believed the travel agent. Pavel shares a binder of lessons. Useful, if laminated.",
+              "groundwork": { "task": "lounge", "step": "reservation" },
+              "result": "He believed the travel agent. Pavel lends you the binder: whom to ring at the airport, and what never to believe.",
               "trust": 5,
               "pair": 0,
               "score": 2,
@@ -362,6 +373,7 @@
             },
             {
               "label": "I'm not like the others.",
+              "flag": "pavel-not-like-others",
               "result": "'They all said that,' Pavel notes. He writes it in a small book.",
               "trust": -2,
               "pair": 0,
@@ -371,6 +383,7 @@
             },
             {
               "label": "Help me, and you'll be the one in the memoirs.",
+              "flag": "pavel-memoirs",
               "result": "Pavel pretends not to care. He re-orders his binders by importance.",
               "trust": 4,
               "pair": 0,
@@ -445,6 +458,7 @@
             },
             {
               "label": "You're local staff. It's in your job description.",
+              "flag": "sola-job-description",
               "result": "Sola reads you the job description. It is two lines and neither mentions novels.",
               "trust": -7,
               "pair": 0,
@@ -546,6 +560,7 @@
           "choices": [
             {
               "label": "I didn't hear that. Take the afternoon off.",
+              "flag": "sola-afternoon-off",
               "result": "Sola gets an afternoon. The embassy gets a little gossip. Everyone wins.",
               "trust": 6,
               "pair": 0,
@@ -557,6 +572,7 @@
             },
             {
               "label": "Translate it beautifully. For morale.",
+              "flag": "sola-love-letter",
               "pairTarget": "bianca",
               "result": "Sola does a wonderful job. Somewhere, a convoy is very confused.",
               "trust": 2,
@@ -579,6 +595,7 @@
           "choices": [
             {
               "label": "No favours. We do it by the book.",
+              "flag": "sola-by-the-book",
               "result": "Sola nods with genuine respect. The permit will take the scenic route.",
               "trust": 4,
               "pair": 0,
@@ -590,6 +607,7 @@
             },
             {
               "label": "What kind of band?",
+              "flag": "sola-kazoo-band",
               "result": "'Ska-fusion with kazoo.' You ask Ines to look at the application. Gently.",
               "trust": 3,
               "pair": 0,
@@ -601,7 +619,9 @@
             },
             {
               "label": "Done. Give him two visas.",
-              "result": "The permit lands overnight. So does an audit question from Capital.",
+              "flag": "sola-two-visas",
+              "groundwork": { "task": "clearance", "step": "landing-form" },
+              "result": "The landing form jumps the queue overnight. So does an audit question from Capital.",
               "trust": 6,
               "pair": 0,
               "score": 3,
@@ -652,6 +672,7 @@
             },
             {
               "label": "Fine, but one photo. Lucien will choose the angle.",
+              "flag": "elise-one-photo",
               "result": "Elise agrees through her teeth. Lucien already has a mood board.",
               "trust": -1,
               "pair": 0,
@@ -661,6 +682,7 @@
             },
             {
               "label": "The Minister is allergic to dust and nuance.",
+              "flag": "elise-minister-allergic",
               "result": "Elise drafts a strongly-worded memo to herself.",
               "trust": -6,
               "pair": 0,
@@ -752,6 +774,7 @@
             },
             {
               "label": "Then she'll be photograph 48. With a sad face.",
+              "flag": "elise-photo-48",
               "result": "Elise laughs despite herself. Then she stops laughing.",
               "trust": 1,
               "pair": 0,
@@ -773,6 +796,7 @@
           "choices": [
             {
               "label": "Did you ask her before you organised it?",
+              "flag": "elise-asked-sola",
               "pairTarget": "sola",
               "result": "Silence. Elise goes to apologise. It goes better than expected.",
               "trust": 3,
@@ -783,6 +807,7 @@
             },
             {
               "label": "I'll mediate over lunch at Auntie's.",
+              "flag": "elise-aunties-lunch",
               "pairTarget": "sola",
               "result": "Two people who like local food finally share one. Tense, but delicious.",
               "trust": 4,
@@ -793,6 +818,7 @@
             },
             {
               "label": "Stay out of her way until the visit.",
+              "flag": "elise-stay-out",
               "pairTarget": "sola",
               "result": "The feud is frozen, not solved. Like the embassy freezer.",
               "trust": -1,
@@ -865,6 +891,7 @@
             },
             {
               "label": "No goat. No decoys. Three cars.",
+              "flag": "bianca-three-cars",
               "result": "Bianca salutes with the enthusiasm of a demoted general.",
               "trust": -4,
               "pair": 0,
@@ -874,7 +901,9 @@
             },
             {
               "label": "Approved. All of it.",
-              "result": "Seven cars are ordered. The goat is negotiating its own fee.",
+              "flag": "bianca-seven-cars",
+              "favour": { "character": "bianca", "delta": 1 },
+              "result": "Seven cars are ordered. The goat is negotiating its own fee. Bianca, for once given everything, owes you one.",
               "trust": 6,
               "pair": 0,
               "score": 0,
@@ -987,6 +1016,7 @@
             },
             {
               "label": "What happened in 2002?",
+              "flag": "bianca-2002",
               "result": "'Classified,' says Bianca. Her eye twitches. You drop it.",
               "trust": 2,
               "pair": 0,
@@ -1008,6 +1038,7 @@
           "choices": [
             {
               "label": "Tell him I love it. Then use yours.",
+              "flag": "bianca-two-spreadsheets",
               "pairTarget": "press",
               "result": "Diplomacy at its finest. Both of them think they won.",
               "trust": 3,
@@ -1032,6 +1063,7 @@
             },
             {
               "label": "I'll ban gradients embassy-wide.",
+              "flag": "bianca-gradient-ban",
               "pairTarget": "press",
               "result": "Bianca has never respected you more. Lucien files a grievance.",
               "trust": 7,
@@ -1082,6 +1114,7 @@
             },
             {
               "label": "Fast-track him. Just in case.",
+              "flag": "ines-fast-track",
               "result": "He was not the cousin. He was very grateful though. He tells everyone.",
               "trust": -3,
               "pair": 0,
@@ -1093,6 +1126,7 @@
             },
             {
               "label": "Same queue as everyone. Like democracy.",
+              "flag": "ines-same-queue",
               "result": "Ines quietly updates your file to 'possibly decent'.",
               "trust": 6,
               "pair": 0,
@@ -1140,6 +1174,7 @@
           "choices": [
             {
               "label": "Hang it in the lobby. Morale.",
+              "flag": "ines-dragon-lobby",
               "result": "The dragon painting becomes the embassy mascot. Ines denies involvement.",
               "trust": 4,
               "pair": 0,
@@ -1151,6 +1186,7 @@
             },
             {
               "label": "Refer him to the art attaché. We have none.",
+              "flag": "ines-art-attache",
               "result": "He leaves to find one. The queue moves one place. Celebrations.",
               "trust": 3,
               "pair": 0,
@@ -1172,6 +1208,7 @@
           "choices": [
             {
               "label": "You stay. I'll wave double.",
+              "flag": "ines-wave-double",
               "result": "Ines looks at you like you rescued a kitten from a printer.",
               "trust": 8,
               "pair": 0,
@@ -1183,6 +1220,7 @@
             },
             {
               "label": "Waving is diplomacy, Ines.",
+              "flag": "ines-waving-diplomacy",
               "result": "Ines waves at you. It is not friendly waving.",
               "trust": -6,
               "pair": 0,
@@ -1192,6 +1230,7 @@
             },
             {
               "label": "Send Maxim to wave. He loves it.",
+              "flag": "ines-maxim-wave",
               "result": "Maxim waves with such joy it makes the evening news.",
               "trust": 4,
               "pair": 0,
@@ -1254,6 +1293,7 @@
             },
             {
               "label": "No hashtags. We are a state, not a smoothie.",
+              "flag": "lucien-no-hashtags",
               "result": "Lucien mourns. The legal department sends you flowers.",
               "trust": -4,
               "pair": 0,
@@ -1327,6 +1367,7 @@
           "choices": [
             {
               "label": "Compromise: #BellaluxeListens.",
+              "flag": "lucien-listens",
               "result": "Even Ruth Vale admits it's decent. Ruth never admits anything.",
               "trust": 4,
               "pair": 0,
@@ -1338,6 +1379,7 @@
             },
             {
               "label": "Let the parrot pick one.",
+              "flag": "lucien-parrot",
               "result": "The parrot picks a word we cannot print. Lucien loves it anyway.",
               "trust": 3,
               "pair": 0,
@@ -1361,6 +1403,7 @@
           "choices": [
             {
               "label": "The cat is not available for press.",
+              "flag": "lucien-cat-unavailable",
               "result": "The cat agrees with you. It always does.",
               "trust": -2,
               "pair": 0,
@@ -1370,7 +1413,9 @@
             },
             {
               "label": "Approved. Brush the cat first.",
-              "result": "The selfie goes viral. Minister Bako is delighted. The cat is unimpressed.",
+              "flag": "lucien-cat-selfie",
+              "groundwork": { "task": "programme", "step": "host-agreement" },
+              "result": "The selfie goes viral. Minister Bako is delighted and will be easier to agree things with. The cat is unimpressed.",
               "trust": 5,
               "pair": 0,
               "score": 0,
@@ -1381,6 +1426,7 @@
             },
             {
               "label": "Only if the cat gets a diplomatic passport.",
+              "flag": "lucien-cat-passport",
               "result": "Ines refuses. The cat does not care. Morale skyrockets anyway.",
               "trust": 3,
               "pair": 0,
@@ -1456,6 +1502,7 @@
             },
             {
               "label": "Maxim, breathe. Pick the three that matter.",
+              "flag": "maxim-three-things",
               "result": "Maxim picks three. One is 'lunch'. Fair enough.",
               "trust": 5,
               "pair": 0,
@@ -1465,6 +1512,7 @@
             },
             {
               "label": "Yes. Laminate it.",
+              "flag": "maxim-laminated",
               "result": "Maxim laminates everything, including Pavel's sandwich.",
               "trust": 4,
               "pair": 0,
@@ -1514,7 +1562,8 @@
           "choices": [
             {
               "label": "Add: 5. Book the VIP lounge.",
-              "result": "Maxim calls the airport immediately. Inexplicably, it works.",
+              "groundwork": { "task": "lounge", "step": "reservation" },
+              "result": "Maxim calls the airport immediately. Inexplicably, it works: a booking clerk now expects your paperwork.",
               "trust": 4,
               "pair": 0,
               "score": 3,
@@ -1523,6 +1572,7 @@
             },
             {
               "label": "Perfect. Don't change a thing.",
+              "flag": "maxim-perfect",
               "result": "Maxim beams. Pavel sighs in a slightly higher key.",
               "trust": 6,
               "pair": 0,
@@ -1544,6 +1594,7 @@
           "choices": [
             {
               "label": "If you survive this week, you can survive anything.",
+              "flag": "maxim-survive",
               "result": "Maxim writes this on a post-it and sticks it to his forehead.",
               "trust": 6,
               "pair": 0,
@@ -1555,6 +1606,7 @@
             },
             {
               "label": "Show me your wave.",
+              "flag": "maxim-wave",
               "result": "It is a magnificent wave. Ministerial, even.",
               "trust": 4,
               "pair": 0,
@@ -1566,6 +1618,7 @@
             },
             {
               "label": "Ambassadors don't ask. They assume.",
+              "flag": "maxim-assume",
               "result": "Maxim begins assuming. Things get weird by lunchtime.",
               "trust": 1,
               "pair": 0,
@@ -1709,6 +1762,7 @@
           "choices": [
             {
               "label": "It's not shameless, it's budget proportional.",
+              "flag": "ketu-proportional",
               "result": "Ketu bakes a cookie shaped like a pie chart. It's 17.6% chocolate.",
               "trust": 4,
               "pair": 0,
@@ -1720,6 +1774,7 @@
             },
             {
               "label": "Bake for the next meeting. Win them over.",
+              "flag": "ketu-bake",
               "result": "Ketu's cookies end the cookie war. For now.",
               "trust": 3,
               "pair": 0,
@@ -1731,6 +1786,7 @@
             },
             {
               "label": "Make them slightly worse. Strategic.",
+              "flag": "ketu-worse",
               "result": "Ketu refuses on artistic grounds. You respect that. Kind of.",
               "trust": -3,
               "pair": 0,
@@ -1780,7 +1836,8 @@
             },
             {
               "label": "I'll redo the form tonight. Personally.",
-              "result": "Ndao inclines his head by exactly two degrees. A historic thaw.",
+              "groundwork": { "task": "clearance", "step": "landing-form" },
+              "result": "Ndao inclines his head by exactly two degrees and marks up what the form really wants. A historic thaw.",
               "trust": 6,
               "pair": 0,
               "score": 0,
@@ -1792,6 +1849,7 @@
             },
             {
               "label": "Surely the Minister's plane can land anyway?",
+              "flag": "protocol-plane-can-land",
               "result": "'Planes can land,' says Ndao. 'Whether they can leave is another form.'",
               "trust": -6,
               "pair": 0,
@@ -1803,6 +1861,7 @@
             },
             {
               "label": "Ask which office holds the original stamp.",
+              "flag": "protocol-original-stamp",
               "requiresLanguage": {
                 "language": "ombrazian",
                 "min": 2
@@ -1815,6 +1874,7 @@
             },
             {
               "label": "Clarify which signature belongs on the form.",
+              "flag": "protocol-which-signature",
               "requiresLanguage": {
                 "language": "ombrazian",
                 "min": 2
@@ -1827,6 +1887,7 @@
             },
             {
               "label": "Welcome the constructive exchange of views.",
+              "flag": "protocol-constructive",
               "requiresLanguage": {
                 "language": "communique",
                 "min": 2
@@ -1854,6 +1915,7 @@
             },
             {
               "label": "Could a gift basket speed things up?",
+              "flag": "protocol-gift-basket",
               "result": "Ndao looks at you like you suggested a duel. Points lost.",
               "trust": -8,
               "pair": 0,
@@ -1877,6 +1939,7 @@
           "choices": [
             {
               "label": "Is Fisheries an important ministry?",
+              "flag": "protocol-fisheries",
               "result": "'In a port city?' says Ndao. You have learned something.",
               "trust": 4,
               "pair": 0,
@@ -1886,6 +1949,7 @@
             },
             {
               "label": "We demand the President's left hand.",
+              "flag": "protocol-left-hand",
               "result": "Ndao notes your demand. The President's left hand is apparently already 'politically spoken for'.",
               "trust": -4,
               "pair": 0,
@@ -1897,7 +1961,9 @@
             },
             {
               "label": "Perfectly acceptable. Delightful even.",
-              "result": "Ndao records your flexibility. Future favours become slightly more possible.",
+              "flag": "protocol-delightful",
+              "favour": { "character": "protocol", "delta": 1 },
+              "result": "Ndao records your flexibility and owes you one. It is entered in pencil.",
               "trust": 5,
               "pair": 0,
               "score": 0,
@@ -1908,6 +1974,7 @@
             },
             {
               "label": "Offer to bring the revised programme in person.",
+              "flag": "protocol-in-person",
               "requiresLanguage": {
                 "language": "ombrazian",
                 "min": 2
@@ -1920,6 +1987,7 @@
             },
             {
               "label": "Thank the ministry for making time.",
+              "flag": "protocol-thanked-time",
               "requiresLanguage": {
                 "language": "ombrazian",
                 "min": 2
@@ -1932,6 +2000,7 @@
             },
             {
               "label": "Welcome the constructive exchange of views.",
+              "flag": "protocol-seating-constructive",
               "requiresLanguage": {
                 "language": "communique",
                 "min": 2
@@ -1960,6 +2029,7 @@
             },
             {
               "label": "I'll skip the cookies today. As a gesture.",
+              "flag": "eu-skipped-cookies",
               "result": "The room stares. Someone checks if you are ill. EU relations improve.",
               "trust": 6,
               "pair": 0,
@@ -1971,6 +2041,7 @@
             },
             {
               "label": "17.6%, Celeste. We contribute that share of the EU budget.",
+              "flag": "eu-budget-share",
               "result": "Pained expressions all round. A colleague sighs in three languages.",
               "trust": -3,
               "pair": 0,
@@ -1987,6 +2058,7 @@
           "choices": [
             {
               "label": "It's a vintage abacus. Cultural heritage.",
+              "flag": "eu-abacus",
               "result": "Celeste laughs for the first time this year. Minutes record 'levity'.",
               "trust": 5,
               "pair": 0,
@@ -1996,6 +2068,7 @@
             },
             {
               "label": "Fine. I'll take 17%. Rounded down, for unity.",
+              "flag": "eu-seventeen",
               "result": "A historic compromise. Someone proposes a press release.",
               "trust": 7,
               "pair": 0,
@@ -2019,6 +2092,7 @@
           "choices": [
             {
               "label": "Use the word 'concerned'. Everyone loves 'concerned'.",
+              "flag": "eu-concerned",
               "result": "Four nod. One wants 'deeply concerned'. Progress.",
               "trust": 4,
               "pair": 0,
@@ -2028,6 +2102,7 @@
             },
             {
               "label": "Let Bellaluxe draft. We have a lighthouse.",
+              "flag": "eu-lighthouse-draft",
               "result": "Celeste is unsure how lighthouses relate. She lets you try.",
               "trust": 2,
               "pair": 0,
@@ -2039,6 +2114,7 @@
             },
             {
               "label": "Skip it. The volcano won't read it.",
+              "flag": "eu-skip-statement",
               "result": "Technically true. Diplomatically catastrophic.",
               "trust": -6,
               "pair": 0,
@@ -2062,6 +2138,7 @@
           "choices": [
             {
               "label": "Propose shared credit before anyone commits resources.",
+              "flag": "eu-shared-credit",
               "result": "Celeste agrees to discuss the credits before asking for staff. She calls the discussion a Team Europe success.",
               "trust": 3,
               "effects": {
@@ -2071,6 +2148,7 @@
             },
             {
               "label": "Ask how the host wants the project to work.",
+              "flag": "eu-host-asked",
               "result": "Celeste pauses, then adds the host's planning office to the proposed consultation list.",
               "trust": 2,
               "effects": {
@@ -2080,6 +2158,7 @@
             },
             {
               "label": "Demand 17.6% of the press release for Bellaluxe.",
+              "flag": "eu-footnotes",
               "result": "Celeste measures the margins and offers you 17.6% of the footnotes.",
               "trust": -2,
               "effects": {
@@ -2107,6 +2186,7 @@
             },
             {
               "label": "No thank you. We'll wait for a real cancellation.",
+              "flag": "fixer-real-cancellation",
               "result": "Marcel shrugs. 'Real' is such an old-fashioned word.",
               "trust": -2,
               "pair": 0,
@@ -2118,7 +2198,9 @@
             },
             {
               "label": "Make it happen.",
-              "result": "A cancellation happens. A sports team is stranded in Lounge B. They chirp about it.",
+              "flag": "fixer-made-it-happen",
+              "groundwork": { "task": "lounge", "step": "reservation" },
+              "result": "A cancellation happens and the airport expects your form. A sports team is stranded in Lounge B.",
               "trust": 6,
               "pair": 0,
               "score": 3,
@@ -2135,6 +2217,7 @@
           "choices": [
             {
               "label": "Only if it's a very small flag.",
+              "flag": "fixer-small-flag",
               "result": "Marcel admires your style. A tiny flag is procured.",
               "trust": 4,
               "pair": 0,
@@ -2146,6 +2229,7 @@
             },
             {
               "label": "No photos. I'll pay the dinner.",
+              "flag": "fixer-paid-dinner",
               "result": "Marcel chooses the Gilded Palm. Your budget weeps into a gold napkin.",
               "trust": 3,
               "pair": 0,
@@ -2169,6 +2253,7 @@
           "choices": [
             {
               "label": "Adjust it how?",
+              "flag": "fixer-meditates",
               "result": "He suggests 'meditates actively'. Lucien wants to trademark it.",
               "trust": 3,
               "pair": 0,
@@ -2178,6 +2263,7 @@
             },
             {
               "label": "Leave rumours alone.",
+              "flag": "fixer-leave-rumours",
               "result": "Marcel looks disappointed in you. Like a dad at a school play.",
               "trust": -2,
               "pair": 0,
@@ -2187,6 +2273,7 @@
             },
             {
               "label": "Start a better rumour about Ombrazia's minister.",
+              "flag": "fixer-better-rumour",
               "result": "A rumour spreads. It spreads back. Host goodwill dips.",
               "trust": 5,
               "pair": 0,
@@ -2216,6 +2303,7 @@
             },
             {
               "label": "No comment. On the record.",
+              "flag": "ruth-no-comment",
               "result": "Ruth writes 'no comment' and underlines it twice. Never good.",
               "trust": -2,
               "pair": 0,
@@ -2225,6 +2313,7 @@
             },
             {
               "label": "Off the record: yes. And it's 'Cracker123'.",
+              "flag": "ruth-cracker",
               "result": "Ruth laughs and promises not to print it. You change the password anyway.",
               "trust": 6,
               "pair": 0,
@@ -2241,6 +2330,7 @@
           "choices": [
             {
               "label": "Then the real answer is: ask the cat.",
+              "flag": "ruth-ask-cat",
               "result": "The cat ignores Ruth. Ruth respects the cat. You gain a friend.",
               "trust": 5,
               "pair": 0,
@@ -2250,6 +2340,7 @@
             },
             {
               "label": "I'll trade you a better story.",
+              "flag": "ruth-better-story",
               "result": "You tell Ruth how Bellaluxe's 17.6% contribution to the EU's Multiannual Financial Framework became a claim on 17.6% of the biscuits. She is delighted.",
               "trust": 4,
               "pair": 0,
@@ -2274,6 +2365,7 @@
           "choices": [
             {
               "label": "Of course. Something local.",
+              "flag": "ruth-local-drink",
               "result": "Ruth approves of your choice. She'll remember it fondly. Mostly.",
               "trust": 6,
               "pair": 0,
@@ -2285,6 +2377,7 @@
             },
             {
               "label": "Let's split. Like an EU budget.",
+              "flag": "ruth-split",
               "result": "Ruth calculates 17.6% of the bill: Bellaluxe's contribution to the EU's Multiannual Financial Framework. She has heard of you.",
               "trust": 2,
               "pair": 0,
@@ -2350,6 +2443,7 @@
             },
             {
               "label": "Ask whether the meeting starts before the first tee.",
+              "flag": "bako-first-tee",
               "requiresLanguage": {
                 "language": "ombrazian",
                 "min": 2
@@ -2361,6 +2455,7 @@
             },
             {
               "label": "Compliment the course and ask about the programme.",
+              "flag": "bako-par",
               "requiresLanguage": {
                 "language": "ombrazian",
                 "min": 2
@@ -2377,7 +2472,8 @@
           "choices": [
             {
               "label": "Then you're unbeaten. Like our friendship.",
-              "result": "Bako roars with laughter and agrees to a working breakfast.",
+              "flag": "bako-breakfast",
+              "result": "Bako roars with laughter and agrees to a working breakfast. His diary will need a day or two to recover.",
               "trust": 7,
               "pair": 0,
               "score": 2,
@@ -2388,6 +2484,7 @@
             },
             {
               "label": "Thirty-six, then.",
+              "flag": "bako-thirty-six",
               "result": "Accurate. Painfully. Bako forgets your name for the next nine holes.",
               "trust": -6,
               "pair": 0,
@@ -2411,7 +2508,9 @@
           "choices": [
             {
               "label": "Deal.",
-              "result": "He sinks it. Somehow the green tilted. The Minister's programme gains a fish market.",
+              "flag": "bako-fish-market",
+              "groundwork": { "task": "programme", "step": "host-agreement" },
+              "result": "He sinks it. The programme gains a fish market, and the Ministry gains a reason to sign the programme.",
               "trust": 5,
               "pair": 0,
               "score": 1,
@@ -2422,6 +2521,7 @@
             },
             {
               "label": "I'd rather lose on purpose.",
+              "flag": "bako-lost-on-purpose",
               "result": "Bako is insulted you'd fake it. And delighted you'd try.",
               "trust": 3,
               "pair": 0,
@@ -2434,6 +2534,7 @@
             },
             {
               "label": "I don't gamble with programmes.",
+              "flag": "bako-no-gamble",
               "result": "Bako calls you 'refreshingly boring'. It is not a compliment.",
               "trust": -3,
               "pair": 0,
@@ -2445,6 +2546,7 @@
             },
             {
               "label": "Suggest a shorter route around the course.",
+              "flag": "bako-short-route",
               "requiresLanguage": {
                 "language": "ombrazian",
                 "min": 2
@@ -2456,6 +2558,7 @@
             },
             {
               "label": "Explain that the Minister prefers a punctual finish.",
+              "flag": "bako-punctual",
               "requiresLanguage": {
                 "language": "ombrazian",
                 "min": 2
@@ -2485,6 +2588,7 @@
             },
             {
               "label": "Put them in a circle. Nobody's on top.",
+              "flag": "un-logo-circle",
               "result": "The logos form a circle. It looks like a pizza. Everyone is equally unhappy. Success.",
               "trust": 6,
               "pair": 0,
@@ -2494,6 +2598,7 @@
             },
             {
               "label": "Bellaluxe's logo goes in the middle. We pay.",
+              "flag": "un-logo-middle",
               "result": "Dr Chen notes your generosity and your ego in the same memo.",
               "trust": -3,
               "pair": 0,
@@ -2510,6 +2615,7 @@
           "choices": [
             {
               "label": "Then let's build a bigger project.",
+              "flag": "un-bigger-project",
               "result": "Dr Chen laughs. Then writes it down. Then thinks about it seriously.",
               "trust": 7,
               "pair": 0,
@@ -2519,6 +2625,7 @@
             },
             {
               "label": "Make the logos fridge magnets.",
+              "flag": "un-fridge-magnets",
               "result": "The fridge magnets are a hit. The programme still needs funding.",
               "trust": 3,
               "pair": 0,
@@ -2542,6 +2649,7 @@
           "choices": [
             {
               "label": "Let's make up a new acronym. Shorter.",
+              "flag": "un-help",
               "result": "You invent 'HELP'. Three agencies already claim it.",
               "trust": 4,
               "pair": 0,
@@ -2551,6 +2659,7 @@
             },
             {
               "label": "Translate it into normal words for him.",
+              "flag": "un-plain-words",
               "result": "'Some people meeting about other meetings.' Dr Chen approves.",
               "trust": 5,
               "pair": 0,
@@ -2560,6 +2669,7 @@
             },
             {
               "label": "Tell him it's classified.",
+              "flag": "un-classified",
               "result": "It is not. Dr Chen is unimpressed.",
               "trust": -3,
               "pair": 0,
@@ -2583,6 +2693,7 @@
           "choices": [
             {
               "label": "Offer the choir a discreet glass of water.",
+              "flag": "valdoria-water",
               "result": "Mara thanks you. The choir finds verse seven, and the water.",
               "trust": 4,
               "effects": {
@@ -2592,6 +2703,7 @@
             },
             {
               "label": "Suggest starting the reception at verse four.",
+              "flag": "valdoria-verse-four",
               "result": "Mara calls it a bold proposal for constitutional reform.",
               "trust": -2,
               "effects": {},
@@ -2611,6 +2723,7 @@
           "choices": [
             {
               "label": "Make sure the driver gets the good chair.",
+              "flag": "valdoria-driver-chair",
               "result": "Mara moves the driver closer to the door, which everyone agrees is wise.",
               "trust": 3,
               "effects": {
@@ -2620,6 +2733,7 @@
             },
             {
               "label": "Ask for the chair closest to the camera.",
+              "flag": "valdoria-camera",
               "result": "Mara offers you the camera's carrying case instead.",
               "trust": -1,
               "effects": {},
@@ -2641,6 +2755,7 @@
           "choices": [
             {
               "label": "Help shorten the footnote together.",
+              "flag": "asteria-footnote",
               "result": "Niko removes two semicolons and calls the result historic.",
               "trust": 4,
               "effects": {
@@ -2650,6 +2765,7 @@
             },
             {
               "label": "Propose a second consensus, shorter.",
+              "flag": "asteria-second-consensus",
               "result": "Niko agrees to a second consensus. It is longer.",
               "trust": -2,
               "effects": {
@@ -2671,6 +2787,7 @@
           "choices": [
             {
               "label": "Offer to bring an extra pot next time.",
+              "flag": "asteria-pot",
               "result": "Niko records your offer under practical cooperation.",
               "trust": 3,
               "effects": {
@@ -2680,6 +2797,7 @@
             },
             {
               "label": "Demand an audit of the teaspoons.",
+              "flag": "asteria-teaspoons",
               "result": "Niko opens a spreadsheet and the room falls silent.",
               "trust": -1,
               "effects": {
@@ -2703,6 +2821,7 @@
           "choices": [
             {
               "label": "Read the annex and help trim it.",
+              "flag": "klaus-trimmed",
               "result": "Klaus removes three repeated definitions and asks if this is considered radical.",
               "trust": 4,
               "effects": {
@@ -2712,6 +2831,7 @@
             },
             {
               "label": "Request an annex about the annex.",
+              "flag": "klaus-annex-annex",
               "result": "Klaus produces a fresh binder. Lunch is postponed indefinitely.",
               "trust": -2,
               "effects": {
@@ -2721,6 +2841,7 @@
             },
             {
               "label": "Ask whether the deadline is confirmed.",
+              "flag": "klaus-deadline",
               "requiresLanguage": {
                 "language": "german",
                 "min": 2
@@ -2732,6 +2853,7 @@
             },
             {
               "label": "Offer to compare the two versions of the note.",
+              "flag": "klaus-comma",
               "requiresLanguage": {
                 "language": "german",
                 "min": 2
@@ -2755,6 +2877,7 @@
           "choices": [
             {
               "label": "Offer to read the manuscript.",
+              "flag": "klaus-manuscript",
               "result": "Klaus asks for honest notes and a strict embargo until publication.",
               "trust": 3,
               "effects": {
@@ -2764,6 +2887,7 @@
             },
             {
               "label": "Request a synopsis for Capital.",
+              "flag": "klaus-synopsis",
               "result": "Klaus insists the duke is not authorised to be quoted.",
               "trust": -1,
               "effects": {},
@@ -2771,6 +2895,7 @@
             },
             {
               "label": "Explain that the programme still needs one signature.",
+              "flag": "klaus-signature",
               "requiresLanguage": {
                 "language": "german",
                 "min": 2
@@ -2796,6 +2921,7 @@
           "choices": [
             {
               "label": "Help find wording both versions can live with.",
+              "flag": "henri-constructive",
               "result": "Henri accepts 'constructive' in both languages and checks the punctuation twice.",
               "trust": 3,
               "effects": {
@@ -2805,6 +2931,7 @@
             },
             {
               "label": "Keep affectionate. It might improve the atmosphere.",
+              "flag": "henri-affectionate",
               "result": "Henri promises to correct the atmosphere in the next translation.",
               "trust": -2,
               "effects": {},
@@ -2812,6 +2939,7 @@
             },
             {
               "label": "Describe the meeting as cordial.",
+              "flag": "henri-cordial",
               "requiresLanguage": {
                 "language": "french",
                 "min": 2
@@ -2823,6 +2951,7 @@
             },
             {
               "label": "Offer to draft the joint note in French.",
+              "flag": "henri-french-draft",
               "requiresLanguage": {
                 "language": "french",
                 "min": 2
@@ -2846,6 +2975,7 @@
           "choices": [
             {
               "label": "Hold the paper tray while he repairs it.",
+              "flag": "henri-tray",
               "result": "The printer works. Henri asks you not to mention his technical skills to the whole delegation.",
               "trust": 4,
               "effects": {
@@ -2855,6 +2985,7 @@
             },
             {
               "label": "Issue the printer a formal protest.",
+              "flag": "henri-protest",
               "result": "Henri files the protest under 'mechanical correspondence'.",
               "trust": 1,
               "effects": {},
@@ -2862,6 +2993,7 @@
             },
             {
               "label": "Ask whether constructive means an agreement was reached.",
+              "flag": "henri-means",
               "requiresLanguage": {
                 "language": "french",
                 "min": 2
@@ -2887,6 +3019,7 @@
           "choices": [
             {
               "label": "Ask what each mission actually wants.",
+              "flag": "tanya-three-briefs",
               "result": "Tanya explains all three positions separately and thanks you for not calling them a single brief.",
               "trust": 4,
               "effects": {
@@ -2896,6 +3029,7 @@
             },
             {
               "label": "Suggest combining the folders to save time.",
+              "flag": "tanya-combined",
               "result": "Tanya hands you a third folder labelled 'permission'. It is empty.",
               "trust": -2,
               "effects": {},
@@ -2915,6 +3049,7 @@
           "choices": [
             {
               "label": "Ask about the rhythm.",
+              "flag": "tanya-rhythm",
               "result": "Tanya describes her old band and offers to make the next reception considerably louder.",
               "trust": 3,
               "effects": {
@@ -2924,6 +3059,7 @@
             },
             {
               "label": "Ask if the rhythm can shorten the speeches.",
+              "flag": "tanya-drum-solo",
               "result": "Tanya suggests a drum solo after the first seven minutes of each intervention.",
               "trust": 2,
               "effects": {},
@@ -2945,6 +3081,7 @@
           "choices": [
             {
               "label": "Check who authorised a representative.",
+              "flag": "lars-proxies",
               "result": "Lars marks the authorised proxies and leaves the others blank until they respond.",
               "trust": 4,
               "effects": {
@@ -2954,6 +3091,7 @@
             },
             {
               "label": "Declare everyone present by consensus.",
+              "flag": "lars-everyone-present",
               "result": "Lars asks whether the empty chairs agreed to that wording.",
               "trust": -2,
               "effects": {},
@@ -2973,6 +3111,7 @@
           "choices": [
             {
               "label": "Ask to join without bringing briefing notes.",
+              "flag": "lars-cards",
               "result": "Lars approves, then produces a very formal deck of cards.",
               "trust": 3,
               "effects": {
@@ -2982,6 +3121,7 @@
             },
             {
               "label": "Ask whether the cards use qualified majority voting.",
+              "flag": "lars-qmv",
               "result": "Lars deals you a rulebook and the oldest deck in the building.",
               "trust": 2,
               "effects": {},
@@ -3013,6 +3153,7 @@
             },
             {
               "label": "Ask where the logo will be visible.",
+              "flag": "mira-logo",
               "result": "Mira points to the bin currently blocking the route.",
               "trust": -1,
               "effects": {},
@@ -3020,11 +3161,12 @@
             },
             {
               "label": "Ask when the quay inspection is due to finish.",
+              "teaches": "port-control",
               "requiresLanguage": {
                 "language": "ombrazian",
                 "min": 2
               },
-              "result": "Mira gives a date, then a later date for reviewing the first.",
+              "result": "Mira gives a date, a date for reviewing the date, and the name of the office that decides both.",
               "trust": 1,
               "effects": {},
               "formal": true,
@@ -3032,6 +3174,7 @@
             },
             {
               "label": "Confirm where the fuel permit should be collected.",
+              "flag": "mira-right-office",
               "requiresLanguage": {
                 "language": "ombrazian",
                 "min": 2
@@ -3056,6 +3199,7 @@
           "choices": [
             {
               "label": "Ask to hear the crews' suggestions.",
+              "flag": "mira-crews",
               "result": "Mira offers to arrange a practical briefing.",
               "trust": 2,
               "effects": {
@@ -3065,6 +3209,7 @@
             },
             {
               "label": "Suggest a larger ceremonial ribbon.",
+              "flag": "mira-ribbon",
               "result": "Mira measures the ribbon against the blocked drain.",
               "trust": -1,
               "effects": {},
@@ -3072,11 +3217,12 @@
             },
             {
               "label": "Offer to submit the delivery list again.",
+              "favour": { "character": "port-officer", "delta": 1 },
               "requiresLanguage": {
                 "language": "ombrazian",
                 "min": 2
               },
-              "result": "Mira accepts the list, and asks for it stamped by the crews.",
+              "result": "Mira accepts the list, asks for it stamped by the crews, and owes you for doing it twice.",
               "trust": 1,
               "effects": {},
               "formal": true,
@@ -3084,6 +3230,7 @@
             },
             {
               "label": "Thank the officer for her frankness.",
+              "flag": "mira-frankness",
               "requiresLanguage": {
                 "language": "ombrazian",
                 "min": 2
@@ -3110,7 +3257,8 @@
           "choices": [
             {
               "label": "Ask what records would help.",
-              "result": "Sofia outlines a useful manifest and introduces you to a port contact.",
+              "teaches": "port-control",
+              "result": "Sofia outlines a useful manifest and introduces you to a port contact, who explains who really controls the inspections.",
               "trust": 2,
               "effects": {
                 "goodwill": 1
@@ -3119,6 +3267,7 @@
             },
             {
               "label": "Promise perfect records without checking.",
+              "flag": "sofia-perfect-records",
               "result": "Sofia asks whether your promise is insured.",
               "trust": -1,
               "effects": {},
@@ -3138,6 +3287,7 @@
           "choices": [
             {
               "label": "Suggest inviting both for different parts of the evening.",
+              "flag": "sofia-both",
               "result": "Sofia finds room in the programme for a conversation and a song.",
               "trust": 2,
               "effects": {
@@ -3147,6 +3297,7 @@
             },
             {
               "label": "Reserve the seat for your own delegation.",
+              "flag": "sofia-own-seat",
               "result": "Sofia notes your request and asks for the delegation's receipts.",
               "trust": -1,
               "effects": {},
@@ -3168,6 +3319,7 @@
           "choices": [
             {
               "label": "Compare the shipment numbers together.",
+              "flag": "idra-shipments",
               "result": "Idra spots a duplicate entry and finds the correct customs file.",
               "trust": 2,
               "effects": {
@@ -3177,6 +3329,7 @@
             },
             {
               "label": "Suggest another inter-agency spreadsheet.",
+              "flag": "idra-spreadsheet",
               "result": "Idra adds your suggestion to the spreadsheet of spreadsheets.",
               "trust": -1,
               "effects": {},
@@ -3196,6 +3349,7 @@
           "choices": [
             {
               "label": "Ask who will maintain the equipment.",
+              "flag": "idra-maintenance",
               "result": "Idra shares the maintenance plan and makes a note to include the crews.",
               "trust": 2,
               "effects": {
@@ -3205,6 +3359,7 @@
             },
             {
               "label": "Ask when the launch photograph is.",
+              "flag": "idra-photo",
               "result": "Idra checks the camera budget, then points to the empty maintenance line.",
               "trust": -1,
               "effects": {},

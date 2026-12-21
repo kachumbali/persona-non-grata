@@ -285,6 +285,8 @@ export interface PendingDecision {
   cashCost?: number | undefined;
   guestTime?: number | undefined;
   overload?: boolean | undefined;
+  /** A conversation reply that prepares a mission step. */
+  groundwork?: { task: string; step: string } | undefined;
   service?: "express" | "driver" | undefined;
   location?: string | undefined;
   venue?: string | undefined;

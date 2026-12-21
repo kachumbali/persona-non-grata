@@ -1,0 +1,98 @@
+{
+  "anselm": {
+    "warm": "I have nothing new for you, which I would like noted as restraint. Page twelve can wait.",
+    "cool": "I am drafting. It is for Capital. You are not in it yet."
+  },
+  "pavel": {
+    "warm": "Nothing to report. I have the receipt for that, if you want it.",
+    "cool": "No news. The last ambassador also asked twice."
+  },
+  "sola": {
+    "warm": "All quiet. Nothing to translate, which is my favourite language.",
+    "cool": "I am busy with what is in my job description. Small talk is not."
+  },
+  "development": {
+    "warm": "Nothing new from the projects. The well is still a well, and I am still fond of you.",
+    "cool": "No news. The photographs are where you left them."
+  },
+  "bianca": {
+    "warm": "All vehicles accounted for. The goat is resting.",
+    "cool": "Nothing to report. Please do not report it back to me."
+  },
+  "ines": {
+    "warm": "The queue is the same queue. It was nice of you to look.",
+    "cool": "Take a number, or take it as read that nothing is new."
+  },
+  "press": {
+    "warm": "Nothing trending. I am treating it as a crisis, but a small one.",
+    "cool": "No content today. Legal is thrilled, so somebody is."
+  },
+  "maxim": {
+    "warm": "I have nothing on the checklist for you. Should I add something?",
+    "cool": "Nothing new. I wrote that down, in case you ask again."
+  },
+  "ketu": {
+    "warm": "Lunch is in hand. That is the whole communiqué.",
+    "cool": "The kitchen is closed to new business. Also to old business."
+  },
+  "protocol": {
+    "warm": "There is no further item. It is a pleasure to have none with you.",
+    "cool": "The file is where it was. Looking at me will not move it."
+  },
+  "eu": {
+    "warm": "Nothing for coordination today. Do have one biscuit. One.",
+    "cool": "I have noted your visit. The note is very short."
+  },
+  "fixer": {
+    "warm": "Nothing on the menu tonight. For you I would tell you. Mostly.",
+    "cool": "No cancellations, no rumours, no refunds."
+  },
+  "journalist": {
+    "warm": "No story today. Sit down anyway, you might become one.",
+    "cool": "Nothing to ask you. Enjoy it while it lasts."
+  },
+  "golf": {
+    "warm": "No business today. My caddie says so, and he is never right.",
+    "cool": "My secretary says I am unavailable. Today we agree."
+  },
+  "un": {
+    "warm": "The programme is unchanged, in all six logos. Good to see you.",
+    "cool": "No update. The working group on updates meets next quarter."
+  },
+  "amb-valdoria": {
+    "warm": "The choir is on verse five. There is nothing to do but be friends.",
+    "cool": "Nothing new. Protocol is checking its watch, and so am I."
+  },
+  "amb-asteria": {
+    "warm": "No new footnotes. I have checked the footnotes about footnotes.",
+    "cool": "Denmark takes note of your presence."
+  },
+  "eu-germany": {
+    "warm": "There is no new agenda item. I have recorded this in Annex IV.",
+    "cool": "Your visit is not on the agenda."
+  },
+  "eu-france": {
+    "warm": "Nothing to add, which in French is considerably more elegant.",
+    "cool": "I have no further remarks. You may quote me in one language."
+  },
+  "eu-malta": {
+    "warm": "Nothing new in any of the folders, including the borrowed ones.",
+    "cool": "I have three positions on this and none is for today."
+  },
+  "eu-sweden": {
+    "warm": "No change to the agenda. The empty chairs send their regards.",
+    "cool": "You are marked present. That is all I can do."
+  },
+  "port-officer": {
+    "warm": "Nothing new from the quay. The bins have been emptied, which is news of a kind.",
+    "cool": "Unless you have brought a lorry, there is nothing to discuss."
+  },
+  "bar-insurer": {
+    "warm": "No new risks today. Enjoy the uncovered feeling.",
+    "cool": "Nothing to underwrite, least of all conversation."
+  },
+  "un-coordinator": {
+    "warm": "All six spreadsheets agree for once. Please touch nothing.",
+    "cool": "No movement at customs. Some of us have stopped expecting it."
+  }
+}
