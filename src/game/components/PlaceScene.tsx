@@ -74,6 +74,15 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
       setWin(request.target);
       useUi.getState().clear();
     }
+    if (request?.target === "tasks" || request?.target === "demarches") {
+      // Away from the office both live in the Appointments window.
+      if (g.location === "embassy") {
+        setTab(request.target);
+        g.markFirstHour("pc");
+        setWin("pc");
+      } else setWin("appointment");
+      useUi.getState().clear();
+    }
   }, [request]); // eslint-disable-line react-hooks/exhaustive-deps
   const place = campaign().locations.find((l) => l.id === g.location) ?? campaign().locations[0];
   const atEmbassy = g.location === "embassy";

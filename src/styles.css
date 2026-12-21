@@ -864,3 +864,38 @@
   top: -8px;
   left: -8px;
 }
+
+/* "What now?": the next things to do, the first one in full. */
+.what-now-item {
+  display: flex;
+  height: auto;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  white-space: normal;
+  text-align: left;
+  padding: 4px 10px;
+}
+.what-now-title {
+  max-width: 100%;
+  font-weight: 700;
+}
+.what-now-why {
+  max-width: 100%;
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.9;
+}
+@media (max-width: 640px) {
+  .what-now-item[data-primary="false"] .what-now-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 400;
+  }
+  .what-now-item[data-primary="false"] .what-now-why {
+    display: none;
+  }
+}

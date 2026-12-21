@@ -11,7 +11,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { blocks } from "../rules";
+import { blocks, lastDay } from "../rules";
+import { recapOf } from "../recap";
 import { dueInvitations } from "../calendar";
 import { availableFunds, money, playerTime, playerCapacity } from "../economy";
 import { useGame } from "../store";
@@ -63,14 +64,28 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
   const phoneLabel = badgeLabel("blackberry", phoneUrgent, phoneUnread);
   const faxAway = away && waiting.fax.urgent.length + waiting.fax.unread.length > 0;
   const request = useUi((u) => u.request);
+  const endBlock = () => {
+    g.advance();
+    setUp(true);
+    setTab("status");
+  };
+  const requestEnd = () => {
+    if (urgent.length || ignored.length) setConfirmEnd(true);
+    else endBlock();
+  };
   useEffect(() => {
+    if (request?.target === "end-block") {
+      useUi.getState().clear();
+      requestEnd();
+    }
     if (request?.target === "phone-mail" || request?.target === "phone-diary") {
       setUp(true);
       setTab(request.target === "phone-mail" ? "mail" : "calendar");
       setBriefingOpen(false);
       useUi.getState().clear();
     }
-  }, [request]);
+  }, [request]); // eslint-disable-line react-hooks/exhaustive-deps
+  const recap = recapOf(g.report, g.goodwillHistory);
   const capacity = playerCapacity(g.character, g.energy, g.composure, g.alcohol, g.hangover);
   const used = g.pending.reduce((n, p) => n + playerTime(p), 0);
   const left = Math.max(0, capacity.total - used);
@@ -127,10 +142,52 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
           <div className="bb-screen">
             {tab === "status" ? (
               <div className="space-y-2 text-sm">
-                <p className="text-muted-foreground">
-                  Your position at a glance. Goodwill shapes the ending; energy, composure and
-                  alcohol change how much DP you have for the current block.
-                </p>
+                {(g.report.length > 0 || (g.block === 0 && g.day > 1)) && (
+                  <section aria-label="What happened">
+                    {g.block === 0 && g.day > 1 && (
+                      <p className="font-bold">
+                        Day {g.day} of {lastDay()}.{" "}
+                        {g.day >= lastDay()
+                          ? `${activeChapter().manifest.missionActor} arrives today.`
+                          : `${lastDay() - g.day} ${lastDay() - g.day === 1 ? "day remains" : "days remain"}.`}
+                      </p>
+                    )}
+                    <h3 className="text-base font-bold">What happened</h3>
+                    {g.report.length === 0 && <p>Nothing that anyone wrote down.</p>}
+                    {recap.changes.length > 0 && (
+                      <ul aria-label="Goodwill changes">
+                        {recap.changes.map((c, i) => (
+                          <li key={i} className="border-b border-border py-1">
+                            <strong className="font-mono">
+                              {(
+                                [
+                                  ["HQ", c.before.confidence, c.after.confidence],
+                                  ["Host", c.before.goodwill, c.after.goodwill],
+                                ] as const
+                              )
+                                .filter(([, before, after]) => before !== after)
+                                .map(
+                                  ([who, before, after]) =>
+                                    `${who} ${before} → ${after} (${after > before ? "+" : "−"}${Math.abs(after - before)})`,
+                                )
+                                .join(" · ")}
+                            </strong>
+                            <span className="block">
+                              {c.text.startsWith(c.source) ? c.text : `${c.source}: ${c.text}`}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {recap.lines.length > 0 && (
+                      <ul aria-label="Other news" className="mt-1">
+                        {recap.lines.map((line, i) => (
+                          <li key={i}>• {line}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                )}
                 {g.block === 0 && g.pressDay === g.day && onOpenPress && (
                   <Button
                     size="sm"
@@ -146,21 +203,6 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
                 {faxAway && (
                   <p>A fax from Capital is waiting. It can only be read at the embassy.</p>
                 )}
-                <p className="font-mono">
-                  HQ {g.meters.confidence} · Host {g.meters.goodwill} · Morale {g.meters.morale} ·
-                  Sanity {g.meters.sanity}
-                </p>
-                <p className="font-mono">
-                  Energy {g.energy} · Composure {g.composure} · Alcohol {g.alcohol} · Standing{" "}
-                  {g.score}
-                </p>
-                <p className="text-xs">
-                  DP this block: base 4
-                  {capacity.factors.length
-                    ? ` · ${capacity.factors.join(" · ")}`
-                    : " · no modifiers"}{" "}
-                  (min 2, max 5)
-                </p>
                 <div>
                   <strong>Committed this {block.name.toLowerCase()}</strong>
                   {g.pending.length === 0 && (
@@ -193,18 +235,28 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
                     {g.planError}
                   </p>
                 )}
-                {g.report.length > 0 && (
-                  <details open>
-                    <summary className="cursor-pointer font-bold">
-                      Last round · {g.report.length} {g.report.length === 1 ? "item" : "items"}
-                    </summary>
-                    <ul className="max-h-40 overflow-y-auto">
-                      {g.report.map((r, i) => (
-                        <li key={i}>• {r.text}</li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
+                <details>
+                  <summary className="cursor-pointer font-bold">Your condition</summary>
+                  <p className="font-mono">
+                    HQ {g.meters.confidence} · Host {g.meters.goodwill} · Morale {g.meters.morale} ·
+                    Sanity {g.meters.sanity}
+                  </p>
+                  <p className="font-mono">
+                    Energy {g.energy} · Composure {g.composure} · Alcohol {g.alcohol} · Standing{" "}
+                    {g.score}
+                  </p>
+                  <p className="text-xs">
+                    DP this block: base 4
+                    {capacity.factors.length
+                      ? ` · ${capacity.factors.join(" · ")}`
+                      : " · no modifiers"}{" "}
+                    (min 2, max 5)
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Goodwill shapes the ending; energy, composure and alcohol change how much DP you
+                    have for the current block.
+                  </p>
+                </details>
               </div>
             ) : tab === "calendar" ? (
               <div className="space-y-4">
@@ -280,22 +332,21 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
           )}
           <AlertDialogFooter>
             <AlertDialogCancel>Go back</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={() => {
-                g.advance();
-                setUp(true);
-                setTab("status");
-              }}
-            >
-              End the block anyway
-            </AlertDialogAction>
+            <AlertDialogAction onClick={endBlock}>End the block anyway</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
       <footer className="hud-bar" aria-label="Resources">
         <Orb label="HQ" value={g.meters.confidence} kind="hq" />
         <div className="hud-center">
-          <div className="hud-slot" aria-label={`${left} of ${capacity.total} Diplo-Points left`}>
+          <div
+            className="hud-slot"
+            role="group"
+            tabIndex={0}
+            title="Diplo-Points: your time in this block"
+            aria-label={`${left} of ${capacity.total} Diplo-Points left`}
+            aria-description="Diplo-Points: your time in this block"
+          >
             <span className="hud-label">DP</span>
             {Array.from({ length: capacity.total }, (_, i) => (
               <span key={i} className="hud-gem" data-on={i < left} />
@@ -330,18 +381,7 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
             <span className="bb-led" data-on={g.report.length > 0 || !!g.planError || due} />
           </button>
           <MusicToggle />
-          <Button
-            size="sm"
-            className="retro-button"
-            onClick={() => {
-              if (urgent.length || ignored.length) setConfirmEnd(true);
-              else {
-                g.advance();
-                setUp(true);
-                setTab("status");
-              }
-            }}
-          >
+          <Button size="sm" className="retro-button" onClick={requestEnd}>
             End {block.name.toLowerCase()} <ArrowRight className="size-4" />
           </Button>
         </div>
