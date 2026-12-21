@@ -25,9 +25,10 @@ it("requires a flaw and limits the personnel file to four traits", () => {
 it("keeps the current topic and its result visible after a reply is queued", () => {
   useGame.setState({ selectedNpc: "anselm", day: 1, block: 0 });
   render(<Conversation />);
-  fireEvent.click(screen.getByRole("checkbox", { name: /Allow a 1-DP practical choice/ }));
   fireEvent.click(screen.getByRole("button", { name: /Who is the promising young voice/ }));
   fireEvent.click(screen.getByRole("button", { name: /I'll quote you at the reception/ }));
+  const confirm = screen.queryByRole("button", { name: "Yes, assign" });
+  if (confirm) fireEvent.click(confirm);
   expect(screen.getByRole("status")).toHaveTextContent("1 DP committed");
   expect(screen.getByRole("status")).toHaveTextContent("Anselm glows");
   expect(screen.getByText(/Anselm has been waiting by your desk/)).toBeInTheDocument();
