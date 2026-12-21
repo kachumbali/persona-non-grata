@@ -90,6 +90,26 @@ Every final reply without a trait or reputation gate leaves something behind, or
 
 Finished topics never repeat. `idle.json` gives each character a `warm` and a `cool` line (trust 50 and above, or below) for when nothing new is left.
 
+## Escalating running gags
+
+A gag that only comes back is furniture. Each time it returns, make it one step more official, as if a clerk had processed it since the last visit.
+
+| Object               | Ladder                                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------ |
+| The decorative fern  | is in the way → gets a place card → gets a seat → gets a badge → gets a title                                |
+| Attaché the goat     | is on the convoy → is on the manifest → gets meeting invitations → gets a vaccination card and a declaration |
+| The Ambassador’s cat | takes the chair → is consulted → is evacuated in the Ambassador’s place → signs                              |
+| Pavel’s red stapler  | is missing → has a checklist → has a reserved shelf → turns up in another institution                        |
+| The parrot           | knows the password → holds a room booking → is asked for feedback                                            |
+| The cheese           | is an asset → is a reserve → commutes between rooms, accredited to neither                                   |
+| The Founding Mango   | has a parade → has priority → is named in footnotes “for drafting reasons”                                   |
+
+Rules:
+
+- One gag per scene, at most. Never explain it.
+- Scenes can appear in any order and some are never seen, so every line must work for someone who has not met the object before.
+- Gags are seasoning on a scene that already has a person wanting something. They are not the want.
+
 ## Length limits
 
 Based on the existing content (measured in words).
