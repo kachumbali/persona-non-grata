@@ -187,6 +187,7 @@ function buildSchemas(strict: boolean) {
     location: opt(str),
     channel: opt(z.enum(["call", "message", "visit"])),
     remoteText: opt(str),
+    inPersonText: opt(str),
     requires: opt(str),
     requiresFlag: opt(str),
     daysAfterFlag: opt(int.min(0).max(30)),
@@ -210,6 +211,7 @@ function buildSchemas(strict: boolean) {
         role: str,
         age: opt(int.min(18).max(120)),
         location: str,
+        hours: opt(z.array(z.enum(PLACE_BLOCKS)).min(1)),
         likes: z.array(str),
         dislikes: z.array(str),
         skills: z.array(str),
@@ -1463,6 +1465,21 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
           );
         if (!e.remoteText?.trim())
           error(f, at("remoteText"), `Visit event "${e.id}" needs a remoteText`);
+      }
+      if (e.channel === "call" && !e.location) {
+        const speaker = characters.find((c) => c.id === e.npc);
+        if (speaker && speaker.location !== "embassy" && !e.inPersonText?.trim())
+          error(f, at("inPersonText"), `Call event "${e.id}" needs an inPersonText`);
+      }
+      if (e.inPersonText !== undefined) {
+        needText(e.inPersonText, f, ["events", i, "inPersonText"], "Event inPersonText");
+        limit(
+          e.inPersonText,
+          TEXT_LIMITS.eventText,
+          f,
+          ["events", i, "inPersonText"],
+          "Event inPersonText",
+        );
       }
       if (e.remoteText !== undefined) {
         needText(e.remoteText, f, ["events", i, "remoteText"], "Event remoteText");

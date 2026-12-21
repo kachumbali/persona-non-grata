@@ -263,6 +263,8 @@ export interface CampaignCharacter {
   role: string;
   age?: number;
   location: string;
+  /** The blocks in which they are at their location; absent means always. See presence.ts. */
+  hours?: PlaceBlock[];
   likes: string[];
   dislikes: string[];
   skills: string[];

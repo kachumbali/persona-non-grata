@@ -4,6 +4,7 @@
  * PressReview) and goes through the real store, so the rules validate it exactly as they would for
  * a person. No React, no DOM.
  */
+import { isPresent, peopleAt } from "../presence";
 import { eligible, type ChoiceGate } from "../character";
 import { dueInvitations, type Invitation, type InvitationResponse } from "../calendar";
 import { activeChapter } from "../chapters";
@@ -140,9 +141,7 @@ export class Player {
   }
   /** Who stands in the current location's scene (the people a person can click on). */
   peopleHere(): string[] {
-    return campaign()
-      .characters.filter((c) => c.location === this.s.location)
-      .map((c) => c.id);
+    return peopleAt(this.s.location, this.s.block).map((c) => c.id);
   }
   capacity(): number {
     const s = this.s;
@@ -196,7 +195,8 @@ export class Player {
       const location = campaign().characters.find(
         (person) => person.id === instruction.recipient,
       )?.location;
-      if (!location || (this.s.location !== location && !this.travel(location))) return false;
+      if (!location || !isPresent(instruction.recipient, this.s.block)) return false;
+      if (this.s.location !== location && !this.travel(location)) return false;
     }
     const eligibleOptions =
       route === "coordinate"
@@ -560,7 +560,7 @@ export class Player {
   converse(npcId: string, style: Style): boolean {
     const s = this.s;
     const npc = campaign().characters.find((c) => c.id === npcId);
-    if (!npc || npc.location !== s.location) return false;
+    if (!npc || npc.location !== s.location || !isPresent(npcId, s.block)) return false;
     this.s.selectNpc(npcId);
     const done = [
       ...s.storyFlags
@@ -738,7 +738,11 @@ export class Player {
       campaign().events as StoryEvent[],
       s.storyFlags,
       s.storyFlagDays,
-    ).filter((lead) => lead.id !== "fuel-quay" || s.storyFlags.includes("fuel-lead"));
+    ).filter(
+      (lead) =>
+        (lead.id !== "fuel-quay" || s.storyFlags.includes("fuel-lead")) &&
+        isPresent(lead.npc, s.block),
+    );
   }
   leadsHere(): StoryEvent[] {
     return this.leads().filter((lead) => lead.location === this.s.location);

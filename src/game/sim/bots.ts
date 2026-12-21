@@ -2,6 +2,7 @@
  * Bot habits. Each bot is a function of the live game: `plan` looks at the current block through a
  * Player (which mirrors what the screens offer) and queues decisions. The runner then advances.
  */
+import { peopleAt } from "../presence";
 import { campaign } from "../rules";
 import { activeChapter } from "../chapters";
 import { drawExam } from "../languages";
@@ -228,7 +229,7 @@ export const socialiser: Bot = {
       else {
         const places = campaign()
           .locations.filter((l) => l.id !== p.office && l.id !== "golf")
-          .filter((l) => campaign().characters.some((c) => c.location === l.id));
+          .filter((l) => peopleAt(l.id, p.s.block).length);
         const place = p.rng.pick(places);
         if (place) p.travel(place.id);
       }
@@ -259,8 +260,11 @@ export const reckless: Bot = {
     const s = p.s;
     p.skipPress();
     p.handleDemarche("reckless");
-    if (p.freeDP() >= 2 && p.s.location !== "ministry" && p.s.day <= 10) p.travel("ministry");
-    if (p.freeDP() >= 1 && p.s.location === "ministry") p.converse("protocol", "risky");
+    // The golf club, where the Minister is up at every hour and can be offended at leisure.
+    const haunt = "golf";
+    if (p.freeDP() >= 2 && p.s.location !== haunt && p.s.day <= 10) p.travel(haunt);
+    const target = p.peopleHere()[0];
+    if (p.freeDP() >= 1 && p.s.location === haunt && target) p.converse(target, "risky");
     const source = (campaign().gossip ?? [])
       .filter((item) => item.day <= p.s.day && !p.s.knownFacts.includes(`gossip:${item.id}`))
       .sort((a, b) => b.sensitivity - a.sensitivity)

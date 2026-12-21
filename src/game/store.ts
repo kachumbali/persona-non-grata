@@ -60,6 +60,7 @@ import {
   taskQuality,
   type MissionProgress,
 } from "./mission";
+import { absenceReason, isPresent, peopleAt } from "./presence";
 import { createJSONStorage, persist } from "zustand/middleware";
 import {
   absTime,
@@ -494,6 +495,16 @@ export function checkQueue(
       return { error: "That language lesson is not available." };
     }
   }
+  // Nobody can be talked to, or followed up, after they have gone.
+  const talkingTo =
+    requested.kind === "dialogue" && /^(conversation|gossip|reputation)-/.test(requested.id)
+      ? requested.worker
+      : (campaign().events as StoryEvent[]).find(
+          (event) => event.id === requested.eventId && event.location,
+        )?.npc;
+  if (talkingTo && !isPresent(talkingTo, s.block)) {
+    return { error: absenceReason(talkingTo, s.block) };
+  }
   if (requested.eventId && requested.eventChoice) {
     const choice = campaign()
       .events.find((event) => event.id === requested.eventId)
@@ -760,9 +771,7 @@ export const useGame = create<GameState>()(
           languageLesson: learnInTaxi ? "fixer" : undefined,
         });
         if (ok) {
-          const people = campaign()
-            .characters.filter((c) => c.location === location)
-            .map((c) => c.id);
+          const people = peopleAt(location, s.block).map((c) => c.id);
           const overheard = (campaign().gossip ?? []).filter(
             (g) =>
               g.source === "overheard" &&
@@ -806,6 +815,7 @@ export const useGame = create<GameState>()(
         set((s) => {
           const person = campaign().characters.find((c) => c.id === selectedNpc);
           if (!person || !s.character) return { selectedNpc };
+          if (!isPresent(person.id, s.block)) return { selectedNpc: null };
           const rumours = traitsOf(person).some((t) => t.gossips)
             ? (campaign().gossip ?? [])
                 .filter((g) => g.day <= s.day && g.knowers.includes(person.id))

@@ -146,7 +146,7 @@
     },
     {
       "id": "networking",
-      "context": "Anselm returns from reception with a glossy card and the cautious optimism of someone who has not yet asked what is being imported.",
+      "context": "Anselm holds up a glossy card from last night’s reception with the cautious optimism of someone who has not yet asked what is being imported.",
       "start": "a",
       "nodes": {
         "a": {
@@ -218,7 +218,7 @@
   "pavel": [
     {
       "id": "stapler",
-      "context": "Pavel has emptied a drawer onto the registry counter. Six ambassadors’ worth of stationery is present; one red stapler is not.",
+      "context": "Pavel has emptied a registry drawer onto your desk. Six ambassadors’ worth of stationery is present; one red stapler is not.",
       "start": "a",
       "nodes": {
         "a": {
@@ -1418,7 +1418,7 @@
     },
     {
       "id": "port-background",
-      "context": "Lucien has arranged the morning’s port clippings beside the visit programme. The announcements agree; the inspection dates do not.",
+      "context": "Lucien has arranged the latest port clippings beside the visit programme. The announcements agree; the inspection dates do not.",
       "start": "a",
       "nodes": {
         "a": {
@@ -1444,7 +1444,7 @@
   "maxim": [
     {
       "id": "checklist",
-      "context": "Maxim is searching the same drawer for the third time. A pile of checklists sits on his desk, each labelled “master”.",
+      "context": "Maxim is searching the same drawer for the third time. He has set down a pile of checklists, each labelled “master”.",
       "start": "a",
       "nodes": {
         "a": {
@@ -1536,7 +1536,7 @@
     },
     {
       "id": "future",
-      "context": "Maxim catches you near reception and demonstrates a wave intended for a balcony. There is no balcony.",
+      "context": "Maxim catches you at your office door and demonstrates a wave intended for a balcony. There is no balcony.",
       "start": "a",
       "nodes": {
         "a": {
@@ -1768,7 +1768,7 @@
   "protocol": [
     {
       "id": "stamps",
-      "context": "Director Ndao places your landing-permit file on the desk. The coffee ring has dried into something with unexpected institutional authority.",
+      "context": "Director Ndao places your landing-permit file on his desk. The coffee ring has dried into something with unexpected institutional authority.",
       "start": "a",
       "nodes": {
         "a": {
@@ -2237,7 +2237,7 @@
           ]
         },
         "b": {
-          "text": "'Everything is a real question in this bar.'",
+          "text": "'Everything is a real question in this club.'",
           "choices": [
             {
               "label": "Then the real answer is: ask the cat.",
@@ -2911,7 +2911,7 @@
       "start": "a",
       "nodes": {
         "a": {
-          "text": "Tanya taps an intricate rhythm on the meeting table. It is the most decisive thing the table has heard all morning.",
+          "text": "Tanya taps an intricate rhythm on the meeting table. It is the most decisive thing the table has heard all day.",
           "choices": [
             {
               "label": "Ask about the rhythm.",

@@ -10,6 +10,8 @@ beforeEach(() => {
   useGame.setState({
     day: 2,
     location: "bar",
+    // Marcel is at the bar from midday.
+    block: 1,
     events: [],
     completedEvents: ["supplier"],
     storyOutcomes: { supplier: { status: "chosen", choice: "check" } },

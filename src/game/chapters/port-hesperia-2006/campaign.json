@@ -5,6 +5,7 @@
       "name": "Anselm Voss-Rietveld",
       "role": "Political & Press Officer · first posting",
       "location": "embassy",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["bling", "sushi"],
       "dislikes": ["local"],
       "skills": ["programme"],
@@ -37,6 +38,7 @@
       "name": "Sola Dewrin",
       "role": "Local Staff Chief",
       "location": "embassy",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["local"],
       "dislikes": ["bling"],
       "skills": ["clearance", "programme"],
@@ -53,6 +55,7 @@
       "name": "Elise",
       "role": "Development Counsellor",
       "location": "embassy",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["local"],
       "dislikes": ["bling"],
       "skills": ["programme"],
@@ -69,6 +72,7 @@
       "name": "Bianca Montefiore",
       "role": "Defence Attaché (Colonel)",
       "location": "embassy",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["classic", "shady"],
       "dislikes": ["sushi"],
       "skills": ["security"],
@@ -86,6 +90,7 @@
       "name": "Ines Thibault-Lund",
       "role": "Consul",
       "location": "embassy",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["sushi", "local"],
       "dislikes": ["bling"],
       "skills": ["clearance"],
@@ -102,6 +107,7 @@
       "name": "Lucien Falk",
       "role": "Digital & Public Diplomacy Officer",
       "location": "embassy",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["sushi", "bling"],
       "dislikes": ["classic"],
       "skills": ["programme"],
@@ -150,6 +156,7 @@
       "name": "Director Ndao",
       "role": "Local Protocol Director",
       "location": "ministry",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["classic"],
       "dislikes": ["shady"],
       "skills": ["clearance"],
@@ -168,6 +175,7 @@
       "name": "Celeste Norren",
       "role": "Head of the EU Delegation",
       "location": "eu",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["classic", "sushi"],
       "dislikes": ["bling"],
       "skills": ["programme"],
@@ -185,6 +193,7 @@
       "name": "Marcel Deux",
       "role": "Unofficial intermediary",
       "location": "bar",
+      "hours": ["midday", "afternoon", "evening"],
       "likes": ["shady", "bling"],
       "dislikes": ["classic"],
       "skills": ["lounge"],
@@ -236,6 +245,7 @@
       "name": "Dr Amara Chen",
       "role": "UN Resident Coordinator",
       "location": "un",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["local", "sushi"],
       "dislikes": ["bling"],
       "skills": ["programme"],
@@ -252,6 +262,7 @@
       "name": "Ambassador Mara Velen",
       "role": "Ambassador of Valdoria",
       "location": "golf",
+      "hours": ["midday", "afternoon", "evening"],
       "likes": ["classic", "local"],
       "dislikes": ["shady"],
       "skills": [],
@@ -268,6 +279,7 @@
       "name": "Ambassador Niko Arden",
       "role": "Ambassador of Denmark",
       "location": "eu",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["local", "sushi"],
       "dislikes": ["bling"],
       "skills": [],
@@ -284,6 +296,7 @@
       "name": "Mira Sene",
       "role": "Ombrazian Port Environment Officer",
       "location": "ministry",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["local"],
       "dislikes": ["bling"],
       "skills": [],
@@ -301,6 +314,7 @@
       "name": "Sofia da Costa",
       "role": "Portuguese Maritime Liaison",
       "location": "bar",
+      "hours": ["midday", "afternoon", "evening"],
       "likes": ["local", "classic"],
       "dislikes": ["shady"],
       "skills": [],
@@ -317,6 +331,7 @@
       "name": "Idra Venn",
       "role": "UN Programme Logistics Officer",
       "location": "un",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["local"],
       "dislikes": ["bling"],
       "skills": [],
@@ -333,6 +348,7 @@
       "name": "Klaus Weber",
       "role": "German Ambassador",
       "location": "eu",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["classic"],
       "dislikes": ["bling"],
       "skills": [],
@@ -349,6 +365,7 @@
       "name": "Henri de Valois",
       "role": "French Ambassador",
       "location": "eu",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["classic"],
       "dislikes": ["shady"],
       "skills": [],
@@ -365,6 +382,7 @@
       "name": "Tanya Farrugia",
       "role": "Maltese Ambassador",
       "location": "eu",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["local"],
       "dislikes": ["bling"],
       "skills": [],
@@ -381,6 +399,7 @@
       "name": "Lars Lindqvist",
       "role": "Swedish Ambassador",
       "location": "eu",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["local", "classic"],
       "dislikes": ["bling"],
       "skills": [],
@@ -751,6 +770,7 @@
         "choiceId": "claim"
       },
       "text": "Cyprus's authorised position was left out after Bellaluxe's stopwatch expired, she says. The statement is still a draft, but the biscuits are not.",
+      "inPersonText": "Tanya catches you by the door. Cyprus’s authorised position was left out after Bellaluxe’s stopwatch expired, she says. The statement is still a draft, but the biscuits are not.",
       "choices": [
         {
           "id": "amend",
@@ -795,7 +815,8 @@
         "eventId": "eu-budget-share-meeting",
         "choiceId": "share"
       },
-      "text": "Tanya thanks you for giving Malta, Cyprus and Luxembourg time to speak. Cyprus has now authorised a concise amendment; the host's protocol desk says it can accept it before lunch.",
+      "text": "Tanya thanks you for giving Malta, Cyprus and Luxembourg time to speak. Cyprus has now authorised a concise amendment; the host's protocol desk says it can accept it if someone moves quickly.",
+      "inPersonText": "Tanya stops you beside the coffee. She thanks you for giving Malta, Cyprus and Luxembourg time to speak. Cyprus has authorised a concise amendment, and the host’s protocol desk will take it if someone moves quickly.",
       "choices": [
         {
           "id": "support",
@@ -841,6 +862,7 @@
         "choiceId": "reform"
       },
       "text": "Circulated by Klaus: the equal-time proposal is reduced to one page, plus an annex defining a page. Celeste asks whether Bellaluxe will endorse the rule before the next meeting.",
+      "inPersonText": "Klaus hands you one page, plus an annex defining a page. Celeste looks up to ask whether Bellaluxe will endorse the equal-time rule before the next meeting.",
       "choices": [
         {
           "id": "endorse",
@@ -1503,6 +1525,7 @@
       "title": "Your presence is requested immediately",
       "npc": "protocol",
       "text": "The host ministry unveils a plaque in twenty minutes. Your absence would be noticed. Your schedule is not their concern.",
+      "inPersonText": "Ndao intercepts you in the corridor. The host ministry unveils a plaque in twenty minutes. Your absence would be noticed. Your schedule is not their concern.",
       "minDay": 1,
       "choices": [
         {
@@ -1716,6 +1739,7 @@
       "title": "A chair of national importance",
       "npc": "protocol",
       "text": "Director Ndao calls: the draft visit plan seats Ombrazia's Deputy Minister behind a decorative fern. The fern is not accredited. How will you respond?",
+      "inPersonText": "Director Ndao holds up the draft visit plan. It seats Ombrazia’s Deputy Minister behind a decorative fern. The fern is not accredited. How will you respond?",
       "minDay": 3,
       "choices": [
         {
@@ -1955,6 +1979,7 @@
       "title": "The 17.6% entitlement",
       "npc": "eu",
       "text": "Celeste calls ahead of the coordination meeting. 'Bellaluxe contributes 17.6% of the EU's Multiannual Financial Framework,' she says. 'That is not 17.6% of the biscuits, the speaking time or the minutes. I mention it now so you can be disappointed in private.'",
+      "inPersonText": "Celeste intercepts you before the coordination meeting. “Bellaluxe contributes 17.6% of the EU’s Multiannual Financial Framework,” she says. “That is not 17.6% of the biscuits, the speaking time or the minutes. I mention it now so you can be disappointed in private.”",
       "minDay": 1,
       "choices": [
         {
@@ -1966,7 +1991,7 @@
           },
           "trust": 2,
           "score": 1,
-          "result": "Celeste sighs audibly down the line. Your self-deprecation briefly softens the coalition.",
+          "result": "Celeste sighs audibly. Your self-deprecation briefly softens the coalition.",
           "counts": ["credit"]
         },
         {
@@ -1977,7 +2002,7 @@
           },
           "trust": 1,
           "score": 2,
-          "result": "The clause is agreed by phone. The joke is saved for the meeting, where it will be minuted.",
+          "result": "The clause is agreed on the spot. The joke is saved for the meeting, where it will be minuted.",
           "counts": ["hospitality"]
         }
       ]
@@ -2139,6 +2164,7 @@
       "title": "A casual quote",
       "npc": "journalist",
       "text": "Ruth asks, in the tone of someone not recording, whether the Minister's visit is really confirmed. She is recording.",
+      "inPersonText": "Ruth asks, in the tone of someone not recording, whether the Minister’s visit is really confirmed. The recorder is on the table between you. It is on.",
       "minDay": 1,
       "choices": [
         {
@@ -2498,6 +2524,7 @@
       "npc": "protocol",
       "callInFor": "protocol",
       "text": "Ndao calls to ask you to review a seating chart. The request has acquired the status of a reminder.",
+      "inPersonText": "Ndao takes you aside and asks you to review a seating chart. The request has acquired the status of a reminder.",
       "minDay": 1,
       "choices": [
         {
@@ -2524,6 +2551,7 @@
       "npc": "golf",
       "callInFor": "golf",
       "text": "Bako calls to ask you to attend a constituency briefing. He says it is a friendly reminder.",
+      "inPersonText": "Bako waves you over and asks you to attend a constituency briefing. He says it is a friendly reminder.",
       "minDay": 1,
       "choices": [
         {
@@ -2550,6 +2578,7 @@
       "npc": "fixer",
       "callInFor": "fixer",
       "text": "Marcel calls to ask you to sit through a supplier meeting. The request has been phrased as a favour.",
+      "inPersonText": "Marcel pulls out a chair and asks you to sit through a supplier meeting. The request has been phrased as a favour.",
       "minDay": 1,
       "choices": [
         {
@@ -2576,6 +2605,7 @@
       "npc": "eu",
       "callInFor": "eu",
       "text": "Celeste calls to ask you to review a joint announcement. The request has been minuted in advance.",
+      "inPersonText": "Celeste stops you and asks you to review a joint announcement. The request has been minuted in advance.",
       "minDay": 1,
       "choices": [
         {
@@ -2601,7 +2631,8 @@
       "title": "Bianca calls in a favour",
       "npc": "bianca",
       "callInFor": "bianca",
-      "text": "Bianca calls on the internal line to ask you to review an exercise plan. The request has been marked urgent, as is everything.",
+      "text": "Bianca calls to ask you to review an exercise plan. The request has been marked urgent, as is everything.",
+      "inPersonText": "Bianca unrolls an exercise plan across your desk and asks you to review it. The request has been marked urgent, as is everything.",
       "minDay": 1,
       "choices": [
         {
@@ -2755,6 +2786,7 @@
       "title": "The separate signatures",
       "npc": "eu-france",
       "text": "Henri's office writes: he and Klaus, once a couple and now two missions, must co-sign one letter. Neither will sign first, and each has asked for a separate copy.",
+      "inPersonText": "Henri shows you two copies of one letter. He and Klaus, once a couple and now two missions, must co-sign it. Neither will sign first, and each has asked for a separate copy.",
       "minDay": 5,
       "expiresDay": 5,
       "relationshipGate": {
@@ -2892,6 +2924,7 @@
       "title": "The seating test",
       "npc": "protocol",
       "text": "The reception seating chart puts two officials who are not speaking beside one microphone.",
+      "inPersonText": "Ndao slides the reception seating chart towards you. It puts two officials who are not speaking beside one microphone.",
       "minDay": 8,
       "expiresDay": 8,
       "relationshipGate": {
@@ -2934,6 +2967,7 @@
       "title": "The reluctant mentor",
       "npc": "protocol",
       "text": "Mira has asked Ndao to explain a protocol rule. He calls to say he has the previous edition, and the exception is unwritten.",
+      "inPersonText": "Mira has asked Ndao to explain a protocol rule. He takes you aside to say he has the previous edition, and the exception is unwritten.",
       "minDay": 9,
       "expiresDay": 9,
       "relationshipGate": {
@@ -3019,6 +3053,7 @@
       "title": "Dinner for two",
       "npc": "golf",
       "text": "Bako's office calls: a dinner needs two signatures from people who disagree about where the signatures should sit.",
+      "inPersonText": "Bako raises it in person: a dinner needs two signatures from people who disagree about where the signatures should sit.",
       "minDay": 11,
       "expiresDay": 11,
       "relationshipGate": {

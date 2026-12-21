@@ -354,6 +354,8 @@ export type StoryEvent = {
    */
   channel?: StoryChannel;
   remoteText?: string;
+  /** Used instead of `text` when the caller is standing in the same room as the player. */
+  inPersonText?: string;
   requires?: string;
   requiresFlag?: string;
   /** Days after the required choice flag resolves before this location lead becomes available. */

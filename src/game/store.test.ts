@@ -260,8 +260,9 @@ describe("scheduled game rounds", () => {
       const allMail = Object.fromEntries(emails().map((email) => [email.id, "reply"]));
       useGame.setState({
         day: 2,
-        block: 0,
-        minute: blocks()[0]!.time,
+        // Marcel is at the bar from midday.
+        block: 1,
+        minute: blocks()[1]!.time,
         events: [],
         handled: allMail,
         completedEvents: ["supplier"],
