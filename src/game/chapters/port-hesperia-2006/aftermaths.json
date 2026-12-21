@@ -40,7 +40,7 @@
     "flag": "anselm-yacht-umbrella",
     "days": 3,
     "source": "The yacht photographs",
-    "text": "The yacht photographs arrive. Anselm holds your cocktail umbrella in all of them, like a credential. Capital asks who accredited it.",
+    "text": "The yacht photographs arrive. Anselm holds your cocktail umbrella in all of them, like a credential. The umbrella now has its own line in the accreditation register.",
     "effects": {
       "confidence": -2
     },
@@ -267,7 +267,7 @@
     "flag": "bianca-seven-cars",
     "days": 2,
     "source": "Seven cars",
-    "text": "The invoice for the convoy you approved in full arrives, with a line for the goat’s agent. Capital asks which of the seven is the Minister.",
+    "text": "The invoice for the convoy you approved in full arrives, with a line for the goat’s agent. The agent insists on car one.",
     "effects": {
       "confidence": -3
     }
@@ -296,7 +296,7 @@
     "flag": "bianca-gradient-ban",
     "days": 3,
     "source": "The gradient ban",
-    "text": "Your gradient ban is now policy. Lucien’s grievance runs to nine pages, in greyscale, and Capital asks what else you have banned.",
+    "text": "Your gradient ban is now policy. Lucien’s grievance runs to nine pages, in greyscale, and page nine gets gradually darker.",
     "effects": {
       "confidence": -2,
       "morale": -2
@@ -378,7 +378,7 @@
     "flag": "ines-maxim-wave",
     "days": 3,
     "source": "Maxim’s wave",
-    "text": "Since you sent him to wave, the Ministry cites Maxim as an example of warmth. Capital asks why the post is represented by an intern.",
+    "text": "Since you sent him to wave, the Ministry cites Maxim as an example of warmth. It has asked whether he can be warm on Tuesdays as well.",
     "effects": {
       "goodwill": 2,
       "confidence": -3
@@ -591,7 +591,7 @@
     "flag": "protocol-constructive",
     "days": 2,
     "source": "Views, exchanged",
-    "text": "The Ministry bulletin reports that you welcomed the exchange of views. Capital asks what was exchanged, and whether Bellaluxe got it back.",
+    "text": "The Ministry bulletin reports that you welcomed the exchange of views. It prints the welcome in full. The views are available on request.",
     "effects": {
       "goodwill": 2,
       "confidence": -2
@@ -634,7 +634,7 @@
     "flag": "protocol-delightful",
     "days": 3,
     "source": "Delightful",
-    "text": "Capital asks why its Minister is ‘delightfully’ seated beside Fisheries. The word was yours, and the seating plan quotes it.",
+    "text": "Your word ‘delightfully’ has reached Capital, attached to the seat beside Fisheries. The Minister is now briefing on fish, under protest.",
     "effects": {
       "confidence": -3
     }
@@ -709,7 +709,7 @@
     "flag": "eu-seventeen",
     "days": 2,
     "source": "For unity",
-    "text": "Your 17% ‘for unity’ has become a press release. Capital asks, in one line, where the other 0.6% went.",
+    "text": "Your 17% ‘for unity’ has become a press release. A colleague has opened a collection for the missing 0.6%.",
     "effects": {
       "confidence": -3,
       "goodwill": 3
@@ -1054,7 +1054,7 @@
     "flag": "un-help",
     "days": 2,
     "source": "HELP",
-    "text": "A fourth agency has claimed ‘HELP’ and credits Bellaluxe. Capital asks whether the post has offered any.",
+    "text": "A fourth agency has claimed ‘HELP’ and credits Bellaluxe. There is now a HELP helpline. It goes to your desk.",
     "effects": {
       "confidence": -2,
       "morale": 3
@@ -1449,7 +1449,7 @@
     "flag": "mira-crews",
     "days": 3,
     "source": "The crews’ briefing",
-    "text": "The briefing you asked for happens. The crews know which streets flood, which close and who to ring. Capital asks why you were in a depot.",
+    "text": "The briefing you asked for happens. The crews know which streets flood, which close and who to ring. You come back with a drain cover as a gift.",
     "effects": {
       "confidence": -2
     },
@@ -1525,7 +1525,7 @@
     "flag": "idra-spreadsheet",
     "days": 2,
     "source": "Spreadsheet of record",
-    "text": "Your spreadsheet now tracks the others. Capital asks for the template. Three agencies ask you to maintain it.",
+    "text": "Your spreadsheet now tracks the others. Three agencies ask you to maintain it. One has started a spreadsheet to track whether you do.",
     "effects": {
       "confidence": 3,
       "sanity": -3
