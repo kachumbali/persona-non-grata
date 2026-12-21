@@ -8,14 +8,14 @@ Total run time: 1096 s for 6 runs; parallelism is configurable.
 
 ## Summary per run
 
-| Build | Traits | Viewport | Blocks played | Ending or stop point | console errors | page errors | stuck | dialogs not closed | bad text | raw ids | overflow |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| A | Reply-All Reflex + Compulsive Démarche + Name-dropper | 1280x900 | 60 | ending reached, Day 15 Evening: Ministerial Visit Cancelled Mr Testov: Arrival day has come, but essential arran; scroll ok; copy ok | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
-| A | Reply-All Reflex + Compulsive Démarche + Name-dropper | 400x800 | 60 | ending reached, Day 15 Evening: Ministerial Visit Cancelled Mr Testov: Arrival day has come, but essential arran; scroll ok; copy ok | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
-| B | Functional Alcoholism + Brussels Brain | 1280x900 | 60 | ending reached, Day 15 Evening: Ministerial Visit Cancelled Mr Testov: Arrival day has come, but essential arran; scroll ok; copy ok | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
-| B | Functional Alcoholism + Brussels Brain | 400x800 | 60 | ending reached, Day 15 Evening: Ministerial Visit Cancelled Mr Testov: Arrival day has come, but essential arran; scroll ok; copy ok | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
-| C | Pathologically Punctual + Allergic to Local Cuisine | 1280x900 | 60 | ending reached, Day 15 Evening: Ministerial Visit Cancelled Mr Testov: Arrival day has come, but essential arran; scroll ok; copy ok | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
-| C | Pathologically Punctual + Allergic to Local Cuisine | 400x800 | 60 | ending reached, Day 15 Evening: Ministerial Visit Cancelled Mr Testov: Arrival day has come, but essential arran; scroll ok; copy ok | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Build | Traits                                                | Viewport | Blocks played | Ending or stop point                                                                                                                 | console errors | page errors | stuck | dialogs not closed | bad text | raw ids | overflow |
+| ----- | ----------------------------------------------------- | -------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------- | ----------- | ----- | ------------------ | -------- | ------- | -------- |
+| A     | Reply-All Reflex + Compulsive Démarche + Name-dropper | 1280x900 | 60            | ending reached, Day 15 Evening: Ministerial Visit Cancelled Mr Testov: Arrival day has come, but essential arran; scroll ok; copy ok | 4              | 0           | 0     | 0                  | 0        | 0       | 0        |
+| A     | Reply-All Reflex + Compulsive Démarche + Name-dropper | 400x800  | 60            | ending reached, Day 15 Evening: Ministerial Visit Cancelled Mr Testov: Arrival day has come, but essential arran; scroll ok; copy ok | 4              | 0           | 0     | 0                  | 0        | 0       | 0        |
+| B     | Functional Alcoholism + Brussels Brain                | 1280x900 | 60            | ending reached, Day 15 Evening: Ministerial Visit Cancelled Mr Testov: Arrival day has come, but essential arran; scroll ok; copy ok | 4              | 0           | 0     | 0                  | 0        | 0       | 0        |
+| B     | Functional Alcoholism + Brussels Brain                | 400x800  | 60            | ending reached, Day 15 Evening: Ministerial Visit Cancelled Mr Testov: Arrival day has come, but essential arran; scroll ok; copy ok | 4              | 0           | 0     | 0                  | 0        | 0       | 0        |
+| C     | Pathologically Punctual + Allergic to Local Cuisine   | 1280x900 | 60            | ending reached, Day 15 Evening: Ministerial Visit Cancelled Mr Testov: Arrival day has come, but essential arran; scroll ok; copy ok | 4              | 0           | 0     | 0                  | 0        | 0       | 0        |
+| C     | Pathologically Punctual + Allergic to Local Cuisine   | 400x800  | 60            | ending reached, Day 15 Evening: Ministerial Visit Cancelled Mr Testov: Arrival day has come, but essential arran; scroll ok; copy ok | 4              | 0           | 0     | 0                  | 0        | 0       | 0        |
 
 Screenshots saved per run: A 1280x900: 15; A 400x800: 15; B 1280x900: 15; B 400x800: 15; C 1280x900: 15; C 400x800: 15.
 
