@@ -162,6 +162,13 @@ Finish every system inside the one chapter that exists, then test it with five p
 - Work: Give Ketu, Pavel and Ruth one first outing and one follow-up each; follow-up text responds to the first reply and earlier conversation flags. Replies are included in the outing's existing DP and hospitality cost, and the venue remains mechanically unchanged.
 - Done when: Each reply produces its authored result immediately and in the round report, the second outing remembers the first, completed scenes return to the generic social flow, saves and simulations preserve the same costs and trust rules, and content validation catches broken scene links.
 
+### U-07 Opening title reveal
+
+- Type: Screens · Size: S · Depends on: none
+- Goal: Open the game with a short, cinematic 1990s adventure-game title reveal before the main menu.
+- Work: Bring in embossed gold title lettering over the Port Hesperia city image, then stamp the chapter label into place. Finish automatically after five seconds; provide a visible skip control and a static, manually advanced version for reduced motion. Returning from a posting goes directly to the menu.
+- Done when: The title and chapter are readable at desktop and phone sizes, skip and automatic completion reach the same menu, reduced motion never auto-advances, and existing save-slot behaviour is unchanged.
+
 ### U-03 Briefings: the first one, and one every morning
 
 - Type: Screens · Size: M · Depends on: U-01, U-02

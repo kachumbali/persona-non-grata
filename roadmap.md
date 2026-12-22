@@ -4,6 +4,7 @@
 - [x] Make routine conversations and follow-up questions free; charge DP only for dialogue choices that commit to a practical action.
 - [x] U-05: add eight remembered conversation choices with delayed follow-up scenes and notebook reminders.
 - [x] U-06: turn outings with Ketu, Pavel and Ruth into authored scenes whose second encounter remembers the first.
+- [ ] U-07: add a short retro adventure-game title reveal before the main menu, with skip and reduced-motion behaviour.
 
 - [x] Make morning press clippings funnier while preserving story clues and gameplay consequences.
 - [x] Explain the implemented morning press review in the posting briefing; show it as an email popup and retain it in BlockBerry Mail at every location and day.

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { CharacterBuilder } from "@/game/components/CharacterBuilder";
 import { TitleScreen } from "@/game/components/TitleScreen";
+import { IntroScreen } from "@/game/components/IntroScreen";
 import { GameScreen } from "@/game/components/GameScreen";
 import { ErrorBoundary } from "@/game/components/ErrorBoundary";
 import { activeChapter } from "@/game/chapters";
@@ -35,9 +36,9 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [screen, setScreen] = useState<"title" | "play">("title");
+  const [screen, setScreen] = useState<"intro" | "title" | "play">("intro");
   const toTitle = () => setScreen("title");
-  // The menu and character builder play the title track; GameScreen picks the music in play.
+  // The intro, menu and character builder play the title track; GameScreen picks the music in play.
   const playing = useGame((s) => s.character !== null) && screen === "play";
   useEffect(() => {
     if (!playing) player.want("title");
@@ -45,21 +46,29 @@ function Index() {
   // A render error on either screen shows the apology; "Back to the title screen" leaves the save as it was.
   return (
     <ErrorBoundary onBackToTitle={toTitle}>
-      <Screen screen={screen} onPlay={() => setScreen("play")} onTitle={toTitle} />
+      <Screen
+        screen={screen}
+        onIntroDone={toTitle}
+        onPlay={() => setScreen("play")}
+        onTitle={toTitle}
+      />
     </ErrorBoundary>
   );
 }
 
 function Screen({
   screen,
+  onIntroDone,
   onPlay,
   onTitle,
 }: {
-  screen: "title" | "play";
+  screen: "intro" | "title" | "play";
+  onIntroDone: () => void;
   onPlay: () => void;
   onTitle: () => void;
 }) {
   const hasCharacter = useGame((s) => s.character !== null);
+  if (screen === "intro") return <IntroScreen onComplete={onIntroDone} />;
   if (screen === "title") return <TitleScreen onNew={onPlay} onLoad={onPlay} />;
   return hasCharacter ? <GameScreen onMenu={onTitle} /> : <CharacterBuilder />;
 }
