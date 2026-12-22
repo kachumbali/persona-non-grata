@@ -18,6 +18,7 @@ import { CityMap } from "./CityMap";
 import { PlaceScene } from "./PlaceScene";
 import { BlackBerry } from "./BlackBerry";
 import { Interruption } from "./Interruption";
+import { Crisis } from "./Crisis";
 import { PressReview } from "./PressReview";
 import { PostingBriefing } from "./PostingBriefing";
 import { MissionSteps } from "./MissionSteps";
@@ -234,6 +235,7 @@ export function GameScreen({ onMenu }: { onMenu?: () => void }) {
       )}
       <BlackBerry onOpenPress={() => setReopened(true)} />
       {!briefingOpen && !pressOpen && <Interruption />}
+      {!briefingOpen && !pressOpen && <Crisis />}
     </main>
   );
 }
