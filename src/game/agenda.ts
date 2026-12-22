@@ -1,4 +1,5 @@
 import { interruptionView } from "./interruption";
+import { activeCrisis, blockEvent, crisisById } from "./crisis";
 import type { ChapterPack } from "./chapters";
 import { ACTION_LABELS, type PendingDecision } from "./rules";
 import { nextStep, stepLabel } from "./mission";
@@ -8,6 +9,19 @@ import { statusOf, tick } from "./demarche";
 import { LANGUAGE_LEVELS } from "./languages";
 
 export function describeCommitment(decision: PendingDecision, chapter: ChapterPack) {
+  if (decision.crisis) {
+    const crisis = crisisById(decision.crisis.id, chapter.crises ?? []);
+    const saved = crisis?.stakes.filter((s) => decision.crisis?.saved.includes(s.id)) ?? [];
+    return {
+      what: crisis?.title ?? decision.source,
+      choice: `Saving: ${saved.map((s) => s.label).join("; ")}`,
+      where: "Telephone",
+      who: "You",
+      dp: playerTime(decision),
+      cash: 0,
+      kind: decision.kind,
+    };
+  }
   const event = chapter.campaign.events.find((e) => e.id === decision.eventId);
   const invitation = chapter.invitations.find((i) => i.id === decision.eventId);
   const mail = chapter.emails.find((e) => e.id === decision.emailId);
@@ -120,7 +134,17 @@ export function agendaItems(g: GameState, chapter: ChapterPack): AgendaItem[] {
       });
     }
   }
-  const event = g.events[g.block];
+  const crisis = activeCrisis(g, chapter.crises ?? []);
+  if (crisis && !g.pending.some((p) => p.crisis))
+    result.push({
+      id: `crisis-${crisis.id}`,
+      what: crisis.title,
+      where: "Telephone · all three will be lost",
+      day: g.day,
+      block: g.block,
+      urgent: true,
+    });
+  const event = blockEvent(g);
   const how = () => {
     const entry = chapter.campaign.events.find((item) => item.id === event?.id) ?? event!;
     const kind = interruptionView(

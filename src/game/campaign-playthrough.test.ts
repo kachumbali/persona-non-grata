@@ -1,6 +1,7 @@
 import { topicsFor } from "./dialogues";
 import { describe, expect, it } from "vitest";
 import { dueInvitations } from "./calendar";
+import { activeCrisis, blockEvent } from "./crisis";
 import { campaign, locationStories, type StoryChoice, type StoryEvent } from "./rules";
 import { inboxFor, useGame } from "./store";
 import { workOnMissionSteps } from "./test-support";
@@ -57,6 +58,8 @@ function respondToStory(event: StoryEvent, choice: StoryChoice) {
   );
 }
 
+const REST_BELOW = 50;
+
 describe("full-posting paths", () => {
   it.each([
     { approach: "attend", traits: [] },
@@ -97,8 +100,22 @@ describe("full-posting paths", () => {
         const destination = approach === "attend" && meeting ? meeting.location : "embassy";
         if (s.location !== destination && !s.move(destination))
           errors.push(`travel D${s.day}: ${useGame.getState().planError}`);
+        // A crisis takes the story's place: this player keeps the staff and lets the rest go.
+        const crisis = activeCrisis(useGame.getState());
+        if (crisis) {
+          const staff = crisis.stakes.find((item) => item.staff)!;
+          const ok = useGame.getState().queue({
+            id: `crisis-${crisis.id}`,
+            kind: "event",
+            source: crisis.title,
+            text: crisis.title,
+            effects: {},
+            crisis: { id: crisis.id, saved: [staff.id] },
+          });
+          if (!ok) errors.push(`crisis ${crisis.id}: ${useGame.getState().planError}`);
+        }
         s = useGame.getState();
-        const event = s.events[s.block];
+        const event = blockEvent(s);
         if (event && !event.relationshipGate && !s.completedEvents.includes(event.id)) {
           const choice =
             event.choices.find((item) => item.id === preferred[event.id]) ?? event.choices[0];
@@ -131,9 +148,6 @@ describe("full-posting paths", () => {
             momentsHit++;
         }
         s = useGame.getState();
-        // The mission is worked step by step as each one opens, by colleagues with the skill.
-        workOnMissionSteps();
-        s = useGame.getState();
         for (const invitation of dueInvitations(s.day, s.block, s.storyOutcomes)) {
           const choice = invitation.choices[approach];
           const workers =
@@ -158,6 +172,10 @@ describe("full-posting paths", () => {
           );
           if (!queued) errors.push(`invitation ${invitation.id}: ${useGame.getState().planError}`);
         }
+        // The mission is worked step by step as each one opens, by colleagues with the skill, after
+        // the block's appointment: a story postponed by a crisis can make a later block tight.
+        workOnMissionSteps();
+        s = useGame.getState();
         if (approach === "delegate") {
           s = useGame.getState();
           const lead = locationStories(s.day, s.completedEvents, s.storyOutcomes).find(
@@ -183,6 +201,18 @@ describe("full-posting paths", () => {
               });
           }
         }
+        // A tired player takes a break with whatever time is left.
+        if (useGame.getState().energy < REST_BELOW)
+          useGame.getState().queue({
+            id: "rest",
+            kind: "work",
+            source: "Personal time",
+            text: "A quiet break.",
+            effects: { sanity: 2 },
+            energy: 20,
+            composure: 15,
+            timeCost: 1,
+          });
         useGame.getState().advance();
         if (useGame.getState().turn === beforeTurn)
           throw new Error(

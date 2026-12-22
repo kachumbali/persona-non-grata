@@ -3,6 +3,7 @@
  * No React, no DOM, no Math.random: the same options always give the same RunResult.
  */
 import { eligible } from "../character";
+import { activeCrisis, ceilings, crisisOutcomes } from "../crisis";
 import { activeChapterId, setActiveChapter } from "../chapters";
 import {
   blocks,
@@ -133,6 +134,10 @@ export interface RunResult {
   ceiling: Ceiling;
   turns: number;
   meters: Meters;
+  /** Crisis stakes let go, as "crisis:stake", and the meter ceilings their scars left. */
+  crisisLost: string[];
+  crisisSaved: string[];
+  meterCeilings: Meters;
   lowestMeters: Meters;
   funds: number;
   lowestFunds: number;
@@ -430,6 +435,7 @@ function play(options: SimOptions, chapterId: string): RunResult {
     if (
       !due.length &&
       !event &&
+      !activeCrisis(s) &&
       !answerable.length &&
       !player.leadsHere().length &&
       !openDemarches.length
@@ -471,6 +477,13 @@ function play(options: SimOptions, chapterId: string): RunResult {
     ceiling,
     turns: s.turn,
     meters: { ...s.meters },
+    crisisLost: crisisOutcomes(s.storyFlags).flatMap((o) =>
+      o.lost.map((x) => `${o.crisis.id}:${x.id}`),
+    ),
+    crisisSaved: crisisOutcomes(s.storyFlags).flatMap((o) =>
+      o.saved.map((x) => `${o.crisis.id}:${x.id}`),
+    ),
+    meterCeilings: ceilings(s.storyFlags),
     lowestMeters,
     funds: s.economy.funds,
     lowestFunds,

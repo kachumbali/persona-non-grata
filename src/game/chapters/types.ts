@@ -387,6 +387,43 @@ export interface EmbassyData {
   staff: EmbassyStaff[];
 }
 
+/** Effects on the four meters only (no money). */
+export type MeterEffects = Partial<Record<"confidence" | "goodwill" | "morale" | "sanity", number>>;
+/** One thing at risk in a crisis: what saving it gives and what letting it go costs. */
+export interface CrisisStake {
+  id: string;
+  label: string;
+  atRisk: string;
+  saved: string;
+  lost: string;
+  savedEffects?: MeterEffects;
+  savedTrust?: Record<string, number>;
+  lostEffects?: MeterEffects;
+  lostTrust?: Record<string, number>;
+  /** General funds lost; never taken from the visit or mission reserves. */
+  lostCash?: number;
+  /** A step that must be done again, if it is done or in delivery. */
+  reopen?: { task: string; step: string };
+  /** For the rest of the posting the meter cannot rise above 100 minus the sum of its scars. */
+  scar?: MeterEffects;
+  /** Who can save this for 0 DP with one favour they owe the player. */
+  favourFrom?: string;
+  favourLabel?: string;
+  /** Abandoning it makes every later rescue cost 1 DP more. */
+  staff?: boolean;
+}
+export interface Crisis {
+  id: string;
+  day: number;
+  block: number;
+  npc: string;
+  title: string;
+  /** Shown with the morning's news on the day before. */
+  omen: string;
+  text: string;
+  stakes: CrisisStake[];
+}
+
 export interface ChapterPack {
   manifest: ChapterManifest;
   campaign: Campaign;
@@ -398,6 +435,8 @@ export interface ChapterPack {
   postingBriefing: PostingBriefingData;
   conversationPayoffs: ConversationPayoff[];
   staffDuties: Record<string, string>;
+  /** Scheduled crises; a chapter without them leaves this out. */
+  crises?: Crisis[];
   embassy: EmbassyData;
   euRepresentation: Record<string, string>;
   mailChoices: Record<string, Partial<Record<Action, string>>>;

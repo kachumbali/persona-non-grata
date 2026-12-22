@@ -5,6 +5,7 @@
  * a person. No React, no DOM.
  */
 import { isPresent, peopleAt } from "../presence";
+import { activeCrisis, blockEvent, type Crisis } from "../crisis";
 import { eligible, type ChoiceGate } from "../character";
 import { dueInvitations, type Invitation, type InvitationResponse } from "../calendar";
 import { activeChapter } from "../chapters";
@@ -27,6 +28,7 @@ import {
   computeStats,
   hospitalityCost,
   hospitalityScene,
+  lastDay,
   locationStories,
   emails,
   missionTasks,
@@ -375,7 +377,7 @@ export class Player {
     );
     if (this.options.botId === "ignorer" && choices.some((item) => item.kind !== "official"))
       return false;
-    const route =
+    let route =
       choices.find((item) => item.kind === preference) ??
       (this.options.botId === "socialiser" || this.options.botId === "press-reader"
         ? choices.find((item) => item.kind === "eu")
@@ -385,6 +387,10 @@ export class Player {
         : undefined) ??
       choices.find((item) => item.kind === "official");
     if (!route) return false;
+    // Short of time at the end of the posting (a crisis takes a whole block), a person takes the
+    // quickest way that still fits.
+    if (this.s.day >= lastDay() - 3 && route.dp > this.freeDP())
+      route = choices.find((item) => item.dp <= this.freeDP()) ?? route;
     return this.queue({
       id: `route-${task}`,
       kind: "work",
@@ -687,9 +693,30 @@ export class Player {
 
   // ---- story episodes (Interruption, LocationLead) ----------------------------------------
   /** The call, fax or visitor that interrupts the current block, if any is still open. */
+  // ---- crises -----------------------------------------------------------------------------
+  /** The crisis on the telephone, while it is unanswered. */
+  currentCrisis(): Crisis | undefined {
+    return this.s.pending.some((p) => p.crisis) ? undefined : activeCrisis(this.s);
+  }
+  /** Same decision shape as the crisis dialog. */
+  answerCrisis(saved: string[], favour?: string): boolean {
+    const crisis = this.currentCrisis();
+    if (!crisis || !saved.length) return false;
+    const ok = this.queue({
+      id: `crisis-${crisis.id}`,
+      kind: "event",
+      source: crisis.title,
+      text: crisis.title,
+      effects: {},
+      crisis: { id: crisis.id, saved, ...(favour ? { favour } : {}) },
+    });
+    if (ok) this.take(`crisis:${crisis.id}`);
+    return ok;
+  }
+
   currentEvent(): StoryEvent | undefined {
     const s = this.s;
-    const event = s.events[s.block];
+    const event = blockEvent(s);
     if (!event || s.completedEvents.includes(event.id)) return undefined;
     if ((campaign().events as StoryEvent[]).find((e) => e.id === event.id)?.location)
       return undefined;

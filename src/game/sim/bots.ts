@@ -3,6 +3,7 @@
  * Player (which mirrors what the screens offer) and queues decisions. The runner then advances.
  */
 import { isPresent, peopleAt } from "../presence";
+import { ceilings, crisesOf, rescueCost, type CrisisStake } from "../crisis";
 import { campaign } from "../rules";
 import { activeChapter } from "../chapters";
 import { drawExam } from "../languages";
@@ -141,15 +142,86 @@ function languageStudy(p: Player, prioritise = false) {
   }
 }
 
+/** The lowest meters the chapter's promotion rule accepts. */
+const promotionMinimum = () =>
+  activeChapter().manifest.endingRules.find((r) => r.ending === "promoted")?.meterAtLeast ?? {};
+
+/** A margin this far above the promotion minimum, after the worst scar, needs no protecting. */
+const COMFORT = 10;
+
+/**
+ * Stakes in the order a careful person would give them up last: the meter whose ceiling is closest
+ * to its promotion minimum first, the staff stake last. When both ceilings are comfortable and
+ * crises remain, the staff stake comes first.
+ */
+function byHarm(p: Player, stakes: CrisisStake[]): CrisisStake[] {
+  const caps = ceilings(p.s.storyFlags);
+  const minimum = promotionMinimum();
+  const watched = ["confidence", "goodwill"] as const;
+  const margin = (key: (typeof watched)[number]) => caps[key] - (minimum[key] ?? 0);
+  const comfortable = watched.every(
+    (key) => margin(key) - Math.max(0, ...stakes.map((s) => s.scar?.[key] ?? 0)) >= COMFORT,
+  );
+  const laterCrises = crisesOf().some((c) => c.day > p.s.day);
+  const rank = (s: CrisisStake) => {
+    if (s.staff) return comfortable && laterCrises ? -1 : 1000;
+    return Math.min(...watched.filter((key) => s.scar?.[key]).map(margin), 999);
+  };
+  return [...stakes].sort((a, b) => rank(a) - rank(b));
+}
+
+const owesFavour = (p: Player, stake: CrisisStake) =>
+  !!stake.favourFrom && (p.s.favours.owedToYou[stake.favourFrom] ?? 0) > 0;
+
+/** Use a favour if one is owed, then rescue as much as the DP allow, most harmful first. */
+function answerCarefully(p: Player) {
+  const crisis = p.currentCrisis();
+  if (!crisis) return;
+  const cost = rescueCost(crisis, p.s.storyFlags);
+  const ranked = byHarm(p, crisis.stakes);
+  const favoured = ranked.find((s) => owesFavour(p, s));
+  const saved = favoured ? [favoured.id] : [];
+  let dp = p.freeDP();
+  for (const stake of ranked) {
+    if (saved.length >= crisis.stakes.length - 1 || dp < cost) break;
+    if (saved.includes(stake.id)) continue;
+    saved.push(stake.id);
+    dp -= cost;
+  }
+  p.answerCrisis(saved, favoured?.id);
+}
+
+/** The staff first, then whatever else fits, in any order. */
+function answerForTheStaff(p: Player) {
+  const crisis = p.currentCrisis();
+  if (!crisis) return;
+  const cost = rescueCost(crisis, p.s.storyFlags);
+  const staff = crisis.stakes.filter((s) => s.staff);
+  const others = p.rng.shuffle(crisis.stakes.filter((s) => !s.staff));
+  const count = Math.min(crisis.stakes.length - 1, Math.floor(p.freeDP() / cost));
+  p.answerCrisis([...staff, ...others].slice(0, count).map((s) => s.id));
+}
+
+function answerAtRandom(p: Player) {
+  const crisis = p.currentCrisis();
+  if (!crisis || p.freeDP() < rescueCost(crisis, p.s.storyFlags)) return;
+  const stake = p.rng.pick(crisis.stakes);
+  if (stake) p.answerCrisis([stake.id]);
+}
+
 // ---- the bots ------------------------------------------------------------------------------
 
 function carefulPlan(p: Player, extras: { press: boolean; leads: boolean }) {
+  // The telephone first: what is left of the block is planned around it.
+  answerCarefully(p);
   const exam = activeChapter().manifest.hostLanguage?.exam;
   if (p.s.day === exam?.day && p.s.block === exam.block) languageStudy(p, extras.press);
   if (extras.press) p.readPress(true);
   else p.skipPress();
   goHomeForFax(p);
   restIfLow(p, 30);
+  // An instruction due today cannot wait either: a crisis may have taken the block meant for it.
+  if (p.openDemarches()[0]?.deadlineDay === p.s.day) p.handleDemarche("careful");
   // Mail first: a lesson or a mission step queued earlier can leave no DP for the day's mail.
   p.answerMail("best");
   if (extras.press && p.s.day <= 5) languageStudy(p, true);
@@ -211,6 +283,7 @@ export const socialiser: Bot = {
   plan: (p) => {
     const s = p.s;
     p.skipPress();
+    answerForTheStaff(p);
     if (p.s.day >= 5) missionWork(p, { suitable: true, max: 2, self: true });
     p.handleDemarche("eu");
     // A change of scenery is half the fun; the other half is being found at the embassy.
@@ -259,6 +332,7 @@ export const reckless: Bot = {
   plan: (p) => {
     const s = p.s;
     p.skipPress();
+    answerAtRandom(p);
     p.handleDemarche("reckless");
     // Nobody repeats a topic, so it starts at the ministry and moves on to whoever still has one.
     const town = ["ministry", "golf", "eu", "bar", "pressclub", "un"].find((place) =>
