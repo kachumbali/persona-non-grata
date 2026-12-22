@@ -316,6 +316,30 @@ function dinnerAction(g: GameState, chapter: ChapterPack, left: number): NextAct
   return [];
 }
 
+export interface OpenCall {
+  id: string;
+  title: string;
+  npc: string;
+  crisis: boolean;
+}
+
+/** The calls and visitors of this block that still wait for an answer. */
+export function openCalls(g: GameState, chapter: ChapterPack): OpenCall[] {
+  const calls: OpenCall[] = [];
+  const crisis = activeCrisis(g, chapter.crises ?? []);
+  if (crisis && !g.pending.some((p) => p.crisis))
+    calls.push({ id: crisis.id, title: crisis.title, npc: crisis.npc, crisis: true });
+  const event = blockEvent(g);
+  if (
+    event &&
+    !(chapter.campaign.events as StoryEvent[]).find((e) => e.id === event.id)?.location &&
+    !g.completedEvents.includes(event.id) &&
+    !g.pending.some((p) => p.eventId === event.id)
+  )
+    calls.push({ id: event.id, title: event.title, npc: event.npc, crisis: false });
+  return calls;
+}
+
 export function nextActions(g: GameState, chapter: ChapterPack): NextAction[] {
   if (!g.character || g.ending) return [];
   const manifest = chapter.manifest;
@@ -332,30 +356,22 @@ export function nextActions(g: GameState, chapter: ChapterPack): NextAction[] {
   const events = chapter.campaign.events as StoryEvent[];
 
   // a. The call or visitor of this block.
-  const popups: NextAction[] = [];
-  const crisis = activeCrisis(g, chapter.crises ?? []);
-  if (crisis && !g.pending.some((p) => p.crisis))
-    popups.push({
-      id: `crisis-${crisis.id}`,
-      title: `Decide: ${crisis.title}`,
-      why: "You cannot save everything. Unanswered at the end of this block, all three are lost.",
-      target: { kind: "event" },
-    });
-  const scheduled = blockEvent(g);
-  const event = scheduled && events.find((e) => e.id === scheduled.id);
-  if (
-    scheduled &&
-    !event?.location &&
-    !g.completedEvents.includes(scheduled.id) &&
-    !g.pending.some((p) => p.eventId === scheduled.id)
-  )
-    popups.push({
-      id: `event-${scheduled.id}`,
-      title: `Answer: ${scheduled.title}`,
-      why: "Unanswered at the end of this block, it counts as ignored.",
-      cost: left ? undefined : "your DP are all planned",
-      target: { kind: "event" },
-    });
+  const popups: NextAction[] = openCalls(g, chapter).map((call) =>
+    call.crisis
+      ? {
+          id: `crisis-${call.id}`,
+          title: `Decide: ${call.title}`,
+          why: "You cannot save everything. Unanswered at the end of this block, all three are lost.",
+          target: { kind: "event" },
+        }
+      : {
+          id: `event-${call.id}`,
+          title: `Answer: ${call.title}`,
+          why: "Unanswered at the end of this block, it counts as ignored.",
+          cost: left ? undefined : "your DP are all planned",
+          target: { kind: "event" },
+        },
+  );
 
   // b. Whatever else the end of this block would punish.
   const due: NextAction[] = mailActions(g, chapter, waiting, left, canTravel, true);

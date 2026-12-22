@@ -17,32 +17,52 @@ const at = (day: number, block: number, extra = {}) =>
     ...extra,
   });
 const allRead = () => Object.fromEntries(chapter.emails.map((e) => [e.id, "reply"]));
-const go = (name: RegExp) =>
+const more = () => fireEvent.click(screen.getByRole("button", { name: "More to do" }));
+/** Open the list and take the entry with this title. */
+const go = (name: RegExp) => {
+  more();
   fireEvent.click(
     within(screen.getByRole("region", { name: "What now?" })).getByRole("button", { name }),
   );
+};
 
 beforeEach(() => {
   useGame.getState().start(character);
   useUi.getState().clear();
   useUi.getState().clearTask();
-  useGame.setState({ briefingDismissed: true, pressDay: 1, pressDismissedDay: 1 });
+  useGame.setState({ pressDay: 1, pressDismissedDay: 1 });
   at(1, 0, { handled: allRead() });
 });
 afterEach(cleanup);
 
 describe("What now?", () => {
-  it("shows three things at most, the first one primary", () => {
+  it("shows the first thing in one line, and two more on demand", () => {
     at(1, 1, { handled: {} });
     render(<GameScreen />);
-    const items = within(screen.getByRole("region", { name: "What now?" })).getAllByRole("button");
-    expect(items).toHaveLength(3);
-    expect(items.map((b) => b.dataset["primary"])).toEqual(["true", "false", "false"]);
+    const items = () =>
+      within(screen.getByRole("region", { name: "What now?" }))
+        .getAllByRole("button")
+        .filter((b) => b.dataset["primary"]);
+    expect(items()).toHaveLength(1);
+    more();
+    expect(items()).toHaveLength(3);
+    expect(items().map((b) => b.dataset["primary"])).toEqual(["true", "false", "false"]);
+  });
+
+  it("lets the first call ring instead of covering the town", () => {
+    const event = chapter.campaign.events.find((e) => !e.location && e.npc === "protocol")!;
+    useGame.setState({ events: [event] });
+    render(<GameScreen />);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    const map = screen.getByRole("region", { name: "Town map" });
+    fireEvent.click(within(map).getByRole("button", { name: `Answer: ${event.title}` }));
+    expect(screen.getByRole("dialog")).toHaveTextContent(event.title);
   });
 
   it("reopens a pop-up that was put off", () => {
+    at(1, 1, { handled: allRead() });
     const event = chapter.campaign.events.find((e) => !e.location)!;
-    useGame.setState({ events: [event] });
+    useGame.setState({ events: Array(4).fill(event) });
     render(<GameScreen />);
     fireEvent.click(screen.getByRole("button", { name: /Deal with it later/ }));
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -127,6 +147,10 @@ describe("What now?", () => {
 
   it("shows mission progress in steps and pace", () => {
     render(<GameScreen />);
-    expect(screen.getByText(/Ministerial visit · 0 of 13 steps · on track/)).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Ministerial visit · 0 of 13 steps · on track" }),
+    );
+    const panel = screen.getByRole("dialog", { name: "The Minister lands in 14 days" });
+    expect(within(panel).getAllByRole("img", { name: /^0 of \d steps done$/ })).toHaveLength(4);
   });
 });

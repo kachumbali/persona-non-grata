@@ -229,8 +229,6 @@ export interface GameState {
   pressDismissedDay: number;
   dismissPress: () => void;
   /** True once the posting briefing popup has been dismissed (old saves: true). */
-  briefingDismissed: boolean;
-  dismissBriefing: () => void;
   /** The first-day checklist: what the player has opened, and whether it was dismissed (old saves: dismissed). */
   firstHour: FirstHour;
   markFirstHour: (item: FirstHourOpened) => void;
@@ -252,7 +250,8 @@ export interface GameState {
   advance: () => void;
 }
 const seed = 23;
-export type FirstHourOpened = "fax" | "pc";
+/** Devices opened for the first time, and first-day tips already read. */
+export type FirstHourOpened = "fax" | "pc" | `tip:${string}`;
 export interface FirstHour {
   opened: FirstHourOpened[];
   dismissed: boolean;
@@ -260,7 +259,6 @@ export interface FirstHour {
 export type SavedGame = Omit<
   GameState,
   | "dismissPress"
-  | "dismissBriefing"
   | "markFirstHour"
   | "dismissChecklist"
   | "preparePress"
@@ -350,7 +348,6 @@ const initialState = () => {
     pressCompiler: "press" as const,
     pressRead: false,
     pressDismissedDay: 0,
-    briefingDismissed: false,
     firstHour: { opened: [], dismissed: false } as FirstHour,
     pressClippedDay: 0,
     storyOutcomes: {},
@@ -712,7 +709,6 @@ export const useGame = create<GameState>()(
     (set, get) => ({
       ...initialState(),
       dismissPress: () => set((s) => ({ pressDismissedDay: s.day })),
-      dismissBriefing: () => set({ briefingDismissed: true }),
       markFirstHour: (item) =>
         set((s) =>
           s.firstHour.opened.includes(item)
@@ -2681,7 +2677,6 @@ export const useGame = create<GameState>()(
           pressCompiler: old.pressCompiler ?? "press",
           pressRead: old.pressRead ?? false,
           pressDismissedDay: old.pressDismissedDay ?? 0,
-          briefingDismissed: old.briefingDismissed ?? true,
           firstHour: old.firstHour ?? { opened: [], dismissed: true },
           pressClippedDay: old.pressClippedDay ?? 0,
           hangover: old.hangover ?? false,

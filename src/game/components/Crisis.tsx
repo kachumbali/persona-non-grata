@@ -98,9 +98,14 @@ export function Crisis() {
   return (
     <>
       {!open && !answered && (
-        <Button variant="destructive" className="interrupt-badge" onClick={() => setOpen(true)}>
-          <BellRing className="size-4" />
-          {crisis.title}
+        <Button
+          variant="destructive"
+          className="interrupt-badge"
+          title={crisis.title}
+          onClick={() => setOpen(true)}
+        >
+          <BellRing className="size-5" />
+          <span className="sr-only">{crisis.title}</span>
         </Button>
       )}
       <Dialog open={open && !answered} onOpenChange={setOpen}>
@@ -149,7 +154,7 @@ export function Crisis() {
                     <h4 className="font-bold">{stake.label}</h4>
                     <p className="text-sm">{stake.atRisk}</p>
                     <p className="mt-1 text-xs font-bold">If you let it go:</p>
-                    <ul className="list-disc pl-5 text-xs">
+                    <ul className="talk-changes" data-kind="loss">
                       {losses(stake).map((line) => (
                         <li key={line}>{line}</li>
                       ))}

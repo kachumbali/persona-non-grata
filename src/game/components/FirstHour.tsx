@@ -6,8 +6,11 @@ import { Button } from "@/components/ui/button";
 
 const DONE_LINE = "Five of five. Personnel has been informed and is unmoved.";
 
-/** Day 1 only: one line with the progress, opening to five that tick themselves off. */
-export function FirstDayChecklist() {
+/**
+ * Day 1 only: one line with the progress, opening to five that tick themselves off. It lives in the
+ * opened "What now?" list, but keeps count while that is shut.
+ */
+export function FirstDayChecklist({ hidden = false }: { hidden?: boolean }) {
   const g = useGame();
   const [expanded, setExpanded] = useState(false);
   const visible = showChecklist(g);
@@ -27,7 +30,11 @@ export function FirstDayChecklist() {
   }, [finished, now, dismiss]);
   if (!visible) return null;
   return (
-    <section className="paper mb-2 px-3 py-1 text-sm" aria-label="First-day checklist">
+    <section
+      className="border-t border-border px-1 pt-1 text-sm"
+      aria-label="First-day checklist"
+      hidden={hidden}
+    >
       <div className="flex items-center justify-between gap-2">
         {finished ? (
           <p role="status" className="font-bold">

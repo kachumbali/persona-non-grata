@@ -102,7 +102,7 @@ const fixture: ChapterPack = {
   emails: [],
   invitations: [],
   press: { outlets: [], clippings: [], scenario: {} },
-  postingBriefing: { from: "HQ", subject: "Hi", intro: "Welcome.", sections: [] },
+  postingBriefing: { from: "HQ", subject: "Hi", intro: "Welcome.", sections: [], tips: [] },
   conversationPayoffs: [],
   staffDuties: {},
   embassy: { rooms: [], staff: [] },

@@ -22,6 +22,7 @@ describe("embassy relationships", () => {
   it("applies Bianca's conversation to Lucien, not Sola", () => {
     useGame.setState({ storyFlags: ["dialogue:bianca:convoy"] });
     render(<PlaceScene onLeave={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: /^Everyone here/ }));
     fireEvent.click(screen.getByRole("button", { name: /Talk to Bianca/ }));
     fireEvent.click(screen.getByRole("button", { name: /Work together. Bring the gradient/ }));
     act(() => {

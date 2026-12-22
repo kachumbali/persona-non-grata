@@ -22,6 +22,14 @@ it("requires a flaw and limits the personnel file to four traits", () => {
   fireEvent.click(screen.getByRole("button", { name: /Name-dropper/ }));
   expect(screen.getByRole("button", { name: /Secret Novelist/ })).toBeDisabled();
 });
+it("lets Personnel fill in a file that can be sent at once", () => {
+  render(<CharacterBuilder />);
+  for (let i = 0; i < 20; i++) {
+    fireEvent.click(screen.getByText("Let Personnel decide"));
+    expect(screen.getByText("Send them")).toBeEnabled();
+    expect(screen.getByText(/^Accept posting/)).toBeEnabled();
+  }
+});
 it("keeps the current topic and its result visible after a reply is queued", () => {
   useGame.setState({ selectedNpc: "anselm", day: 1, block: 0 });
   render(<Conversation />);
@@ -31,7 +39,7 @@ it("keeps the current topic and its result visible after a reply is queued", () 
   if (confirm) fireEvent.click(confirm);
   expect(screen.getByRole("status")).toHaveTextContent("1 DP committed");
   expect(screen.getByRole("status")).toHaveTextContent("Anselm glows");
-  expect(screen.getByText(/Anselm has been waiting by your desk/)).toBeInTheDocument();
+  expect(screen.getByRole("dialog", { name: /Anselm/ })).toBeInTheDocument();
 });
 it("only shows a tagged conversation choice to an eligible character", () => {
   useGame.setState({ selectedNpc: "pavel", storyFlags: ["dialogue:pavel:ambassadors"] });

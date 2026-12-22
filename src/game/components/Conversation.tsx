@@ -2,7 +2,7 @@ import { eligible, gateLabel, needsInterpreter, withInterpreter } from "../chara
 import { computeStats } from "../rules";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogDescription } from "@/components/ui/dialog";
 import { campaign, type PendingDecision, type StoryChoice } from "../rules";
 import { describeConsequences } from "../aftermath";
 import {
@@ -19,7 +19,7 @@ import {
 import { checkQueue, useGame } from "../store";
 import { capacityLedger, firstName, staffDuty, STAFF_DP } from "../economy";
 import { InterpreterSelect } from "./InterpreterSelect";
-import { Portrait } from "./Portrait";
+import { Answer, TalkSheet } from "./TalkSheet";
 import { REPUTATIONS } from "../personnel";
 import { relationshipState } from "../relationships";
 
@@ -185,177 +185,170 @@ export function Conversation() {
     );
   return (
     <Dialog open onOpenChange={(open) => !open && g.selectNpc(null)}>
-      <DialogContent className="retro-builder block max-h-[calc(100dvh-5rem)] w-[calc(100%-1rem)] max-w-lg overflow-y-auto bg-card p-0 text-card-foreground">
+      <TalkSheet portrait={npc.portrait} title={npc.name} subtitle={`${npc.role} · Trust ${trust}`}>
         <div aria-label="Conversation">
-          <div className="retro-titlebar flex items-center gap-3 pr-12">
-            <Portrait portrait={npc.portrait} size={72} />
-            <div className="min-w-0">
-              <DialogTitle>{npc.name}</DialogTitle>
-              <p className="text-xs">
-                {npc.role} · Trust {trust}
+          {!result && isStart && (topic?.context || mood) && (
+            <p className="talk-aside">{topic?.context || mood.trim()}</p>
+          )}
+          <DialogDescription className="talk-line" data-answered={!!result}>
+            “{spoken}”
+          </DialogDescription>
+          {pointer && <p className="mb-2 text-sm">{pointer}</p>}
+          {result ? (
+            <div role="status">
+              <p className="talk-result">{result.text}</p>
+              <p className="sr-only">What this changes</p>
+              <ul className="talk-changes">
+                {result.lines.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+                {!result.lines.length && <li>Nothing beyond the minutes.</li>}
+              </ul>
+              <p className="mt-2 text-xs text-muted-foreground">
+                {result.dp ? "1 DP committed." : "No DP spent."} It takes effect at the end of this
+                block.
               </p>
             </div>
-          </div>
-          <div className="p-3">
-            {topic?.context && (
-              <p className="mb-2 text-sm italic text-muted-foreground">{topic.context}</p>
-            )}
-            {mood && <p className="mb-2 text-sm italic text-muted-foreground">{mood.trim()}</p>}
-            <DialogDescription className="mb-3 font-serif text-base text-foreground">
-              “{spoken}”
-            </DialogDescription>
-            {pointer && <p className="mb-2 text-sm">{pointer}</p>}
-            {result ? (
-              <div role="status" className="text-sm">
-                <p>{result.text}</p>
-                <p className="mt-3 font-semibold">What this changes</p>
-                <ul className="list-disc pl-5">
-                  {result.lines.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                  {!result.lines.length && <li>Nothing beyond the minutes.</li>}
-                </ul>
-                <p className="mt-2 text-muted-foreground">
-                  {result.dp ? "1 DP committed." : "No DP spent."} It takes effect at the end of
-                  this block.
+          ) : (
+            <>
+              {needsInterpreter(choices, g.character?.languages) && (
+                <InterpreterSelect value={interpreter} onChange={setInterpreter} />
+              )}
+              {queued && (
+                <p className="mb-2 text-sm text-muted-foreground">
+                  You have answered. It takes effect at the end of this block.
                 </p>
-              </div>
-            ) : (
-              <>
-                {needsInterpreter(choices, g.character?.languages) && (
-                  <InterpreterSelect value={interpreter} onChange={setInterpreter} />
+              )}
+              <div className="flex flex-col gap-1">
+                {choices.some(
+                  (choice) =>
+                    choice.requiresLanguage &&
+                    (g.character?.languages?.[choice.requiresLanguage.language] ?? 0) === 0,
+                ) && (
+                  <Answer
+                    dp={0}
+                    disabled={queued}
+                    onClick={() =>
+                      choose("smile", {
+                        label: "Smile and nod",
+                        result:
+                          "You smile and nod. The official leaves with a less certain impression of your position.",
+                        trust: -1,
+                        effects: { goodwill: -1 },
+                      })
+                    }
+                  >
+                    Smile and nod
+                  </Answer>
                 )}
-                {queued && (
-                  <p className="mb-2 text-sm text-muted-foreground">
-                    You have answered. It takes effect at the end of this block.
+                {choices
+                  .filter((c) =>
+                    eligible(
+                      c,
+                      g.character?.traits ?? [],
+                      computeStats(g.character?.traits ?? [], g.character?.statDrift),
+                      g.personnel.reputations,
+                      withInterpreter(c, g.character?.languages, interpreter),
+                    ),
+                  )
+                  .map((c) => (
+                    <div key={c.label} className="flex flex-col gap-1">
+                      <Answer
+                        dp={conversationDp(c)}
+                        extra={!c.next && c.effects?.["money"] ? ` · ƒ${-c.effects["money"]}` : ""}
+                        disabled={queued}
+                        onClick={() => choose(c.label, c)}
+                      >
+                        {gateLabel(c)}
+                        {c.label}
+                        {c.requiresLanguage &&
+                        !interpreter &&
+                        (g.character?.languages?.[c.requiresLanguage.language] ?? 0) <
+                          c.requiresLanguage.min
+                          ? " · risky attempt"
+                          : ""}
+                      </Answer>
+                      {confirmation(c.label, () => choose(c.label, c))}
+                    </div>
+                  ))}
+              </div>
+            </>
+          )}
+          {notice && (
+            <p role="alert" className="mt-2 text-sm">
+              {notice}
+            </p>
+          )}
+          <div className="mt-3">
+            {(campaign().gossip ?? [])
+              .filter(
+                (item) =>
+                  g.knownFacts.includes(`gossip:${item.id}`) &&
+                  !g.storyFlags.some((flag) => flag.startsWith(`gossip:${item.id}:`)),
+              )
+              .map((item) => (
+                <div key={item.id} className="mb-2 border border-border p-2 text-sm">
+                  <p>
+                    {g.knownFacts.includes(`gossip-garbled:${item.id}`)
+                      ? (item.garbled ?? item.text)
+                      : item.text}
+                  </p>
+                  <p className="text-muted-foreground">
+                    Keep this to yourself, or discuss it with {npc.name}.
+                  </p>
+                  <Button size="sm" variant="outline" onClick={() => sendGossip(item)}>
+                    {item.subject === npc.id ? "Deny hearing it" : "Pass it on"} · 1 DP
+                  </Button>
+                  {confirmation(`gossip-${item.id}`, () => sendGossip(item))}
+                </div>
+              ))}
+            {g.personnel.reputations.map((id) => {
+              const rep = REPUTATIONS.find((item) => item.id === id);
+              if (!rep?.unlocks || g.storyFlags.includes(`reputation-used:${id}:${npc.id}`))
+                return null;
+              const key = `reputation-${id}-${npc.id}`;
+              const refer = () =>
+                commit(
+                  key,
+                  {
+                    id: key,
+                    kind: "dialogue",
+                    source: `Reputation · ${rep.name}`,
+                    text: rep.description,
+                    effects: {},
+                    timeCost: 1,
+                    worker: npc.id,
+                    trust: 1,
+                    flag: `reputation-used:${id}:${npc.id}`,
+                  },
+                  () => setNotice("Added to the current block."),
+                );
+              return (
+                <div key={id} className="mb-2">
+                  <Button
+                    variant="outline"
+                    className="h-auto w-full whitespace-normal text-left"
+                    onClick={refer}
+                  >
+                    [{rep.name}] Refer to your reputation · 1 DP
+                  </Button>
+                  {confirmation(key, refer)}
+                </div>
+              );
+            })}
+          </div>
+          {staff && (
+            <div className="mt-2 text-xs" aria-label={`${npc.name} workload`}>
+              {g.block !== 3 &&
+                (ledger?.used ?? 0) >= STAFF_DP &&
+                choices.some((choice) => conversationDp(choice) > 0) && (
+                  <p className="text-destructive">
+                    Fully booked for practical work: remove an existing assignment, or choose a free
+                    reply.
                   </p>
                 )}
-                <div className="flex flex-col gap-1">
-                  {choices.some(
-                    (choice) =>
-                      choice.requiresLanguage &&
-                      (g.character?.languages?.[choice.requiresLanguage.language] ?? 0) === 0,
-                  ) && (
-                    <Button
-                      variant="outline"
-                      className="h-auto justify-start whitespace-normal py-1.5 text-left"
-                      disabled={queued}
-                      onClick={() =>
-                        choose("smile", {
-                          label: "Smile and nod",
-                          result:
-                            "You smile and nod. The official leaves with a less certain impression of your position.",
-                          trust: -1,
-                          effects: { goodwill: -1 },
-                        })
-                      }
-                    >
-                      ▸ Smile and nod · Free
-                    </Button>
-                  )}
-                  {choices
-                    .filter((c) =>
-                      eligible(
-                        c,
-                        g.character?.traits ?? [],
-                        computeStats(g.character?.traits ?? [], g.character?.statDrift),
-                        g.personnel.reputations,
-                        withInterpreter(c, g.character?.languages, interpreter),
-                      ),
-                    )
-                    .map((c) => (
-                      <div key={c.label} className="flex flex-col gap-1">
-                        <Button
-                          variant="outline"
-                          className="h-auto justify-start whitespace-normal py-1.5 text-left"
-                          disabled={queued}
-                          onClick={() => choose(c.label, c)}
-                        >
-                          ▸ {gateLabel(c)}
-                          {c.label}
-                          {c.requiresLanguage &&
-                          !interpreter &&
-                          (g.character?.languages?.[c.requiresLanguage.language] ?? 0) <
-                            c.requiresLanguage.min
-                            ? " · risky attempt"
-                            : ""}
-                          {` · ${conversationDp(c) ? "1 DP" : "Free"}`}
-                          {!c.next && c.effects?.["money"] ? ` · ƒ${-c.effects["money"]}` : ""}
-                        </Button>
-                        {confirmation(c.label, () => choose(c.label, c))}
-                      </div>
-                    ))}
-                </div>
-              </>
-            )}
-            {notice && (
-              <p role="alert" className="mt-2 text-sm">
-                {notice}
-              </p>
-            )}
-            <div className="mt-3">
-              {(campaign().gossip ?? [])
-                .filter(
-                  (item) =>
-                    g.knownFacts.includes(`gossip:${item.id}`) &&
-                    !g.storyFlags.some((flag) => flag.startsWith(`gossip:${item.id}:`)),
-                )
-                .map((item) => (
-                  <div key={item.id} className="mb-2 border border-border p-2 text-sm">
-                    <p>
-                      {g.knownFacts.includes(`gossip-garbled:${item.id}`)
-                        ? (item.garbled ?? item.text)
-                        : item.text}
-                    </p>
-                    <p className="text-muted-foreground">
-                      Keep this to yourself, or discuss it with {npc.name}.
-                    </p>
-                    <Button size="sm" variant="outline" onClick={() => sendGossip(item)}>
-                      {item.subject === npc.id ? "Deny hearing it" : "Pass it on"} · 1 DP
-                    </Button>
-                    {confirmation(`gossip-${item.id}`, () => sendGossip(item))}
-                  </div>
-                ))}
-              {g.personnel.reputations.map((id) => {
-                const rep = REPUTATIONS.find((item) => item.id === id);
-                if (!rep?.unlocks || g.storyFlags.includes(`reputation-used:${id}:${npc.id}`))
-                  return null;
-                const key = `reputation-${id}-${npc.id}`;
-                const refer = () =>
-                  commit(
-                    key,
-                    {
-                      id: key,
-                      kind: "dialogue",
-                      source: `Reputation · ${rep.name}`,
-                      text: rep.description,
-                      effects: {},
-                      timeCost: 1,
-                      worker: npc.id,
-                      trust: 1,
-                      flag: `reputation-used:${id}:${npc.id}`,
-                    },
-                    () => setNotice("Added to the current block."),
-                  );
-                return (
-                  <div key={id} className="mb-2">
-                    <Button
-                      variant="outline"
-                      className="h-auto w-full whitespace-normal text-left"
-                      onClick={refer}
-                    >
-                      [{rep.name}] Refer to your reputation · 1 DP
-                    </Button>
-                    {confirmation(key, refer)}
-                  </div>
-                );
-              })}
-            </div>
-            {staff && (
-              <div
-                className="mt-2 rounded border border-border bg-muted p-2 text-xs"
-                aria-label={`${npc.name} workload`}
-              >
+              <details>
+                <summary className="cursor-pointer text-muted-foreground">Workload</summary>
                 <p>
                   {g.block === 3 ? (
                     "Off duty this evening; casual replies remain free."
@@ -371,22 +364,19 @@ export function Conversation() {
                     <strong>Already assigned:</strong> {assigned.map((p) => p.source).join(", ")}.
                   </p>
                 )}
-                {g.block !== 3 &&
-                  (ledger?.used ?? 0) >= STAFF_DP &&
-                  choices.some((choice) => conversationDp(choice) > 0) && (
-                    <p className="text-destructive">
-                      Fully booked for practical work: remove an existing assignment, or choose a
-                      free reply.
-                    </p>
-                  )}
-              </div>
-            )}
-            <Button variant="ghost" size="sm" className="mt-2" onClick={() => g.selectNpc(null)}>
-              Leave
-            </Button>
-          </div>
+              </details>
+            </div>
+          )}
+          <Button
+            variant={result ? "default" : "ghost"}
+            size="sm"
+            className="mt-2"
+            onClick={() => g.selectNpc(null)}
+          >
+            Leave
+          </Button>
         </div>
-      </DialogContent>
+      </TalkSheet>
     </Dialog>
   );
 }

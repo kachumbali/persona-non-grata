@@ -4,13 +4,13 @@ import { computeStats } from "../rules";
 import { useEffect, useState } from "react";
 import { BellRing, DoorOpen, Mail, Phone, Printer, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogDescription } from "@/components/ui/dialog";
 import { campaign, type PendingDecision, type StoryChoice, type StoryEvent } from "../rules";
 import { checkQueue, useGame } from "../store";
 import { capacityLedger, staffDuty } from "../economy";
 import { blockEvent } from "../crisis";
 import { interruptionView, type InterruptionKind } from "../interruption";
-import { Portrait } from "./Portrait";
+import { Answer, TalkSheet } from "./TalkSheet";
 
 const ICONS: Record<InterruptionKind, typeof Phone> = {
   call: Phone,
@@ -49,15 +49,17 @@ export function Interruption() {
   const g = useGame();
   const event = blockEvent(g);
   const answered = !!event && g.pending.some((p) => p.eventId === event.id);
-  const [open, setOpen] = useState(true);
+  // The first morning opens on the town: the call rings there instead of covering it.
+  const rings = g.day === 1 && g.block === 0;
+  const [open, setOpen] = useState(!rings);
   const [notice, setNotice] = useState("");
   const [confirmChoice, setConfirmChoice] = useState<string | null>(null);
   const [interpreter, setInterpreter] = useState("");
   useEffect(() => {
-    setOpen(true);
+    setOpen(!rings);
     setNotice("");
     setConfirmChoice(null);
-  }, [event?.id, g.block, g.day]);
+  }, [event?.id, g.block, g.day, rings]);
   if (
     !event ||
     (campaign().events as StoryEvent[]).find((entry) => entry.id === event.id)?.location ||
@@ -148,103 +150,96 @@ export function Interruption() {
   return (
     <>
       {!open && !answered && (
-        <Button variant="destructive" className="interrupt-badge" onClick={() => setOpen(true)}>
-          <BellRing className="size-4" />
-          {event.title}
+        <Button
+          variant="destructive"
+          className="interrupt-badge"
+          title={event.title}
+          onClick={() => setOpen(true)}
+        >
+          <BellRing className="size-5" />
+          <span className="sr-only">{event.title}</span>
         </Button>
       )}
       <Dialog open={open && !answered} onOpenChange={setOpen}>
-        <DialogContent className="retro-builder max-h-[calc(100dvh-5rem)] max-w-lg overflow-y-auto bg-card p-0 text-card-foreground">
-          <DialogTitle className="retro-titlebar">
-            <Icon className="size-5" />
-            {view.header}
-          </DialogTitle>
-          <div className="flex gap-4 p-4">
-            {npc && (
-              <div className="shrink-0 self-start">
-                <Portrait portrait={npc.portrait} size={88} />
-              </div>
+        <TalkSheet
+          portrait={npc?.portrait}
+          title={npc?.name ?? "Unknown caller"}
+          subtitle={
+            <>
+              <Icon className="inline size-4" aria-hidden /> <span>{view.header}</span>
+            </>
+          }
+        >
+          <h3 className="text-lg text-destructive">{event.title}</h3>
+          <DialogDescription className="talk-line">{view.text}</DialogDescription>
+          <div className="flex flex-col gap-2">
+            {event.choices.some((option) => option.requiresLanguage) && (
+              <InterpreterSelect value={interpreter} onChange={setInterpreter} />
             )}
-            <div className="min-w-0">
-              <h3 className="text-xl text-destructive">{event.title}</h3>
-              <DialogDescription className="my-2 text-sm text-foreground">
-                {view.text}
-              </DialogDescription>
-              {participants.length > 0 && (
-                <div className="mb-2 text-xs">
-                  {participants.map((id) => {
-                    const row = ledger.find((entry) => entry.id === id);
-                    const name =
-                      campaign().characters.find((person) => person.id === id)?.name ?? id;
-                    return (
-                      <p key={id}>
-                        {name}: {staffDuty(id)} · {row?.baseline ?? 0} routine, {row?.used ?? 0}{" "}
-                        assigned, {row?.free ?? 0} free staff DP.
-                      </p>
-                    );
-                  })}
-                </div>
-              )}
-              <div className="flex flex-col gap-2">
-                {event.choices.some((option) => option.requiresLanguage) && (
-                  <InterpreterSelect value={interpreter} onChange={setInterpreter} />
-                )}
-                {options.map(({ choice: c, reason, routineName }) => (
-                  <div key={c.id} className="flex flex-col gap-1">
-                    <Button
-                      variant="outline"
-                      disabled={!!reason}
-                      aria-describedby={reason ? `option-reason-${c.id}` : undefined}
-                      className="h-auto justify-start whitespace-normal py-2 text-left"
-                      onClick={() => (routineName ? setConfirmChoice(c.id) : choose(c))}
-                    >
-                      ▸ {gateLabel(c)}
-                      {c.label} · {dpFor(event.id, c)} DP
-                      {participants.includes(
-                        c.worker ?? (event.id === "invitation" ? "" : event.npc),
-                      )
-                        ? " · 2 colleague DP"
-                        : ""}
-                    </Button>
-                    {routineName && confirmChoice === c.id && (
-                      <div className="px-1 text-sm">
-                        <p>
-                          {routineName} has routine duties this block. Assign them anyway? This
-                          causes fatigue and backlog.
-                        </p>
-                        <div className="mt-2 flex flex-wrap gap-2">
-                          <Button size="sm" onClick={() => choose(c, true)}>
-                            Yes, assign
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={() => setConfirmChoice(null)}
-                          >
-                            Cancel
-                          </Button>
-                        </div>
-                      </div>
-                    )}
-                    {reason && (
-                      <p id={`option-reason-${c.id}`} className="px-1 text-xs text-destructive">
-                        {reason}
-                      </p>
-                    )}
+            {options.map(({ choice: c, reason, routineName }) => (
+              <div key={c.id} className="flex flex-col gap-1">
+                <Answer
+                  dp={dpFor(event.id, c)}
+                  extra={
+                    participants.includes(c.worker ?? (event.id === "invitation" ? "" : event.npc))
+                      ? " · 2 colleague DP"
+                      : ""
+                  }
+                  disabled={!!reason}
+                  aria-describedby={reason ? `option-reason-${c.id}` : undefined}
+                  onClick={() => (routineName ? setConfirmChoice(c.id) : choose(c))}
+                >
+                  {gateLabel(c)}
+                  {c.label}
+                </Answer>
+                {routineName && confirmChoice === c.id && (
+                  <div className="px-1 text-sm">
+                    <p>
+                      {routineName} has routine duties this block. Assign them anyway? This causes
+                      fatigue and backlog.
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <Button size="sm" onClick={() => choose(c, true)}>
+                        Yes, assign
+                      </Button>
+                      <Button size="sm" variant="outline" onClick={() => setConfirmChoice(null)}>
+                        Cancel
+                      </Button>
+                    </div>
                   </div>
-                ))}
+                )}
+                {reason && (
+                  <p id={`option-reason-${c.id}`} className="px-1 text-xs text-destructive">
+                    {reason}
+                  </p>
+                )}
               </div>
-              {notice && (
-                <p role="alert" className="mt-2 text-sm text-destructive">
-                  {notice}
-                </p>
-              )}
-              <Button variant="ghost" size="sm" className="mt-2" onClick={() => setOpen(false)}>
-                Deal with it later (ignored at block end)
-              </Button>
-            </div>
+            ))}
           </div>
-        </DialogContent>
+          {notice && (
+            <p role="alert" className="mt-2 text-sm text-destructive">
+              {notice}
+            </p>
+          )}
+          {participants.length > 0 && (
+            <details className="mt-2 text-xs">
+              <summary className="cursor-pointer text-muted-foreground">Workload</summary>
+              {participants.map((id) => {
+                const row = ledger.find((entry) => entry.id === id);
+                const name = campaign().characters.find((person) => person.id === id)?.name ?? id;
+                return (
+                  <p key={id}>
+                    {name}: {staffDuty(id)} · {row?.baseline ?? 0} routine, {row?.used ?? 0}{" "}
+                    assigned, {row?.free ?? 0} free staff DP.
+                  </p>
+                );
+              })}
+            </details>
+          )}
+          <Button variant="ghost" size="sm" className="mt-2" onClick={() => setOpen(false)}>
+            Deal with it later (ignored at block end)
+          </Button>
+        </TalkSheet>
       </Dialog>
     </>
   );

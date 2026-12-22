@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Monitor, Printer, DoorOpen } from "lucide-react";
 import office from "@/assets/scenes/embassy-office.jpg";
 import bar from "@/assets/scenes/quiet-amendment.png";
@@ -10,21 +10,23 @@ import golf from "@/assets/scenes/golf-club.png";
 import city from "@/assets/port-hesperia.jpg";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { campaign, locationStories, pairKey } from "../rules";
+import { campaign, locationStories } from "../rules";
 import { useGame } from "../store";
 import { SPOTS } from "./CityMap";
 import { Conversation } from "./Conversation";
 import { LocationLead } from "./LocationLead";
 import { GoodwillDashboard } from "./GoodwillDashboard";
 import { Mailbox } from "./Mailbox";
+import { PeopleHere } from "./PeopleHere";
 import { PlanningDesk } from "./PlanningDesk";
 import { Agenda } from "./Agenda";
 import { DemarcheBoard } from "./DemarcheBoard";
 import { Portrait } from "./Portrait";
+import { Scene, SceneMark } from "./Scene";
 import { activeChapter } from "../chapters";
-import { PLACE_BLOCKS } from "../chapters/types";
-import { absentFrom, awayText, isPresent, nowPhrase, peopleAt } from "../presence";
-import { relationshipState } from "../relationships";
+import { doneTopics, pickTopic } from "../dialogues";
+import { firstName } from "../economy";
+import { nowPhrase, peopleAt } from "../presence";
 import { badgeLabel, waitingItems } from "../inbox";
 import { useUi } from "../ui";
 import { WaitingBadge } from "./WaitingBadge";
@@ -42,13 +44,26 @@ function HotspotCount({
   const { urgent, unread } = waiting[device];
   return (
     <WaitingBadge
-      className="ml-1 align-middle"
       urgent={urgent.length}
       unread={unread.length}
       label={badgeLabel(device, urgent.length, unread.length)}
     />
   );
 }
+const PICTURES: Record<string, { src: string; alt: string }> = {
+  embassy: { src: office, alt: "Painted embassy office" },
+  bar: { src: bar, alt: "The Quiet Amendment, a discreet port-city bar" },
+  ministry: { src: ministry, alt: "The Foreign Ministry's protocol office" },
+  pressclub: {
+    src: pressclub,
+    alt: "The Press Correspondents Club, with its news board and interview table",
+  },
+  un: { src: unHouse, alt: "UN House development coordination room" },
+  eu: { src: eu, alt: "EU Delegation coordination meeting room" },
+  golf: { src: golf, alt: "The Precedence Golf Club terrace" },
+};
+/** Where people stand, in percent of the painting's width, for one person up to five. */
+const PLACES = [[50], [40, 60], [32, 50, 68], [27, 43, 59, 75], [22, 36, 50, 64, 78]];
 const PC_TABS = [
   ["mail", "Courrielleur 98"],
   ["tasks", "Staff & diary"],
@@ -60,7 +75,6 @@ const PC_TABS = [
 export function PlaceScene({ onLeave }: { onLeave: () => void }) {
   const g = useGame();
   const [win, setWin] = useState<Win>(null);
-  const rosterRef = useRef<HTMLElement>(null);
   const [tab, setTab] = useState<(typeof PC_TABS)[number][0]>("mail");
   const request = useUi((u) => u.request);
   const waiting = waitingItems(g, activeChapter());
@@ -87,12 +101,8 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
   }, [request]); // eslint-disable-line react-hooks/exhaustive-deps
   const place = campaign().locations.find((l) => l.id === g.location) ?? campaign().locations[0];
   const atEmbassy = g.location === "embassy";
-  const atEu = g.location === "eu";
-  const representation = activeChapter().euRepresentation;
   const people = peopleAt(g.location, g.block);
-  const absent = absentFrom(g.location, g.block);
   const spot = SPOTS[g.location] ?? { x: 50, y: 50 };
-  const atmosphere = place?.atmosphere?.[PLACE_BLOCKS[g.block] ?? "morning"];
   const placeLeads = locationStories(
     g.day,
     g.completedEvents,
@@ -105,83 +115,55 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
       lead.location === g.location &&
       (lead.id !== "fuel-quay" || g.storyFlags.includes("fuel-lead")),
   );
-  const openLeads = placeLeads.filter((lead) => isPresent(lead.npc, g.block));
-  const waitingLeads = placeLeads.filter((lead) => !isPresent(lead.npc, g.block));
-  const nameOf = (id: string) => campaign().characters.find((c) => c.id === id)?.name ?? id;
+  const done = doneTopics(g);
+  const markFor = (id: string): "new" | "talk" | undefined => {
+    if (g.pending.some((p) => p.dialogueTopic?.startsWith(`${id}:`))) return undefined;
+    if (placeLeads.some((lead) => lead.npc === id && !g.pending.some((p) => p.eventId === lead.id)))
+      return "new";
+    return pickTopic(id, g.day, g.block, done) ? "talk" : undefined;
+  };
+  // In the room stand those with something to say first; everybody else is behind the head count.
+  const RANK = { new: 0, talk: 1, none: 2 };
+  const standing = people
+    .map((person) => ({ person, mark: markFor(person.id) }))
+    .sort((a, b) => RANK[a.mark ?? "none"] - RANK[b.mark ?? "none"])
+    .slice(0, PLACES.length);
+  const faxWaits = atEmbassy && waiting.fax.urgent.length + waiting.fax.unread.length > 0;
+  const marked = [
+    ...(faxWaits ? [74] : []),
+    ...standing.flatMap(({ mark }, i) =>
+      mark === "new" ? [PLACES[standing.length - 1]![i]!] : [],
+    ),
+  ];
   return (
-    <section className="embassy-window bg-card" aria-label={place?.name}>
-      <div className="retro-titlebar justify-between">
-        <h2>{atEmbassy ? "Embassy · Your office" : place?.name}</h2>
-      </div>
-      <div className="place-scene">
-        {atEmbassy ? (
-          <img
-            src={office}
-            width={1536}
-            height={768}
-            alt="Painted embassy office"
-            className="block aspect-[2/1] w-full object-cover"
-          />
-        ) : g.location === "bar" ? (
-          <img
-            src={bar}
-            width={1536}
-            height={768}
-            alt="The Quiet Amendment, a discreet port-city bar"
-            className="block aspect-[2/1] w-full object-cover"
-          />
-        ) : g.location === "ministry" ? (
-          <img
-            src={ministry}
-            width={1536}
-            height={768}
-            alt="The Foreign Ministry's protocol office"
-            className="block aspect-[2/1] w-full object-cover"
-          />
-        ) : g.location === "pressclub" ? (
-          <img
-            src={pressclub}
-            width={1536}
-            height={768}
-            alt="The Press Correspondents Club, with its news board and interview table"
-            className="block aspect-[2/1] w-full object-cover"
-          />
-        ) : g.location === "un" ? (
-          <img
-            src={unHouse}
-            width={1536}
-            height={768}
-            alt="UN House development coordination room"
-            className="block aspect-[2/1] w-full object-cover"
-          />
-        ) : g.location === "eu" ? (
-          <img
-            src={eu}
-            width={1536}
-            height={768}
-            alt="EU Delegation coordination meeting room"
-            className="block aspect-[2/1] w-full object-cover"
-          />
-        ) : g.location === "golf" ? (
-          <img
-            src={golf}
-            width={1536}
-            height={768}
-            alt="The Precedence Golf Club terrace"
-            className="block aspect-[2/1] w-full object-cover"
-          />
-        ) : (
-          <div
-            role="img"
-            aria-label={`Painted view of ${place?.name}`}
-            className="aspect-[2/1] w-full"
-            style={{
-              backgroundImage: `url(${city})`,
-              backgroundSize: "300%",
-              backgroundPosition: `${spot.x}% ${spot.y}%`,
-            }}
-          />
-        )}
+    <section className="contents" aria-label={place?.name}>
+      <h2 className="sr-only">{atEmbassy ? "Embassy · Your office" : place?.name}</h2>
+      <Scene
+        view={g.location}
+        focus={marked[0] ?? 50}
+        marks={marked}
+        picture={
+          PICTURES[g.location] ? (
+            <img
+              src={PICTURES[g.location]!.src}
+              width={1536}
+              height={768}
+              alt={PICTURES[g.location]!.alt}
+            />
+          ) : (
+            <div
+              role="img"
+              aria-label={`Painted view of ${place?.name}`}
+              className="size-full"
+              style={{
+                backgroundImage: `url(${city})`,
+                backgroundSize: "300%",
+                backgroundPosition: `${spot.x}% ${spot.y}%`,
+              }}
+            />
+          )
+        }
+      >
         {atEmbassy && (
           <>
             <button
@@ -214,24 +196,11 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
           <button
             type="button"
             className="scene-hotspot scene-appointment"
-            style={{ left: "2%", top: "5%", width: "13%", height: "12%" }}
+            style={{ left: "2%", top: "24%", width: "13%", height: "12%" }}
             onClick={() => setWin("appointment")}
             aria-label={`Plan an appointment: ${place?.work}`}
           >
             <span className="map-label">Appointments</span>
-          </button>
-        )}
-        {atEu && people.length > 0 && (
-          <button
-            type="button"
-            className="scene-hotspot"
-            style={{ left: "2%", top: "24%", width: "16%", height: "12%" }}
-            onClick={() =>
-              rosterRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
-            }
-            aria-label="Show EU representatives"
-          >
-            <span className="map-label">People ({people.length})</span>
           </button>
         )}
         {(g.location === "embassy" ||
@@ -243,7 +212,7 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
         <button
           type="button"
           className="scene-hotspot scene-town"
-          style={{ right: "1%", top: "8%", width: "8%", height: "60%" }}
+          style={{ right: "1%", top: "24%", width: "8%", height: "50%" }}
           onClick={onLeave}
           aria-label="Leave to the town map"
         >
@@ -251,103 +220,23 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
             <DoorOpen className="inline size-4" /> Town
           </span>
         </button>
-        {!atEu && (
-          <div className="scene-people">
-            {people.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                className="scene-person"
-                data-active={g.selectedNpc === c.id}
-                onClick={() => g.selectNpc(c.id)}
-                aria-label={`Talk to ${c.name}`}
-              >
-                <Portrait portrait={c.portrait} size={56} />
-                <span className="map-label">
-                  {c.name.split(" ")[0]}{" "}
-                  {relationshipState(g.colleagues[c.id]?.trust ?? 50) === "feud" ||
-                  campaign().characters.some(
-                    (other) =>
-                      other.id !== c.id &&
-                      relationshipState(g.relationships[pairKey(c.id, other.id)] ?? 50) === "feud",
-                  )
-                    ? "⚡"
-                    : ""}
-                  {(g.favours.owedToYou[c.id] ?? 0) > 0 ? " ↑" : ""}
-                  {(g.favours.youOwe[c.id] ?? 0) > 0 ? " ↓" : ""}
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-      {atEu && people.length > 0 && (
-        <section
-          ref={rosterRef}
-          className="border-b border-border p-3"
-          aria-label="EU representatives present"
-        >
-          <h3 className="font-bold">At the EU Delegation</h3>
-          <p className="mb-2 text-xs text-muted-foreground">
-            Not every EU mission is resident here. Representation of an absent mission applies only
-            where explicitly stated.
-          </p>
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {people.map((person) => (
-              <button
-                key={person.id}
-                type="button"
-                className="flex items-center gap-2 border border-border bg-muted p-2 text-left hover:bg-accent focus-visible:outline-2 focus-visible:outline-accent"
-                aria-pressed={g.selectedNpc === person.id}
-                onClick={() => g.selectNpc(person.id)}
-              >
-                <Portrait portrait={person.portrait} size={40} />
-                <span>
-                  <strong className="block text-sm">{person.name}</strong>
-                  <span className="block text-xs">{representation[person.id] ?? person.role}</span>
-                </span>
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
-      <div className="space-y-2 px-3 py-3 text-sm" aria-label="Location briefing">
-        <p>{place?.description}</p>
-        <p className="text-muted-foreground">
-          {atEmbassy
-            ? "The PC holds mail, staff assignments and mission planning; Capital’s secure fax is here too. Talking is free unless your reply commits to practical work."
-            : `${place?.work}. Speak to people without spending DP unless you choose a practical commitment; use Appointments for meetings, coffee, meals and the hospitality budget.`}
-        </p>
-        {!atEmbassy && people.length > 0 && (
-          <p className="text-muted-foreground">
-            <strong className="text-foreground">Here now:</strong>{" "}
-            {people.map((c) => `${c.name}, ${c.role}`).join("; ")}.
-          </p>
-        )}
-        {!people.length && absent.length > 0 && (
-          <p>
-            <strong>Nobody is here {nowPhrase(g.block)}.</strong>
-          </p>
-        )}
-        {absent.length > 0 && (
-          <p className="text-muted-foreground">
-            <strong className="text-foreground">Not here now:</strong>{" "}
-            {absent.map((c) => `${c.name} (${awayText(c.id, g.block)})`).join("; ")}.
-          </p>
-        )}
-        {openLeads.length > 0 && (
-          <p>
-            <strong>Open business:</strong> {openLeads.map((lead) => lead.title).join(" · ")}.
-          </p>
-        )}
-        {waitingLeads.map((lead) => (
-          <p key={lead.id}>
-            <strong>{nameOf(lead.npc)}</strong> has business with you ({lead.title}):{" "}
-            {awayText(lead.npc, g.block)}.
-          </p>
+        {standing.map(({ person, mark }, i) => (
+          <button
+            key={person.id}
+            type="button"
+            className="scene-person"
+            style={{ left: `${PLACES[standing.length - 1]![i]}%`, bottom: i % 2 ? "3%" : "7%" }}
+            onClick={() => g.selectNpc(person.id)}
+            aria-label={`Talk to ${person.name}`}
+          >
+            {mark && <SceneMark kind={mark} />}
+            <Portrait portrait={person.portrait} size={84} />
+            <span className="map-label">{firstName(person.id)}</span>
+          </button>
         ))}
-      </div>
-      {atmosphere && <p className="px-3 pb-2 text-sm italic text-muted-foreground">{atmosphere}</p>}
+        {!people.length && <p className="scene-empty">Nobody is here {nowPhrase(g.block)}.</p>}
+      </Scene>
+      <PeopleHere business={placeLeads} />
       <Conversation />
 
       <Dialog open={win === "pc"} onOpenChange={(o) => !o && setWin(null)}>

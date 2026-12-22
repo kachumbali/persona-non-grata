@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import bg from "../data/backgrounds.json";
 import portraits from "../data/portraits.json";
+import surnames from "../data/surnames.json";
 import { computeStats, pointsLeft, TRAITS, TRAIT_POINTS } from "../rules";
 import { activeChapter } from "../chapters";
 import { startCareer } from "../saves";
@@ -11,6 +12,14 @@ import { Portrait } from "./Portrait";
 
 const TITLES = ["Mr", "Ms", "Mx", "Dr", "His Excellency (pending)", "Her Excellency (pending)"];
 const rand = (n: number) => Math.floor(Math.random() * n);
+const pick = <T,>(items: readonly T[]) => items[rand(items.length)]!;
+const isFlaw = (id: string) => (TRAITS.find((t) => t.id === id)?.cost ?? 0) < 0;
+/** One flaw and one other trait the points allow: a file that is always accepted. */
+const draftTraits = () => {
+  const flaw = pick(TRAITS.filter((t) => t.cost < 0)).id;
+  const others = TRAITS.filter((t) => t.cost >= 0 && pointsLeft([flaw, t.id]) >= 0);
+  return others.length ? [flaw, pick(others).id] : [flaw];
+};
 
 export function CharacterBuilder() {
   const chapter = activeChapter().manifest;
@@ -34,9 +43,40 @@ export function CharacterBuilder() {
   const bio = `${bg.origin[slots[0]]}, ${bg.misstep[slots[1]]}. ${bg.reason[slots[2]]}`;
   const toggle = (id: string) =>
     setTraits((t) => (t.includes(id) ? t.filter((x) => x !== id) : [...t, id]));
-  const hasFlaw = traits.some((id) => (TRAITS.find((t) => t.id === id)?.cost ?? 0) < 0);
+  const hasFlaw = traits.some(isFlaw);
   const canStart =
     name.trim().length > 0 && left >= 0 && hasFlaw && traits.length <= 4 && validLanguages;
+
+  const accept = () =>
+    startCareer(
+      {
+        title,
+        name: name.trim(),
+        portrait,
+        bio,
+        traits,
+        languages: { bellaluxian: 3, ...languages },
+      },
+      { origin: slots[0], misstep: slots[1], reason: slots[2] },
+    );
+  const [drafted, setDrafted] = useState(false);
+  const letPersonnelDecide = () => {
+    const face = pick(portraits.filter((item) => !("reservedFor" in item)));
+    setTitle(pick(["Mx", "Dr"]));
+    setName(pick(surnames));
+    setPortrait(face.id);
+    setSlots([rand(8), rand(8), rand(8)]);
+    setTraits(draftTraits());
+    setLanguages(
+      pick([
+        { english: 2, french: 2, german: 0 },
+        { english: 3, french: 0, german: 1 },
+        { english: 1, french: 3, german: 0 },
+        { english: 2, french: 0, german: 2 },
+      ]),
+    );
+    setDrafted(true);
+  };
 
   return (
     <main className="mx-auto retro-desktop px-3 py-6 sm:px-6">
@@ -48,20 +88,33 @@ export function CharacterBuilder() {
         <p className="mt-1 font-mono text-2xl text-primary-foreground">
           {chapter.label} · {chapter.title}
         </p>
-        <p className="mt-2 text-sm text-primary-foreground">
-          Personnel file of the incoming Chargé d'Affaires <i>ad interim</i>, Embassy in{" "}
-          {chapter.city}
-        </p>
       </header>
 
       <div className="retro-builder">
         <div className="retro-titlebar">Personnel Department · New posting</div>
         <div className="retro-builder-body">
-          <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
-            The Ambassador is away, and you are the deputy about to inherit the in-tray. Choose the
-            person Capital is sending, including the flaw the Personnel Directorate has underlined.
-            Background and language choices can surface in later conversations.
-          </p>
+          <div className="col-span-full flex flex-wrap items-center gap-3 border-b-2 border-border p-4 text-sm">
+            <p className="min-w-48 flex-1">
+              The Ambassador is away. Choose the deputy Capital is sending, flaw included.
+            </p>
+            <Button variant="outline" onClick={letPersonnelDecide}>
+              Let Personnel decide
+            </Button>
+            {drafted && canStart && (
+              <div className="flex w-full flex-wrap items-center gap-3" role="status">
+                <Portrait portrait={portrait} size={54} />
+                <p className="min-w-48 flex-1">
+                  <b>
+                    {title} {name}
+                  </b>
+                  <span className="block">
+                    {traits.map((id) => TRAITS.find((t) => t.id === id)?.name).join(" · ")}
+                  </span>
+                </p>
+                <Button onClick={accept}>Send them</Button>
+              </div>
+            )}
+          </div>
           <section className="paper p-5">
             <h2 className="retro-section-heading mb-4 font-bold">1. Identity</h2>
             <div className="identity-fields gap-2">
@@ -182,7 +235,7 @@ export function CharacterBuilder() {
                     </span>
                     <span>
                       <b>{t.name}</b> <span className="text-muted-foreground">— {t.desc}</span>
-                      <span className="block text-xs text-muted-foreground">{t.plays}</span>
+                      {on && <span className="block text-xs">{t.plays}</span>}
                     </span>
                   </Button>
                 );
@@ -220,8 +273,7 @@ export function CharacterBuilder() {
             )}
             <h2 className="retro-section-heading mb-2 mt-5 font-bold">Stats</h2>
             <p className="mb-2 text-sm">
-              Starting DP per block: {playerCapacity({ traits }, 80, 75, 0).total}. Stamina changes
-              your base capacity; energy, composure and alcohol can reduce it during the posting.
+              Time per block: {playerCapacity({ traits }, 80, 75, 0).total} DP. Stamina changes it.
             </p>
             <dl className="stats-grid grid gap-x-4 gap-y-1 font-mono">
               {(Object.keys(STAT_LABELS) as (keyof typeof STAT_LABELS)[]).map((k) => (
@@ -240,23 +292,7 @@ export function CharacterBuilder() {
         </div>
 
         <div className="retro-status flex flex-wrap items-center justify-between gap-3">
-          <Button
-            size="lg"
-            disabled={!canStart}
-            onClick={() =>
-              startCareer(
-                {
-                  title,
-                  name: name.trim(),
-                  portrait,
-                  bio,
-                  traits,
-                  languages: { bellaluxian: 3, ...languages },
-                },
-                { origin: slots[0], misstep: slots[1], reason: slots[2] },
-              )
-            }
-          >
+          <Button size="lg" disabled={!canStart} onClick={accept}>
             Accept posting · 15 working days
           </Button>
           {!canStart && (
