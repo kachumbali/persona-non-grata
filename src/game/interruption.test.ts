@@ -63,6 +63,42 @@ describe("interruptionView", () => {
     expect(interruptionView(event({}), celeste, "eu").header).toBe("Phone call · Celeste Norren");
   });
 
+  it("turns a call into a face to face only while the caller is in the room", () => {
+    const call = event({ channel: "call", inPersonText: "Here." });
+    const timed = { ...celeste, hours: ["morning" as const] };
+    expect(interruptionView(call, timed, "eu", 0)).toEqual({
+      kind: "person",
+      header: "In person · Celeste Norren",
+      text: "Here.",
+    });
+    expect(interruptionView(call, timed, "eu", 3).kind).toBe("call");
+    expect(interruptionView(call, timed, "bar", 0).kind).toBe("call");
+  });
+
+  it("leaves a written note from embassy staff as a note", () => {
+    const note = event({ channel: "message", inPersonText: "Here." });
+    expect(interruptionView(note, pavel, "embassy", 0).kind).toBe("message");
+  });
+
+  it("does not send an absent colleague to the door", () => {
+    const view = interruptionView(
+      event({ channel: "visit", remoteText: "Remote." }),
+      { ...pavel, hours: ["morning"] },
+      "embassy",
+      3,
+    );
+    expect(view).toEqual({ kind: "message", header: "Message · Pavel Oskarsen", text: "Remote." });
+  });
+
+  it("writes an in-person line for every pop-up that can happen face to face", () => {
+    for (const e of campaign().events.filter((item) => !item.location)) {
+      const speaker = campaign().characters.find((c) => c.id === e.npc)!;
+      const faceToFace =
+        e.channel === "call" || (e.channel === "message" && speaker.location !== "embassy");
+      if (faceToFace) expect(e.inPersonText, e.id).toBeTruthy();
+    }
+  });
+
   it("falls back to a neutral name when the caller is unknown", () => {
     expect(interruptionView(event({ channel: "call" }), undefined, "embassy").header).toBe(
       "Phone call · Unknown caller",

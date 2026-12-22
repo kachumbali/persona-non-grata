@@ -28,6 +28,25 @@ describe("démarche rules", () => {
       }
     }
   });
+  it("cannot be delivered in person to someone who has gone home", () => {
+    useGame.setState({
+      day: 3,
+      block: 3,
+      location: "ministry",
+      character: { ...character, languages: { ombrazian: 4 } },
+    });
+    const queued = useGame.getState().queue({
+      id: "demarche-fuel-quay-note",
+      kind: "work",
+      source: "Démarche",
+      text: "",
+      effects: {},
+      demarcheId: "fuel-quay-note",
+      demarcheRoute: "self",
+    });
+    expect(queued).toBe(false);
+    expect(useGame.getState().planError).toContain("is not here this evening");
+  });
   it("hides future instructions, supersedes the old umbrella note and skips expired old-save work", () => {
     const first = demarcheAt("umbrella-first")!;
     expect(statusOf(first, {}, 7, 0)).toBe("future");

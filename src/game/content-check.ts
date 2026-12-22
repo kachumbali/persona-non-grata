@@ -5,7 +5,9 @@
  */
 import { z } from "zod";
 import type { Invitation } from "./calendar";
+import type { Aftermath } from "./aftermath";
 import type { Topic } from "./dialogues";
+import type { StepRef } from "./chapters/types";
 import type { Email, StoryChoice, StoryEvent } from "./rules";
 import {
   PLACE_BLOCKS,
@@ -83,7 +85,8 @@ export const TEXT_LIMITS = {
  *   and `fuel-protected` (the fuel-quay buy / coordinate choices).
  * - prefixes: `trait:` (a trait choice succeeded), `trait-accident:` (a recalled reply-all),
  *   `social:` (a social outing with someone), `dialogue:` (a finished dialogue topic),
- *   `reward:` (a one-off score reward for a source).
+ *   `reward:` (a one-off score reward for a source), `groundwork:` / `groundwork-by:` (a prepared
+ *   mission step), `aftermath:` (a delayed consequence has arrived).
  */
 export const CODE_SET_FLAGS = {
   exact: [
@@ -100,6 +103,9 @@ export const CODE_SET_FLAGS = {
     "dialogue:",
     "reward:",
     "last-language-speaker:",
+    "groundwork:",
+    "groundwork-by:",
+    "aftermath:",
   ],
 } as const;
 
@@ -187,6 +193,7 @@ function buildSchemas(strict: boolean) {
     location: opt(str),
     channel: opt(z.enum(["call", "message", "visit"])),
     remoteText: opt(str),
+    inPersonText: opt(str),
     requires: opt(str),
     requiresFlag: opt(str),
     daysAfterFlag: opt(int.min(0).max(30)),
@@ -210,6 +217,7 @@ function buildSchemas(strict: boolean) {
         role: str,
         age: opt(int.min(18).max(120)),
         location: str,
+        hours: opt(z.array(z.enum(PLACE_BLOCKS)).min(1)),
         likes: z.array(str),
         dislikes: z.array(str),
         skills: z.array(str),
@@ -274,6 +282,7 @@ function buildSchemas(strict: boolean) {
     flag: opt(str),
     formal: opt(z.boolean()),
     effects: opt(talkEffects),
+    groundwork: opt(obj({ task: str, step: str })),
     ...gate,
     ...learning,
     ...personnelChoice,
@@ -649,6 +658,20 @@ function buildSchemas(strict: boolean) {
       colleagueLevels: z.record(str, z.enum(["desk", "director", "deputy-minister"])),
       unrequested: z.array(obj({ id: str, text: str, effects })),
     }),
+    aftermaths: z.array(
+      obj({
+        flag: str,
+        days: int.min(1),
+        source: str,
+        text: str,
+        effects: opt(effects),
+        trust: opt(z.record(str, num)),
+        favour: opt(obj({ character: str, delta: int })),
+        teaches: opt(str),
+        groundwork: opt(obj({ task: str, step: str })),
+      }),
+    ),
+    idle: z.record(str, obj({ warm: str, cool: str })),
   } satisfies Record<keyof ChapterPack, z.ZodTypeAny>;
 }
 
@@ -698,6 +721,8 @@ const FILE_NAMES: Record<keyof ChapterPack, string> = {
   embassy: "embassy.json",
   euRepresentation: "eu-representation.json",
   mailChoices: "mail-choices.json",
+  aftermaths: "aftermaths.json",
+  idle: "idle.json",
   demarches: "demarches.json",
 };
 
@@ -919,6 +944,12 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
   const mailChoices = parseFile("mailChoices", pack.mailChoices, add) as
     Record<string, Record<string, string>> | undefined;
 
+  const aftermaths = (
+    pack.aftermaths === undefined ? undefined : parseFile("aftermaths", pack.aftermaths, add)
+  ) as Aftermath[] | undefined;
+  const idle = (pack.idle === undefined ? undefined : parseFile("idle", pack.idle, add)) as
+    Record<string, { warm: string; cool: string }> | undefined;
+
   const days = manifest?.days ?? 0;
   const F = FILE_NAMES;
   const characters = campaign?.characters ?? [];
@@ -987,6 +1018,7 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
         for (const choice of node.choices) if (choice.teaches) taughtFacts.add(choice.teaches);
   for (const scene of hospitality ?? [])
     for (const choice of scene.choices) if (choice.teaches) taughtFacts.add(choice.teaches);
+  for (const item of aftermaths ?? []) if (item.teaches) taughtFacts.add(item.teaches);
   for (const email of emails ?? [])
     for (const choice of Object.values(email.options))
       if (choice?.teaches) taughtFacts.add(choice.teaches);
@@ -1464,6 +1496,21 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
         if (!e.remoteText?.trim())
           error(f, at("remoteText"), `Visit event "${e.id}" needs a remoteText`);
       }
+      if (e.channel === "call" && !e.location) {
+        const speaker = characters.find((c) => c.id === e.npc);
+        if (speaker && speaker.location !== "embassy" && !e.inPersonText?.trim())
+          error(f, at("inPersonText"), `Call event "${e.id}" needs an inPersonText`);
+      }
+      if (e.inPersonText !== undefined) {
+        needText(e.inPersonText, f, ["events", i, "inPersonText"], "Event inPersonText");
+        limit(
+          e.inPersonText,
+          TEXT_LIMITS.eventText,
+          f,
+          ["events", i, "inPersonText"],
+          "Event inPersonText",
+        );
+      }
       if (e.remoteText !== undefined) {
         needText(e.remoteText, f, ["events", i, "remoteText"], "Event remoteText");
         limit(
@@ -1558,6 +1605,13 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
     limit(c.result, TEXT_LIMITS.choiceResult, f, [...path, "result"], "Choice result");
   }
 
+  const checkStep = (ref: StepRef | undefined, file: string, path: Part[]) => {
+    if (ref && !manifest?.missionSteps?.[ref.task]?.some((x) => x.id === ref.step))
+      error(file, pathOf(path), `Unknown mission step "${ref.task}.${ref.step}"`);
+  };
+  /** Ungated replies whose only possible consequence is a flag that something must read. */
+  const flagOnly: { flag: string | undefined; file: string; path: string; label: string }[] = [];
+
   // Dialogues.
   if (dialogues) {
     const f = F.dialogues;
@@ -1597,6 +1651,16 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
           node.choices.forEach((c, j) => {
             const cp = [...np, "choices", j];
             checkGate(c, f, cp);
+            checkStep(c.groundwork, f, [...cp, "groundwork"]);
+            if (
+              c.next === undefined &&
+              !c.requiresTrait &&
+              !c.requiresReputation &&
+              !c.groundwork &&
+              !c.favour &&
+              !c.teaches
+            )
+              flagOnly.push({ flag: c.flag, file: f, path: pathOf(cp), label: c.label });
             if ((c.favour || (c.effects?.["money"] ?? 0) < 0) && c.dp !== 1)
               error(f, pathOf([...cp, "dp"]), "Practical dialogue commitments must cost 1 DP");
             setFlag(c.flag, f, pathOf([...cp, "flag"]));
@@ -2226,6 +2290,37 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
     });
   }
 
+  // Delayed consequences of conversation choices, and small talk.
+  if (aftermaths) {
+    const f = F.aftermaths;
+    duplicates(
+      aftermaths,
+      (a) => a.flag,
+      (i, id) => error(f, pathOf([i, "flag"]), `Duplicate aftermath for flag "${id}"`),
+    );
+    aftermaths.forEach((a, i) => {
+      readFlag(a.flag, f, pathOf([i, "flag"]));
+      needText(a.source, f, [i, "source"], "aftermath source");
+      needText(a.text, f, [i, "text"], "aftermath text");
+      refCheck(
+        characterIds,
+        "character id",
+        a.favour?.character,
+        f,
+        pathOf([i, "favour", "character"]),
+      );
+      for (const id of Object.keys(a.trust ?? {}))
+        refCheck(characterIds, "character id", id, f, pathOf([i, "trust", id]));
+      checkStep(a.groundwork, f, [i, "groundwork"]);
+    });
+  }
+  if (idle) {
+    const f = F.idle;
+    for (const id of Object.keys(idle)) refCheck(characterIds, "character id", id, f, id);
+    for (const id of characterIds)
+      if (!idle[id]) error(f, id, `Character "${id}" has no idle lines`);
+  }
+
   // Flags: read but never set is an error, set but never read a warning.
   const codeSet = (flag: string) =>
     (CODE_SET_FLAGS.exact as readonly string[]).includes(flag) ||
@@ -2241,6 +2336,17 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
   for (const [flag, where] of flagsSet)
     if (!readNames.has(flag) && !(CODE_READ_FLAGS as readonly string[]).includes(flag))
       warn(where.file, where.path, `Flag "${flag}" is set but never read`);
+
+  for (const item of flagOnly)
+    if (
+      !item.flag ||
+      (!readNames.has(item.flag) && !(CODE_READ_FLAGS as readonly string[]).includes(item.flag))
+    )
+      error(
+        item.file,
+        item.path,
+        `Choice "${item.label}" leaves no lasting consequence (groundwork, favour, teaches or a flag that is read)`,
+      );
 
   const repIds = new Set(reputationData.map((r) => r.id));
   const derivedCounters = new Set([

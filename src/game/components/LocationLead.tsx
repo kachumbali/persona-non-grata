@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { capacityLedger, decisionCash, money, staffDuty } from "../economy";
 import { campaign, locationStories, type StoryChoice } from "../rules";
+import { isPresent } from "../presence";
 import { useGame } from "../store";
 
 /** An active lead is encountered at its location and resolves with the block. */
@@ -26,6 +27,7 @@ export function LocationLead() {
   ).filter(
     (lead) =>
       lead.location === g.location &&
+      isPresent(lead.npc, g.block) &&
       (lead.id !== "fuel-quay" || g.storyFlags.includes("fuel-lead")),
   );
   const event = leads.find((lead) => lead.id === selectedId) ?? leads[0];

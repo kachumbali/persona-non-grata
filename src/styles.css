@@ -497,7 +497,8 @@
 }
 .place-scene {
   position: relative;
-  overflow: hidden;
+  /* Clip, not hidden: focusing somebody at the edge must not scroll the room sideways. */
+  overflow: clip;
 }
 .scene-hotspot {
   position: absolute;
@@ -836,6 +837,35 @@
 .interrupt-badge {
   bottom: 96px;
 }
+@media (max-width: 639px) {
+  .interrupt-badge {
+    bottom: 160px;
+  }
+  /* More people than fit scroll within their own row, never the painted room behind them. */
+  .scene-people {
+    left: 16%;
+    right: 10%;
+    justify-content: flex-start;
+    gap: 4px;
+    padding-top: 6px;
+    overflow-x: auto;
+  }
+  .scene-person {
+    flex: none;
+    pointer-events: auto;
+  }
+  .scene-person:first-child {
+    margin-left: auto;
+  }
+  .scene-person:last-child {
+    margin-right: auto;
+  }
+}
+/* The close button of a window sits on its dark title bar. */
+[role="dialog"]:has(.retro-titlebar) > button:last-child {
+  color: var(--primary-foreground);
+  opacity: 1;
+}
 
 /* Unread counts: strong when answering matters this block, quiet when it is merely unread. */
 .waiting-badge {
@@ -863,4 +893,39 @@
   position: absolute;
   top: -8px;
   left: -8px;
+}
+
+/* "What now?": the next things to do, the first one in full. */
+.what-now-item {
+  display: flex;
+  height: auto;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  white-space: normal;
+  text-align: left;
+  padding: 4px 10px;
+}
+.what-now-title {
+  max-width: 100%;
+  font-weight: 700;
+}
+.what-now-why {
+  max-width: 100%;
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.9;
+}
+@media (max-width: 640px) {
+  .what-now-item[data-primary="false"] .what-now-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 400;
+  }
+  .what-now-item[data-primary="false"] .what-now-why {
+    display: none;
+  }
 }

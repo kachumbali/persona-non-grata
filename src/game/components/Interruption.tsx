@@ -14,6 +14,7 @@ import { Portrait } from "./Portrait";
 const ICONS: Record<InterruptionKind, typeof Phone> = {
   call: Phone,
   message: Mail,
+  person: UserRound,
   visit: DoorOpen,
   door: UserRound,
   fax: Printer,
@@ -63,7 +64,9 @@ export function Interruption() {
   )
     return null;
   const npc = campaign().characters.find((c) => c.id === event.npc);
-  const view = interruptionView(event, npc, g.location);
+  // A saved posting holds the event as it was; show the current wording.
+  const authored = (campaign().events as StoryEvent[]).find((entry) => entry.id === event.id);
+  const view = interruptionView(authored ?? event, npc, g.location, g.block);
   const Icon = ICONS[view.kind];
   const participants = [
     ...new Set(

@@ -1,3 +1,4 @@
+import type { Aftermath } from "../aftermath";
 import type { Invitation } from "../calendar";
 import type { Topic } from "../dialogues";
 import type { Action, Email } from "../rules";
@@ -26,6 +27,8 @@ import postingBriefing from "./port-hesperia-2006/posting-briefing.json";
 import press from "./port-hesperia-2006/press.json";
 import staffDuties from "./port-hesperia-2006/staff-duties.json";
 import demarches from "./port-hesperia-2006/demarches.json";
+import aftermaths from "./port-hesperia-2006/aftermaths.json";
+import idle from "./port-hesperia-2006/idle.json";
 
 export type * from "./types";
 
@@ -46,6 +49,8 @@ export const portHesperia2006: ChapterPack = {
   euRepresentation: euRepresentation as Record<string, string>,
   mailChoices: mailChoices as Record<string, Partial<Record<Action, string>>>,
   demarches: demarches as DemarchePack,
+  aftermaths: aftermaths as unknown as Aftermath[],
+  idle: idle as Record<string, { warm: string; cool: string }>,
 };
 
 const registry = new Map<string, ChapterPack>([[portHesperia2006.manifest.id, portHesperia2006]]);

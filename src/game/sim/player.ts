@@ -4,18 +4,21 @@
  * PressReview) and goes through the real store, so the rules validate it exactly as they would for
  * a person. No React, no DOM.
  */
+import { isPresent, peopleAt } from "../presence";
 import { eligible, type ChoiceGate } from "../character";
 import { dueInvitations, type Invitation, type InvitationResponse } from "../calendar";
 import { activeChapter } from "../chapters";
 import { demarches, statusOf, tick } from "../demarche";
 import {
   conversationDp,
+  idleLine,
   pickTopic,
   splitEffects,
   topicsFor,
   type TalkChoice,
   type Topic,
 } from "../dialogues";
+import { groundworkDp } from "../groundwork";
 import { availableFunds, capacityLedger, playerCapacity, playerTime, STAFF_DP } from "../economy";
 import { clippings, type Clipping } from "../press";
 import {
@@ -140,9 +143,7 @@ export class Player {
   }
   /** Who stands in the current location's scene (the people a person can click on). */
   peopleHere(): string[] {
-    return campaign()
-      .characters.filter((c) => c.location === this.s.location)
-      .map((c) => c.id);
+    return peopleAt(this.s.location, this.s.block).map((c) => c.id);
   }
   capacity(): number {
     const s = this.s;
@@ -196,7 +197,8 @@ export class Player {
       const location = campaign().characters.find(
         (person) => person.id === instruction.recipient,
       )?.location;
-      if (!location || (this.s.location !== location && !this.travel(location))) return false;
+      if (!location || !isPresent(instruction.recipient, this.s.block)) return false;
+      if (this.s.location !== location && !this.travel(location)) return false;
     }
     const eligibleOptions =
       route === "coordinate"
@@ -392,7 +394,7 @@ export class Player {
       source: `You · ${step.label}`,
       text: route.result,
       effects: {},
-      timeCost: route.dp,
+      timeCost: groundworkDp(route.dp, this.s.storyFlags, task, step.id),
       playerSlot: true,
     });
   }
@@ -430,6 +432,11 @@ export class Player {
       )
       .map((c) => c.id);
   }
+  /** DP the planning desk shows for doing the task's next step in person. */
+  stepDp(task: string): number {
+    const step = nextStep(this.s.missionSteps, task);
+    return groundworkDp(step?.dp ?? 2, this.s.storyFlags, task, step?.id ?? "");
+  }
   delegateTask(task: string, workerId: string, partnerId?: string): boolean {
     const name = campaign().characters.find((c) => c.id === workerId)?.name ?? workerId;
     const ok = this.queueWithOverload((overload) => ({
@@ -462,7 +469,7 @@ export class Player {
       source: `You · ${missionTasks()[task]}`,
       text: `You secured written confirmation: ${missionTasks()[task]}.`,
       effects: { confidence: 3 },
-      timeCost: nextStep(s.missionSteps, task)?.dp ?? 2,
+      timeCost: this.stepDp(task),
       overload: false,
       score: 2,
       trust: 1,
@@ -556,11 +563,18 @@ export class Player {
   }
 
   // ---- conversations (Conversation) -------------------------------------------------------
+  /** True when this person still has a topic to raise (otherwise there is only small talk). */
+  hasTopic(npcId: string): boolean {
+    const done = this.s.storyFlags
+      .filter((flag) => flag.startsWith("dialogue:"))
+      .map((flag) => flag.slice("dialogue:".length));
+    return !!pickTopic(npcId, this.s.day, this.s.block, done);
+  }
   /** Talk to someone at the current location. Walks the dialogue nodes like a person would. */
   converse(npcId: string, style: Style): boolean {
     const s = this.s;
     const npc = campaign().characters.find((c) => c.id === npcId);
-    if (!npc || npc.location !== s.location) return false;
+    if (!npc || npc.location !== s.location || !isPresent(npcId, s.block)) return false;
     this.s.selectNpc(npcId);
     const done = [
       ...s.storyFlags
@@ -572,6 +586,8 @@ export class Player {
     const generic = campaign().dialogue as Record<string, { text: string; choices: TalkChoice[] }>;
     const topicKey = topic ? `${npc.id}:${topic.id}` : "generic";
     if (topic) this.see(`topic:${topicKey}`);
+    // No new topic means small talk only: nothing to queue.
+    else if (idleLine(npc.id, 50)) return false;
     const pendingId = `conversation-${npc.id}-${topic?.id ?? "general"}`;
     if (this.s.pending.some((p) => p.id === pendingId)) return false;
     let nodeKey = topic ? topic.start : "opening";
@@ -611,6 +627,7 @@ export class Player {
           flag: choice.flag,
           favour: choice.favour,
           teaches: choice.teaches,
+          groundwork: choice.groundwork,
           trust: choice.trust,
           pair: choice.pair,
           pairTarget: choice.pairTarget,
@@ -738,7 +755,11 @@ export class Player {
       campaign().events as StoryEvent[],
       s.storyFlags,
       s.storyFlagDays,
-    ).filter((lead) => lead.id !== "fuel-quay" || s.storyFlags.includes("fuel-lead"));
+    ).filter(
+      (lead) =>
+        (lead.id !== "fuel-quay" || s.storyFlags.includes("fuel-lead")) &&
+        isPresent(lead.npc, s.block),
+    );
   }
   leadsHere(): StoryEvent[] {
     return this.leads().filter((lead) => lead.location === this.s.location);

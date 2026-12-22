@@ -1,3 +1,4 @@
+import { interruptionView } from "./interruption";
 import type { ChapterPack } from "./chapters";
 import { ACTION_LABELS, type PendingDecision } from "./rules";
 import { nextStep, stepLabel } from "./mission";
@@ -120,6 +121,22 @@ export function agendaItems(g: GameState, chapter: ChapterPack): AgendaItem[] {
     }
   }
   const event = g.events[g.block];
+  const how = () => {
+    const entry = chapter.campaign.events.find((item) => item.id === event?.id) ?? event!;
+    const kind = interruptionView(
+      entry,
+      chapter.campaign.characters.find((c) => c.id === entry.npc),
+      g.location,
+      g.block,
+    ).kind;
+    return kind === "person"
+      ? "In person"
+      : kind === "message"
+        ? "Message"
+        : kind === "visit"
+          ? "At your door"
+          : "Phone call";
+  };
   if (
     event &&
     !chapter.campaign.events.find((entry) => entry.id === event.id)?.location &&
@@ -129,12 +146,7 @@ export function agendaItems(g: GameState, chapter: ChapterPack): AgendaItem[] {
     result.push({
       id: event.id,
       what: event.title,
-      where:
-        event.channel === "message"
-          ? "Message"
-          : event.channel === "visit"
-            ? "At your door"
-            : "Phone call",
+      where: how(),
       day: g.day,
       block: g.block,
       urgent: true,

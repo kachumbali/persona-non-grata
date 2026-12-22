@@ -391,6 +391,18 @@ describe("pop-up channels", () => {
     Object.assign(popUp(pack, "rivalry"), { channel: "visit", remoteText: "A note." });
     expect(check(pack).filter((f) => f.level === "error")).toEqual([]);
   });
+  it("requires an inPersonText for a call from outside the embassy", () => {
+    const pack = fresh();
+    delete popUp(pack, "cookies").inPersonText;
+    const errors = check(pack).filter((f) => f.level === "error");
+    expect(errors.some((f) => f.message.includes("needs an inPersonText"))).toBe(true);
+  });
+  it("rejects an unknown block in a character's hours", () => {
+    const pack = fresh();
+    pack.campaign.characters[0]!.hours = ["night" as never];
+    const errors = check(pack).filter((f) => f.level === "error");
+    expect(errors.some((f) => f.path.includes("hours"))).toBe(true);
+  });
   it("requires a remoteText for a visit", () => {
     const pack = fresh();
     Object.assign(popUp(pack, "rivalry"), { channel: "visit" });

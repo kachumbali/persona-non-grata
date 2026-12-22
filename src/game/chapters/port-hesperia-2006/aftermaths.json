@@ -1,0 +1,1557 @@
+[
+  {
+    "flag": "anselm-one-page",
+    "days": 2,
+    "source": "Anselm’s one page",
+    "text": "Capital circulates the one page you cut because ‘ministers read like toddlers’, as a model. Anselm has added his name to the model.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "anselm": 2
+    }
+  },
+  {
+    "flag": "anselm-eleven-pages",
+    "days": 2,
+    "source": "The eleven pages",
+    "text": "Capital returns the eleven pages you called brilliant, with 340 comments. All of them are addressed to you; Anselm has offered to brief you on them.",
+    "effects": {
+      "confidence": -2
+    },
+    "trust": {
+      "anselm": 2
+    }
+  },
+  {
+    "flag": "anselm-yacht-witness",
+    "days": 2,
+    "source": "The yacht, on the record",
+    "text": "Ruth’s column praises your ‘take a witness’ rule as rare transparency. Capital has read as far as the word ‘yacht’.",
+    "effects": {
+      "goodwill": 2,
+      "confidence": -2
+    },
+    "trust": {
+      "journalist": 3
+    }
+  },
+  {
+    "flag": "anselm-yacht-umbrella",
+    "days": 3,
+    "source": "The yacht photographs",
+    "text": "The yacht photographs arrive. Anselm holds your cocktail umbrella in all of them, like a credential. The umbrella now has its own line in the accreditation register.",
+    "effects": {
+      "confidence": -2
+    },
+    "trust": {
+      "anselm": 3
+    }
+  },
+  {
+    "flag": "pavel-new-stapler",
+    "days": 2,
+    "source": "The replacement stapler",
+    "text": "The stapler you ordered clears procurement with three signatures. Pavel, visibly moved, has pre-filled every receipt for the lounge deposit.",
+    "groundwork": {
+      "task": "lounge",
+      "step": "deposit"
+    }
+  },
+  {
+    "flag": "pavel-stapler-incident",
+    "days": 2,
+    "source": "Security incident: stapler",
+    "text": "Capital has read your ‘security incident’ and requests the perimeter report, the suspect list and the stapler. Bianca has been asked to supply all three.",
+    "effects": {
+      "confidence": -3
+    },
+    "trust": {
+      "bianca": -3,
+      "pavel": 3
+    }
+  },
+  {
+    "flag": "pavel-let-it-go",
+    "days": 2,
+    "source": "Letting go",
+    "text": "Pavel has let it go, as instructed. ‘Letting go,’ says his note, ‘is mostly filing.’ His return is the only one Capital got without a stationery annex.",
+    "effects": {
+      "confidence": 2
+    },
+    "trust": {
+      "pavel": 2
+    }
+  },
+  {
+    "flag": "pavel-not-like-others",
+    "days": 3,
+    "source": "Pavel’s small book",
+    "text": "‘You said you were not like the others,’ Pavel’s note reads. ‘So far you are like number two, who was liked.’ The note is filed, with affection.",
+    "effects": {
+      "morale": 1
+    },
+    "trust": {
+      "pavel": 4
+    }
+  },
+  {
+    "flag": "pavel-memoirs",
+    "days": 2,
+    "source": "Chapter seven",
+    "text": "Pavel has started the memoirs you promised him a place in. Chapter seven is you. He would like the promise in writing, with a receipt.",
+    "effects": {
+      "morale": 2,
+      "sanity": -2
+    },
+    "trust": {
+      "pavel": 3
+    }
+  },
+  {
+    "flag": "sola-job-description",
+    "days": 2,
+    "source": "Sola’s job description",
+    "text": "Since you cited the job description, Sola has done exactly that and nothing else. The registry is immaculate, with the note verbale template on top. Your own letters wait, untranslated.",
+    "effects": {
+      "goodwill": -1
+    },
+    "groundwork": {
+      "task": "clearance",
+      "step": "note-verbale"
+    }
+  },
+  {
+    "flag": "sola-afternoon-off",
+    "days": 2,
+    "source": "Sola’s afternoon",
+    "text": "Sola spent the afternoon you did not hear about in a queue at Protocol. She knows which clerk loses forms, and has routed yours round him.",
+    "groundwork": {
+      "task": "clearance",
+      "step": "landing-form"
+    }
+  },
+  {
+    "flag": "sola-love-letter",
+    "days": 3,
+    "source": "The love letter",
+    "text": "The love letter you had translated beautifully has been answered, to the embassy. Morale is excellent. The convoy has requested a transfer.",
+    "effects": {
+      "morale": 3,
+      "confidence": -2
+    }
+  },
+  {
+    "flag": "sola-by-the-book",
+    "days": 3,
+    "source": "By the book",
+    "text": "Protocol has heard that you turned down the cousin. The permit is still on the scenic route, but Ndao now reads your covering notes.",
+    "effects": {
+      "sanity": -1
+    },
+    "trust": {
+      "protocol": 4
+    }
+  },
+  {
+    "flag": "sola-kazoo-band",
+    "days": 2,
+    "source": "The kazoo application",
+    "text": "You had Ines look at the ska-kazoo visa. It qualifies, on the merits, which she resents. The cousin has moved your landing form up one tray.",
+    "trust": {
+      "ines": -2
+    },
+    "groundwork": {
+      "task": "clearance",
+      "step": "landing-form"
+    }
+  },
+  {
+    "flag": "sola-two-visas",
+    "days": 2,
+    "source": "The two visas",
+    "text": "The band you gave two visas is playing outside the Ministry. The kazoo is audible in Protocol, and your name is on the programme.",
+    "effects": {
+      "goodwill": -2
+    },
+    "trust": {
+      "protocol": -4
+    }
+  },
+  {
+    "flag": "elise-one-photo",
+    "days": 2,
+    "source": "One photograph",
+    "text": "Lucien’s one photograph of the well is in. The angle hides the pump, the well and most of Elise. Capital calls it ‘clean’ and clears the draft programme around it.",
+    "trust": {
+      "development": -2
+    },
+    "groundwork": {
+      "task": "programme",
+      "step": "first-draft"
+    }
+  },
+  {
+    "flag": "elise-minister-allergic",
+    "days": 3,
+    "source": "Dust and nuance",
+    "text": "Your line about dust and nuance reached the Minister’s office. Relieved to be spared a well, they have sent their amendments early and marked them ‘few’.",
+    "trust": {
+      "development": -2
+    },
+    "groundwork": {
+      "task": "programme",
+      "step": "amendments"
+    }
+  },
+  {
+    "flag": "elise-photo-48",
+    "days": 2,
+    "source": "Photograph 48",
+    "text": "Photograph 48 is published, sad face and all. A donor asks Elise who is responsible, and she gives your name and extension.",
+    "effects": {
+      "confidence": -2,
+      "goodwill": 3
+    },
+    "trust": {
+      "development": 2
+    }
+  },
+  {
+    "flag": "elise-asked-sola",
+    "days": 2,
+    "source": "A question for Sola",
+    "text": "Elise did ask Sola, as you suggested, eventually. They now share a folder, into which they have slipped your programme amendments, done.",
+    "trust": {
+      "sola": 3
+    },
+    "groundwork": {
+      "task": "programme",
+      "step": "amendments"
+    }
+  },
+  {
+    "flag": "elise-aunties-lunch",
+    "days": 3,
+    "source": "After Auntie’s",
+    "text": "The truce from your lunch at Auntie’s has held. Elise and Sola now agree on everything, starting with how much you talked.",
+    "effects": {
+      "morale": 3,
+      "sanity": -1
+    },
+    "trust": {
+      "sola": 4
+    }
+  },
+  {
+    "flag": "elise-stay-out",
+    "days": 3,
+    "source": "The thaw",
+    "text": "The feud you advised freezing has thawed all over the registry. You were elsewhere, on your own advice, and feel surprisingly well.",
+    "effects": {
+      "morale": -3,
+      "sanity": 3
+    }
+  },
+  {
+    "flag": "bianca-three-cars",
+    "days": 2,
+    "source": "The three-car plan",
+    "text": "Your three-car plan is so short that Bianca has done half the route reconnaissance on the back of it, with visible restraint.",
+    "groundwork": {
+      "task": "security",
+      "step": "route-recon"
+    }
+  },
+  {
+    "flag": "bianca-seven-cars",
+    "days": 2,
+    "source": "Seven cars",
+    "text": "The invoice for the convoy you approved in full arrives, with a line for the goat’s agent. The agent insists on car one.",
+    "effects": {
+      "confidence": -3
+    }
+  },
+  {
+    "flag": "bianca-2002",
+    "days": 1,
+    "source": "2002, declassified in part",
+    "text": "You asked about 2002. Bianca’s sealed note names a roadblock, a port and the office that really runs the inspections. It does not mention the goat.",
+    "teaches": "port-control"
+  },
+  {
+    "flag": "bianca-two-spreadsheets",
+    "days": 2,
+    "source": "Two spreadsheets",
+    "text": "Lucien has sent Capital the spreadsheet you told him you loved. Bianca’s remains the one with fuel in it, and an advance team list, ready to file.",
+    "effects": {
+      "confidence": -2
+    },
+    "groundwork": {
+      "task": "security",
+      "step": "advance-team"
+    }
+  },
+  {
+    "flag": "bianca-gradient-ban",
+    "days": 3,
+    "source": "The gradient ban",
+    "text": "Your gradient ban is now policy. Lucien’s grievance runs to nine pages, in greyscale, and page nine gets gradually darker.",
+    "effects": {
+      "confidence": -2,
+      "morale": -2
+    },
+    "trust": {
+      "bianca": 3
+    }
+  },
+  {
+    "flag": "ines-fast-track",
+    "days": 2,
+    "source": "Cousins",
+    "text": "The man you fast-tracked told the queue. Forty people are now the Minister’s cousin. One of them works at the airport and takes deposits seriously.",
+    "effects": {
+      "sanity": -3
+    },
+    "groundwork": {
+      "task": "lounge",
+      "step": "deposit"
+    }
+  },
+  {
+    "flag": "ines-same-queue",
+    "days": 2,
+    "source": "Democracy",
+    "text": "The man waited his turn and reached the counter as a clerk’s brother-in-law. Capital commends your equal treatment; the clerk does not.",
+    "effects": {
+      "confidence": 3,
+      "goodwill": -2
+    },
+    "trust": {
+      "ines": 3
+    }
+  },
+  {
+    "flag": "ines-dragon-lobby",
+    "days": 3,
+    "source": "The dragon in the lobby",
+    "text": "A Ministry visitor saw the painting you had hung in the lobby and recognised the horse. Protocol asks why the Minister is riding it.",
+    "effects": {
+      "goodwill": -3,
+      "morale": 1
+    }
+  },
+  {
+    "flag": "ines-art-attache",
+    "days": 2,
+    "source": "The vacant art attaché",
+    "text": "Capital, reading that you referred a man to the art attaché, asks for the establishment table. There is now a vacancy, and therefore a form.",
+    "effects": {
+      "confidence": -2,
+      "sanity": 2
+    }
+  },
+  {
+    "flag": "ines-wave-double",
+    "days": 2,
+    "source": "Double waving",
+    "text": "You offered to wave double. The airport has sent the practice slot, and Ines, with a free hour at last, has booked your lounge hold with it.",
+    "effects": {
+      "sanity": -2
+    },
+    "groundwork": {
+      "task": "lounge",
+      "step": "reservation"
+    }
+  },
+  {
+    "flag": "ines-waving-diplomacy",
+    "days": 2,
+    "source": "Waving is diplomacy",
+    "text": "Capital liked ‘waving is diplomacy’ enough to put it in a circular. Ines has pinned the circular above the queue, with a tally.",
+    "effects": {
+      "confidence": 4,
+      "morale": -2
+    }
+  },
+  {
+    "flag": "ines-maxim-wave",
+    "days": 3,
+    "source": "Maxim’s wave",
+    "text": "Since you sent him to wave, the Ministry cites Maxim as an example of warmth. It has asked whether he can be warm on Tuesdays as well.",
+    "effects": {
+      "goodwill": 2,
+      "confidence": -3
+    },
+    "trust": {
+      "maxim": 4
+    }
+  },
+  {
+    "flag": "lucien-no-hashtags",
+    "days": 3,
+    "source": "A week without hashtags",
+    "text": "With no hashtag to approve, as you ruled, Legal spent the week on your programme draft. It is sound, if not trending.",
+    "groundwork": {
+      "task": "programme",
+      "step": "first-draft"
+    }
+  },
+  {
+    "flag": "lucien-listens",
+    "days": 2,
+    "source": "#BellaluxeListens",
+    "text": "The hashtag you brokered works. People now tell Bellaluxe things, chiefly about visas, at four in the morning.",
+    "effects": {
+      "goodwill": 2,
+      "sanity": -3
+    }
+  },
+  {
+    "flag": "lucien-parrot",
+    "days": 2,
+    "source": "The parrot’s hashtag",
+    "text": "Capital has heard the hashtag you let the parrot pick. Lucien calls the response engagement. Capital uses a shorter word.",
+    "effects": {
+      "confidence": -3,
+      "morale": 2
+    }
+  },
+  {
+    "flag": "lucien-cat-unavailable",
+    "days": 2,
+    "source": "The cat is unavailable",
+    "text": "‘The cat is not available’ is quoted as the post’s first clear line on anything. Capital would like you to try it on other subjects.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "press": -2
+    }
+  },
+  {
+    "flag": "lucien-cat-selfie",
+    "days": 2,
+    "source": "The cat met him first",
+    "text": "The selfie you approved has reached Capital, which asks why a cat met the Deputy Foreign Minister before its own Minister did.",
+    "effects": {
+      "confidence": -3
+    }
+  },
+  {
+    "flag": "lucien-cat-passport",
+    "days": 2,
+    "source": "The cat’s passport",
+    "text": "Your condition is now a file. Ines has rejected the cat’s passport twice, and the whole embassy has signed the appeal.",
+    "effects": {
+      "morale": 2,
+      "confidence": -2
+    },
+    "trust": {
+      "ines": -3
+    }
+  },
+  {
+    "flag": "maxim-three-things",
+    "days": 2,
+    "source": "Three things that matter",
+    "text": "Maxim has done the three things that mattered, as you asked. The first was lunch. The second was the advance team request, correctly spelled.",
+    "groundwork": {
+      "task": "security",
+      "step": "advance-team"
+    }
+  },
+  {
+    "flag": "maxim-laminated",
+    "days": 2,
+    "source": "Lamination",
+    "text": "You approved lamination. Maxim has laminated the only signed copy of something, which can no longer be stamped, only admired.",
+    "effects": {
+      "confidence": -2,
+      "morale": 3
+    }
+  },
+  {
+    "flag": "maxim-perfect",
+    "days": 2,
+    "source": "Item four",
+    "text": "Maxim changed nothing, as instructed, including item four. He asked Pavel why he is sighing. Pavel has answered in a memorandum.",
+    "effects": {
+      "morale": -3
+    },
+    "trust": {
+      "maxim": 3,
+      "pavel": -3
+    }
+  },
+  {
+    "flag": "maxim-survive",
+    "days": 3,
+    "source": "Maxim’s reference",
+    "text": "Maxim has survived so far and reads your remark as a promise of a reference. He has drafted it for you: four pages, ‘visionary’ twice.",
+    "effects": {
+      "sanity": -2,
+      "morale": 2
+    },
+    "trust": {
+      "maxim": 3
+    }
+  },
+  {
+    "flag": "maxim-wave",
+    "days": 2,
+    "source": "The wave, observed",
+    "text": "The wave you asked to see was noticed from the street. A Ministry clerk would like a demonstration, and is warmly disposed until then.",
+    "effects": {
+      "goodwill": 2,
+      "confidence": -1
+    }
+  },
+  {
+    "flag": "maxim-assume",
+    "days": 1,
+    "source": "Maxim assumes",
+    "text": "Maxim has assumed, as ambassadors do. He assumed the programme amendments were his and has absorbed them. Several are now assumptions.",
+    "effects": {
+      "confidence": -3
+    },
+    "groundwork": {
+      "task": "programme",
+      "step": "amendments"
+    }
+  },
+  {
+    "flag": "ketu-proportional",
+    "days": 2,
+    "source": "Proportional cookies",
+    "text": "Your ‘budget proportional’ defence is in the EU coordination minutes. Celeste asks Bellaluxe to bring 17.6% of the next cookies.",
+    "effects": {
+      "morale": 3
+    },
+    "trust": {
+      "eu": -4
+    }
+  },
+  {
+    "flag": "ketu-bake",
+    "days": 2,
+    "source": "The cookie peace",
+    "text": "Ketu’s cookies reached coordination, as you ordered. Celeste’s note declares the war over and requests the recipe as a Team Europe deliverable.",
+    "trust": {
+      "eu": 5,
+      "ketu": -2
+    }
+  },
+  {
+    "flag": "ketu-worse",
+    "days": 2,
+    "source": "Strategic baking",
+    "text": "Ketu did not make them worse. She made them so good that coordination ran short, a first. You were home early and are not forgiven.",
+    "effects": {
+      "sanity": 3
+    },
+    "trust": {
+      "eu": -2
+    }
+  },
+  {
+    "flag": "protocol-plane-can-land",
+    "days": 2,
+    "source": "Planes can land",
+    "text": "Protocol sends the form for departures, with ‘planes can land’ typed into box one. Capital, copied, adopts it as a robust line.",
+    "effects": {
+      "confidence": 2,
+      "goodwill": -2
+    }
+  },
+  {
+    "flag": "protocol-original-stamp",
+    "days": 2,
+    "source": "The committee replies",
+    "text": "The committee that replaced the office you asked about has written. It will see your landing form, and says so in advance.",
+    "groundwork": {
+      "task": "clearance",
+      "step": "landing-form"
+    }
+  },
+  {
+    "flag": "protocol-which-signature",
+    "days": 2,
+    "source": "The right signature",
+    "text": "Your question about the signature was passed upwards. The answer is a name, which halves the queue for your stamp.",
+    "trust": {
+      "protocol": -2
+    },
+    "groundwork": {
+      "task": "clearance",
+      "step": "protocol-stamp"
+    }
+  },
+  {
+    "flag": "protocol-constructive",
+    "days": 2,
+    "source": "Views, exchanged",
+    "text": "The Ministry bulletin reports that you welcomed the exchange of views. It prints the welcome in full. The views are available on request.",
+    "effects": {
+      "goodwill": 2,
+      "confidence": -2
+    }
+  },
+  {
+    "flag": "protocol-gift-basket",
+    "days": 2,
+    "source": "The register of gifts",
+    "text": "Your basket, which never existed, is on Protocol’s register of attempted gifts. A hopeful clerk has moved your stamp file to the top.",
+    "effects": {
+      "confidence": -3
+    },
+    "groundwork": {
+      "task": "clearance",
+      "step": "protocol-stamp"
+    }
+  },
+  {
+    "flag": "protocol-fisheries",
+    "days": 2,
+    "source": "Fisheries",
+    "text": "Since you asked whether Fisheries matters, your Minister has a paragraph on fish. The host side admires the effort; Capital queries the herring.",
+    "effects": {
+      "goodwill": 3,
+      "confidence": -2
+    }
+  },
+  {
+    "flag": "protocol-left-hand",
+    "days": 2,
+    "source": "The President’s left hand",
+    "text": "Capital admires your demand for the President’s left hand. Protocol has moved your Minister two places down to make room for the admiration.",
+    "effects": {
+      "confidence": 3,
+      "goodwill": -3
+    }
+  },
+  {
+    "flag": "protocol-delightful",
+    "days": 3,
+    "source": "Delightful",
+    "text": "Your word ‘delightfully’ has reached Capital, attached to the seat beside Fisheries. The Minister is now briefing on fish, under protest.",
+    "effects": {
+      "confidence": -3
+    }
+  },
+  {
+    "flag": "protocol-in-person",
+    "days": 2,
+    "source": "In person and in writing",
+    "text": "The programme you brought in person has also arrived in writing and, unusually, been read. A copy is on its way to the Deputy Foreign Minister.",
+    "groundwork": {
+      "task": "programme",
+      "step": "host-agreement"
+    }
+  },
+  {
+    "flag": "protocol-thanked-time",
+    "days": 3,
+    "source": "Time, returned",
+    "text": "Ndao returns your thanks on a form, with some of the time attached: the motorcade papers move up one tray.",
+    "groundwork": {
+      "task": "security",
+      "step": "motorcade"
+    }
+  },
+  {
+    "flag": "protocol-seating-constructive",
+    "days": 2,
+    "source": "Table three",
+    "text": "The phrase you welcomed is now printed on the seating plan, at table three. Nobody will sit next to it, which solves a problem.",
+    "effects": {
+      "sanity": 2,
+      "goodwill": -2
+    }
+  },
+  {
+    "flag": "eu-skipped-cookies",
+    "days": 2,
+    "source": "Abstinence",
+    "text": "Your abstinence is minuted. Celeste has redistributed your share and, with it, a warm note supporting your next request.",
+    "effects": {
+      "sanity": -2
+    },
+    "trust": {
+      "eu": 5
+    }
+  },
+  {
+    "flag": "eu-budget-share",
+    "days": 2,
+    "source": "17.6%",
+    "text": "Capital congratulates you for standing up for the 17.6%. The coordination minutes have sent something else.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "eu": -4
+    }
+  },
+  {
+    "flag": "eu-abacus",
+    "days": 3,
+    "source": "The abacus",
+    "text": "Your abacus is now listed as a Team Europe cultural asset. Celeste would like Bellaluxe to pay for the display case.",
+    "effects": {
+      "confidence": -2
+    },
+    "trust": {
+      "eu": 4
+    }
+  },
+  {
+    "flag": "eu-seventeen",
+    "days": 2,
+    "source": "For unity",
+    "text": "Your 17% ‘for unity’ has become a press release. A colleague has opened a collection for the missing 0.6%.",
+    "effects": {
+      "confidence": -3,
+      "goodwill": 3
+    }
+  },
+  {
+    "flag": "eu-concerned",
+    "days": 2,
+    "source": "Concerned",
+    "text": "The statement says ‘concerned’, as you proposed. Nobody objects, including the volcano. Capital had hoped for something with a lighthouse.",
+    "effects": {
+      "confidence": -2
+    },
+    "trust": {
+      "eu": 4
+    }
+  },
+  {
+    "flag": "eu-lighthouse-draft",
+    "days": 3,
+    "source": "The lighthouse draft",
+    "text": "Your draft survived four rounds with one lighthouse intact. Capital is thrilled. Five missions ask that you never draft again.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "eu": -3
+    }
+  },
+  {
+    "flag": "eu-skip-statement",
+    "days": 2,
+    "source": "The statement without us",
+    "text": "Capital learns from a journalist that the statement you skipped went out without Bellaluxe. The evening you saved was, however, excellent.",
+    "effects": {
+      "confidence": -3,
+      "sanity": 3
+    }
+  },
+  {
+    "flag": "eu-shared-credit",
+    "days": 2,
+    "source": "The credit table",
+    "text": "The credit table you asked for is agreed. Bellaluxe is in it. Nobody has yet committed anything to be credited for.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "eu": -2
+    }
+  },
+  {
+    "flag": "eu-host-asked",
+    "days": 3,
+    "source": "The host answers",
+    "text": "The host planning office, consulted because you asked, sends what it actually wants, beginning with one blocked collection point.",
+    "effects": {
+      "goodwill": 2
+    },
+    "trust": {
+      "eu": -2
+    },
+    "teaches": "collection-point"
+  },
+  {
+    "flag": "eu-footnotes",
+    "days": 2,
+    "source": "Your footnotes",
+    "text": "Your 17.6% of the footnotes is printed. Footnote four is read aloud in Capital with real pride. Celeste has not returned your call.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "eu": -4
+    }
+  },
+  {
+    "flag": "fixer-real-cancellation",
+    "days": 3,
+    "source": "A real cancellation",
+    "text": "A real cancellation occurs, in the old-fashioned way. The airport offers it to the one post that said it would wait.",
+    "groundwork": {
+      "task": "lounge",
+      "step": "reservation"
+    }
+  },
+  {
+    "flag": "fixer-made-it-happen",
+    "days": 2,
+    "source": "Lounge B",
+    "text": "The stranded team has worked out who has their lounge. They chirp your embassy’s name, with a drawing.",
+    "effects": {
+      "goodwill": -2
+    }
+  },
+  {
+    "flag": "fixer-small-flag",
+    "days": 2,
+    "source": "A very small flag",
+    "text": "Your very small flag appears, to scale, in a brochure for imports. Marcel, delighted, has walked the lounge deposit paperwork through.",
+    "effects": {
+      "confidence": -2
+    },
+    "groundwork": {
+      "task": "lounge",
+      "step": "deposit"
+    }
+  },
+  {
+    "flag": "fixer-paid-dinner",
+    "days": 2,
+    "source": "An exemplary receipt",
+    "text": "Capital’s auditor finds your dinner receipt complete, itemised and without a flag in it, and commends the post in writing.",
+    "effects": {
+      "confidence": 4
+    }
+  },
+  {
+    "flag": "fixer-meditates",
+    "days": 2,
+    "source": "Active meditation",
+    "text": "‘Meditates actively’ has reached the Ministry. It asks whether the Minister needs a quiet room, the friendliest question yet.",
+    "effects": {
+      "goodwill": 3,
+      "confidence": -2
+    }
+  },
+  {
+    "flag": "fixer-leave-rumours",
+    "days": 2,
+    "source": "The unadjusted rumour",
+    "text": "The snoring rumour you left alone reaches Capital intact. The Minister’s office asks who at post let it live. Ruth notes that you did not touch it.",
+    "effects": {
+      "confidence": -2
+    },
+    "trust": {
+      "journalist": 4
+    }
+  },
+  {
+    "flag": "fixer-better-rumour",
+    "days": 2,
+    "source": "Your source",
+    "text": "Your rumour has been traced to a table at the bar. Bako finds it hilarious, and while correcting it mentions what really bothers him.",
+    "teaches": "bako-objection"
+  },
+  {
+    "flag": "ruth-no-comment",
+    "days": 2,
+    "source": "No comment",
+    "text": "Ruth prints your ‘no comment’ under a picture of a parrot. Capital, which had feared a comment, sends its warm approval.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "journalist": -2
+    }
+  },
+  {
+    "flag": "ruth-cracker",
+    "days": 2,
+    "source": "Cracker123",
+    "text": "Ruth kept her word about ‘Cracker123’. The parrot did not. IT reports a successful login and a very short memo.",
+    "effects": {
+      "sanity": -3
+    },
+    "trust": {
+      "journalist": 2
+    }
+  },
+  {
+    "flag": "ruth-ask-cat",
+    "days": 3,
+    "source": "Ask the cat",
+    "text": "Ruth reports that your post refers all questions to the cat. The city likes you more. Capital likes you less.",
+    "effects": {
+      "goodwill": 3,
+      "confidence": -2
+    }
+  },
+  {
+    "flag": "ruth-better-story",
+    "days": 2,
+    "source": "The trade",
+    "text": "Ruth prints your biscuit story and pays for it with what the Deputy Foreign Minister objects to. Celeste pays for it differently.",
+    "trust": {
+      "eu": -5
+    },
+    "teaches": "bako-objection"
+  },
+  {
+    "flag": "ruth-local-drink",
+    "days": 2,
+    "source": "Something local",
+    "text": "Ruth remembers that you bought, and bought local. Her note names the office that really runs the port inspections.",
+    "teaches": "port-control"
+  },
+  {
+    "flag": "ruth-split",
+    "days": 2,
+    "source": "The split bill",
+    "text": "Capital’s finance section has never seen a split bill from post and has framed it. Ruth has filed you under ‘careful’.",
+    "effects": {
+      "confidence": 2
+    },
+    "trust": {
+      "journalist": -2
+    }
+  },
+  {
+    "flag": "bako-first-tee",
+    "days": 2,
+    "source": "A firm time",
+    "text": "You asked about the first tee. Bako’s secretary confirms in writing that the meeting follows it, the first firm time anyone has had.",
+    "groundwork": {
+      "task": "programme",
+      "step": "host-agreement"
+    }
+  },
+  {
+    "flag": "bako-par",
+    "days": 2,
+    "source": "One over par",
+    "text": "Bako returns your compliment with a scorecard: the programme marked one over par, his objections in the margin.",
+    "teaches": "bako-objection"
+  },
+  {
+    "flag": "bako-breakfast",
+    "days": 2,
+    "source": "The working breakfast",
+    "text": "The breakfast your ‘unbeaten’ earned takes place. Bako eats yours and his own, and reads the programme between them.",
+    "effects": {
+      "sanity": -2
+    },
+    "groundwork": {
+      "task": "programme",
+      "step": "host-agreement"
+    }
+  },
+  {
+    "flag": "bako-thirty-six",
+    "days": 2,
+    "source": "A frank relationship",
+    "text": "Bako, having forgotten your name, remembers that you said thirty-six. Capital has long requested a frank relationship and notes that it has one.",
+    "effects": {
+      "confidence": 4,
+      "sanity": 1
+    }
+  },
+  {
+    "flag": "bako-fish-market",
+    "days": 2,
+    "source": "The fish market",
+    "text": "Capital has found the fish market you lost on a tilted green in its Minister’s programme, and asks for the odds.",
+    "effects": {
+      "confidence": -3
+    }
+  },
+  {
+    "flag": "bako-lost-on-purpose",
+    "days": 2,
+    "source": "A deliberate miss",
+    "text": "Bako sends word that anyone who will lose on purpose can be trusted. He owes you one, unofficially.",
+    "favour": {
+      "character": "golf",
+      "delta": 1
+    }
+  },
+  {
+    "flag": "bako-no-gamble",
+    "days": 3,
+    "source": "Refreshingly boring",
+    "text": "‘Refreshingly boring’ has reached Capital as a quotation. It is going into your appraisal, under strengths.",
+    "effects": {
+      "confidence": 3
+    }
+  },
+  {
+    "flag": "bako-short-route",
+    "days": 2,
+    "source": "The shorter route",
+    "text": "Bako’s office sends the shorter route you suggested, which he never takes. It happens to suit a motorcade and saves Bianca a morning.",
+    "groundwork": {
+      "task": "security",
+      "step": "route-recon"
+    }
+  },
+  {
+    "flag": "bako-punctual",
+    "days": 2,
+    "source": "A punctual finish",
+    "text": "Bako has moved the first tee an hour so that your punctual Minister can finish, and invoiced the hour as a concession.",
+    "effects": {
+      "goodwill": 2,
+      "sanity": -2
+    }
+  },
+  {
+    "flag": "un-logo-circle",
+    "days": 2,
+    "source": "The circle holds",
+    "text": "All six agencies approve your circle. Dr Chen, with nothing left to arbitrate, proofreads your printed programme out of sheer momentum.",
+    "groundwork": {
+      "task": "programme",
+      "step": "final-print"
+    }
+  },
+  {
+    "flag": "un-logo-middle",
+    "days": 2,
+    "source": "In the middle",
+    "text": "Your logo sits in the middle, at Bellaluxe’s expense. Capital loves the picture and has not yet seen the invoice.",
+    "effects": {
+      "confidence": 3,
+      "morale": -1
+    }
+  },
+  {
+    "flag": "un-bigger-project",
+    "days": 3,
+    "source": "The bigger project",
+    "text": "Dr Chen took your bigger project seriously. There is now a concept note, and your name beside an empty funding column.",
+    "effects": {
+      "confidence": -2,
+      "goodwill": 3
+    }
+  },
+  {
+    "flag": "un-fridge-magnets",
+    "days": 2,
+    "source": "Visibility",
+    "text": "The fridge magnets have reached the Ministry, where one holds your note verbale to the top of a very cold pile.",
+    "effects": {
+      "confidence": -2
+    },
+    "groundwork": {
+      "task": "clearance",
+      "step": "note-verbale"
+    }
+  },
+  {
+    "flag": "un-help",
+    "days": 2,
+    "source": "HELP",
+    "text": "A fourth agency has claimed ‘HELP’ and credits Bellaluxe. There is now a HELP helpline. It goes to your desk.",
+    "effects": {
+      "confidence": -2,
+      "morale": 3
+    }
+  },
+  {
+    "flag": "un-plain-words",
+    "days": 2,
+    "source": "Plain words",
+    "text": "Capital understood your plain-words version of a UN document. Unnerved, it sends its programme amendments in plain words too.",
+    "groundwork": {
+      "task": "programme",
+      "step": "amendments"
+    }
+  },
+  {
+    "flag": "un-classified",
+    "days": 2,
+    "source": "Classified",
+    "text": "The Minister’s office, told the acronym is classified, treats the post with new respect and asks for your clearance level.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "un": -4
+    }
+  },
+  {
+    "flag": "valdoria-water",
+    "days": 2,
+    "source": "The glass of water",
+    "text": "Mara reports that the choir remembers your water. So does the Deputy Foreign Minister, who was waiting through verse six.",
+    "effects": {
+      "sanity": -1
+    },
+    "trust": {
+      "golf": 4
+    }
+  },
+  {
+    "flag": "valdoria-verse-four",
+    "days": 3,
+    "source": "Verse four",
+    "text": "Your verse-four proposal is circulating. Capital, whose anthem has nine verses, hails it as reform. Valdoria does not.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "amb-valdoria": -3
+    }
+  },
+  {
+    "flag": "valdoria-driver-chair",
+    "days": 2,
+    "source": "The driver’s advice",
+    "text": "The driver you seated well has sent Bianca a way round the parade streets that is on no map.",
+    "groundwork": {
+      "task": "security",
+      "step": "route-recon"
+    }
+  },
+  {
+    "flag": "valdoria-camera",
+    "days": 2,
+    "source": "In the photograph",
+    "text": "You are in the photograph, holding the camera case Mara handed you. Capital circles you approvingly. The Valdorians think you are staff.",
+    "effects": {
+      "confidence": 3,
+      "goodwill": -2
+    }
+  },
+  {
+    "flag": "asteria-footnote",
+    "days": 2,
+    "source": "Niko returns the favour",
+    "text": "Niko, grateful for the shorter footnote, has proofread your programme draft, semicolons first.",
+    "groundwork": {
+      "task": "programme",
+      "step": "first-draft"
+    }
+  },
+  {
+    "flag": "asteria-second-consensus",
+    "days": 3,
+    "source": "The second consensus",
+    "text": "The second consensus you proposed is longer than the first two together. Capital is impressed that Bellaluxe started something.",
+    "effects": {
+      "confidence": 3,
+      "sanity": -2
+    }
+  },
+  {
+    "flag": "asteria-pot",
+    "days": 2,
+    "source": "Practical cooperation",
+    "text": "Your pot is recorded as practical cooperation. Niko repays it by speaking up for Bellaluxe before the coffee runs out.",
+    "effects": {
+      "confidence": -1
+    },
+    "trust": {
+      "amb-asteria": 4,
+      "eu": 3
+    }
+  },
+  {
+    "flag": "asteria-teaspoons",
+    "days": 2,
+    "source": "The teaspoon audit",
+    "text": "The audit you demanded finds one spoon short. Capital commends your vigilance. Coordination has started counting yours.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "eu": -4
+    }
+  },
+  {
+    "flag": "klaus-trimmed",
+    "days": 2,
+    "source": "The trimmed annex",
+    "text": "Klaus lends you the template from the annex you helped to trim. Your printed programme has never been so obedient.",
+    "groundwork": {
+      "task": "programme",
+      "step": "final-print"
+    }
+  },
+  {
+    "flag": "klaus-annex-annex",
+    "days": 3,
+    "source": "Volume two",
+    "text": "The annex about the annex arrives in two volumes. Capital, seeing them in the bag, concludes that the post is very busy.",
+    "effects": {
+      "sanity": -2,
+      "confidence": 2
+    }
+  },
+  {
+    "flag": "klaus-deadline",
+    "days": 2,
+    "source": "The real deadline",
+    "text": "Klaus’s annex shows the deadline you asked about is a day earlier than Capital thought. You are the only post to know, and say so.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "eu-germany": -2
+    }
+  },
+  {
+    "flag": "klaus-comma",
+    "days": 2,
+    "source": "The comma",
+    "text": "The differing comma is gone. Klaus mentions your part to Celeste, which in coordination counts as a medal.",
+    "effects": {
+      "sanity": -1
+    },
+    "trust": {
+      "eu": 4,
+      "eu-germany": 3
+    }
+  },
+  {
+    "flag": "klaus-manuscript",
+    "days": 2,
+    "source": "The manuscript",
+    "text": "Klaus’s manuscript arrives: six hundred pages and an annex. The duke is windswept on most of them. Honest notes are awaited.",
+    "effects": {
+      "sanity": -3
+    },
+    "trust": {
+      "eu-germany": 6
+    }
+  },
+  {
+    "flag": "klaus-synopsis",
+    "days": 3,
+    "source": "The duke and Capital",
+    "text": "Capital has read the synopsis and asks whether the duke is cleared to attend the visit. It is their keenest interest all month.",
+    "effects": {
+      "confidence": 2
+    },
+    "trust": {
+      "eu-germany": -4
+    }
+  },
+  {
+    "flag": "klaus-signature",
+    "days": 2,
+    "source": "Signed twice",
+    "text": "Klaus signs, twice, and staples the signature to your programme amendments so that they cannot come apart.",
+    "groundwork": {
+      "task": "programme",
+      "step": "amendments"
+    }
+  },
+  {
+    "flag": "henri-constructive",
+    "days": 2,
+    "source": "Constructive",
+    "text": "‘Constructive’, which you helped to broker, has held in both languages. Henri sends matching wording for your programme draft.",
+    "groundwork": {
+      "task": "programme",
+      "step": "first-draft"
+    }
+  },
+  {
+    "flag": "henri-affectionate",
+    "days": 2,
+    "source": "Affectionate",
+    "text": "‘Affectionate’ has been printed, as you preferred. The host side is charmed. Two capitals ask who was affectionate with whom.",
+    "effects": {
+      "goodwill": 3,
+      "confidence": -3
+    }
+  },
+  {
+    "flag": "henri-cordial",
+    "days": 2,
+    "source": "Cordial",
+    "text": "Henri quotes your ‘cordial’ to coordination, in French, as proof that Bellaluxe can be brought along.",
+    "effects": {
+      "confidence": -2
+    },
+    "trust": {
+      "eu-france": 4,
+      "eu": 3
+    }
+  },
+  {
+    "flag": "henri-french-draft",
+    "days": 3,
+    "source": "Your French note",
+    "text": "Your French note, three accents corrected, circulates under two signatures. Capital is proud of it and cannot read it.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "eu-germany": -3
+    }
+  },
+  {
+    "flag": "henri-tray",
+    "days": 2,
+    "source": "The printer remembers",
+    "text": "The printer you helped to repair has produced one unrequested document: your guest list, in correct order of precedence.",
+    "groundwork": {
+      "task": "lounge",
+      "step": "guest-list"
+    }
+  },
+  {
+    "flag": "henri-protest",
+    "days": 2,
+    "source": "The protest is answered",
+    "text": "The printer’s manufacturer answers your protest, copying Capital. Capital has never seen a post so firm.",
+    "effects": {
+      "confidence": 3,
+      "morale": -2
+    }
+  },
+  {
+    "flag": "henri-means",
+    "days": 2,
+    "source": "What it means",
+    "text": "Henri confirms in a note that ‘constructive’ meant no agreement. You now know what the last three communiqués did not say.",
+    "effects": {
+      "confidence": 2
+    },
+    "trust": {
+      "eu-france": -2
+    }
+  },
+  {
+    "flag": "tanya-three-briefs",
+    "days": 2,
+    "source": "Three briefs",
+    "text": "Because you asked about all three briefs, Malta, Cyprus and Luxembourg back you at coordination, separately and at length.",
+    "effects": {
+      "sanity": -2
+    },
+    "trust": {
+      "eu": 4,
+      "eu-malta": 3
+    }
+  },
+  {
+    "flag": "tanya-combined",
+    "days": 2,
+    "source": "The combined brief",
+    "text": "A combined brief reaches Capital, as you suggested. It is short, which Capital likes, and wrong about Luxembourg, which Luxembourg does not.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "eu-malta": -4
+    }
+  },
+  {
+    "flag": "tanya-rhythm",
+    "days": 2,
+    "source": "The old band",
+    "text": "The band you asked about has offered to play the reception. The embassy is delighted. Protocol asks for the drums in writing.",
+    "effects": {
+      "morale": 3
+    },
+    "trust": {
+      "protocol": -3
+    }
+  },
+  {
+    "flag": "tanya-drum-solo",
+    "days": 3,
+    "source": "After minute seven",
+    "text": "Your drum solo is on the coordination agenda after minute seven. Three ambassadors finish early and one blames you.",
+    "effects": {
+      "sanity": 3
+    },
+    "trust": {
+      "eu": -3
+    }
+  },
+  {
+    "flag": "lars-proxies",
+    "days": 2,
+    "source": "The list of proxies",
+    "text": "The proxy list you had Lars check is the only accurate guest list in the city. He has sent you a copy.",
+    "groundwork": {
+      "task": "lounge",
+      "step": "guest-list"
+    }
+  },
+  {
+    "flag": "lars-everyone-present",
+    "days": 2,
+    "source": "Full attendance",
+    "text": "The minutes record your consensus that everyone attended. Capital praises the turnout. An absent mission protests, from absence.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "eu": -3
+    }
+  },
+  {
+    "flag": "lars-cards",
+    "days": 2,
+    "source": "Between hands",
+    "text": "You came to cards without notes. Lars, moved, mentions between hands what the Deputy Foreign Minister actually minds.",
+    "effects": {
+      "sanity": -1
+    },
+    "trust": {
+      "eu-sweden": 3
+    },
+    "teaches": "bako-objection"
+  },
+  {
+    "flag": "lars-qmv",
+    "days": 3,
+    "source": "The working group",
+    "text": "Your voting question has gone to a working group. Cards are suspended, and everyone’s evenings are free and slightly hostile.",
+    "effects": {
+      "sanity": 3
+    },
+    "trust": {
+      "eu-sweden": -4
+    }
+  },
+  {
+    "flag": "mira-logo",
+    "days": 2,
+    "source": "The logo",
+    "text": "Capital is delighted with the photograph of your logo beside the blocked bin. Mira has not mentioned the bin to you again.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "port-officer": -4
+    }
+  },
+  {
+    "flag": "mira-right-office",
+    "days": 2,
+    "source": "The right office",
+    "text": "The office you confirmed for the fuel permit also handles airport holds. Mira has put in a word there.",
+    "groundwork": {
+      "task": "lounge",
+      "step": "reservation"
+    }
+  },
+  {
+    "flag": "mira-crews",
+    "days": 3,
+    "source": "The crews’ briefing",
+    "text": "The briefing you asked for happens. The crews know which streets flood, which close and who to ring. You come back with a drain cover as a gift.",
+    "effects": {
+      "confidence": -2
+    },
+    "groundwork": {
+      "task": "security",
+      "step": "route-recon"
+    }
+  },
+  {
+    "flag": "mira-ribbon",
+    "days": 2,
+    "source": "The larger ribbon",
+    "text": "Your larger ribbon arrives and is much admired in Capital. The crews have used the offcuts to mark the blocked drain.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "port-officer": -3
+    }
+  },
+  {
+    "flag": "mira-frankness",
+    "days": 2,
+    "source": "The foreman",
+    "text": "Mira’s nod has travelled. A foreman she trusts sends word of who really controls the inspection timetable.",
+    "teaches": "port-control"
+  },
+  {
+    "flag": "sofia-perfect-records",
+    "days": 2,
+    "source": "Perfect records",
+    "text": "Capital quotes your ‘perfect records’ to its trade desk as the standard at post. Sofia, who has seen none, has priced the promise.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "bar-insurer": -4
+    }
+  },
+  {
+    "flag": "sofia-both",
+    "days": 2,
+    "source": "Both guests",
+    "text": "Sofia’s insurer and musician both came, as you suggested. The musician knows the bandleader, who knows who signs for motorcades.",
+    "groundwork": {
+      "task": "security",
+      "step": "motorcade"
+    }
+  },
+  {
+    "flag": "sofia-own-seat",
+    "days": 3,
+    "source": "Your seat",
+    "text": "Your delegation has its seat, and Sofia’s request for receipts. Capital appreciates the attendance more than the reception does.",
+    "effects": {
+      "confidence": 3
+    },
+    "trust": {
+      "bar-insurer": -3
+    }
+  },
+  {
+    "flag": "idra-shipments",
+    "days": 2,
+    "source": "The customs file",
+    "text": "The file you and Idra untangled also held the advance team’s crate. Releasing it has answered half the request.",
+    "groundwork": {
+      "task": "security",
+      "step": "advance-team"
+    }
+  },
+  {
+    "flag": "idra-spreadsheet",
+    "days": 2,
+    "source": "Spreadsheet of record",
+    "text": "Your spreadsheet now tracks the others. Three agencies ask you to maintain it. One has started a spreadsheet to track whether you do.",
+    "effects": {
+      "confidence": 3,
+      "sanity": -3
+    }
+  },
+  {
+    "flag": "idra-maintenance",
+    "days": 3,
+    "source": "The maintenance line",
+    "text": "Because you asked who would maintain it, the crews are in Idra’s plan. The Ministry notices a donor that read past the photograph.",
+    "effects": {
+      "goodwill": 3,
+      "confidence": -2
+    },
+    "trust": {
+      "port-officer": 3
+    }
+  },
+  {
+    "flag": "idra-photo",
+    "days": 2,
+    "source": "Photograph confirmed",
+    "text": "You asked about the photograph, so Capital now has a date for one. Maintenance falls to whoever stands nearest the equipment.",
+    "effects": {
+      "confidence": 3,
+      "goodwill": -3
+    }
+  }
+]

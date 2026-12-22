@@ -1,6 +1,7 @@
 import { activeChapter } from "../chapters";
 import { pairKey, campaign, rememberedStories } from "../rules";
 import { npcTraits, relationshipState } from "../relationships";
+import { awayText, hoursText, isPresent, presentAt } from "../presence";
 import { useGame } from "../store";
 import { Portrait } from "./Portrait";
 
@@ -38,6 +39,9 @@ export function WhoIsWho() {
                   {ready
                     ? `Waiting at ${place?.name ?? event.location}`
                     : `From Day ${availableDay} at ${place?.name ?? event.location}`}
+                  {ready && !isPresent(event.npc, g.block)
+                    ? ` (${awayText(event.npc, g.block)})`
+                    : ""}
                   {queued ? " · response scheduled" : ""}
                 </li>
               );
@@ -69,6 +73,12 @@ export function WhoIsWho() {
                         {person.bio && <p className="italic">{person.bio}</p>}
                         <p>
                           {person.role} · {relationshipState(g.colleagues[person.id]?.trust ?? 50)}
+                        </p>
+                        <p>
+                          Find: {place.name}, {hoursText(person)}.{" "}
+                          {presentAt(person, g.block)
+                            ? "In now."
+                            : `Not in now: ${awayText(person.id, g.block)}.`}
                         </p>
                         <p>
                           Traits:{" "}

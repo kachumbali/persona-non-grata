@@ -2,6 +2,20 @@
 
 Reference for the seven places in `campaign.json` (`locations`), plus the six venues. Everything is taken from the existing content. Source ids follow the key in `docs/CAST.md`. "Event tagged here" means the event's `location` field names the place. "Event based here" means the event has no `location` but its `npc` is located here; those are listed separately so the two are not confused.
 
+## Opening hours
+
+The day has four blocks: Morning, Midday, Afternoon, Evening. A character is at their location only in the blocks listed in their `hours` in `campaign.json` (none listed means always). The rules are in `src/game/presence.ts`; screens, store and simulator read them.
+
+| Who                                                                 | Blocks                 |
+| ------------------------------------------------------------------- | ---------------------- |
+| Embassy staff (Anselm, Sola, Elise, Bianca, Ines, Lucien)           | Morning to Afternoon   |
+| Pavel, Ketu, Maxim                                                  | All, including Evening |
+| Foreign Ministry (Ndao, Mira), EU Delegation (all), UN House (both) | Morning to Afternoon   |
+| The Quiet Amendment (Marcel, Sofia), Mara Velen (golf)              | Midday to Evening      |
+| Minister Bako (golf), Ruth Vale (Press Correspondents Club)         | All                    |
+
+Travel is immediate: the player arrives in the current block. Someone who is out cannot be talked to, followed up or handed a démarche in person. A caller in the same room speaks in person (`inPersonText`); a colleague who has gone home cannot knock at the door, so a `visit` arrives as a message (`remoteText`). When writing, do not place anyone outside these hours.
+
 ## Embassy (`embassy`)
 
 - **What it is:** the Bellaluxe embassy in Port Hesperia, and the player's starting place. The description is "Your team, your in-tray, your responsibility." (`location:embassy`). The start location and office are `embassy`, and the start room is "office" (`chapter:startLocation`, `chapter:officeLocation`, `chapter:startRoom`).

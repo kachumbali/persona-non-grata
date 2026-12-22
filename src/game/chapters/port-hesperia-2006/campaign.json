@@ -5,6 +5,7 @@
       "name": "Anselm Voss-Rietveld",
       "role": "Political & Press Officer · first posting",
       "location": "embassy",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["bling", "sushi"],
       "dislikes": ["local"],
       "skills": ["programme"],
@@ -37,6 +38,7 @@
       "name": "Sola Dewrin",
       "role": "Local Staff Chief",
       "location": "embassy",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["local"],
       "dislikes": ["bling"],
       "skills": ["clearance", "programme"],
@@ -53,6 +55,7 @@
       "name": "Elise",
       "role": "Development Counsellor",
       "location": "embassy",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["local"],
       "dislikes": ["bling"],
       "skills": ["programme"],
@@ -69,6 +72,7 @@
       "name": "Bianca Montefiore",
       "role": "Defence Attaché (Colonel)",
       "location": "embassy",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["classic", "shady"],
       "dislikes": ["sushi"],
       "skills": ["security"],
@@ -86,6 +90,7 @@
       "name": "Ines Thibault-Lund",
       "role": "Consul",
       "location": "embassy",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["sushi", "local"],
       "dislikes": ["bling"],
       "skills": ["clearance"],
@@ -102,6 +107,7 @@
       "name": "Lucien Falk",
       "role": "Digital & Public Diplomacy Officer",
       "location": "embassy",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["sushi", "bling"],
       "dislikes": ["classic"],
       "skills": ["programme"],
@@ -150,6 +156,7 @@
       "name": "Director Ndao",
       "role": "Local Protocol Director",
       "location": "ministry",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["classic"],
       "dislikes": ["shady"],
       "skills": ["clearance"],
@@ -168,6 +175,7 @@
       "name": "Celeste Norren",
       "role": "Head of the EU Delegation",
       "location": "eu",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["classic", "sushi"],
       "dislikes": ["bling"],
       "skills": ["programme"],
@@ -185,6 +193,7 @@
       "name": "Marcel Deux",
       "role": "Unofficial intermediary",
       "location": "bar",
+      "hours": ["midday", "afternoon", "evening"],
       "likes": ["shady", "bling"],
       "dislikes": ["classic"],
       "skills": ["lounge"],
@@ -236,6 +245,7 @@
       "name": "Dr Amara Chen",
       "role": "UN Resident Coordinator",
       "location": "un",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["local", "sushi"],
       "dislikes": ["bling"],
       "skills": ["programme"],
@@ -252,6 +262,7 @@
       "name": "Ambassador Mara Velen",
       "role": "Ambassador of Valdoria",
       "location": "golf",
+      "hours": ["midday", "afternoon", "evening"],
       "likes": ["classic", "local"],
       "dislikes": ["shady"],
       "skills": [],
@@ -268,6 +279,7 @@
       "name": "Ambassador Niko Arden",
       "role": "Ambassador of Denmark",
       "location": "eu",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["local", "sushi"],
       "dislikes": ["bling"],
       "skills": [],
@@ -284,6 +296,7 @@
       "name": "Mira Sene",
       "role": "Ombrazian Port Environment Officer",
       "location": "ministry",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["local"],
       "dislikes": ["bling"],
       "skills": [],
@@ -301,6 +314,7 @@
       "name": "Sofia da Costa",
       "role": "Portuguese Maritime Liaison",
       "location": "bar",
+      "hours": ["midday", "afternoon", "evening"],
       "likes": ["local", "classic"],
       "dislikes": ["shady"],
       "skills": [],
@@ -317,6 +331,7 @@
       "name": "Idra Venn",
       "role": "UN Programme Logistics Officer",
       "location": "un",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["local"],
       "dislikes": ["bling"],
       "skills": [],
@@ -333,6 +348,7 @@
       "name": "Klaus Weber",
       "role": "German Ambassador",
       "location": "eu",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["classic"],
       "dislikes": ["bling"],
       "skills": [],
@@ -349,6 +365,7 @@
       "name": "Henri de Valois",
       "role": "French Ambassador",
       "location": "eu",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["classic"],
       "dislikes": ["shady"],
       "skills": [],
@@ -365,6 +382,7 @@
       "name": "Tanya Farrugia",
       "role": "Maltese Ambassador",
       "location": "eu",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["local"],
       "dislikes": ["bling"],
       "skills": [],
@@ -381,6 +399,7 @@
       "name": "Lars Lindqvist",
       "role": "Swedish Ambassador",
       "location": "eu",
+      "hours": ["morning", "midday", "afternoon"],
       "likes": ["local", "classic"],
       "dislikes": ["bling"],
       "skills": [],
@@ -726,14 +745,14 @@
           "counts": ["team"]
         },
         {
-          "label": "Cite The Biscuit Hawk",
+          "label": "Biscuit Hawk privilege: the whole plate comes to our side",
           "effects": {
             "confidence": 2
           },
           "trust": -1,
           "contact": "eu-malta",
           "contactTrust": -3,
-          "result": "The Biscuit Hawk is entered in the margin of the decision.",
+          "result": "Celeste moves the plate without being asked. Tanya, left with one wafer and three briefs, divides it carefully and looks at you.",
           "counts": ["team"],
           "id": "reputation-biscuit-hawk",
           "requiresReputation": "biscuit-hawk"
@@ -751,6 +770,7 @@
         "choiceId": "claim"
       },
       "text": "Cyprus's authorised position was left out after Bellaluxe's stopwatch expired, she says. The statement is still a draft, but the biscuits are not.",
+      "inPersonText": "Tanya catches you by the door. Cyprus’s authorised position was left out after Bellaluxe’s stopwatch expired, she says. The statement is still a draft, but the biscuits are not.",
       "choices": [
         {
           "id": "amend",
@@ -773,12 +793,12 @@
           "counts": ["credit"]
         },
         {
-          "label": "Cite Celeste’s Favourite",
+          "label": "Celeste’s favourite asks: reopen the draft for Cyprus",
           "effects": {
             "goodwill": 1
           },
           "trust": 4,
-          "result": "Celeste’s Favourite is entered in the margin of the decision.",
+          "result": "Celeste reopens a closed draft, a thing last witnessed during a typhoon. Cyprus returns on page one. Tanya asks what you have on her.",
           "counts": ["credit"],
           "id": "reputation-team-europe",
           "requiresReputation": "team-europe"
@@ -795,7 +815,8 @@
         "eventId": "eu-budget-share-meeting",
         "choiceId": "share"
       },
-      "text": "Tanya thanks you for giving Malta, Cyprus and Luxembourg time to speak. Cyprus has now authorised a concise amendment; the host's protocol desk says it can accept it before lunch.",
+      "text": "Tanya thanks you for giving Malta, Cyprus and Luxembourg time to speak. Cyprus has now authorised a concise amendment; the host's protocol desk says it can accept it if someone moves quickly.",
+      "inPersonText": "Tanya stops you beside the coffee. She thanks you for giving Malta, Cyprus and Luxembourg time to speak. Cyprus has authorised a concise amendment, and the host’s protocol desk will take it if someone moves quickly.",
       "choices": [
         {
           "id": "support",
@@ -818,12 +839,12 @@
           "counts": ["team"]
         },
         {
-          "label": "Cite Known to Fax",
+          "label": "Known to Fax: send the amendment from my own machine",
           "effects": {
             "goodwill": 2
           },
           "trust": 4,
-          "result": "Known to Fax is entered in the margin of the decision.",
+          "result": "The fax recognises your handwriting and skips its warm-up. The amendment reaches the host desk before lunch. Tanya asks whether it does weddings.",
           "counts": ["team"],
           "id": "reputation-known-to-fax",
           "requiresReputation": "known-to-fax"
@@ -841,6 +862,7 @@
         "choiceId": "reform"
       },
       "text": "Circulated by Klaus: the equal-time proposal is reduced to one page, plus an annex defining a page. Celeste asks whether Bellaluxe will endorse the rule before the next meeting.",
+      "inPersonText": "Klaus hands you one page, plus an annex defining a page. Celeste looks up to ask whether Bellaluxe will endorse the equal-time rule before the next meeting.",
       "choices": [
         {
           "id": "endorse",
@@ -863,12 +885,12 @@
           "counts": ["team"]
         },
         {
-          "label": "Cite First Among Signatories",
+          "label": "First among signatories: I sign the equal-time rule first",
           "effects": {
             "goodwill": 1
           },
           "trust": 4,
-          "result": "First Among Signatories is entered in the margin of the decision.",
+          "result": "You sign before Klaus has finished stapling. Moved, he lets Bellaluxe speak first under the rule, for exactly as long as everyone else.",
           "counts": ["credit"],
           "id": "reputation-credit-taker",
           "requiresReputation": "credit-taker"
@@ -947,7 +969,7 @@
             "character": "eu",
             "delta": 1
           },
-          "label": "Cite Capital’s Reliable Correspondent",
+          "label": "Reliable correspondent: fax Capital first, then pay for planning",
           "staff": "development",
           "cashCost": 200,
           "trust": 4,
@@ -957,7 +979,7 @@
             "confidence": -2,
             "goodwill": 1
           },
-          "result": "Capital’s Reliable Correspondent is entered in the margin of the decision.",
+          "result": "Capital enjoys your fax until the announcement arrives without Bellaluxe in it. Elise and the local crews start planning. You pay ƒ200.",
           "counts": ["capital"],
           "id": "reputation-capital-pleaser",
           "requiresReputation": "capital-pleaser"
@@ -1003,12 +1025,12 @@
           "counts": ["formal"]
         },
         {
-          "label": "Cite The Annex Wrangler",
+          "label": "Wrangle it: one footnote naming everyone, at no extra charge",
           "trust": 3,
           "effects": {
             "confidence": 1
           },
-          "result": "The Annex Wrangler is entered in the margin of the decision.",
+          "result": "The announcement stays technically unchanged. Its footnote runs two pages and names Bellaluxe, Elise and, for drafting reasons, the Founding Mango.",
           "formal": true,
           "counts": ["formal"],
           "id": "reputation-rule-bender",
@@ -1059,12 +1081,12 @@
             "character": "port-officer",
             "delta": 1
           },
-          "label": "Cite The Unread Diplomat",
+          "label": "Unread diplomat: release the plan, leave the logo mail sealed",
           "trust": 4,
           "effects": {
             "goodwill": 2
           },
-          "result": "The Unread Diplomat is entered in the margin of the decision.",
+          "result": "Nineteen messages about logos remain unopened. Mira gets the plan and the crews get a route. The Delegation reads your silence as surrender.",
           "formal": true,
           "counts": ["formal"],
           "id": "reputation-absent",
@@ -1115,12 +1137,12 @@
             "character": "port-officer",
             "delta": 1
           },
-          "label": "Cite Owes Half the Corps",
+          "label": "Call it a repayment: the crews get first billing",
           "trust": 4,
           "effects": {
             "goodwill": 2
           },
-          "result": "Owes Half the Corps is entered in the margin of the decision.",
+          "result": "The crews appear first, in bold. Mira marks one debt paid, in pencil. Three ambassadors see it and ask about their own balances.",
           "formal": true,
           "counts": ["team"],
           "id": "reputation-debtor",
@@ -1161,12 +1183,12 @@
           "counts": ["formal"]
         },
         {
-          "label": "Cite The Discreet Source",
+          "label": "Discreetly mention to one person that the port needs partners",
           "trust": 3,
           "effects": {
             "goodwill": 1
           },
-          "result": "The Discreet Source is entered in the margin of the decision.",
+          "result": "You tell one person, in confidence. By evening Mira has a useful contact and two enquiries from people who heard it was secret.",
           "formal": true,
           "counts": ["formal"],
           "id": "reputation-gossip",
@@ -1225,7 +1247,7 @@
           "counts": ["team"]
         },
         {
-          "label": "Cite The Walking Note",
+          "label": "Walking Note: I’ll take the draft to the partners myself",
           "trust": 5,
           "pair": 8,
           "pairTarget": "development",
@@ -1234,7 +1256,7 @@
           "effects": {
             "goodwill": 1
           },
-          "result": "The Walking Note is entered in the margin of the decision.",
+          "result": "You arrive as your own covering letter. The partners talk for an hour, Sola interprets, and Elise redraws page two on her timetable.",
           "counts": ["formal"],
           "id": "reputation-envoy",
           "requiresReputation": "envoy"
@@ -1280,7 +1302,7 @@
           "counts": ["credit"]
         },
         {
-          "label": "Cite The Expedited Official",
+          "label": "Expedite it: the partners’ version goes priority, fees enclosed",
           "trust": 4,
           "pair": 4,
           "pairTarget": "sola",
@@ -1288,7 +1310,7 @@
             "goodwill": 2,
             "confidence": -1
           },
-          "result": "The Expedited Official is entered in the margin of the decision.",
+          "result": "The revision reaches Capital by lunch, invoice attached. Capital reads a less flattering timeline with unusual speed. The partners are named in full.",
           "counts": ["team"],
           "id": "reputation-expediter",
           "requiresReputation": "expediter"
@@ -1334,7 +1356,7 @@
           "counts": ["rules"]
         },
         {
-          "label": "Cite The Distribution List",
+          "label": "Apologise to Sola with the whole distribution list copied",
           "trust": 5,
           "pair": 5,
           "pairTarget": "development",
@@ -1342,7 +1364,7 @@
             "goodwill": 1,
             "confidence": -1
           },
-          "result": "The Distribution List is entered in the margin of the decision.",
+          "result": "Your apology reaches everyone, including the caterer. Sola reads it twice. Elise starts revising with her; the caterer sends comments on page three.",
           "counts": ["rules"],
           "id": "reputation-reply-all",
           "requiresReputation": "reply-all"
@@ -1388,7 +1410,7 @@
           "counts": ["capital"]
         },
         {
-          "label": "Cite The Protocol Exception",
+          "label": "Invoke the Protocol Exception: the delay is officially mine",
           "trust": 3,
           "pair": 4,
           "pairTarget": "sola",
@@ -1396,7 +1418,7 @@
             "confidence": -1,
             "morale": 1
           },
-          "result": "The Protocol Exception is entered in the margin of the decision.",
+          "result": "Protocol permits you to be at fault by special arrangement. You take Capital’s call. Sola and Elise agree who consults the partners, and when.",
           "counts": ["formal"],
           "id": "reputation-protocol",
           "requiresReputation": "protocol"
@@ -1441,14 +1463,14 @@
           "counts": ["team"]
         },
         {
-          "label": "Cite The Last Toast",
+          "label": "Last Toast rules: raise a glass to both authors",
           "trust": 5,
           "pair": 4,
           "pairTarget": "pavel",
           "effects": {
             "morale": 2
           },
-          "result": "The Last Toast is entered in the margin of the decision.",
+          "result": "You toast both names. Pavel checks the spelling over his rim. Anselm, expecting one toast, finds that half is still quite a lot.",
           "counts": ["team"],
           "id": "reputation-host",
           "requiresReputation": "host"
@@ -1503,6 +1525,7 @@
       "title": "Your presence is requested immediately",
       "npc": "protocol",
       "text": "The host ministry unveils a plaque in twenty minutes. Your absence would be noticed. Your schedule is not their concern.",
+      "inPersonText": "Ndao intercepts you in the corridor. The host ministry unveils a plaque in twenty minutes. Your absence would be noticed. Your schedule is not their concern.",
       "minDay": 1,
       "choices": [
         {
@@ -1716,6 +1739,7 @@
       "title": "A chair of national importance",
       "npc": "protocol",
       "text": "Director Ndao calls: the draft visit plan seats Ombrazia's Deputy Minister behind a decorative fern. The fern is not accredited. How will you respond?",
+      "inPersonText": "Director Ndao holds up the draft visit plan. It seats Ombrazia’s Deputy Minister behind a decorative fern. The fern is not accredited. How will you respond?",
       "minDay": 3,
       "choices": [
         {
@@ -1955,6 +1979,7 @@
       "title": "The 17.6% entitlement",
       "npc": "eu",
       "text": "Celeste calls ahead of the coordination meeting. 'Bellaluxe contributes 17.6% of the EU's Multiannual Financial Framework,' she says. 'That is not 17.6% of the biscuits, the speaking time or the minutes. I mention it now so you can be disappointed in private.'",
+      "inPersonText": "Celeste intercepts you before the coordination meeting. “Bellaluxe contributes 17.6% of the EU’s Multiannual Financial Framework,” she says. “That is not 17.6% of the biscuits, the speaking time or the minutes. I mention it now so you can be disappointed in private.”",
       "minDay": 1,
       "choices": [
         {
@@ -1966,7 +1991,7 @@
           },
           "trust": 2,
           "score": 1,
-          "result": "Celeste sighs audibly down the line. Your self-deprecation briefly softens the coalition.",
+          "result": "Celeste sighs audibly. Your self-deprecation briefly softens the coalition.",
           "counts": ["credit"]
         },
         {
@@ -1977,7 +2002,7 @@
           },
           "trust": 1,
           "score": 2,
-          "result": "The clause is agreed by phone. The joke is saved for the meeting, where it will be minuted.",
+          "result": "The clause is agreed on the spot. The joke is saved for the meeting, where it will be minuted.",
           "counts": ["hospitality"]
         }
       ]
@@ -2139,6 +2164,7 @@
       "title": "A casual quote",
       "npc": "journalist",
       "text": "Ruth asks, in the tone of someone not recording, whether the Minister's visit is really confirmed. She is recording.",
+      "inPersonText": "Ruth asks, in the tone of someone not recording, whether the Minister’s visit is really confirmed. The recorder is on the table between you. It is on.",
       "minDay": 1,
       "choices": [
         {
@@ -2497,22 +2523,23 @@
       "title": "Ndao calls in a favour",
       "npc": "protocol",
       "callInFor": "protocol",
-      "text": "Ndao calls to ask you to review a seating chart. The request has acquired the status of a reminder.",
+      "text": "Ndao calls. “You owe me one. Nine chairs, eleven guests, and the fern now has a place card. I need your eyes on it today.”",
+      "inPersonText": "Ndao takes you aside and unfolds a chart. “You owe me one. Nine chairs, eleven guests, and the fern now has a place card.”",
       "minDay": 1,
       "choices": [
         {
           "id": "honour",
-          "label": "Make time for the request",
+          "label": "All right. Read me row two.",
           "replace": true,
-          "result": "You give the request the time it was said not to require.",
+          "result": "An hour later two guests share a bench and the fern keeps its chair. Ndao calls this a settlement.",
           "counts": ["formal"]
         },
         {
           "id": "refuse",
-          "label": "Decline the request",
+          "label": "Not today, Director. The fern will manage.",
           "trust": -8,
           "flag": "refused-favour-protocol",
-          "result": "The request is withdrawn. The memory is retained.",
+          "result": "“Of course,” says Ndao. You hear him write your name on something very small.",
           "counts": ["formal"]
         }
       ]
@@ -2523,22 +2550,23 @@
       "title": "Bako calls in a favour",
       "npc": "golf",
       "callInFor": "golf",
-      "text": "Bako calls to ask you to attend a constituency briefing. He says it is a friendly reminder.",
+      "text": "Bako calls. “Friendly reminder. My constituency is hearing a briefing and I promised them a foreigner who looks interested.”",
+      "inPersonText": "Bako waves you over. “Friendly reminder. My constituency is hearing a briefing and I promised them a foreigner who looks interested.”",
       "minDay": 1,
       "choices": [
         {
           "id": "honour",
-          "label": "Make time for the request",
+          "label": "I can look interested. Which hall?",
           "replace": true,
-          "result": "You play the ninth hole and are told the briefing was on the tenth.",
+          "result": "The hall is the ninth hole. You look interested for two hours. The briefing, you learn, was on the tenth.",
           "counts": ["formal"]
         },
         {
           "id": "refuse",
-          "label": "Decline the request",
+          "label": "I’m afraid Bellaluxe is busy looking elsewhere.",
           "trust": -8,
           "flag": "refused-favour-golf",
-          "result": "The request is withdrawn. The grudge is retained.",
+          "result": "“No problem,” says Bako, and describes your absence to a whole constituency by name.",
           "counts": ["formal"]
         }
       ]
@@ -2549,22 +2577,23 @@
       "title": "Marcel calls in a favour",
       "npc": "fixer",
       "callInFor": "fixer",
-      "text": "Marcel calls to ask you to sit through a supplier meeting. The request has been phrased as a favour.",
+      "text": "Marcel calls. “A small favour. My cousin sells chairs. Sit through his presentation and look like a man, woman or ministry with a budget.”",
+      "inPersonText": "Marcel pulls out a chair. “A small favour. My cousin sells these. Sit through his presentation and look like someone with a budget.”",
       "minDay": 1,
       "choices": [
         {
           "id": "honour",
-          "label": "Make time for the request",
+          "label": "One presentation. I’m not signing anything.",
           "replace": true,
-          "result": "You sit through the meeting. The chairs are billed separately.",
+          "result": "The presentation has forty slides, all of one chair. You sign nothing. The chair you sat on is invoiced.",
           "counts": ["formal"]
         },
         {
           "id": "refuse",
-          "label": "Decline the request",
+          "label": "No cousins this week, Marcel.",
           "trust": -8,
           "flag": "refused-favour-fixer",
-          "result": "The request is withdrawn. The debt is retained.",
+          "result": "“He will be so sad,” says Marcel. “He has already named a chair after you. The broken one.”",
           "counts": ["formal"]
         }
       ]
@@ -2575,22 +2604,23 @@
       "title": "Celeste calls in a favour",
       "npc": "eu",
       "callInFor": "eu",
-      "text": "Celeste calls to ask you to review a joint announcement. The request has been minuted in advance.",
+      "text": "Celeste calls. “You owe me a read-through. The joint announcement goes out at noon and one member state has spotted a verb.”",
+      "inPersonText": "Celeste stops you. “You owe me a read-through. The joint announcement goes out at noon and one member state has spotted a verb.”",
       "minDay": 1,
       "choices": [
         {
           "id": "honour",
-          "label": "Make time for the request",
+          "label": "Send it over. I’ll hunt the verb.",
           "replace": true,
-          "result": "You review the announcement, which has already been announced.",
+          "result": "You soften “will” to “stands ready to”. Celeste thanks you warmly; the announcement went out at eleven.",
           "counts": ["formal"]
         },
         {
           "id": "refuse",
-          "label": "Decline the request",
+          "label": "My verbs are fully committed, I’m afraid.",
           "trust": -8,
           "flag": "refused-favour-eu",
-          "result": "The request is withdrawn. The minutes are retained.",
+          "result": "“Noted,” says Celeste, in the voice reserved for minutes. Yours now has one, headed Solidarity.",
           "counts": ["formal"]
         }
       ]
@@ -2601,22 +2631,23 @@
       "title": "Bianca calls in a favour",
       "npc": "bianca",
       "callInFor": "bianca",
-      "text": "Bianca calls on the internal line to ask you to review an exercise plan. The request has been marked urgent, as is everything.",
+      "text": "Bianca calls. “Exercise plan. You owe me a review. Page four has us evacuating the Ambassador, who is away. Today, please. Urgent.”",
+      "inPersonText": "Bianca unrolls a plan across your desk. “You owe me. Page four evacuates the Ambassador, who is away. Today. Urgent.”",
       "minDay": 1,
       "choices": [
         {
           "id": "honour",
-          "label": "Make time for the request",
+          "label": "Pin the corners. Show me page four.",
           "replace": true,
-          "result": "You review the plan, now in its third version.",
+          "result": "By version three you have evacuated the cat instead. Bianca calls it realistic. The cat was not consulted.",
           "counts": ["formal"]
         },
         {
           "id": "refuse",
-          "label": "Decline the request",
+          "label": "I can’t review an evacuation today.",
           "trust": -8,
           "flag": "refused-favour-bianca",
-          "result": "The request is withdrawn. The exercise goes ahead without you.",
+          "result": "“Understood.” The exercise goes ahead without you. You are listed among those not rescued.",
           "counts": ["formal"]
         }
       ]
@@ -2626,8 +2657,8 @@
       "channel": "visit",
       "title": "A joint assignment",
       "npc": "anselm",
-      "text": "Anselm is at your door. He and Pavel must prepare one joint briefing, and each has already drafted a credit line.",
-      "remoteText": "Anselm's note: he and Pavel must prepare one joint briefing. Each has already drafted a credit line. Please advise.",
+      "text": "Anselm is at your door with a briefing he must write with Pavel. “We have no text yet,” he says, “but I have the credit line.”",
+      "remoteText": "Anselm’s note: “Pavel and I must submit one joint briefing. No text yet. He has drafted a credit line, and so, separately, have I.”",
       "minDay": 2,
       "expiresDay": 2,
       "relationshipGate": {
@@ -2638,10 +2669,10 @@
       "choices": [
         {
           "id": "repair",
-          "label": "Announce both names",
+          "label": "Both names on the cover, alphabetically. Now write it.",
           "pair": 18,
           "pairTarget": "pavel",
-          "result": "Both names fit on the cover. Pavel keeps the receipt for the ink.",
+          "result": "Alphabetically, Oskarsen precedes Voss-Rietveld. Anselm asks to be filed under A, for Anselm. Pavel keeps the receipt for the second line.",
           "effects": {
             "confidence": 1
           },
@@ -2649,10 +2680,10 @@
         },
         {
           "id": "side",
-          "label": "Put the receipts first",
+          "label": "Pavel’s receipts go first. Your name can follow.",
           "pair": -10,
           "pairTarget": "pavel",
-          "result": "Anselm sends Pavel a copy marked for information only.",
+          "result": "Anselm moves to page two and sends Pavel a copy of their own briefing, marked “for information only”.",
           "effects": {},
           "counts": ["team"]
         }
@@ -2669,7 +2700,7 @@
       "channel": "message",
       "title": "The shared office",
       "npc": "pavel",
-      "text": "Pavel's note: Lucien has described the shared cupboard as a communications platform.",
+      "text": "Pavel’s note: “Lucien calls our cupboard a communications platform. My toner is in the platform. Which of us does it belong to?”",
       "minDay": 3,
       "expiresDay": 3,
       "relationshipGate": {
@@ -2681,10 +2712,10 @@
       "choices": [
         {
           "id": "repair",
-          "label": "Mark it as shared",
+          "label": "It’s a cupboard, and you both use it.",
           "pair": 18,
           "pairTarget": "press",
-          "result": "The cupboard has two labels and one key.",
+          "result": "The cupboard gains two labels and one key. A shelf is reserved, in ink, for a red stapler should it return.",
           "effects": {
             "confidence": 1
           },
@@ -2692,16 +2723,16 @@
         },
         {
           "id": "side",
-          "label": "Call it an asset",
+          "label": "Call it an asset and put it on the register.",
           "pair": -10,
           "pairTarget": "press",
-          "result": "Pavel files an objection to the asset register.",
+          "result": "The cupboard becomes asset 0041. Pavel files an objection, then asks who now signs for opening it.",
           "effects": {},
           "counts": ["formal"]
         }
       ],
       "onMiss": {
-        "text": "The office acquires a queue for the cupboard.",
+        "text": "A queue forms for the cupboard. Nobody knows what it is for.",
         "effects": {},
         "pair": -8,
         "pairTarget": "press"
@@ -2712,7 +2743,7 @@
       "channel": "message",
       "title": "Two versions",
       "npc": "anselm",
-      "text": "Anselm reports that he and Bianca have each sent a final version. Both say the other version is provisional.",
+      "text": "Anselm writes: “I sent you the final version. Bianca has also sent you a final version. Hers is provisional. Mine is FINAL.”",
       "minDay": 4,
       "expiresDay": 4,
       "relationshipGate": {
@@ -2723,10 +2754,10 @@
       "choices": [
         {
           "id": "repair",
-          "label": "Circulate both versions",
+          "label": "Sit down together and give me one version.",
           "pair": 18,
           "pairTarget": "bianca",
-          "result": "Both drafts circulate under a single cover sheet.",
+          "result": "It takes an hour, a pot of coffee and the word “jointly” eleven times. The single version is signed by two people.",
           "effects": {
             "confidence": 1
           },
@@ -2734,10 +2765,10 @@
         },
         {
           "id": "side",
-          "label": "Choose the louder one",
+          "label": "Whichever has the bigger FINAL goes.",
           "pair": -10,
           "pairTarget": "bianca",
-          "result": "The quieter version is recirculated with a louder subject line.",
+          "result": "Anselm’s goes. Bianca recirculates hers with URGENT URGENT in the subject line and a copy to the motor pool.",
           "effects": {},
           "counts": ["team"]
         }
@@ -2754,7 +2785,8 @@
       "channel": "message",
       "title": "The separate signatures",
       "npc": "eu-france",
-      "text": "Henri's office writes: he and Klaus, once a couple and now two missions, must co-sign one letter. Neither will sign first, and each has asked for a separate copy.",
+      "text": "Henri’s office writes: one letter needs Henri and Klaus, once a couple and now two missions. Each wants a separate copy and the other to sign first.",
+      "inPersonText": "Henri shows you two copies of one letter. “Klaus and I must both sign. We were a couple. He may go first. He always did.”",
       "minDay": 5,
       "expiresDay": 5,
       "relationshipGate": {
@@ -2766,10 +2798,10 @@
       "choices": [
         {
           "id": "repair",
-          "label": "Provide two pens",
+          "label": "Two pens. You both sign on three.",
           "pair": 18,
           "pairTarget": "eu-germany",
-          "result": "Each signs with a different pen. The letterhead remains unsigned.",
+          "result": "They sign. Klaus observes that Henri always went on two. Henri says this was raised at the time. The letter leaves.",
           "effects": {
             "confidence": 1
           },
@@ -2777,16 +2809,16 @@
         },
         {
           "id": "side",
-          "label": "Ask Celeste to sign",
+          "label": "Let Celeste sign for both of you.",
           "pair": -10,
           "pairTarget": "eu-germany",
-          "result": "Celeste signs; the ambassadors agree only about their objection.",
+          "result": "Celeste signs with one flourish. Henri and Klaus send separate objections, identically worded, with no greeting.",
           "effects": {},
           "counts": ["formal"]
         }
       ],
       "onMiss": {
-        "text": "The pens return to their respective missions.",
+        "text": "Both pens return to their missions, unused and slightly relieved.",
         "effects": {},
         "pair": -8,
         "pairTarget": "eu-germany"
@@ -2797,8 +2829,8 @@
       "channel": "visit",
       "title": "Take a side",
       "npc": "sola",
-      "text": "Sola is at your door, standing behind the folder. Elise asks you to support her plan over Sola's.",
-      "remoteText": "Sola's note: Elise has asked you to support her plan over mine. The folder stays closed until you reply.",
+      "text": "Sola is at your door, hugging a folder. “Elise wants you to back her plan over mine. Hers has a lovely cover. Mine has page two.”",
+      "remoteText": "Sola’s note: “Elise has asked you to back her plan over mine. Hers has a lovely cover. Mine has page two. Please reply.”",
       "minDay": 6,
       "expiresDay": 6,
       "relationshipGate": {
@@ -2809,10 +2841,10 @@
       "choices": [
         {
           "id": "repair",
-          "label": "Give each a hearing",
+          "label": "Ten minutes each. Then you listen to each other.",
           "pair": 18,
           "pairTarget": "development",
-          "result": "Sola and Elise agree to correct the same paragraph.",
+          "result": "Both overrun. At minute twenty-six they discover they are fighting over the same paragraph, and agree to correct it.",
           "effects": {
             "confidence": 1
           },
@@ -2820,10 +2852,10 @@
         },
         {
           "id": "side",
-          "label": "Endorse the folder",
+          "label": "Back your folder. Elise can read it afterwards.",
           "pair": -10,
           "pairTarget": "development",
-          "result": "Sola hears the endorsement before the folder closes.",
+          "result": "Sola closes the folder with a small, happy snap. Elise learns of your decision from the registry log, in Sola’s handwriting.",
           "effects": {},
           "counts": ["formal"]
         }
@@ -2840,8 +2872,8 @@
       "channel": "visit",
       "title": "A second draft",
       "npc": "anselm",
-      "text": "Anselm is at your door. He and Pavel will revisit the briefing if the first draft can remain unsigned.",
-      "remoteText": "Anselm's note: he and Pavel will revisit the briefing if the first draft can remain unsigned. Please reply.",
+      "text": "Anselm is at your door. “Pavel and I will try the briefing again, provided the first draft stays unsigned. Nobody touches it with a pen.”",
+      "remoteText": "Anselm’s note: “Pavel and I will try the briefing again, provided the first draft stays unsigned. Please reply in pencil.”",
       "minDay": 7,
       "expiresDay": 7,
       "relationshipGate": {
@@ -2852,10 +2884,10 @@
       "choices": [
         {
           "id": "repair",
-          "label": "Arrange a quiet review",
+          "label": "Take the small room. Leave your pens with me.",
           "pair": 18,
           "pairTarget": "pavel",
-          "result": "Pavel accepts the draft. Anselm accepts the receipt.",
+          "result": "An hour later there is one draft, no signatures and a coffee ring. Pavel accepts the draft. Anselm accepts a receipt.",
           "effects": {
             "confidence": 1
           },
@@ -2867,10 +2899,10 @@
         },
         {
           "id": "side",
-          "label": "Publish both objections",
+          "label": "Send round both objections and let people judge.",
           "pair": -10,
           "pairTarget": "pavel",
-          "result": "Both objections become annexes to the revised briefing.",
+          "result": "Both objections go out with the briefing. Each is longer than it, and considerably better written.",
           "effects": {},
           "counts": ["team"]
         }
@@ -2891,7 +2923,8 @@
       "channel": "message",
       "title": "The seating test",
       "npc": "protocol",
-      "text": "The reception seating chart puts two officials who are not speaking beside one microphone.",
+      "text": "Ndao writes: two officials who are not speaking have been seated at one microphone. He could put the fern between them, but it lacks a badge.",
+      "inPersonText": "Ndao slides over the chart. “Two officials, not speaking, one microphone. I would put the fern between them, but it has no badge.”",
       "minDay": 8,
       "expiresDay": 8,
       "relationshipGate": {
@@ -2902,10 +2935,10 @@
       "choices": [
         {
           "id": "repair",
-          "label": "Move the microphone",
+          "label": "Move the microphone, not the people.",
           "pair": 18,
           "pairTarget": "golf",
-          "result": "The microphone moves; the seating chart remains valid.",
+          "result": "The microphone ends up beside the fern. The chart survives, and both officials are relieved of having to say anything.",
           "effects": {
             "confidence": 1
           },
@@ -2913,16 +2946,16 @@
         },
         {
           "id": "side",
-          "label": "Keep the seating",
+          "label": "Leave the chart. They are both adults.",
           "pair": -10,
           "pairTarget": "golf",
-          "result": "The officials address their remarks to opposite walls.",
+          "result": "The officials address opposite walls. The microphone between them picks up, very clearly, a chair.",
           "effects": {},
           "counts": ["hospitality"]
         }
       ],
       "onMiss": {
-        "text": "The microphone is delivered without a seating chart.",
+        "text": "The microphone arrives. The seating chart does not.",
         "effects": {},
         "pair": -8,
         "pairTarget": "golf"
@@ -2933,7 +2966,8 @@
       "channel": "call",
       "title": "The reluctant mentor",
       "npc": "protocol",
-      "text": "Mira has asked Ndao to explain a protocol rule. He calls to say he has the previous edition, and the exception is unwritten.",
+      "text": "Ndao calls: “Mira Sene asks about rule 14. I have the previous edition. The exception is in no edition. It is in me.”",
+      "inPersonText": "Ndao takes you aside. “Mira Sene asks about rule 14. I have the previous edition. The exception is in no edition. It is in me.”",
       "minDay": 9,
       "expiresDay": 9,
       "relationshipGate": {
@@ -2945,10 +2979,10 @@
       "choices": [
         {
           "id": "repair",
-          "label": "Arrange a briefing",
+          "label": "Tell her yourself. I’ll find you both a room.",
           "pair": 18,
           "pairTarget": "port-officer",
-          "result": "Mira receives the old rule and its unwritten exception.",
+          "result": "Ndao reads the old rule, closes the book and lowers his voice. Mira writes the exception in the margin of her port map.",
           "effects": {
             "confidence": 1
           },
@@ -2956,16 +2990,16 @@
         },
         {
           "id": "side",
-          "label": "Order another edition",
+          "label": "Order the current edition and send her that.",
           "pair": -10,
           "pairTarget": "port-officer",
-          "result": "A new edition arrives; the exception remains verbal.",
+          "result": "The new edition arrives in shrink-wrap. Rule 14 is unchanged. The exception is still Ndao.",
           "effects": {},
           "counts": ["rules"]
         }
       ],
       "onMiss": {
-        "text": "Ndao makes the lesson an optional annex.",
+        "text": "Ndao makes the lesson optional. Nobody takes the option.",
         "effects": {},
         "pair": -8,
         "pairTarget": "port-officer"
@@ -2976,7 +3010,7 @@
       "channel": "message",
       "title": "An orderly queue",
       "npc": "sola",
-      "text": "The front desk reports that Ines and Sola have agreed to share a queue. Each has printed a different first number.",
+      "text": "The front desk reports that Ines and Sola now share one queue. Ines’s first ticket is number 1. Sola’s is 401. Visitors hold both.",
       "minDay": 10,
       "expiresDay": 10,
       "relationshipGate": {
@@ -2987,10 +3021,10 @@
       "choices": [
         {
           "id": "repair",
-          "label": "Use one list",
+          "label": "One queue, one roll of tickets.",
           "pair": 18,
           "pairTarget": "ines",
-          "result": "The queue starts at one, which everyone can locate.",
+          "result": "The man holding tickets 1 and 401 is served only once and feels cheated. The queue is otherwise delighted.",
           "effects": {
             "confidence": 1
           },
@@ -2998,10 +3032,10 @@
         },
         {
           "id": "side",
-          "label": "Give each a queue",
+          "label": "Two queues. Let people pick their favourite.",
           "pair": -10,
           "pairTarget": "ines",
-          "result": "Each queue starts first according to its own sign.",
+          "result": "Each queue has a sign saying START HERE. A man with a framed painting stands in both.",
           "effects": {},
           "counts": ["formal"]
         }
@@ -3018,7 +3052,8 @@
       "channel": "call",
       "title": "Dinner for two",
       "npc": "golf",
-      "text": "Bako's office calls: a dinner needs two signatures from people who disagree about where the signatures should sit.",
+      "text": "Bako’s office calls: one dinner needs two signatures, his and Ambassador Velen’s. They disagree whose goes on the left. The fish is ordered.",
+      "inPersonText": "Bako says, “Velen and I must both sign for one dinner. The ambassador wants the left side. I am left-handed.”",
       "minDay": 11,
       "expiresDay": 11,
       "relationshipGate": {
@@ -3029,10 +3064,10 @@
       "choices": [
         {
           "id": "repair",
-          "label": "Use a separate page",
+          "label": "A page each. Both signatures dead centre.",
           "pair": 18,
           "pairTarget": "amb-valdoria",
-          "result": "The signatures appear on separate pages of the same agreement.",
+          "result": "Two identically centred pages are stapled together. The staple is treated by both sides as neutral territory. Dinner proceeds.",
           "effects": {
             "confidence": 1
           },
@@ -3040,10 +3075,10 @@
         },
         {
           "id": "side",
-          "label": "Wait for agreement",
+          "label": "No dinner until you two agree.",
           "pair": -10,
           "pairTarget": "amb-valdoria",
-          "result": "Dinner is served in two rooms. Each guest thanks you for avoiding the other.",
+          "result": "Dinner is served in two rooms. The cheese commutes between them, accredited to neither. Each guest thanks you for avoiding the other.",
           "effects": {},
           "counts": ["hospitality"],
           "statDrift": {

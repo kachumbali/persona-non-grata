@@ -1,3 +1,4 @@
+import type { Aftermath } from "../aftermath";
 import type { Invitation } from "../calendar";
 import type { ChoiceGate } from "../character";
 import type { Topic } from "../dialogues";
@@ -263,6 +264,8 @@ export interface CampaignCharacter {
   role: string;
   age?: number;
   location: string;
+  /** The blocks in which they are at their location; absent means always. See presence.ts. */
+  hours?: PlaceBlock[];
   likes: string[];
   dislikes: string[];
   skills: string[];
@@ -399,4 +402,8 @@ export interface ChapterPack {
   euRepresentation: Record<string, string>;
   mailChoices: Record<string, Partial<Record<Action, string>>>;
   demarches: DemarchePack;
+  /** Delayed consequences of conversation choices (see aftermath.ts). */
+  aftermaths?: Aftermath[];
+  /** Small talk for a character with no new topic, by character id. */
+  idle?: Record<string, { warm: string; cool: string }>;
 }

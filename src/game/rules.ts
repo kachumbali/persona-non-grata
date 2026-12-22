@@ -285,6 +285,8 @@ export interface PendingDecision {
   cashCost?: number | undefined;
   guestTime?: number | undefined;
   overload?: boolean | undefined;
+  /** A conversation reply that prepares a mission step. */
+  groundwork?: { task: string; step: string } | undefined;
   service?: "express" | "driver" | undefined;
   location?: string | undefined;
   venue?: string | undefined;
@@ -354,6 +356,8 @@ export type StoryEvent = {
    */
   channel?: StoryChannel;
   remoteText?: string;
+  /** Used instead of `text` when the caller is standing in the same room as the player. */
+  inPersonText?: string;
   requires?: string;
   requiresFlag?: string;
   /** Days after the required choice flag resolves before this location lead becomes available. */

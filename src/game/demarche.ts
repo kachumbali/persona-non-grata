@@ -1,3 +1,4 @@
+import { absenceReason, isPresent } from "./presence";
 /** Pure scheduling and outcomes for Capital's démarche instructions. */
 import { activeChapter } from "./chapters";
 import { charmGain, formalBonus, missedEffects } from "./character";
@@ -188,6 +189,8 @@ export function planDemarche(
   const recipient = activeChapter().campaign.characters.find((person) => person.id === d.recipient);
   if (kind === "self" && s.location !== recipient?.location)
     return `Travel to ${recipient?.name ?? "the recipient"} first.`;
+  if (kind === "self" && recipient && !isPresent(recipient.id, s.block))
+    return absenceReason(recipient.id, s.block);
   if (kind === "eu" && (s.location !== "eu" || !s.demarches[d.id]?.coordinated))
     return "Coordinate at the EU Delegation first.";
   if (kind === "colleague" || kind === "note") {

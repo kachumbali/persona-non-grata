@@ -473,6 +473,8 @@ async function clearOverlays(page, rec, blockNo, maxIters = 12, deferEvent = fal
       if (clicked) {
         clicks++;
         await sleep(250);
+        // Displacing a colleague's routine duties asks for confirmation first.
+        if (await clickButton(page, /^Yes, assign$/)) await sleep(250);
         const after = await dialogTitle(page);
         const still = (await popupOptions(page, new Set())).includes(name);
         if (before && after === before && still) {

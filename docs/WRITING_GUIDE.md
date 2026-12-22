@@ -77,6 +77,39 @@ If the second test is doubtful, change more. If it still reads as a specific rea
 - **No block without a decision.** Every scene asks the player to decide something.
 - **Failure is funny.** The worst choice should be the most entertaining result, not a flat punishment.
 
+## Conversations carry consequences
+
+Every final reply without a trait or reputation gate leaves something behind, or `npm run content:check` fails. In `dialogues.json` a choice may carry:
+
+- `groundwork`: `{ "task": "clearance", "step": "landing-form" }`. The step costs the player 1 DP less in person (never below 1). Spent when the step is done.
+- `favour`: `{ "character": "golf", "delta": 1 }`. Only for people whose favour a mission route uses; costs 1 DP.
+- `teaches`: a fact id that opens a route (`bako-objection`, `port-control`, `collection-point`).
+- `flag`: read by an entry in `aftermaths.json`, a follow-up event or a payoff.
+
+`aftermaths.json` entries are `{ flag, days, source, text, effects?, trust?, favour?, teaches?, groundwork? }`. They arrive once, at the start of a day, at least `days` (1 to 3) after the choice. The text recalls what the player said, in one or two sentences, and places nobody where they are not: use notes, calls and reports. Keep effects within -4 to 4 and trust within -6 to 6, roughly zero across the options of a topic, and no option strictly better than the others. If a result says something happened, one of these makes it true.
+
+Finished topics never repeat. `idle.json` gives each character a `warm` and a `cool` line (trust 50 and above, or below) for when nothing new is left.
+
+## Escalating running gags
+
+A gag that only comes back is furniture. Each time it returns, make it one step more official, as if a clerk had processed it since the last visit.
+
+| Object               | Ladder                                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------ |
+| The decorative fern  | is in the way → gets a place card → gets a seat → gets a badge → gets a title                                |
+| Attaché the goat     | is on the convoy → is on the manifest → gets meeting invitations → gets a vaccination card and a declaration |
+| The Ambassador’s cat | takes the chair → is consulted → is evacuated in the Ambassador’s place → signs                              |
+| Pavel’s red stapler  | is missing → has a checklist → has a reserved shelf → turns up in another institution                        |
+| The parrot           | knows the password → holds a room booking → is asked for feedback                                            |
+| The cheese           | is an asset → is a reserve → commutes between rooms, accredited to neither                                   |
+| The Founding Mango   | has a parade → has priority → is named in footnotes “for drafting reasons”                                   |
+
+Rules:
+
+- One gag per scene, at most. Never explain it.
+- Scenes can appear in any order and some are never seen, so every line must work for someone who has not met the object before.
+- Gags are seasoning on a scene that already has a person wanting something. They are not the want.
+
 ## Length limits
 
 Based on the existing content (measured in words).
