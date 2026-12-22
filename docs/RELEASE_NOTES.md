@@ -7,11 +7,13 @@
 - **Four times in a posting, the telephone rings with three problems at once.** You can save one or two of them, never all three.
 - **Losses last.** Some put a permanent ceiling on your standing with HQ or the host, shown as a notch on the orbs. Letting your own staff down makes every later rescue dearer.
 - **Favours matter.** Somebody who owes you one can save a thing for free.
+- **A promotion now also needs staff morale of 20,** beside HQ 65 and host 50. The game shows all three where it matters, and the debrief says what was missing.
 - **A warning the day before,** a line per loss in the recap, and “What you let go” in the debrief.
 
 ### Known and accepted
 
-- A very attentive player is still promoted almost every time, only with less to show for it.
+- In simulated games, attentive players are now promoted about 8 times out of 10 (it was nearly always). Real players may differ.
+- A player who neglects Capital is replaced more often than before.
 
 ## Meaningful choices, 21 December 2026
 

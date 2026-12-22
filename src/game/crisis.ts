@@ -124,6 +124,22 @@ export function ceilings(flags: string[], crises = crisesOf()): Meters {
       for (const key of METER_KEYS) out[key] = Math.max(0, out[key] - (stake.scar?.[key] ?? 0));
   return out;
 }
+/** What the chapter's promotion asks of each meter, and where the meter stands. */
+export function promotionNeeds(
+  meters: Meters,
+  rules = activeChapter().manifest.endingRules,
+): { label: string; need: number; now: number }[] {
+  const least = rules.find((r) => r.ending === "promoted")?.meterAtLeast ?? {};
+  return METER_KEYS.filter((k) => least[k] !== undefined).map((k) => ({
+    label: METER_LABELS[k],
+    need: least[k]!,
+    now: meters[k],
+  }));
+}
+export const promotionText = (meters: Meters): string =>
+  promotionNeeds(meters)
+    .map((n) => `${n.label} ${n.need} (now ${n.now})`)
+    .join(" · ");
 /** The titles of the crises that lowered a meter's ceiling. */
 export function scarredBy(meter: MeterKey, flags: string[], crises = crisesOf()): string[] {
   return crisisOutcomes(flags, crises)

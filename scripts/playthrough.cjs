@@ -458,6 +458,15 @@ async function clearOverlays(page, rec, blockNo, maxIters = 12, deferEvent = fal
         fs.copyFileSync(popupShot, path.join(OUT, "bug-popup-checkbox-400x800.png"));
       }
     }
+    // A crisis: rescue what the block allows, then commit.
+    if (await isVisible(page.getByText("You cannot save everything.").first())) {
+      for (let i = 0; i < 2; i++) await clickButton(page, /^Rescue · /);
+      if (await clickButton(page, /^Commit · /)) {
+        clicks++;
+        await sleep(250);
+      } else await clickButton(page, /^Deal with it later/);
+      break;
+    }
     const opts = await popupOptions(page, tried);
     if (opts.length) {
       const text = await dialogTitle(page);

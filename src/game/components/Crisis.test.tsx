@@ -93,4 +93,12 @@ describe("crisis dialog", () => {
       screen.getByRole("img", { name: "Cannot rise above 88: One socket at a time" }),
     ).toBeInTheDocument();
   });
+
+  it("says what a promotion needs and where each meter stands", () => {
+    useGame.setState({ meters: { confidence: 88, goodwill: 72, morale: 16, sanity: 50 } });
+    render(<Crisis />);
+    expect(screen.getByText(/A promotion needs/)).toHaveTextContent(
+      "HQ 65 (now 88) · Host 50 (now 72) · Morale 20 (now 16)",
+    );
+  });
 });

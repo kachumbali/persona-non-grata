@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { blocks, lastDay } from "../rules";
 import { recapOf } from "../recap";
-import { ceilings, scarredBy } from "../crisis";
+import { promotionText, ceilings, scarredBy } from "../crisis";
 import { dueInvitations } from "../calendar";
 import { availableFunds, money, playerTime, playerCapacity } from "../economy";
 import { useGame } from "../store";
@@ -281,8 +281,8 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
                     (min 2, max 5)
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Goodwill shapes the ending; energy, composure and alcohol change how much DP you
-                    have for the current block.
+                    A promotion needs: {promotionText(g.meters)}. Energy, composure and alcohol
+                    change how much DP you have for the current block.
                   </p>
                 </details>
               </div>

@@ -326,7 +326,7 @@ Finish every system inside the one chapter that exists, then test it with five p
 - Work:
   - Four scheduled crises with three stakes each; rescuing costs DP or a favour, and at least one stake is always lost.
   - Permanent ceilings on HQ and host standing, dearer rescues after abandoning staff, debrief sections for what was lost and saved.
-- Done when: A crisis can be answered, ignored or partly won, and its consequences last to the end of the posting. The simulation targets for promotion (75–90% careful) are still open; see docs/BALANCE_REPORT.md.
+- Done when: A crisis can be answered, ignored or partly won, and its consequences last to the end of the posting. Careful play is promoted in 75–90% of simulated games; see docs/BALANCE_REPORT.md.
 
 ## M3: A career
 

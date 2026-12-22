@@ -691,8 +691,6 @@ export class Player {
     return false;
   }
 
-  // ---- story episodes (Interruption, LocationLead) ----------------------------------------
-  /** The call, fax or visitor that interrupts the current block, if any is still open. */
   // ---- crises -----------------------------------------------------------------------------
   /** The crisis on the telephone, while it is unanswered. */
   currentCrisis(): Crisis | undefined {
@@ -714,6 +712,8 @@ export class Player {
     return ok;
   }
 
+  // ---- story episodes (Interruption, LocationLead) ----------------------------------------
+  /** The call, fax or visitor that interrupts the current block, if any is still open. */
   currentEvent(): StoryEvent | undefined {
     const s = this.s;
     const event = blockEvent(s);

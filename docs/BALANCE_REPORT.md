@@ -15,7 +15,16 @@ Four scheduled crises (days 5, 7, 10 and 14), three stakes each, at most two res
 
 No build is left without a promotion. Ignorer and reckless still lose; reckless posts end, or the bot picks too late, before any crisis resolves.
 
-**Not met:** careful promotion 75–90% and press-reader 80–97%. Both are 100%. The careful bots are nearly deterministic and their meters sit at their ceilings, so promotion is a step, not a slope: a search of about 300 variants of scar sizes (10–18) and effects found only 100%, about 96%, or about 76% with four builds at 0% (liver, novelist, sideevents, mixed-social), which puts press-reader below its floor. The authored scars are therefore kept and the test upper bounds are not tightened. Human playtests, or a promotion rule that looks at losses, are needed.
+**Promotion also needs morale 20.** Crises alone left careful play at 100%, because every bot gave up the staff each time and morale decided nothing. A promotion now asks for HQ 65, host 50 and morale 20, and the bots weigh all three. The table above shows the endings without this rule; with it:
+
+| Bot          | Promoted before crises | Promoted now | Otherwise                    |
+| ------------ | ---------------------: | -----------: | ---------------------------- |
+| careful      |                    98% |          84% | the Ambassador takes credit  |
+| press-reader |                   100% |          75% | the Ambassador takes credit  |
+| newcomer     |                   100% |          76% | the Ambassador takes credit  |
+| socialiser   |                    16% |           2% | ambassador 57%, replaced 41% |
+
+Every mission is still completed by the first three. The upper bounds in full-matrix.test.ts are tightened to 95%. The socialiser, who neglects Capital, is replaced more often than before (18% → 41%); watch this in playtests.
 
 One number changed: losing “suite” on Day 14 costs 12 HQ confidence instead of 14, so that the three competent bots together still reach the 80% good-ending threshold in sim.test.ts.
 

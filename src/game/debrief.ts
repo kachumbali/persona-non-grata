@@ -2,7 +2,7 @@
 import { activeChapter } from "./chapters";
 import { computeStats, TRAITS } from "./rules";
 import { taskQuality } from "./mission";
-import { crisisOutcomes } from "./crisis";
+import { promotionNeeds, crisisOutcomes } from "./crisis";
 import { REPUTATIONS, EARNED_QUIRKS } from "./personnel";
 import type { SavedGame } from "./store";
 
@@ -188,7 +188,16 @@ export function buildDebrief(g: Game): Debrief {
   const crises = crisisOutcomes(flags);
   const stakeLines = (key: "lost" | "saved") =>
     crises.flatMap((o) => o[key].map((s) => `${s.label} · ${o.crisis.title}`));
+  const short = promotionNeeds(g.meters).filter((n) => n.now < n.need);
   const sections = [
+    ...(g.ending === "ambassador" && short.length
+      ? [
+          {
+            heading: "Why it was not a promotion",
+            lines: short.map((n) => `${n.label}: ${n.now}, and the board wanted ${n.need}`),
+          },
+        ]
+      : []),
     { heading: "Personnel file · Day 1 and last day", lines: personnelLines },
     { heading: "Epithet", lines: [epithet] },
     { heading: "Promotion board", lines: board.map((x) => `${x.name}: “${x.line}”`) },

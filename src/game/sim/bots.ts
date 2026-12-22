@@ -146,28 +146,34 @@ function languageStudy(p: Player, prioritise = false) {
 const promotionMinimum = () =>
   activeChapter().manifest.endingRules.find((r) => r.ending === "promoted")?.meterAtLeast ?? {};
 
-/** A margin this far above the promotion minimum, after the worst scar, needs no protecting. */
-const COMFORT = 10;
+/** A later rescue at a higher price is worth about this much of a meter. */
+const SURCHARGE_WORTH = 5;
 
 /**
- * Stakes in the order a careful person would give them up last: the meter whose ceiling is closest
- * to its promotion minimum first, the staff stake last. When both ceilings are comfortable and
- * crises remain, the staff stake comes first.
+ * Stakes in the order a careful person would save them: first the one whose loss leaves a meter
+ * closest to (or furthest below) what a promotion needs. HQ and host are judged by the ceiling they
+ * could still reach, morale by where it stands, because it seldom recovers.
  */
 function byHarm(p: Player, stakes: CrisisStake[]): CrisisStake[] {
   const caps = ceilings(p.s.storyFlags);
   const minimum = promotionMinimum();
-  const watched = ["confidence", "goodwill"] as const;
-  const margin = (key: (typeof watched)[number]) => caps[key] - (minimum[key] ?? 0);
-  const comfortable = watched.every(
-    (key) => margin(key) - Math.max(0, ...stakes.map((s) => s.scar?.[key] ?? 0)) >= COMFORT,
-  );
   const laterCrises = crisesOf().some((c) => c.day > p.s.day);
-  const rank = (s: CrisisStake) => {
-    if (s.staff) return comfortable && laterCrises ? -1 : 1000;
-    return Math.min(...watched.filter((key) => s.scar?.[key]).map(margin), 999);
+  const slack = (s: CrisisStake) => {
+    if (s.staff)
+      return (
+        p.s.meters.morale +
+        (s.lostEffects?.morale ?? 0) -
+        (minimum.morale ?? 0) -
+        (laterCrises ? SURCHARGE_WORTH : 0)
+      );
+    return Math.min(
+      ...(["confidence", "goodwill"] as const)
+        .filter((key) => s.scar?.[key])
+        .map((key) => caps[key] - (s.scar?.[key] ?? 0) - (minimum[key] ?? 0)),
+      100,
+    );
   };
-  return [...stakes].sort((a, b) => rank(a) - rank(b));
+  return [...stakes].sort((a, b) => slack(a) - slack(b));
 }
 
 const owesFavour = (p: Player, stake: CrisisStake) =>

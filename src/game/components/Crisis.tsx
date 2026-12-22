@@ -10,6 +10,7 @@ import {
   choiceDp,
   crisesOf,
   lossList,
+  promotionText,
   rescueCost,
   MAX_RESCUE_DP,
   type CrisisStake,
@@ -129,6 +130,7 @@ export function Crisis() {
                 {letGo.map((s) => `“${s.label}”`).join(" and ")} go.
               </p>
             )}
+            <p className="mt-1 text-xs">A promotion needs: {promotionText(g.meters)}.</p>
             <div className="mt-3 flex flex-col gap-3">
               {crisis.stakes.map((stake) => {
                 const chosen = choice.saved.includes(stake.id);

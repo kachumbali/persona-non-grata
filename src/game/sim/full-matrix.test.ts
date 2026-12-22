@@ -63,17 +63,15 @@ describe.skipIf(!process.env["SIM_FULL"])("full matrix", () => {
     for (const run of socialRuns)
       expect(run.pairsChanged, `${run.build} ${run.seed}`).toBeGreaterThanOrEqual(6);
     expect(share(pressRuns, (run) => run.ending === "promoted")).toBeGreaterThanOrEqual(0.7);
-    // Q-06b: the bots now answer the mail they used to ignore, so press-reader is promoted in every
-    // run (it was 94% under U-02). The upper bound was 0.95; see BALANCE_REPORT "Stabilization".
-    expect(share(pressRuns, (run) => run.ending === "promoted")).toBeLessThanOrEqual(1);
+    // C-07: crises cost something and a promotion also needs morale, so nobody wins every time.
+    expect(share(pressRuns, (run) => run.ending === "promoted")).toBeLessThanOrEqual(0.95);
     expect(
       new Set(full.flatMap((run) => run.seen.filter((id) => id.startsWith("event:web-")))).size,
     ).toBeGreaterThanOrEqual(10);
-    // Target: 60–90%, measured before Q-06b, when the careful bot ignored about 14 mails a game. It
-    // now answers them and is promoted in nearly every run; the upper bound is lifted (see above).
+    // Target: 60–90% (C-07 measures 84%).
     const promotion = share(diligent, (run) => run.ending === "promoted");
     expect(promotion).toBeGreaterThanOrEqual(0.6);
-    expect(promotion).toBeLessThanOrEqual(1);
+    expect(promotion).toBeLessThanOrEqual(0.95);
     for (const run of full)
       expect(run.routeLockouts, `${run.bot} ${run.build} ${run.seed}`).toBe(0);
     const totals: Record<string, number> = {};

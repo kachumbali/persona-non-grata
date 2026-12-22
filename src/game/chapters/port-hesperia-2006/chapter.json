@@ -112,7 +112,8 @@
       "finalDay": true,
       "meterAtLeast": {
         "confidence": 65,
-        "goodwill": 50
+        "goodwill": 50,
+        "morale": 20
       }
     },
     {
