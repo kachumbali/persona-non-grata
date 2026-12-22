@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { MapPin } from "lucide-react";
 import city from "@/assets/port-hesperia.jpg";
-import { Button } from "@/components/ui/button";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,12 +13,16 @@ import {
 } from "@/components/ui/alert-dialog";
 import { blocks, campaign, locationStories } from "../rules";
 import { activeChapter } from "../chapters";
-import { agendaItems, describeCommitment } from "../agenda";
-import { playerTime, playerCapacity } from "../economy";
+import { firstName } from "../economy";
+import { waitingItems } from "../inbox";
+import { dpLeft, openCalls } from "../next-actions";
 import { visibleInvitations } from "../calendar";
 import { closedText, nowPhrase, peopleAt } from "../presence";
 import { TRAVEL_DP, useGame } from "../store";
 import { useUi } from "../ui";
+import { Portrait } from "./Portrait";
+import { Scene, SceneMark } from "./Scene";
+import { WaitingBadge } from "./WaitingBadge";
 
 // Hotspot positions (% of the painting) for each campaign location.
 export const SPOTS: Record<string, { x: number; y: number }> = {
@@ -32,7 +35,7 @@ export const SPOTS: Record<string, { x: number; y: number }> = {
   bar: { x: 92, y: 82 },
 };
 
-export function CityMap({ onEnter }: { onEnter: () => void }) {
+export function CityMap({ onEnter, onCall }: { onEnter: () => void; onCall?: () => void }) {
   const g = useGame();
   const [target, setTarget] = useState<string | null>(null);
   const [error, setError] = useState("");
@@ -44,9 +47,7 @@ export function CityMap({ onEnter }: { onEnter: () => void }) {
     if (request.id !== g.location) setTarget(request.id);
     useUi.getState().clear();
   }, [request, g.location]);
-  const left =
-    playerCapacity(g.character, g.energy, g.composure, g.alcohol, g.hangover).total -
-    g.pending.reduce((n, p) => n + playerTime(p), 0);
+  const left = dpLeft(g);
   const invitations = visibleInvitations(g.day, g.block, g.storyOutcomes);
   const leads = locationStories(
     g.day,
@@ -56,13 +57,6 @@ export function CityMap({ onEnter }: { onEnter: () => void }) {
     g.storyFlags,
     g.storyFlagDays,
   );
-  const committed = g.pending.find(
-    (p) => p.eventId && activeChapter().invitations.some((i) => i.id === p.eventId),
-  );
-  const described = committed && describeCommitment(committed, activeChapter());
-  const next = described
-    ? { what: described.what, where: described.where ?? "BlockBerry", day: g.day, block: g.block }
-    : agendaItems(g, activeChapter()).find((item) => item.urgent);
   const dest = campaign().locations.find((l) => l.id === target);
   // Travel is immediate: the player arrives in the current block.
   const whoIsIn = (id: string) => {
@@ -76,104 +70,114 @@ export function CityMap({ onEnter }: { onEnter: () => void }) {
       setError("");
     } else setError(useGame.getState().planError || "You cannot travel now.");
   };
+  const calls = openCalls(g, activeChapter());
+  const waiting = waitingItems(g, activeChapter());
+  const office = activeChapter().manifest.officeLocation;
+  const spots = campaign().locations.flatMap((l) => {
+    const spot = SPOTS[l.id];
+    if (!spot) return [];
+    const here = g.location === l.id;
+    const lead = leads.find((item) => item.location === l.id);
+    const invitation = invitations.find((item) => item.location === l.id);
+    // Whoever calls stands for the place they call from.
+    const call = calls.find(
+      (item) => campaign().characters.find((c) => c.id === item.npc)?.location === l.id,
+    );
+    const urgent = l.id === office ? waiting.fax.urgent.length + waiting.pc.urgent.length : 0;
+    const unread = l.id === office ? waiting.fax.unread.length + waiting.pc.unread.length : 0;
+    return [{ l, spot, here, lead, invitation, call, urgent, unread }];
+  });
+  const marked = spots.filter((s) => s.lead || s.call || s.urgent || s.unread);
   return (
-    <section className="embassy-window bg-card" aria-label="Town map">
-      <div className="retro-titlebar justify-between">
-        <h2>{activeChapter().manifest.city}</h2>
-        <span className="font-mono">
-          {left} DP left this block
-          {next &&
-            ` · Next: ${next.what}, ${next.where}, Day ${next.day} ${blocks()[next.block]?.name}`}
-        </span>
-      </div>
-      <div className="relative">
-        <img
-          src={city}
-          width={1536}
-          height={768}
-          alt={`Painted map of ${activeChapter().manifest.city}`}
-          className="block aspect-[2/1] w-full object-cover"
-        />
-        {campaign().locations.map((l) => {
-          const spot = SPOTS[l.id];
-          if (!spot) return null;
-          const here = g.location === l.id;
-          const lead = leads.find((item) => item.location === l.id);
-          const invitation = invitations.find((item) => item.location === l.id);
-          return (
+    <section className="contents" aria-label="Town map">
+      <h2 className="sr-only">{activeChapter().manifest.city}</h2>
+      <Scene
+        view="city"
+        focus={
+          ((SPOTS[g.location]?.x ?? 50) + (marked[0]?.spot.x ?? SPOTS[g.location]?.x ?? 50)) / 2
+        }
+        marks={marked.map((s) => s.spot.x)}
+        picture={
+          <img
+            src={city}
+            width={1536}
+            height={768}
+            alt={`Painted map of ${activeChapter().manifest.city}`}
+          />
+        }
+      >
+        {spots.map(({ l, spot, here, lead, invitation, call, urgent, unread }) => (
+          <div
+            key={l.id}
+            className="map-spot"
+            data-here={here}
+            data-closed={!peopleAt(l.id, g.block).length}
+            style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
+          >
+            {call ? (
+              <button
+                type="button"
+                className="scene-mark-button"
+                aria-label={`Answer: ${call.title}`}
+                onClick={onCall}
+              >
+                <SceneMark kind="urgent" />
+              </button>
+            ) : urgent || unread ? (
+              <WaitingBadge
+                urgent={urgent}
+                unread={unread}
+                label={`${urgent || unread} waiting at the embassy`}
+              />
+            ) : (
+              lead && <SceneMark kind="new" />
+            )}
             <button
-              key={l.id}
               type="button"
+              className="map-label"
               onClick={() => (here ? onEnter() : (setError(""), setTarget(l.id)))}
-              className="map-spot"
-              data-here={here}
-              style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
               aria-label={`${here ? `Enter ${l.name} (you are here)` : `Travel to ${l.name}`} · ${whoIsIn(l.id)}${invitation ? ` · invitation Day ${invitation.day} ${blocks()[invitation.block]?.name}` : ""}${lead ? ` · story lead: ${lead.title}` : ""}`}
             >
-              {here && <MapPin className="map-pin size-9" aria-hidden />}
-              <span className="map-label">
-                {l.name}
-                {here ? " · YOU ARE HERE" : ""}
-                {invitation ? ` · invitation D${invitation.day}` : ""}
-                {lead ? " · lead" : ""}
-              </span>
+              {here && <MapPin className="inline size-4" aria-hidden />}
+              {l.name}
+              {invitation && <span className="map-invitation">Day {invitation.day}</span>}
             </button>
-          );
-        })}
-      </div>
-      <div className="map-destinations" aria-label="Destinations">
-        {campaign().locations.map((location) => {
-          const here = g.location === location.id;
-          const invitation = invitations.find((item) => item.location === location.id);
-          const lead = leads.find((item) => item.location === location.id);
-          return (
-            <Button
-              key={location.id}
-              type="button"
-              variant="outline"
-              className="h-auto min-h-10 justify-start whitespace-normal text-left"
-              onClick={() => (here ? onEnter() : (setError(""), setTarget(location.id)))}
-            >
-              <span>
-                {here ? "Enter" : "Travel to"} {location.name}
-                {here ? " · you are here" : ""}
-                {invitation
-                  ? ` · invitation Day ${invitation.day} ${blocks()[invitation.block]?.name}`
-                  : ""}
-                {lead ? " · story lead" : ""}
-                <span className="block text-xs text-muted-foreground">{whoIsIn(location.id)}</span>
-              </span>
-            </Button>
-          );
-        })}
-      </div>
-      <div className="space-y-1 px-3 py-2 text-sm text-muted-foreground">
-        <p>
-          Your embassy holds the office and secure fax; the ministry, residences, clubs and agencies
-          hold the people who can make the Minister’s visit happen.
-        </p>
-        <p>
-          Enter where you are, or travel elsewhere for {TRAVEL_DP} DP. Invitations and story leads
-          appear beside the relevant places.
-        </p>
-      </div>
+          </div>
+        ))}
+      </Scene>
       <AlertDialog open={!!target} onOpenChange={(o) => !o && setTarget(null)}>
         <AlertDialogContent className="retro-builder">
           <AlertDialogHeader>
             <AlertDialogTitle>Travel to {dest?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              {dest?.description} The trip costs {TRAVEL_DP} DP. You have {left} DP left this block.
+              {dest?.description}
               {target && (
                 <span className="mt-2 block text-foreground">
                   You arrive {nowPhrase(g.block)}.{" "}
-                  {peopleAt(target, g.block).length
-                    ? `In then: ${peopleAt(target, g.block)
+                  {peopleAt(target, g.block).length ? (
+                    <span className="sr-only">
+                      In then:{" "}
+                      {peopleAt(target, g.block)
                         .map((c) => c.name)
-                        .join(", ")}.`
-                    : `Nobody is in: ${closedText(target, g.block)}.`}
+                        .join(", ")}
+                      .
+                    </span>
+                  ) : (
+                    `Nobody is in: ${closedText(target, g.block)}.`
+                  )}
                 </span>
               )}
             </AlertDialogDescription>
+            {target && (
+              <div className="flex flex-wrap gap-2" aria-hidden>
+                {peopleAt(target, g.block).map((c) => (
+                  <span key={c.id} className="text-center font-mono text-sm">
+                    <Portrait portrait={c.portrait} size={48} />
+                    {firstName(c.id)}
+                  </span>
+                ))}
+              </div>
+            )}
           </AlertDialogHeader>
           <label className="flex items-center gap-2 text-sm">
             <input
@@ -196,7 +200,7 @@ export function CityMap({ onEnter }: { onEnter: () => void }) {
                 travel();
               }}
             >
-              Travel · {TRAVEL_DP} DP
+              Travel · {TRAVEL_DP} DP of {left}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

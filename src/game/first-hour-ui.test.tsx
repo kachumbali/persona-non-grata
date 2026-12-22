@@ -6,6 +6,7 @@ import { PlaceScene } from "./components/PlaceScene";
 import { activeChapter } from "./chapters";
 import { firstDayChecklist } from "./first-hour";
 import { useGame } from "./store";
+import { currentTip } from "./tips";
 import { useUi } from "./ui";
 
 vi.mock("./components/CityMap", () => ({ CityMap: () => <div>City</div>, SPOTS: {} }));
@@ -70,10 +71,12 @@ describe("badges", () => {
 
 describe("what is waiting, under the header", () => {
   const panel = () => screen.getByRole("region", { name: "What now?" });
+  const more = () => fireEvent.click(screen.getByRole("button", { name: "More to do" }));
 
   it("lists what would be ignored and opens the fax", () => {
     at(1, 1);
     render(<GameScreen />);
+    more();
     expect(panel()).toHaveTextContent("Read 2 faxes from Capital");
     expect(panel()).toHaveTextContent("Read 1 mail on the PC");
     expect(useUi.getState().request).toBeNull();
@@ -93,6 +96,7 @@ describe("what is waiting, under the header", () => {
   it("says a fax is read at the embassy when the player is elsewhere", () => {
     at(1, 1, { location: "ministry" });
     render(<GameScreen />);
+    more();
     expect(panel()).toHaveTextContent("The fax is read at the embassy");
     expect(within(panel()).getByRole("button", { name: /Return to the embassy: 2 faxes/ }));
     expect(within(panel()).getByRole("button", { name: /1 mail on the BlockBerry/ }));
@@ -101,7 +105,8 @@ describe("what is waiting, under the header", () => {
   it("drops the mail once answered, and never blocks an interruption", () => {
     at(1, 1, { handled: Object.fromEntries(chapter.emails.map((e) => [e.id, "reply"])) });
     render(<GameScreen />);
-    expect(panel()).not.toHaveTextContent(/fax|mail on/);
+    const items = [...panel().querySelectorAll("[data-primary]")].map((b) => b.textContent);
+    expect(items.join()).not.toMatch(/fax|mail on/);
     expect(screen.getByText("Interruption")).toBeInTheDocument();
   });
 });
@@ -136,9 +141,9 @@ describe("the first-day checklist", () => {
         .filter((i) => i.done)
         .map((i) => i.id);
     render(<GameScreen />);
-    fireEvent.click(screen.getByRole("button", { name: "Dismiss briefing" }));
     const list = screen.getByLabelText("First-day checklist");
     expect(within(list).queryAllByRole("listitem")).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: "More to do" }));
     fireEvent.click(within(list).getByRole("button", { name: /First day: 0 of 5 done/ }));
     expect(within(list).getAllByRole("listitem")).toHaveLength(5);
     expect(done()).toEqual([]);
@@ -164,8 +169,7 @@ describe("the first-day checklist", () => {
 
   it("says one line when finished, and goes away with the next block", () => {
     render(<GameScreen />);
-    fireEvent.click(screen.getByRole("button", { name: "Dismiss briefing" }));
-    fireEvent.click(screen.getByRole("button", { name: "Skip" }));
+    fireEvent.click(screen.getByRole("button", { name: "More to do" }));
     act(() => {
       useGame.setState({
         firstHour: { opened: ["fax", "pc"], dismissed: false },
@@ -182,7 +186,7 @@ describe("the first-day checklist", () => {
 
   it("is dismissed for good, and never returns in that career", () => {
     render(<GameScreen />);
-    fireEvent.click(screen.getByRole("button", { name: "Dismiss briefing" }));
+    fireEvent.click(screen.getByRole("button", { name: "More to do" }));
     fireEvent.click(
       within(screen.getByLabelText("First-day checklist")).getByRole("button", { name: "Dismiss" }),
     );
@@ -200,26 +204,61 @@ describe("the first-day checklist", () => {
   });
 });
 
+describe("first-day tips", () => {
+  const tip = (view: "city" | "place") => currentTip(useGame.getState(), view, chapter)?.id;
+
+  it("starts on the town with one sentence and no briefing in the way", () => {
+    render(<GameScreen />);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    const aside = screen.getByRole("complementary", { name: "A word from Pavel Oskarsen" });
+    expect(aside).toHaveTextContent("The Ambassador is away");
+    fireEvent.click(within(aside).getByRole("button", { name: "Got it" }));
+    expect(screen.queryByRole("complementary")).toBeNull();
+    expect(useGame.getState().firstHour.opened).toEqual(["tip:town"]);
+  });
+
+  it("follows what the player does, one at a time", () => {
+    expect(tip("place")).toBe("office");
+    act(() => useGame.getState().markFirstHour("tip:office"));
+    expect(tip("place")).toBeUndefined();
+    act(() => at(1, 0, { location: "ministry" }));
+    expect(tip("place")).toBe("away");
+    act(() => at(1, 1, { location: "embassy" }));
+    expect(tip("city")).toBe("meters");
+    act(() => at(1, 2));
+    expect(tip("city")).toBe("visit");
+  });
+
+  it("leaves people alone after Day 1, and those who dismissed the first-day list", () => {
+    act(() => at(2, 0));
+    expect(tip("city")).toBeUndefined();
+    act(() => at(1, 0));
+    act(() => useGame.getState().dismissChecklist());
+    expect(tip("city")).toBeUndefined();
+  });
+
+  it("keeps every tip to one breath", () => {
+    for (const { text } of chapter.postingBriefing.tips)
+      expect(text.split(/\s+/).length).toBeLessThanOrEqual(20);
+  });
+});
+
 describe("dismissed things stay dismissed", () => {
-  it("does not show the posting briefing or the press review again after a remount", () => {
+  it("does not show the press review again after a remount", () => {
+    at(2, 0);
     const first = render(<GameScreen />);
-    fireEvent.click(screen.getByRole("button", { name: "Dismiss briefing" }));
     expect(screen.getByLabelText("Press review")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Skip" }));
-    expect(useGame.getState().briefingDismissed).toBe(true);
     first.unmount();
     render(<GameScreen />);
-    expect(screen.queryByRole("button", { name: "Dismiss briefing" })).toBeNull();
     expect(screen.queryByLabelText("Press review")).toBeNull();
   });
 
-  it("migrates old saves with the briefing and checklist already dismissed", async () => {
+  it("migrates old saves with the checklist already dismissed", async () => {
     const options = useGame.persist.getOptions();
     const migrated = (await options.migrate!({ day: 2 }, 16)) as {
-      briefingDismissed: boolean;
       firstHour: { dismissed: boolean };
     };
-    expect(migrated.briefingDismissed).toBe(true);
     expect(migrated.firstHour.dismissed).toBe(true);
   });
 });

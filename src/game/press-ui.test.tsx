@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { GameScreen } from "./components/GameScreen";
 import { PressReview } from "./components/PressReview";
@@ -18,13 +18,15 @@ describe("morning review interface", () => {
     fireEvent.click(screen.getByRole("button", { name: "Done reading" }));
     expect(useGame.getState().knownFacts).toContain("gossip:fuel-quay");
   });
-  it("follows the welcome, can be skipped and reopened on the BlockBerry", () => {
+  it("waits on the phone on the first morning, opens by itself after that, can be skipped and reopened on the BlockBerry", () => {
     useGame
       .getState()
       .start({ title: "Mx", name: "Test", portrait: "diplomat-1", bio: "", traits: [] });
     render(<GameScreen />);
     expect(screen.queryByLabelText("Press review")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Dismiss briefing" }));
+    cleanup();
+    useGame.setState({ day: 2, block: 0 });
+    render(<GameScreen />);
     expect(screen.getByLabelText("Press review")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Skip" }));
     expect(screen.queryByLabelText("Press review")).toBeNull();

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Mail, Smartphone, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -26,6 +26,7 @@ import { badgeLabel, ignoredAtBlockEnd, waitingItems, countNoun, type Device } f
 import { useUi } from "../ui";
 import { WaitingBadge } from "./WaitingBadge";
 import { MusicToggle } from "./MusicToggle";
+import { VisitPanel } from "./VisitPanel";
 import { activeChapter } from "../chapters";
 
 const DEVICE_NAMES: Record<Device, string> = {
@@ -48,6 +49,17 @@ function Orb({
   ceiling: number;
   causes: string[];
 }) {
+  // A change is shown for a moment beside the meter it moved.
+  const shown = useRef(value);
+  const [change, setChange] = useState(0);
+  useEffect(() => {
+    const moved = value - shown.current;
+    shown.current = value;
+    if (!moved) return;
+    setChange(moved);
+    const timer = window.setTimeout(() => setChange(0), 4000);
+    return () => window.clearTimeout(timer);
+  }, [value]);
   const capped = ceiling < 100 ? `Cannot rise above ${ceiling}: ${causes.join(", ")}` : "";
   return (
     <div
@@ -68,6 +80,12 @@ function Orb({
         <span className="hud-orb-value">{value}</span>
       </div>
       <span className="hud-label">{label}</span>
+      {change !== 0 && (
+        <span className="hud-change" data-good={change > 0} aria-hidden>
+          {change > 0 ? "+" : "−"}
+          {Math.abs(change)}
+        </span>
+      )}
     </div>
   );
 }
@@ -381,21 +399,19 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
             aria-label={`${left} of ${capacity.total} Diplo-Points left`}
             aria-description="Diplo-Points: your time in this block"
           >
-            <span className="hud-label">DP</span>
             {Array.from({ length: capacity.total }, (_, i) => (
               <span key={i} className="hud-gem" data-on={i < left} />
             ))}
-            <span className="font-mono text-lg">
-              {left}/{capacity.total}
-            </span>
           </div>
           <div className="hud-slot">
-            <span className="hud-label">Funds</span>
+            <span className="sr-only">Funds</span>
             <span className="font-mono text-lg">{money(availableFunds(g.economy, g.pending))}</span>
           </div>
           <div className="hud-slot">
-            <span className="hud-label">Day {g.day}</span>
-            <span className="font-mono text-lg">{block.name}</span>
+            <span className="font-mono text-lg">
+              Day {g.day} / {lastDay()}
+              <span className="hidden sm:inline"> · {block.name}</span>
+            </span>
           </div>
           <button
             type="button"
@@ -415,6 +431,7 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
             <span className="bb-led" data-on={g.report.length > 0 || !!g.planError || due} />
           </button>
           <MusicToggle />
+          <VisitPanel />
           <Button size="sm" className="retro-button" onClick={requestEnd}>
             End {block.name.toLowerCase()} <ArrowRight className="size-4" />
           </Button>

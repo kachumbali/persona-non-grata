@@ -19,6 +19,7 @@ afterEach(cleanup);
 describe("EU coordination", () => {
   it("shows a readable local roster and explicit scope of Cyprus representation", () => {
     render(<PlaceScene onLeave={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: /^Everyone here/ }));
     expect(screen.getByRole("region", { name: "EU representatives present" })).toHaveTextContent(
       "Head of the EU Delegation",
     );

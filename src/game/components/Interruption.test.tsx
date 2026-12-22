@@ -18,7 +18,7 @@ const event = {
 
 beforeEach(() => {
   useGame.getState().start(character);
-  useGame.setState({ day: 1, block: 0, events: [event], pending: [], location: "embassy" });
+  useGame.setState({ day: 2, block: 0, events: [event], pending: [], location: "embassy" });
 });
 afterEach(cleanup);
 

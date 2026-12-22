@@ -13,6 +13,7 @@ beforeEach(() => {
   useGame.setState({ events: [], pending: [] });
 });
 afterEach(cleanup);
+const openPeople = () => fireEvent.click(screen.getByRole("button", { name: /^Everyone here/ }));
 
 const talk = (worker: string): PendingDecision => ({
   id: `conversation-${worker}-general`,
@@ -25,8 +26,11 @@ const talk = (worker: string): PendingDecision => ({
 });
 
 describe("place screens follow the clock", () => {
-  it("shows the whole embassy in the morning", () => {
+  it("puts five people in the room, and the whole embassy behind the head count", () => {
     render(<PlaceScene onLeave={() => {}} />);
+    expect(screen.getAllByRole("button", { name: /^Talk to / })).toHaveLength(5);
+    openPeople();
+    expect(screen.getAllByRole("button", { name: /^Talk to / })).toHaveLength(9);
     expect(screen.getByRole("button", { name: "Talk to Anselm Voss-Rietveld" })).toBeVisible();
     expect(screen.queryByText("Not here now:")).toBeNull();
   });
@@ -34,6 +38,7 @@ describe("place screens follow the clock", () => {
   it("shows who has gone home in the evening", () => {
     useGame.setState({ block: 3 });
     render(<PlaceScene onLeave={() => {}} />);
+    openPeople();
     expect(screen.queryByRole("button", { name: "Talk to Anselm Voss-Rietveld" })).toBeNull();
     expect(screen.getByRole("button", { name: /Talk to Pavel/ })).toBeVisible();
     expect(screen.getByText("Not here now:").parentElement).toHaveTextContent(
@@ -51,6 +56,7 @@ describe("place screens follow the clock", () => {
     });
     render(<PlaceScene onLeave={() => {}} />);
     expect(screen.getByText("Nobody is here this morning.")).toBeVisible();
+    openPeople();
     expect(screen.getByText("Marcel Deux").parentElement).toHaveTextContent(
       "has business with you (The generous supplier: part II): from midday.",
     );
@@ -121,7 +127,7 @@ describe("pop-ups", () => {
   const event = (id: string) => campaign().events.find((e) => e.id === id)!;
 
   it("speaks in person when the caller is in the room, and by phone otherwise", () => {
-    useGame.setState({ events: [event("cookies")], location: "eu" });
+    useGame.setState({ day: 2, events: [event("cookies")], location: "eu" });
     render(<Interruption />);
     expect(screen.getByText("In person · Celeste Norren")).toBeVisible();
     expect(screen.getByRole("dialog")).toHaveTextContent("Celeste intercepts you");

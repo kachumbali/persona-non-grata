@@ -358,30 +358,6 @@
   border-top: 2px solid var(--bevel-dark);
   padding: 12px 16px;
 }
-.retro-game > header {
-  border: 2px solid var(--bevel-dark);
-  box-shadow: var(--bevel-raised), var(--shadow-window);
-}
-.retro-game > header h1 {
-  font-family: var(--font-serif);
-  font-size: 24px;
-}
-.retro-game > header h1 {
-  overflow-wrap: anywhere;
-}
-.retro-game .clock {
-  background: var(--foreground);
-  color: var(--accent);
-  padding: 6px 12px;
-  box-shadow: var(--bevel-sunken);
-}
-.retro-game .clock > div:first-child {
-  font-size: 34px;
-  line-height: 1;
-}
-.retro-game .clock > div:last-child {
-  color: var(--primary-foreground);
-}
 .embassy-window {
   border: 2px solid var(--bevel-dark);
   box-shadow: var(--bevel-raised), var(--shadow-window);
@@ -437,132 +413,6 @@
   .retro-builder-body > section {
     padding: 16px;
   }
-  .retro-game > header {
-    gap: 12px;
-  }
-  .retro-game .clock {
-    text-align: left;
-  }
-}
-.map-spot {
-  position: absolute;
-  transform: translate(-50%, -100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  cursor: pointer;
-  background: none;
-  border: 0;
-}
-.map-destinations {
-  display: none;
-}
-@media (max-width: 640px) {
-  .map-spot {
-    display: none;
-  }
-  .map-destinations {
-    display: grid;
-    gap: 6px;
-    padding: 10px;
-  }
-}
-.map-label {
-  font-family: var(--font-mono);
-  font-size: 16px;
-  background: var(--card);
-  color: var(--card-foreground);
-  border: 2px solid var(--bevel-dark);
-  box-shadow: var(--bevel-raised);
-  padding: 0 6px;
-  white-space: nowrap;
-}
-.map-spot:hover .map-label,
-.map-spot:focus-visible .map-label {
-  background: var(--accent);
-}
-.map-spot[data-here="true"] .map-label {
-  background: var(--accent);
-  color: var(--accent-foreground);
-}
-.map-pin {
-  color: var(--destructive);
-  fill: var(--accent);
-  filter: drop-shadow(2px 2px 0 var(--foreground));
-  animation: pin-bob 0.9s steps(2) infinite;
-}
-@keyframes pin-bob {
-  50% {
-    transform: translateY(-6px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .map-pin {
-    animation: none;
-  }
-}
-.place-scene {
-  position: relative;
-  /* Clip, not hidden: focusing somebody at the edge must not scroll the room sideways. */
-  overflow: clip;
-}
-.scene-hotspot {
-  position: absolute;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  background: transparent;
-  border: 2px dashed transparent;
-  cursor: pointer;
-}
-.scene-hotspot:hover,
-.scene-hotspot:focus-visible {
-  border-color: var(--accent);
-}
-/* The PC and the fax sit above the colleagues' portraits, so their labels and counts stay readable. */
-.scene-device {
-  z-index: 2;
-}
-@media (max-width: 640px) {
-  .scene-hotspot .map-label {
-    font-size: 12px;
-  }
-  .scene-appointment {
-    left: 1% !important;
-    width: 30% !important;
-  }
-  .scene-town {
-    right: 1% !important;
-    width: 20% !important;
-  }
-}
-.scene-hotspot:hover .map-label {
-  background: var(--accent);
-}
-.scene-people {
-  position: absolute;
-  left: 22%;
-  right: 12%;
-  bottom: 3%;
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-end;
-  pointer-events: none;
-}
-.scene-person {
-  pointer-events: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  filter: drop-shadow(3px 3px 0 var(--foreground));
-}
-.scene-person:hover,
-.scene-person[data-active="true"] {
-  transform: translateY(-4px);
 }
 .dialogue-box {
   display: flex;
@@ -865,13 +715,6 @@
     transform: rotate(-3deg);
   }
 }
-.interrupt-badge {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 40;
-  animation: pin-bob 0.9s steps(2) infinite;
-}
 .blackberry-dock {
   position: fixed;
   right: 16px;
@@ -921,21 +764,12 @@
 .bb-keys {
   margin-top: 8px;
 }
-.interrupt-badge {
-  bottom: 96px;
-}
-.retro-game {
-  padding-bottom: 110px;
-}
 /* Diablo-style bottom resource bar */
 .blackberry-dock {
   display: none;
 }
 .hud-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  position: relative;
   z-index: 30;
   display: flex;
   align-items: flex-end;
@@ -1093,42 +927,6 @@
 .phone-mail-reader h3 {
   overflow-wrap: anywhere;
 }
-.retro-game {
-  padding-bottom: 100px;
-}
-/* Phones: the two-row resource bar is taller, so the page keeps clear of it. */
-@media (max-width: 639px) {
-  .retro-game {
-    padding-bottom: 170px;
-  }
-}
-.interrupt-badge {
-  bottom: 96px;
-}
-@media (max-width: 639px) {
-  .interrupt-badge {
-    bottom: 160px;
-  }
-  /* More people than fit scroll within their own row, never the painted room behind them. */
-  .scene-people {
-    left: 16%;
-    right: 10%;
-    justify-content: flex-start;
-    gap: 4px;
-    padding-top: 6px;
-    overflow-x: auto;
-  }
-  .scene-person {
-    flex: none;
-    pointer-events: auto;
-  }
-  .scene-person:first-child {
-    margin-left: auto;
-  }
-  .scene-person:last-child {
-    margin-right: auto;
-  }
-}
 /* The close button of a window sits on its dark title bar. */
 [role="dialog"]:has(.retro-titlebar) > button:last-child {
   color: var(--primary-foreground);
@@ -1163,37 +961,577 @@
   left: -8px;
 }
 
-/* "What now?": the next things to do, the first one in full. */
+/*
+ * Picture first: the painting fills the screen, the bar with the meters stands under it, and
+ * everything else is a sign over a person or a place until it is tapped.
+ */
+.game-shell {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.game-picture {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.scene-view {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+.scene-scroll {
+  display: flex;
+  height: 100%;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+/* A phone: the painting fills the height and is looked around sideways. */
+.scene-stage {
+  position: relative;
+  flex: none;
+  width: 200cqh;
+  height: 100cqh;
+  margin: auto;
+}
+/* A wide screen: the whole painting, standing on the bar. */
+@container (min-aspect-ratio: 5 / 4) {
+  .scene-stage {
+    width: min(200cqh, 100cqw);
+    height: min(100cqh, 50cqw);
+    margin: auto auto 0;
+  }
+}
+.scene-stage > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scene-look {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 56px;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--bevel-raised);
+  cursor: pointer;
+}
+.scene-look[data-side="left"] {
+  left: 0;
+}
+.scene-look[data-side="right"] {
+  right: 0;
+}
+.scene-look[data-marked="true"] {
+  background: var(--accent);
+}
+
+.map-label {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  line-height: 1.3;
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 2px solid var(--bevel-dark);
+  box-shadow:
+    var(--bevel-raised),
+    2px 2px 0 oklch(0.18 0.035 185 / 0.6);
+  padding: 0 7px;
+  white-space: nowrap;
+}
+.map-spot {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transform: translate(-50%, -100%);
+}
+button.map-label {
+  min-height: 30px;
+  cursor: pointer;
+}
+/* A finger needs more room than the label shows. */
+button.map-label::after {
+  content: "";
+  position: absolute;
+  inset: -9px -4px;
+}
+.map-label:hover,
+.map-label:focus-visible,
+.map-spot[data-here="true"] .map-label,
+.scene-hotspot:hover .map-label,
+.scene-person:hover .map-label {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.map-spot[data-closed="true"] .map-label {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+.map-invitation {
+  margin-left: 6px;
+  padding: 0 4px;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.scene-mark {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  border: 2px solid var(--bevel-dark);
+  box-shadow: 2px 2px 0 oklch(0.18 0.035 185 / 0.6);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+.scene-mark[data-kind="urgent"] {
+  background: var(--destructive);
+  color: var(--destructive-foreground);
+}
+.scene-mark[data-kind="talk"] {
+  height: 22px;
+  background: var(--card);
+  color: var(--card-foreground);
+  line-height: 0.4;
+}
+.scene-mark-button {
+  position: relative;
+  cursor: pointer;
+}
+.scene-mark-button::after {
+  content: "";
+  position: absolute;
+  inset: -8px -8px 0;
+}
+.scene-mark:not([data-kind="talk"]),
+.scene-stage .waiting-badge[data-kind="urgent"],
+.interrupt-badge {
+  animation: pin-bob 0.9s steps(2) infinite;
+}
+.scene-stage .waiting-badge {
+  min-width: 32px;
+  height: 32px;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  border-style: solid;
+  box-shadow: 2px 2px 0 oklch(0.18 0.035 185 / 0.6);
+}
+.scene-stage .waiting-badge[data-kind="unread"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+/* Over a device the count stands above its name. */
+.scene-device .waiting-badge {
+  position: absolute;
+  left: calc(50% - 16px);
+  bottom: calc(100% + 5px);
+}
+
+.scene-hotspot {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  border: 2px dashed transparent;
+  cursor: pointer;
+}
+.scene-hotspot:hover,
+.scene-hotspot:focus-visible {
+  border-color: var(--accent);
+}
+.scene-person {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  translate: -50% 0;
+  cursor: pointer;
+}
+.scene-person .pixel-portrait {
+  width: clamp(60px, 14cqh, 112px);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border: 3px solid var(--foreground);
+  box-shadow: 3px 3px 0 oklch(0.18 0.035 185 / 0.55);
+}
+.scene-person:hover {
+  translate: -50% -4px;
+}
+.scene-empty {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  translate: -50% 0;
+  padding: 6px 12px;
+  background: var(--foreground);
+  color: var(--primary-foreground);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  white-space: nowrap;
+}
+.scene-people-button {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--bevel-raised);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  cursor: pointer;
+}
+.scene-tip {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: min(440px, calc(100% - 90px));
+}
+/* In a room the people stand along the bottom. */
+.scene-tip[data-view="place"] {
+  top: 78px;
+  bottom: auto;
+  align-items: flex-start;
+}
+.scene-tip .pixel-portrait {
+  border: 3px solid var(--foreground);
+}
+.scene-tip-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--embassy-paper);
+  color: var(--foreground);
+  border: 2px solid var(--foreground);
+  font-size: 15px;
+  line-height: 1.4;
+}
+/* "What now?" already names the call and leads to it. */
+.game-shell:has(.what-now-first[data-target="event"]) .interrupt-badge {
+  display: none;
+}
+.interrupt-badge {
+  position: fixed;
+  top: 120px;
+  right: 10px;
+  z-index: 40;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+}
+.game-menu {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 7;
+  height: 44px;
+  padding: 0 8px 0 4px;
+}
+
+/* The next thing to do, in one line. */
+.what-now {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 7;
+  width: max-content;
+  max-width: min(560px, calc(100% - 240px));
+  translate: -50% 0;
+}
+@media (max-width: 639px) {
+  .what-now {
+    left: 10px;
+    max-width: calc(100% - 96px);
+    translate: none;
+  }
+}
+.what-now-first {
+  flex: 1;
+  height: auto;
+  min-height: 44px;
+  min-width: 0;
+  justify-content: space-between;
+  white-space: normal;
+  text-align: left;
+  font-weight: 700;
+}
+.what-now-more:not([hidden]) {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  background: var(--card);
+  box-shadow: var(--bevel-raised);
+}
 .what-now-item {
   display: flex;
   height: auto;
+  min-height: 44px;
   width: 100%;
-  min-width: 0;
   flex-direction: column;
   align-items: flex-start;
   gap: 0;
+  padding: 4px 10px;
   white-space: normal;
   text-align: left;
-  padding: 4px 10px;
-}
-.what-now-title {
-  max-width: 100%;
-  font-weight: 700;
 }
 .what-now-why {
-  max-width: 100%;
   font-size: 12px;
   font-weight: 400;
-  opacity: 0.9;
 }
-@media (max-width: 640px) {
-  .what-now-item[data-primary="false"] .what-now-title {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-weight: 400;
+
+/* Somebody speaks: a large face, one or two lines, the answers. */
+[data-state="open"]:has(+ .talk-sheet) {
+  background: oklch(0.18 0.035 185 / 0.55);
+}
+.talk-sheet {
+  top: auto;
+  bottom: 84px;
+  translate: -50% 0;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  width: calc(100% - 20px);
+  max-width: 820px;
+  max-height: calc(100dvh - 104px);
+  overflow-y: auto;
+  padding: 18px;
+  background: var(--card);
+  border: 2px solid var(--bevel-dark);
+  border-top: 5px solid var(--window-title);
+  border-radius: 0;
+  box-shadow: var(--bevel-raised), var(--shadow-window);
+}
+.talk-who {
+  display: grid;
+  gap: 8px;
+}
+.talk-who .pixel-portrait {
+  border: 3px solid var(--foreground);
+}
+.talk-name {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+.talk-aside {
+  margin: 0 28px 8px 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted-foreground);
+}
+.talk-line {
+  margin: 0 28px 12px 0;
+  padding: 12px 14px;
+  background: var(--embassy-paper);
+  color: var(--foreground);
+  border: 2px solid var(--foreground);
+  font-size: 18px;
+  line-height: 1.4;
+}
+.talk-line[data-answered="true"] {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: 14px;
+}
+.talk-answer {
+  height: auto;
+  min-height: 44px;
+  width: 100%;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 12px;
+  background: var(--popover);
+  white-space: normal;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 400;
+}
+.talk-cost {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding: 0 4px;
+}
+.talk-result {
+  padding: 12px 14px;
+  background: var(--screen);
+  border: 2px solid var(--foreground);
+  font-size: 18px;
+  line-height: 1.4;
+}
+.talk-changes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.talk-changes li {
+  padding: 2px 8px;
+  background: var(--embassy-paper);
+  color: var(--window-title);
+  border: 3px double currentColor;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1.15;
+  animation: stamp-down 0.25s steps(4);
+}
+.talk-changes[data-kind="loss"] {
+  margin-top: 4px;
+}
+.talk-changes[data-kind="loss"] li {
+  color: var(--destructive);
+  font-size: 16px;
+}
+@keyframes stamp-down {
+  from {
+    scale: 1.8;
   }
-  .what-now-item[data-primary="false"] .what-now-why {
-    display: none;
+}
+@media (max-width: 639px) {
+  .talk-sheet {
+    bottom: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-height: calc(100dvh - 60px);
+    padding: 12px;
+  }
+  .talk-who {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding-right: 28px;
+  }
+  .talk-who .pixel-portrait {
+    width: 84px;
+    height: 112px;
+  }
+  .talk-aside,
+  .talk-line {
+    margin-right: 0;
+  }
+}
+
+.newspaper {
+  background: var(--embassy-paper);
+  color: var(--foreground);
+  border-radius: 0;
+}
+.newspaper-title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  text-align: center;
+}
+.newspaper summary {
+  font-family: var(--font-serif);
+}
+
+.visit-bar {
+  display: flex;
+  gap: 5px;
+}
+.visit-bar span {
+  width: 28px;
+  height: 16px;
+  border: 2px solid var(--foreground);
+  background: var(--popover);
+}
+.visit-bar span[data-on="true"] {
+  background: var(--accent);
+}
+
+.hud-orb-wrap {
+  position: relative;
+}
+.hud-change {
+  position: absolute;
+  top: -22px;
+  padding: 0 6px;
+  background: var(--destructive);
+  color: var(--destructive-foreground);
+  border: 2px solid var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  line-height: 1.1;
+  animation: stamp-down 0.25s steps(4);
+}
+.hud-change[data-good="true"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+@media (max-width: 639px) {
+  .hud-bar {
+    gap: 2px;
+    padding: 5px 4px;
+  }
+  /* The people fill the lower edge of a narrow picture. */
+  .scene-people-button {
+    top: 66px;
+    bottom: auto;
+  }
+  .hud-center {
+    gap: 6px;
+  }
+  .hud-orb {
+    width: 46px;
+    height: 46px;
+  }
+  .hud-slot {
+    padding: 2px 6px;
+  }
+  .hud-center button:not(.hud-phone) {
+    padding-inline: 8px;
+  }
+}
+@keyframes pin-bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-mark,
+  .scene-stage .waiting-badge,
+  .interrupt-badge,
+  .talk-changes li,
+  .hud-change {
+    animation: none !important;
   }
 }

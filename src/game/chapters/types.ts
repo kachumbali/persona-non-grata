@@ -356,6 +356,17 @@ export interface PostingBriefingData {
   subject: string;
   intro: string;
   sections: { title: string; text: string }[];
+  tips: BriefingTip[];
+}
+/** When a first-day tip is of use; the conditions are in tips.ts. */
+export const TIP_MOMENTS = ["town", "office", "planned", "away", "midday", "afternoon"] as const;
+export type TipMoment = (typeof TIP_MOMENTS)[number];
+/** One sentence from a colleague on the first day. */
+export interface BriefingTip {
+  id: string;
+  when: TipMoment;
+  npc: string;
+  text: string;
 }
 export interface ConversationPayoff {
   source: string;

@@ -13,6 +13,7 @@ import type { StepRef } from "./chapters/types";
 import type { Email, StoryChoice, StoryEvent } from "./rules";
 import {
   PLACE_BLOCKS,
+  TIP_MOMENTS,
   type Campaign,
   type ChapterManifest,
   type ChapterPack,
@@ -610,6 +611,7 @@ function buildSchemas(strict: boolean) {
       subject: str,
       intro: str,
       sections: z.array(obj({ title: str, text: str })),
+      tips: z.array(obj({ id: str, when: z.enum(TIP_MOMENTS), npc: str, text: str })),
     }),
     conversationPayoffs: z.array(obj({ source: str, flag: str, text: str, effects })),
     staffDuties: z.record(str, str),
@@ -980,7 +982,7 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
   const press = parseFile("press", pack.press, add) as PressData | undefined;
   const demarches = parseFile("demarches", pack.demarches, add) as DemarchePack | undefined;
   const briefing = parseFile("postingBriefing", pack.postingBriefing, add) as
-    { subject: string; intro: string } | undefined;
+    { subject: string; intro: string; tips: { npc: string; text: string }[] } | undefined;
   const payoffs = parseFile("conversationPayoffs", pack.conversationPayoffs, add) as
     { source: string; flag: string; text: string }[] | undefined;
   const staffDuties = parseFile("staffDuties", pack.staffDuties, add) as
@@ -2312,6 +2314,10 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
   if (briefing) {
     needText(briefing.subject, F.postingBriefing, ["subject"], "subject");
     needText(briefing.intro, F.postingBriefing, ["intro"], "intro");
+    briefing.tips.forEach((tip, i) => {
+      refCheck(characterIds, "character id", tip.npc, F.postingBriefing, `tips[${i}].npc`);
+      needText(tip.text, F.postingBriefing, ["tips", i, "text"], "tip");
+    });
   }
   if (staffDuties)
     for (const id of Object.keys(staffDuties))

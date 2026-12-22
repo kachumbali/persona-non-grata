@@ -3,11 +3,13 @@ import { InterpreterSelect } from "./InterpreterSelect";
 import { computeStats } from "../rules";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { capacityLedger, decisionCash, money, staffDuty } from "../economy";
+import { Dialog, DialogDescription } from "@/components/ui/dialog";
+import { capacityLedger, decisionCash, firstName, money, staffDuty } from "../economy";
 import { campaign, locationStories, type StoryChoice } from "../rules";
 import { isPresent } from "../presence";
 import { useGame } from "../store";
+import { SceneMark } from "./Scene";
+import { Answer, TalkSheet } from "./TalkSheet";
 
 /** An active lead is encountered at its location and resolves with the block. */
 export function LocationLead() {
@@ -42,6 +44,7 @@ export function LocationLead() {
         : []),
     ]),
   ];
+  const npc = campaign().characters.find((c) => c.id === event.npc);
   const queued = g.pending.some((p) => p.eventId === event.id);
   const choose = (choice: StoryChoice) => {
     const ok = g.queue({
@@ -108,6 +111,7 @@ export function LocationLead() {
         }}
         aria-label={`Follow up: ${event.title}`}
       >
+        {!queued && <SceneMark kind="new" />}
         <span className="map-label">
           {g.location === "ministry"
             ? "Protocol desk"
@@ -121,31 +125,31 @@ export function LocationLead() {
         </span>
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="retro-builder max-h-[90vh] max-w-lg overflow-y-auto bg-card p-0 text-card-foreground">
-          <DialogTitle className="retro-titlebar">{event.title}</DialogTitle>
-          <div className="p-4">
-            {leads.length > 1 && (
-              <div className="mb-3 flex flex-wrap gap-1" aria-label="Available leads">
-                {leads.map((lead) => (
-                  <Button
-                    key={lead.id}
-                    size="sm"
-                    variant={lead.id === event.id ? "secondary" : "outline"}
-                    aria-pressed={lead.id === event.id}
-                    onClick={() => {
-                      setSelectedId(lead.id);
-                      setNotice("");
-                      setOverload(false);
-                    }}
-                  >
-                    {lead.title}
-                  </Button>
-                ))}
-              </div>
-            )}
-            <DialogDescription className="mb-3 text-foreground">{event.text}</DialogDescription>
-            {staffIds.length > 0 && (
-              <div className="mb-3 text-xs">
+        <TalkSheet portrait={npc?.portrait} title={event.title} subtitle={npc?.name}>
+          {leads.length > 1 && (
+            <div className="mb-3 flex flex-wrap gap-1" aria-label="Available leads">
+              {leads.map((lead) => (
+                <Button
+                  key={lead.id}
+                  size="sm"
+                  variant={lead.id === event.id ? "secondary" : "outline"}
+                  aria-pressed={lead.id === event.id}
+                  onClick={() => {
+                    setSelectedId(lead.id);
+                    setNotice("");
+                    setOverload(false);
+                  }}
+                >
+                  {lead.title}
+                </Button>
+              ))}
+            </div>
+          )}
+          <DialogDescription className="talk-line">{event.text}</DialogDescription>
+          {staffIds.length > 0 && (
+            <div className="mb-3 text-xs">
+              <details>
+                <summary className="cursor-pointer text-muted-foreground">Workload</summary>
                 {staffIds.map((id) => {
                   const row = capacityLedger(g.pending, g.block).find((entry) => entry.id === id);
                   const person = campaign().characters.find((entry) => entry.id === id);
@@ -156,75 +160,72 @@ export function LocationLead() {
                     </p>
                   );
                 })}
-                <label className="mt-1 flex gap-2">
-                  <input
-                    type="checkbox"
-                    checked={overload}
-                    onChange={(e) => setOverload(e.target.checked)}
-                  />
-                  Allow displaced routine work (fatigue and backlog)
-                </label>
-              </div>
-            )}
-            {queued ? (
-              <p role="status">Decision scheduled. It takes effect at the end of this block.</p>
-            ) : (
-              <div className="flex flex-col gap-2">
-                {event.choices.some((option) => option.requiresLanguage) && (
-                  <InterpreterSelect value={interpreter} onChange={setInterpreter} />
-                )}
-                {event.choices
-                  .filter((choice) =>
-                    eligible(
-                      choice,
-                      g.character?.traits ?? [],
-                      computeStats(g.character?.traits ?? [], g.character?.statDrift),
-                      g.personnel.reputations,
-                      withInterpreter(choice, g.character?.languages, interpreter),
-                    ),
-                  )
-                  .map((choice) => {
-                    const cost = decisionCash({
-                      id: event.id,
-                      kind: "event",
-                      source: event.title,
-                      text: choice.result ?? "",
-                      effects: choice.effects ?? {},
-                      cashCost: choice.cashCost,
-                    });
-                    return (
-                      <Button
-                        key={choice.id}
-                        variant="outline"
-                        className="h-auto justify-start whitespace-normal py-2 text-left"
-                        onClick={() => choose(choice)}
-                      >
-                        ▸ {gateLabel(choice)}
-                        {choice.label} · 1 DP
-                        {[
+              </details>
+              <label className="mt-1 flex gap-2">
+                <input
+                  type="checkbox"
+                  checked={overload}
+                  onChange={(e) => setOverload(e.target.checked)}
+                />
+                Allow displaced routine work (fatigue and backlog)
+              </label>
+            </div>
+          )}
+          {queued ? (
+            <p role="status">Decision scheduled. It takes effect at the end of this block.</p>
+          ) : (
+            <div className="flex flex-col gap-2">
+              {event.choices.some((option) => option.requiresLanguage) && (
+                <InterpreterSelect value={interpreter} onChange={setInterpreter} />
+              )}
+              {event.choices
+                .filter((choice) =>
+                  eligible(
+                    choice,
+                    g.character?.traits ?? [],
+                    computeStats(g.character?.traits ?? [], g.character?.statDrift),
+                    g.personnel.reputations,
+                    withInterpreter(choice, g.character?.languages, interpreter),
+                  ),
+                )
+                .map((choice) => {
+                  const cost = decisionCash({
+                    id: event.id,
+                    kind: "event",
+                    source: event.title,
+                    text: choice.result ?? "",
+                    effects: choice.effects ?? {},
+                    cashCost: choice.cashCost,
+                  });
+                  return (
+                    <Answer
+                      key={choice.id}
+                      dp={1}
+                      extra={
+                        [
                           ...new Set([
                             ...(staffIds.includes(event.npc) ? [event.npc] : []),
                             ...(choice.staff ? [choice.staff] : []),
                           ]),
                         ]
-                          .map(
-                            (id) =>
-                              ` · ${campaign().characters.find((person) => person.id === id)?.name ?? id}: 2 staff DP`,
-                          )
-                          .join("")}
-                        {cost > 0 ? ` · ${money(cost)}` : ""}
-                      </Button>
-                    );
-                  })}
-              </div>
-            )}
-            {notice && !queued && (
-              <p role="status" className="mt-2 text-sm">
-                {notice}
-              </p>
-            )}
-          </div>
-        </DialogContent>
+                          .map((id) => ` · ${firstName(id)}: 2 staff DP`)
+                          .join("") + (cost > 0 ? ` · ${money(cost)}` : "")
+                      }
+                      onClick={() => choose(choice)}
+                    >
+                      {gateLabel(choice)}
+                      {choice.label}
+                    </Answer>
+                  );
+                })}
+            </div>
+          )}
+          {notice && !queued && (
+            <p role="status" className="mt-2 text-sm">
+              {notice}
+            </p>
+          )}
+        </TalkSheet>
       </Dialog>
     </>
   );

@@ -36,7 +36,7 @@ const VIEWPORTS = [
 const DIALOG = "[role=dialog], [role=alertdialog]";
 const END_RE = /^End (morning|midday|afternoon|evening)\b/;
 const SKIP_RE =
-  /^(Close|Dismiss|Skip|Done reading|Go back|End |Personnel file|Who is who|Menu|PC$|Secure fax|Town|BlackBerry phone|Put phone away|Status|Diary|Mail|Mission Watch|Démarches|Agenda|Staff & diary|Courrielleur 98|Talk to |Travel|Enter |Leave|Read the secure fax|Use your PC|Plan an appointment|Show EU|Deal with it later|Painted view|Dismiss briefing)/;
+  /^(Close|Dismiss|Skip|Done reading|Go back|End |Personnel file|Who is who|Menu|PC$|Secure fax|Town|BlackBerry phone|Put phone away|Status|Diary|Mail|Mission Watch|Démarches|Agenda|Staff & diary|Courrielleur 98|Talk to |Travel|Enter |Leave|Read the secure fax|Use your PC|Plan an appointment|Show EU|Deal with it later|Painted view|Got it|More to do|Hide the list|Ministerial visit|Everyone here)/;
 const ACTION_RE =
   /·\s*\d+ DP|^(Reply|Delegate|Forward|Take Note|File|Send|Request|Copy|Ignore|Archive|Decline|Accept|Attend|Ask|Clip|Put|Schedule|Answer|Reject|Defer)/i;
 // Raw ids: id-like strings taken from the content JSON under src/game (keys such as id, location,
@@ -415,10 +415,6 @@ async function clearOverlays(page, rec, blockNo, maxIters = 12, deferEvent = fal
   let clicks = 0;
   const tried = new Set();
   for (let i = 0; i < maxIters; i++) {
-    if (await clickButton(page, /^Dismiss briefing/)) {
-      clicks++;
-      continue;
-    }
     if (await clickButton(page, /^Done reading/)) {
       clicks++;
       continue;
@@ -459,7 +455,7 @@ async function clearOverlays(page, rec, blockNo, maxIters = 12, deferEvent = fal
       }
     }
     // A crisis: rescue what the block allows, then commit.
-    if (await isVisible(page.getByText("You cannot save everything.").first())) {
+    if (await isVisible(page.locator(DIALOG).getByText("You cannot save everything.").first())) {
       for (let i = 0; i < 2; i++) await clickButton(page, /^Rescue · /);
       if (await clickButton(page, /^Commit · /)) {
         clicks++;
@@ -818,6 +814,7 @@ async function playRun(browser, build, vp, outDir) {
       log("overlays");
       const badge = page.locator("button.interrupt-badge").first();
       if (await isVisible(badge)) await badge.click({ timeout: STEP_TIMEOUT }).catch(() => {});
+      else await clickButton(page, /^Answer: /);
       await clearOverlays(page, rec, i);
       await scanText(page, rec);
 

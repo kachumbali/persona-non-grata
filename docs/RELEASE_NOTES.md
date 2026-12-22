@@ -1,5 +1,24 @@
 # Release notes
 
+## Picture first, 22 December 2026
+
+Player feedback: too much to read on the screen.
+
+### What changed for players
+
+- **The town and the rooms fill the screen.** Tap a building, a person or a device. A mark over it says that something is waiting there.
+- **One line at the top says what to do next.** The arrow beside it shows two more.
+- **One bar at the bottom:** your standing with HQ and the host, Diplo-Points, money, the day, the phone, the ministerial visit and the end of the block. A meter that moves shows by how much.
+- **Conversations show a large face, one line and your answers.** The cost of an answer is drawn as gems, and the result is stamped underneath.
+- **No welcome briefing.** Colleagues explain one thing at a time, in one sentence. The full briefing is still in the BlockBerry mail.
+- **The first call rings** on the town map instead of covering it, and the press review waits on the phone on Day 1.
+- **The press review is a newspaper:** headlines first, tap one to read it.
+- **“Let Personnel decide”** fills in the character form with one click.
+
+### Known and accepted
+
+- Mail, the staff diary and the planning desk keep their old layout. They are the next step.
+
 ## Crises, 22 December 2026
 
 ### What changed for players
