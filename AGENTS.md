@@ -50,6 +50,7 @@ use the editor.
 - “What now?” suggestions are built in the pure src/game/next-actions.ts from the store’s own checks (`checkQueue`); a new kind of activity needs an entry there and a `useUi` target that opens it.
 - Posting briefing copy is authored in JSON and rendered by one shared email reader for the arrival popup and permanent BlockBerry inbox entry, so both remain consistent without becoming a timed instruction.
 - The career (identity, background indexes, results, legacy flags) lives in src/game/career.ts and persists in three save slots managed by src/game/saves.ts; `useGame` only holds the active posting, so add career-level data to `Career` and posting-level data to the game state, and keep export codes validated by the zod schemas in career.ts.
+- Crises are authored in each chapter pack’s crises.json, all their rules (rescue price, favours, meter ceilings) live in the pure src/game/crisis.ts and are derived from `crisis:<id>:saved|lost:<stake>` story flags, so never store them separately and pass `ceilings(storyFlags)` wherever a meter can rise.
 
 ## Work packages
 

@@ -1,5 +1,24 @@
 # Balance report: Port Hesperia
 
+## C-07 Crises (22 December 2026)
+
+Four scheduled crises (days 5, 7, 10 and 14), three stakes each, at most two rescuable. Measured over 306 runs (6 bots, 17 builds, 3 seeds) through the real store. “Before” is the same code base without crises. Meters are the mean final HQ / host.
+
+| Bot          | Endings before                        | Endings after                          | Missions before → after | HQ / host before | HQ / host after | Stakes lost per run | Ceiling HQ / host |
+| ------------ | ------------------------------------- | -------------------------------------- | ----------------------: | ---------------: | --------------: | ------------------: | ----------------: |
+| careful      | promoted 50, cancelled 1              | promoted 51                            |           50/51 → 51/51 |       99.9 / 100 |     84.9 / 73.6 |                4.39 |       84.9 / 73.6 |
+| socialiser   | ambassador 34, replaced 9, promoted 8 | ambassador 29, replaced 21, promoted 1 |           50/51 → 40/51 |      33.8 / 73.0 |     15.9 / 47.6 |                5.16 |       66.9 / 64.6 |
+| reckless     | PNG 49, replaced 2                    | PNG 49, replaced 2                     |             0/51 → 0/51 |       18.5 / 0.2 |      18.5 / 0.2 |                   0 |         100 / 100 |
+| ignorer      | replaced 51                           | replaced 36, PNG 15                    |             0/51 → 0/51 |          0 / 4.4 |       1.2 / 1.1 |                3.00 |           88 / 86 |
+| press-reader | promoted 51                           | promoted 51                            |           51/51 → 51/51 |        100 / 100 |     76.2 / 96.2 |                4.24 |       76.2 / 96.2 |
+| newcomer     | promoted 51                           | promoted 51                            |           51/51 → 51/51 |        100 / 100 |     85.2 / 72.5 |                4.43 |       85.2 / 72.5 |
+
+No build is left without a promotion. Ignorer and reckless still lose; reckless posts end, or the bot picks too late, before any crisis resolves.
+
+**Not met:** careful promotion 75–90% and press-reader 80–97%. Both are 100%. The careful bots are nearly deterministic and their meters sit at their ceilings, so promotion is a step, not a slope: a search of about 300 variants of scar sizes (10–18) and effects found only 100%, about 96%, or about 76% with four builds at 0% (liver, novelist, sideevents, mixed-social), which puts press-reader below its floor. The authored scars are therefore kept and the test upper bounds are not tightened. Human playtests, or a promotion rule that looks at losses, are needed.
+
+One number changed: losing “suite” on Day 14 costs 12 HQ confidence instead of 14, so that the three competent bots together still reach the 80% good-ending threshold in sim.test.ts.
+
 ## Character-specific hospitality (16 December 2026)
 
 Measured after U-06: Ketu, Pavel and Ruth now have six authored hospitality scenes with 18 replies. A second outing remembers the first, earlier office conversations can alter the framing, and completed scenes return to generic hospitality. Replies use the existing social DP, cash, capacity and trust rules without an additional reward. This matrix covers 306 runs (6 bots, 17 builds, 3 seeds) through the real store, with bots queuing the same authored social decisions as the diary. The reduced and full simulation thresholds pass.

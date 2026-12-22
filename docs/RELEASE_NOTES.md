@@ -1,5 +1,18 @@
 # Release notes
 
+## Crises, 22 December 2026
+
+### What changed for players
+
+- **Four times in a posting, the telephone rings with three problems at once.** You can save one or two of them, never all three.
+- **Losses last.** Some put a permanent ceiling on your standing with HQ or the host, shown as a notch on the orbs. Letting your own staff down makes every later rescue dearer.
+- **Favours matter.** Somebody who owes you one can save a thing for free.
+- **A warning the day before,** a line per loss in the recap, and “What you let go” in the debrief.
+
+### Known and accepted
+
+- A very attentive player is still promoted almost every time, only with less to show for it.
+
 ## Meaningful choices, 21 December 2026
 
 Player feedback: still a bit lost, people in the wrong places, dialogues that led nowhere.

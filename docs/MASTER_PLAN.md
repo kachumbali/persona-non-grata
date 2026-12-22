@@ -319,6 +319,15 @@ Finish every system inside the one chapter that exists, then test it with five p
   - Give the build to five people from the diplomatic circuit. Ask three questions: did you finish, which moment did you retell to someone, where were you bored.
 - Done when: At least four of five testers finish the chapter and each can name a moment they retold. Their boredom points are logged as fixes.
 
+### C-07 Crises (done)
+
+- Type: Rules, screens and content · Size: M · Depends on: P-02
+- Goal: Attentive play was too safe. Make the player give something up.
+- Work:
+  - Four scheduled crises with three stakes each; rescuing costs DP or a favour, and at least one stake is always lost.
+  - Permanent ceilings on HQ and host standing, dearer rescues after abandoning staff, debrief sections for what was lost and saved.
+- Done when: A crisis can be answered, ignored or partly won, and its consequences last to the end of the posting. The simulation targets for promotion (75–90% careful) are still open; see docs/BALANCE_REPORT.md.
+
 ## M3: A career
 
 Link chapters into one career and build the intern chapter as the new beginning.
