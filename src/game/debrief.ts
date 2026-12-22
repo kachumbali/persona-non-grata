@@ -2,6 +2,7 @@
 import { activeChapter } from "./chapters";
 import { computeStats, TRAITS } from "./rules";
 import { taskQuality } from "./mission";
+import { promotionNeeds, crisisOutcomes } from "./crisis";
 import { REPUTATIONS, EARNED_QUIRKS } from "./personnel";
 import type { SavedGame } from "./store";
 
@@ -184,11 +185,29 @@ export function buildDebrief(g: Game): Debrief {
       (item) =>
         `${item.source}: ${item.text} (HQ ${item.before.confidence} → ${item.after.confidence}; host ${item.before.goodwill} → ${item.after.goodwill}).`,
     );
+  const crises = crisisOutcomes(flags);
+  const stakeLines = (key: "lost" | "saved") =>
+    crises.flatMap((o) => o[key].map((s) => `${s.label} · ${o.crisis.title}`));
+  const short = promotionNeeds(g.meters).filter((n) => n.now < n.need);
   const sections = [
+    ...(g.ending === "ambassador" && short.length
+      ? [
+          {
+            heading: "Why it was not a promotion",
+            lines: short.map((n) => `${n.label}: ${n.now}, and the board wanted ${n.need}`),
+          },
+        ]
+      : []),
     { heading: "Personnel file · Day 1 and last day", lines: personnelLines },
     { heading: "Epithet", lines: [epithet] },
     { heading: "Promotion board", lines: board.map((x) => `${x.name}: “${x.line}”`) },
     { heading: "The mission", lines: mission },
+    ...(crises.length
+      ? [
+          { heading: "What you let go", lines: stakeLines("lost") },
+          { heading: "What you saved", lines: stakeLines("saved") },
+        ]
+      : []),
     { heading: "People", lines: [...relations, ...owed, ...owing, ...falseRumours] },
     { heading: "Things you set in motion", lines: consequences },
     {

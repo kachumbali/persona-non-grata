@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { blocks, lastDay } from "../rules";
 import { recapOf } from "../recap";
+import { promotionText, ceilings, scarredBy } from "../crisis";
 import { dueInvitations } from "../calendar";
 import { availableFunds, money, playerTime, playerCapacity } from "../economy";
 import { useGame } from "../store";
@@ -33,11 +34,37 @@ const DEVICE_NAMES: Record<Device, string> = {
   blackberry: "BlockBerry mail",
 };
 
-function Orb({ label, value, kind }: { label: string; value: number; kind: "hq" | "host" }) {
+function Orb({
+  label,
+  value,
+  kind,
+  ceiling,
+  causes,
+}: {
+  label: string;
+  value: number;
+  kind: "hq" | "host";
+  /** The highest this meter can still reach, and the crises that lowered it. */
+  ceiling: number;
+  causes: string[];
+}) {
+  const capped = ceiling < 100 ? `Cannot rise above ${ceiling}: ${causes.join(", ")}` : "";
   return (
-    <div className="hud-orb-wrap" title={`${label} goodwill ${value}/100`}>
+    <div
+      className="hud-orb-wrap"
+      title={`${label} goodwill ${value}/100${capped ? `. ${capped}` : ""}`}
+    >
       <div className="hud-orb" data-kind={kind} data-low={value <= 25}>
         <div className="hud-orb-fill" style={{ height: `${Math.max(0, Math.min(100, value))}%` }} />
+        {capped && (
+          <span
+            className="hud-orb-notch"
+            role="img"
+            aria-label={capped}
+            title={capped}
+            style={{ bottom: `${ceiling}%` }}
+          />
+        )}
         <span className="hud-orb-value">{value}</span>
       </div>
       <span className="hud-label">{label}</span>
@@ -86,6 +113,7 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
     }
   }, [request]); // eslint-disable-line react-hooks/exhaustive-deps
   const recap = recapOf(g.report, g.goodwillHistory);
+  const caps = ceilings(g.storyFlags);
   const capacity = playerCapacity(g.character, g.energy, g.composure, g.alcohol, g.hangover);
   const used = g.pending.reduce((n, p) => n + playerTime(p), 0);
   const left = Math.max(0, capacity.total - used);
@@ -253,8 +281,8 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
                     (min 2, max 5)
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Goodwill shapes the ending; energy, composure and alcohol change how much DP you
-                    have for the current block.
+                    A promotion needs: {promotionText(g.meters)}. Energy, composure and alcohol
+                    change how much DP you have for the current block.
                   </p>
                 </details>
               </div>
@@ -337,7 +365,13 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
         </AlertDialogContent>
       </AlertDialog>
       <footer className="hud-bar" aria-label="Resources">
-        <Orb label="HQ" value={g.meters.confidence} kind="hq" />
+        <Orb
+          label="HQ"
+          value={g.meters.confidence}
+          kind="hq"
+          ceiling={caps.confidence}
+          causes={scarredBy("confidence", g.storyFlags)}
+        />
         <div className="hud-center">
           <div
             className="hud-slot"
@@ -385,7 +419,13 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
             End {block.name.toLowerCase()} <ArrowRight className="size-4" />
           </Button>
         </div>
-        <Orb label="Host" value={g.meters.goodwill} kind="host" />
+        <Orb
+          label="Host"
+          value={g.meters.goodwill}
+          kind="host"
+          ceiling={caps.goodwill}
+          causes={scarredBy("goodwill", g.storyFlags)}
+        />
       </footer>
     </>
   );

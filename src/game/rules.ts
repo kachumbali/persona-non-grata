@@ -162,10 +162,11 @@ export function setCapObserver(observer: typeof capObserver): void {
   capObserver = observer;
 }
 
-export function applyEffects(m: Meters, e: Partial<Meters>): Meters {
+/** `ceilings` are the highest values the meters can reach (crisis scars); absent means 100. */
+export function applyEffects(m: Meters, e: Partial<Meters>, ceilings?: Partial<Meters>): Meters {
   const out = { ...m };
   for (const k of Object.keys(m) as MeterKey[]) {
-    const next = clamp(out[k] + (e[k] ?? 0));
+    const next = Math.min(clamp(out[k] + (e[k] ?? 0)), ceilings?.[k] ?? 100);
     if (capObserver && e[k]) capObserver(k, e[k], next - out[k]);
     out[k] = next;
   }
@@ -316,6 +317,8 @@ export interface PendingDecision {
   languageLesson?: string | undefined;
   lessonLanguage?: string | undefined;
   examAnswers?: { question: string; answer: number }[] | undefined;
+  /** The answer to a crisis: the stakes to save, one of them optionally by favour. */
+  crisis?: { id: string; saved: string[]; favour?: string | undefined } | undefined;
 }
 export interface StoryChoice extends ChoiceGate {
   id: string;

@@ -149,6 +149,18 @@ export interface Report {
     }
   >;
   qualityByTask: Record<string, Record<string, number>>;
+  /** Crises: stakes saved and let go per run, final meter ceilings, and the share of runs promoted. */
+  crisisByBot: Record<
+    string,
+    {
+      saved: number;
+      lost: number;
+      lostStakes: Record<string, number>;
+      ceilingHq: number;
+      ceilingHost: number;
+      promoted: number;
+    }
+  >;
   routeLockouts: number;
   routeStats: Record<
     string,
@@ -450,6 +462,19 @@ export function aggregate(results: RunResult[]): Report {
         },
       ]),
     ),
+    crisisByBot: Object.fromEntries(
+      Object.entries(byBot).map(([bot, runs]) => [
+        bot,
+        {
+          saved: mean(runs.map((r) => r.crisisSaved.length)),
+          lost: mean(runs.map((r) => r.crisisLost.length)),
+          lostStakes: count(runs.flatMap((r) => r.crisisLost)),
+          ceilingHq: mean(runs.map((r) => r.meterCeilings.confidence)),
+          ceilingHost: mean(runs.map((r) => r.meterCeilings.goodwill)),
+          promoted: runs.filter((r) => r.ending === "promoted").length / (runs.length || 1),
+        },
+      ]),
+    ),
     routeLockouts: sum(results.map((run) => run.routeLockouts)),
     qualityByTask: results.reduce<Record<string, Record<string, number>>>((all, run) => {
       for (const [task, quality] of Object.entries(run.quality)) {
@@ -641,6 +666,22 @@ export function formatReport(r: Report): string {
     out.push(`${bot}: ${JSON.stringify(stats)}`);
   h("Endings per bot");
   out.push(endingTable(r.endingsByBot, r.endings, "bot"));
+  h("Crises: stakes per run, final ceilings and promotion share");
+  out.push(
+    table(
+      ["bot", "saved/run", "lost/run", "HQ ceiling", "Host ceiling", "promoted"],
+      Object.entries(r.crisisByBot).map(([bot, c]) => [
+        bot,
+        c.saved.toFixed(2),
+        c.lost.toFixed(2),
+        c.ceilingHq.toFixed(1),
+        c.ceilingHost.toFixed(1),
+        percentOf(c.promoted),
+      ]),
+    ),
+  );
+  for (const [bot, c] of Object.entries(r.crisisByBot))
+    out.push(`${bot} lost: ${JSON.stringify(c.lostStakes)}`);
   h("Personnel records and debriefs");
   for (const [bot, data] of Object.entries(r.personnelByBot))
     out.push(

@@ -501,3 +501,57 @@ describe("content checker on hospitality scenes", () => {
     );
   });
 });
+
+describe("crisis content", () => {
+  const bad = (change: (pack: ChapterPack) => void) => {
+    const pack = fresh();
+    change(pack);
+    return check(pack).filter((f) => f.file === "crises.json");
+  };
+  const paths = (findings: Finding[]) => findings.map((f) => f.path);
+
+  it("accepts the authored crises", () => {
+    expect(bad(() => {})).toEqual([]);
+  });
+  it("rejects unknown references, keys and meters", () => {
+    const findings = bad((pack) => {
+      const c = pack.crises![0]!;
+      c.npc = "nobody";
+      c.stakes[0]!.lostTrust = { nobody: -1 };
+      c.stakes[1]!.favourFrom = "nobody";
+      c.stakes[2]!.reopen = { task: "clearance", step: "nothing" };
+      (c.stakes[0] as unknown as Record<string, unknown>)["typo"] = true;
+      (c.stakes[1]!.scar as Record<string, number>)["fame"] = 3;
+    });
+    expect(findings.filter((f) => f.level === "error").length).toBeGreaterThanOrEqual(6);
+  });
+  it("holds the shape of a crisis", () => {
+    const findings = bad((pack) => {
+      const [a, b] = pack.crises!;
+      a!.stakes[2]!.staff = false;
+      a!.stakes[0]!.scar = {};
+      a!.day = pack.manifest.days;
+      b!.stakes.pop();
+      b!.day = 8;
+      b!.block = 0;
+      b!.npc = "anselm";
+    });
+    expect(paths(findings)).toEqual(
+      expect.arrayContaining(["[0].stakes", "[0].day", "[1].stakes", "[1].block"]),
+    );
+  });
+  it("needs the caller to be in, and time left to redo a step", () => {
+    const findings = bad((pack) => {
+      pack.crises![0]!.block = 3;
+      pack.crises![0]!.npc = "anselm";
+      pack.crises![2]!.day = 13;
+    });
+    expect(paths(findings)).toEqual(expect.arrayContaining(["[0].npc", "[2].stakes[1].reopen"]));
+  });
+  it("warns about long text", () => {
+    const findings = bad((pack) => {
+      pack.crises![0]!.title = "one two three four five six seven";
+    });
+    expect(findings).toMatchObject([{ level: "warning", path: "[0].title" }]);
+  });
+});

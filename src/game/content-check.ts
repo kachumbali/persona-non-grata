@@ -7,6 +7,8 @@ import { z } from "zod";
 import type { Invitation } from "./calendar";
 import type { Aftermath } from "./aftermath";
 import type { Topic } from "./dialogues";
+import type { Crisis } from "./chapters/types";
+import { presentAt } from "./presence";
 import type { StepRef } from "./chapters/types";
 import type { Email, StoryChoice, StoryEvent } from "./rules";
 import {
@@ -86,7 +88,8 @@ export const TEXT_LIMITS = {
  * - prefixes: `trait:` (a trait choice succeeded), `trait-accident:` (a recalled reply-all),
  *   `social:` (a social outing with someone), `dialogue:` (a finished dialogue topic),
  *   `reward:` (a one-off score reward for a source), `groundwork:` / `groundwork-by:` (a prepared
- *   mission step), `aftermath:` (a delayed consequence has arrived).
+ *   mission step), `aftermath:` (a delayed consequence has arrived), `crisis:` (what was saved
+ *   and lost in a crisis).
  */
 export const CODE_SET_FLAGS = {
   exact: [
@@ -106,6 +109,7 @@ export const CODE_SET_FLAGS = {
     "groundwork:",
     "groundwork-by:",
     "aftermath:",
+    "crisis:",
   ],
 } as const;
 
@@ -143,6 +147,12 @@ function buildSchemas(strict: boolean) {
     morale: opt(num),
     sanity: opt(num),
     budget: opt(num),
+  });
+  const meterEffects = obj({
+    confidence: opt(num),
+    goodwill: opt(num),
+    morale: opt(num),
+    sanity: opt(num),
   });
   const talkEffects = z.record(
     z.enum(["confidence", "goodwill", "morale", "sanity", "energy", "money"]),
@@ -672,6 +682,43 @@ function buildSchemas(strict: boolean) {
       }),
     ),
     idle: z.record(str, obj({ warm: str, cool: str })),
+    crises: z.array(
+      obj({
+        id: str,
+        day,
+        block: int.min(0).max(3),
+        npc: str,
+        title: str,
+        omen: str,
+        text: str,
+        stakes: z.array(
+          obj({
+            id: str,
+            label: str,
+            atRisk: str,
+            saved: str,
+            lost: str,
+            savedEffects: opt(meterEffects),
+            savedTrust: opt(z.record(str, num)),
+            lostEffects: opt(meterEffects),
+            lostTrust: opt(z.record(str, num)),
+            lostCash: opt(int.min(0)),
+            reopen: opt(obj({ task: str, step: str })),
+            scar: opt(
+              obj({
+                confidence: opt(int.min(1).max(100)),
+                goodwill: opt(int.min(1).max(100)),
+                morale: opt(int.min(1).max(100)),
+                sanity: opt(int.min(1).max(100)),
+              }),
+            ),
+            favourFrom: opt(str),
+            favourLabel: opt(str),
+            staff: opt(z.boolean()),
+          }),
+        ),
+      }),
+    ),
   } satisfies Record<keyof ChapterPack, z.ZodTypeAny>;
 }
 
@@ -723,6 +770,7 @@ const FILE_NAMES: Record<keyof ChapterPack, string> = {
   mailChoices: "mail-choices.json",
   aftermaths: "aftermaths.json",
   idle: "idle.json",
+  crises: "crises.json",
   demarches: "demarches.json",
 };
 
@@ -2319,6 +2367,87 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
     for (const id of Object.keys(idle)) refCheck(characterIds, "character id", id, f, id);
     for (const id of characterIds)
       if (!idle[id]) error(f, id, `Character "${id}" has no idle lines`);
+  }
+
+  const crises = (pack.crises === undefined ? undefined : parseFile("crises", pack.crises, add)) as
+    Crisis[] | undefined;
+  if (crises) {
+    const f = F.crises;
+    duplicates(
+      crises,
+      (c) => c.id,
+      (i, id) => error(f, pathOf([i, "id"]), `Duplicate crisis id "${id}"`),
+    );
+    duplicates(
+      crises,
+      (c) => `${c.day}:${c.block}`,
+      (i) => error(f, pathOf([i, "block"]), "Two crises share a block"),
+    );
+    crises.forEach((crisis, i) => {
+      const at = (...rest: Part[]) => pathOf([i, ...rest]);
+      // The omen needs a morning before, and the last day is for the arrival.
+      if (days && (crisis.day < 2 || crisis.day >= days))
+        error(f, at("day"), `A crisis must fall on days 2..${days - 1}`);
+      if (manifest && crisis.block >= manifest.blocks.length)
+        error(f, at("block"), "No such block");
+      refCheck(characterIds, "character id", crisis.npc, f, at("npc"));
+      const caller = characters.find((c) => c.id === crisis.npc);
+      if (caller && !presentAt(caller, crisis.block))
+        error(f, at("npc"), `${caller.name} is not in during this block`);
+      if ((invitations ?? []).some((v) => v.day === crisis.day && v.block === crisis.block))
+        error(f, at("block"), "An invitation is scheduled in the same block");
+      for (const key of ["title", "omen", "text"] as const)
+        needText(crisis[key], f, [i, key], `crisis ${key}`);
+      limit(crisis.title, 6, f, [i, "title"], "Crisis title");
+      limit(crisis.text, 60, f, [i, "text"], "Crisis text");
+      if (crisis.stakes.length !== 3) error(f, at("stakes"), "A crisis has exactly 3 stakes");
+      if (crisis.stakes.filter((s) => s.staff).length !== 1)
+        error(f, at("stakes"), "A crisis has exactly one staff stake");
+      for (const meter of ["confidence", "goodwill"] as const)
+        if (!crisis.stakes.some((s) => s.scar?.[meter]))
+          error(f, at("stakes"), `A crisis needs at least one ${meter} scar`);
+      duplicates(
+        crisis.stakes,
+        (s) => s.id,
+        (j, id) => error(f, at("stakes", j, "id"), `Duplicate stake id "${id}"`),
+      );
+      crisis.stakes.forEach((stake, j) => {
+        const path: Part[] = [i, "stakes", j];
+        const limits = [
+          ["label", 12],
+          ["atRisk", 20],
+          ["saved", 30],
+          ["lost", 30],
+        ] as const;
+        for (const [key, max] of limits) {
+          needText(stake[key], f, [...path, key], `stake ${key}`);
+          limit(stake[key], max, f, [...path, key], `Stake ${key}`);
+        }
+        for (const key of ["savedTrust", "lostTrust"] as const)
+          for (const id of Object.keys(stake[key] ?? {}))
+            refCheck(characterIds, "character id", id, f, pathOf([...path, key, id]));
+        refCheck(
+          characterIds,
+          "character id",
+          stake.favourFrom,
+          f,
+          pathOf([...path, "favourFrom"]),
+        );
+        if (!!stake.favourFrom !== !!stake.favourLabel)
+          error(f, pathOf(path), "favourFrom and favourLabel go together");
+        limit(stake.favourLabel, 12, f, [...path, "favourLabel"], "Favour label");
+        if (stake.reopen) {
+          checkStep(stake.reopen, f, [...path, "reopen"]);
+          if (days && crisis.day > days - 3)
+            error(f, pathOf([...path, "reopen"]), "Too late in the chapter to reopen a step");
+          const step = manifest?.missionSteps?.[stake.reopen.task]?.find(
+            (s) => s.id === stake.reopen?.step,
+          );
+          if (step && step.earliestDay > crisis.day)
+            error(f, pathOf([...path, "reopen"]), "That step cannot be done by the crisis day");
+        }
+      });
+    });
   }
 
   // Flags: read but never set is an error, set but never read a warning.

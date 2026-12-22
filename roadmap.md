@@ -61,3 +61,4 @@
 - [x] P-03: "What now?" panel, first-day line, block recap with causes.
 - [x] P-04: humor pass and escalating running gags (docs/audit/P-04.md).
 - [x] P-05: company in quiet evenings, readable confirmations, phone layout of rooms.
+- [x] C-07: four crises in which something is always lost, with lasting ceilings, favours and a debrief of what you let go.

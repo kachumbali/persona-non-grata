@@ -37,6 +37,21 @@ import {
 import { create } from "zustand";
 import { activeChapter, activeChapterId, DEFAULT_CHAPTER_ID } from "./chapters";
 import { dueInvitations } from "./calendar";
+import {
+  activeCrisis,
+  blockEvent,
+  ceilings,
+  choiceDp,
+  choiceError,
+  crisesOf,
+  crisisById,
+  crisisFlag,
+  crisisOn,
+  lossList,
+  rescueCost,
+  spareFavours,
+  MAX_RESCUE_DP,
+} from "./crisis";
 import { AFTERMATH_PREFIX, describeOutcome, dueAftermaths, stepName } from "./aftermath";
 import { addGroundwork, groundworkDp, hasGroundwork, spendGroundwork } from "./groundwork";
 import {
@@ -429,6 +444,58 @@ function resolveSocialScene(s: GameState, requested: PendingDecision): PendingDe
   };
 }
 
+/** The favour each planned route would spend. */
+function routeFavours(s: GameState, plan: PendingDecision[]): (string | undefined)[] {
+  return plan.map((p) => {
+    if (!p.task || !p.step || !p.route) return undefined;
+    const route = findStep(p.task, p.step)?.routes?.find((r) => r.id === p.route);
+    return route && routeFavourToSpend(route, routeContext(s, p.task, p.step));
+  });
+}
+/** The favour a planned crisis answer would spend. */
+const crisisFavour = (plan: PendingDecision[]): string | undefined =>
+  plan
+    .flatMap((p) =>
+      p.crisis?.favour
+        ? (crisisById(p.crisis.id)?.stakes.find((x) => x.id === p.crisis?.favour)?.favourFrom ?? [])
+        : [],
+    )
+    .at(0);
+
+/** An answer to this block's crisis. The store, not the screen, decides the DP and the rest. */
+function checkCrisis(s: GameState, requested: PendingDecision): QueueResult {
+  const crisis = activeCrisis(s);
+  if (!crisis || !requested.crisis || crisis.id !== requested.crisis.id)
+    return { error: "That matter is no longer open." };
+  const { saved, favour } = requested.crisis;
+  const old = s.pending.filter((p) => !p.crisis);
+  const problem = choiceError(
+    crisis,
+    { saved, favour },
+    spareFavours(s.favours.owedToYou, routeFavours(s, old)),
+  );
+  if (problem) return { error: problem };
+  const dp = choiceDp(crisis, { saved, favour }, s.storyFlags);
+  const total = playerCapacity(s.character, s.energy, s.composure, s.alcohol, s.hangover).total;
+  const left = total - old.reduce((n, p) => n + playerTime(p), 0);
+  if (dp > left) return { error: `That needs ${dp} DP and you have ${Math.max(0, left)} left.` };
+  const plan: PendingDecision[] = [
+    ...old,
+    {
+      id: `crisis-${crisis.id}`,
+      kind: "event",
+      source: crisis.title,
+      text: crisis.title,
+      effects: {},
+      timeCost: dp,
+      cashCost: 0,
+      crisis: { id: crisis.id, saved: [...saved], ...(favour ? { favour } : {}) },
+    },
+  ];
+  const error = validatePlan(plan, s.block, s.economy, total);
+  return error ? { error } : { plan };
+}
+
 /** The checks a queued decision must pass, as pure data: the plan it would make, or why not. */
 type QueueResult =
   { plan: PendingDecision[]; error?: undefined } | { error: string; plan?: undefined };
@@ -438,6 +505,14 @@ export function checkQueue(
   replacePlayer = false,
 ): QueueResult {
   if (!s.character || s.ending) return { error: "" };
+  if (requested.crisis) return checkCrisis(s, requested);
+  if (
+    requested.eventId &&
+    crisisOn(s.day, s.block) &&
+    s.events[s.block]?.id === requested.eventId &&
+    !campaign().events.some((e) => e.id === requested.eventId && (e as StoryEvent).location)
+  )
+    return { error: "Something more urgent has taken its place." };
   if (
     requested.interpreter &&
     (!requested.languageGate ||
@@ -562,7 +637,7 @@ export function checkQueue(
   const old = s.pending.filter(
     (p) =>
       !(decision.kind === "social" && p.kind === "social") &&
-      !(replacePlayer && playerTime(p) > 0 && !p.id.startsWith("travel-")),
+      !(replacePlayer && playerTime(p) > 0 && !p.id.startsWith("travel-") && !p.crisis),
   );
   const prepared = planDemarche({ ...s, pending: old }, decision);
   if (typeof prepared === "string") {
@@ -592,7 +667,7 @@ export function checkQueue(
             })(),
         ).length
       : 0;
-    if (who && reserved >= (s.favours.owedToYou[who] ?? 0)) {
+    if (who && reserved + (crisisFavour(old) === who ? 1 : 0) >= (s.favours.owedToYou[who] ?? 0)) {
       return { error: "That favour is already promised to another route." };
     }
     const newFlag = route?.consequences?.flag;
@@ -712,7 +787,11 @@ export const useGame = create<GameState>()(
         const text = useful
           ? `Capital receives: ${clipping.headline}.`
           : "Capital asks you to stop forwarding the horoscope.";
-        const meters = applyEffects(s.meters, { confidence: useful ? 2 : -1 });
+        const meters = applyEffects(
+          s.meters,
+          { confidence: useful ? 2 : -1 },
+          ceilings(s.storyFlags),
+        );
         const entry = { day: s.day, time: s.minute, text };
         set({
           meters,
@@ -889,6 +968,7 @@ export const useGame = create<GameState>()(
                   p.eventId ||
                   p.special ||
                   p.socialScene ||
+                  p.crisis ||
                   (p.task &&
                     (p.step ? stepDone(s.missionSteps, p.task, p.step) : s.visit[p.task])) ||
                   p.remainingBlocks,
@@ -1058,6 +1138,15 @@ export const useGame = create<GameState>()(
       advance: () => {
         const s = get();
         if (!s.character || s.ending) return;
+        // A crisis answer is checked again, and costs what the store says it costs.
+        if (s.pending.some((p) => p.crisis)) {
+          const item = s.pending.find((p) => p.crisis)!;
+          const checked = checkCrisis(s, item);
+          if (checked.error !== undefined) {
+            set({ planError: checked.error });
+            return;
+          }
+        }
         const invalid = validatePlan(
           s.pending,
           s.block,
@@ -1119,6 +1208,8 @@ export const useGame = create<GameState>()(
         const routeHistory = [...s.routeHistory];
         let routeChanges = s.routeChanges;
         let delayedRouteEffects = structuredClone(s.delayedRouteEffects);
+        const crisis = activeCrisis(s);
+        const crisisAnswer = s.pending.find((p) => p.crisis)?.crisis;
         const record = (
           source: string,
           text: string,
@@ -1127,7 +1218,7 @@ export const useGame = create<GameState>()(
           at: { day: number; time: number } = { day: s.day, time: s.minute },
         ) => {
           const before = meters;
-          meters = applyEffects(before, effects);
+          meters = applyEffects(before, effects, ceilings(storyFlags));
           history.push(recordGoodwillChange(before, meters, { ...at, source, text, kind }));
           results.push({ ...at, text });
         };
@@ -1152,6 +1243,27 @@ export const useGame = create<GameState>()(
             });
           }
         };
+        /** A way used for a step that has to be done again is spent, unless it was the official one. */
+        const dropRoute = (task: string, step: string, id: string | undefined) => {
+          const key = `${task}.${step}`;
+          const route = findStep(task, step)?.routes?.find((r) => r.id === id);
+          if (route && route.kind !== "official") {
+            spentRoutes[key] = [...new Set([...(spentRoutes[key] ?? []), route.id])];
+            routeChanges++;
+          }
+          delete usedRoutes[key];
+        };
+        const reopenDone = (task: string, step: string) => {
+          dropRoute(task, step, usedRoutes[`${task}.${step}`]);
+          delete stepQualities[task]?.[step];
+        };
+        const cancelDelivery = (task: string, step: string) => {
+          const delivery = routeDeliveries[`${task}.${step}`];
+          if (!delivery) return false;
+          dropRoute(task, step, delivery.route);
+          delete routeDeliveries[`${task}.${step}`];
+          return true;
+        };
         let ending: Ending | null = null;
         for (const row of capacityLedger(
           s.pending,
@@ -1168,7 +1280,17 @@ export const useGame = create<GameState>()(
             );
           }
         }
+        // The favour is called in before anything else in the block can want it.
+        const favourStake = crisis?.stakes.find((x) => x.id === crisisAnswer?.favour);
+        if (favourStake?.favourFrom) {
+          const who = favourStake.favourFrom;
+          favours.owedToYou[who] = Math.max(0, (favours.owedToYou[who] ?? 0) - 1);
+        }
         for (const p of s.pending) {
+          if (p.crisis) {
+            energy = clamp(energy - 5 * playerTime(p));
+            continue;
+          }
           if (p.examAnswers) {
             examAttempts++;
             const host = activeChapter().manifest.hostLanguage;
@@ -1921,6 +2043,80 @@ export const useGame = create<GameState>()(
           ending = pickEnding(meters, false, visit);
           if (ending) break;
         }
+        if (!ending && crisis) {
+          const name = (id: string) => firstName(id);
+          const saved = new Set(crisisAnswer?.saved ?? []);
+          const kind = crisisAnswer ? "Outcome" : "Missed instruction";
+          if (!crisisAnswer)
+            results.push({
+              day: s.day,
+              time: s.minute,
+              text: `${crisis.title}: nobody answered. All three are lost.`,
+            });
+          const trust = (changes: Record<string, number> | undefined) => {
+            for (const [who, delta] of Object.entries(changes ?? {})) {
+              const person = colleagues[who];
+              if (person) person.trust = clamp(person.trust + delta);
+            }
+          };
+          const later = crisesOf().some(
+            (x) => x.day > crisis.day || (x.day === crisis.day && x.block > crisis.block),
+          );
+          const surcharge = later && rescueCost(crisis, storyFlags) < MAX_RESCUE_DP;
+          // What is saved is applied first, so that a new ceiling cannot swallow it.
+          const ordered = [...crisis.stakes].sort(
+            (a, b) => Number(saved.has(b.id)) - Number(saved.has(a.id)),
+          );
+          for (const stake of ordered) {
+            if (saved.has(stake.id)) {
+              storyFlags.push(crisisFlag(crisis.id, "saved", stake.id));
+              storyFlagDays[crisisFlag(crisis.id, "saved", stake.id)] = s.day;
+              trust(stake.savedTrust);
+              record(
+                stake.label,
+                `${stake.label} (saved${crisisAnswer?.favour === stake.id ? " by a favour" : ""}). ${stake.saved}`,
+                stake.savedEffects ?? {},
+                kind,
+              );
+              continue;
+            }
+            const effects = crisisAnswer
+              ? (stake.lostEffects ?? {})
+              : missedEffects(stake.lostEffects ?? {}, stats.deniability);
+            const before = ceilings(storyFlags);
+            let reopens: string | undefined;
+            if (stake.reopen) {
+              const { task, step } = stake.reopen;
+              const done = stepDone(missionSteps, task, step);
+              if (done) {
+                missionSteps[task] = (missionSteps[task] ?? []).filter((id) => id !== step);
+                reopenDone(task, step);
+              }
+              if (cancelDelivery(task, step) || done) {
+                visit[task] = false;
+                reopens = stepName({ task, step });
+                economy.missionReserve = missionReserve(missionSteps);
+              }
+            }
+            const free = economy.funds - economy.ringFence - (economy.missionReserve ?? 0);
+            const cash = Math.min(stake.lostCash ?? 0, Math.max(0, free));
+            economy.funds -= cash;
+            trust(stake.lostTrust);
+            storyFlags.push(crisisFlag(crisis.id, "lost", stake.id));
+            storyFlagDays[crisisFlag(crisis.id, "lost", stake.id)] = s.day;
+            const costs = lossList(
+              { ...stake, lostEffects: effects, lostCash: cash },
+              { ceilings: before, name, money, reopens, surcharge },
+            );
+            record(
+              stake.label,
+              `${stake.label} (let go). ${stake.lost}${costs.length ? ` (${costs.join("; ")}.)` : ""}`,
+              effects,
+              kind,
+            );
+          }
+          ending = pickEnding(meters, false, visit);
+        }
         if (!ending)
           for (const instruction of chapterDemarches()) {
             const status = demarcheStatus(instruction, demarcheProgress, s.day, s.block);
@@ -1947,7 +2143,7 @@ export const useGame = create<GameState>()(
           }
         // Unaddressed episodes expire at the end of their scheduled block.
         if (!ending) {
-          const scheduled = s.events[s.block];
+          const scheduled = blockEvent(s);
           // Older saves may still contain a follow-up that is now a location lead.
           const event =
             scheduled &&
@@ -2080,34 +2276,10 @@ export const useGame = create<GameState>()(
           for (const task of Object.keys(landed.progress)) {
             missionSteps[task] = landed.progress[task] ?? [];
           }
-          for (const target of landed.reopened) {
-            const key = `${target.task}.${target.step}`;
-            const used = usedRoutes[key];
-            const route = findStep(target.task, target.step)?.routes?.find((r) => r.id === used);
-            if (route && route.kind !== "official") {
-              spentRoutes[key] = [...new Set([...(spentRoutes[key] ?? []), route.id])];
-              routeChanges++;
-            }
-            delete usedRoutes[key];
-            const qualities = stepQualities[target.task];
-            if (qualities) delete qualities[target.step];
-          }
+          for (const target of landed.reopened) reopenDone(target.task, target.step);
           for (const { id } of landed.texts) {
             const setback = activeChapter().manifest.setbacks.find((item) => item.id === id);
-            for (const target of setback?.targets ?? []) {
-              const key = `${target.task}.${target.step}`;
-              const delivery = routeDeliveries[key];
-              if (!delivery) continue;
-              const route = findStep(target.task, target.step)?.routes?.find(
-                (item) => item.id === delivery.route,
-              );
-              if (route && route.kind !== "official") {
-                spentRoutes[key] = [...new Set([...(spentRoutes[key] ?? []), route.id])];
-                routeChanges++;
-              }
-              delete usedRoutes[key];
-              delete routeDeliveries[key];
-            }
+            for (const target of setback?.targets ?? []) cancelDelivery(target.task, target.step);
           }
           for (const { id, text } of landed.texts) {
             const setback = activeChapter().manifest.setbacks.find((x) => x.id === id);
@@ -2124,6 +2296,9 @@ export const useGame = create<GameState>()(
               text: `${text}${reopened.length ? ` Reopened: ${reopened.join("; ")}.` : ""}`,
             });
           }
+          for (const coming of crisesOf())
+            if (coming.day === day + 1)
+              results.push({ day, time: blocks()[0]?.time ?? 480, text: coming.omen });
           economy.missionReserve = missionReserve(missionSteps);
           for (const [key, delivery] of Object.entries(routeDeliveries)) {
             if (delivery.dueDay > day) continue;

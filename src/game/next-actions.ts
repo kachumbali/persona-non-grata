@@ -4,6 +4,7 @@
  * (`checkQueue`), and the order never contradicts the end-of-block confirmation.
  */
 import { agendaItems } from "./agenda";
+import { activeCrisis, blockEvent } from "./crisis";
 import type { ChapterPack } from "./chapters";
 import type { MissionStep } from "./chapters/types";
 import { demarches, statusOf, tick } from "./demarche";
@@ -332,7 +333,15 @@ export function nextActions(g: GameState, chapter: ChapterPack): NextAction[] {
 
   // a. The call or visitor of this block.
   const popups: NextAction[] = [];
-  const scheduled = g.events[g.block];
+  const crisis = activeCrisis(g, chapter.crises ?? []);
+  if (crisis && !g.pending.some((p) => p.crisis))
+    popups.push({
+      id: `crisis-${crisis.id}`,
+      title: `Decide: ${crisis.title}`,
+      why: "You cannot save everything. Unanswered at the end of this block, all three are lost.",
+      target: { kind: "event" },
+    });
+  const scheduled = blockEvent(g);
   const event = scheduled && events.find((e) => e.id === scheduled.id);
   if (
     scheduled &&

@@ -7,6 +7,7 @@ import type {
   ChapterManifest,
   ChapterPack,
   ConversationPayoff,
+  Crisis,
   EmbassyData,
   HospitalityScene,
   PostingBriefingData,
@@ -29,6 +30,7 @@ import staffDuties from "./port-hesperia-2006/staff-duties.json";
 import demarches from "./port-hesperia-2006/demarches.json";
 import aftermaths from "./port-hesperia-2006/aftermaths.json";
 import idle from "./port-hesperia-2006/idle.json";
+import crises from "./port-hesperia-2006/crises.json";
 
 export type * from "./types";
 
@@ -51,6 +53,7 @@ export const portHesperia2006: ChapterPack = {
   demarches: demarches as DemarchePack,
   aftermaths: aftermaths as unknown as Aftermath[],
   idle: idle as Record<string, { warm: string; cool: string }>,
+  crises: crises as unknown as Crisis[],
 };
 
 const registry = new Map<string, ChapterPack>([[portHesperia2006.manifest.id, portHesperia2006]]);

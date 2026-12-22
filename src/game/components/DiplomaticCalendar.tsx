@@ -6,6 +6,7 @@ import {
   type Invitation,
   type InvitationResponse,
 } from "../calendar";
+import { blockEvent } from "../crisis";
 import { capacityLedger, money, playerCapacity, staffDuty } from "../economy";
 import { blocks, campaign, locationStories, type StoryEvent } from "../rules";
 import { useGame } from "../store";
@@ -15,7 +16,7 @@ export function DiplomaticCalendar() {
   const [worker, setWorker] = useState("");
   const [overload, setOverload] = useState(false);
   const [notice, setNotice] = useState("");
-  const scheduled = g.events[g.block];
+  const scheduled = blockEvent(g);
   const currentStory =
     scheduled &&
     !(campaign().events as StoryEvent[]).find((event) => event.id === scheduled.id)?.location

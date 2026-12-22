@@ -643,11 +643,7 @@
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0 3px,
-    var(--intro-grid) 3px 4px
-  );
+  background: repeating-linear-gradient(0deg, transparent 0 3px, var(--intro-grid) 3px 4px);
 }
 .intro-content {
   position: relative;
@@ -1022,6 +1018,14 @@
 }
 .hud-orb[data-low="true"] {
   animation: pin-bob 0.9s steps(2) infinite;
+}
+/* A crisis scar: the meter cannot rise past this line. */
+.hud-orb-notch {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent);
 }
 .hud-orb-value {
   position: absolute;

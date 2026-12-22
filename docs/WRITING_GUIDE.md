@@ -133,6 +133,18 @@ Based on the existing content (measured in words).
 
 Shorter is nearly always funnier. Put the joke at the end of the sentence.
 
+## Crises
+
+A crisis (crises.json) is a telephone call with three things in trouble, and the player cannot save all of them.
+
+- All three must be worth saving. If one is obviously disposable, there is no decision.
+- The `text` is the caller speaking: what happened, in their voice, with one concrete image. Each `atRisk` line is the joke and names the thing that will break.
+- Exactly one stake is `staff: true`: the person or team nobody at Capital would notice. Letting it go makes later rescues dearer.
+- `savedText` and `lostText` say what happened, not what it cost. The game lists the costs itself.
+- A scar `label` is a short motto for a permanent limit (“One socket at a time”). It is shown on the HUD weeks later, so it must make sense on its own.
+- A `favourLabel` says what the favour does, starting with the person’s name.
+- Limits in words: title 6, text 60, `atRisk` 20, saved and lost text 30, stake label 12.
+
 ## Setting rules
 
 - **Bellaluxe** is the fictional player country and the embassy's home.

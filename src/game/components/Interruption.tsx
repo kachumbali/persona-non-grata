@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { campaign, type PendingDecision, type StoryChoice, type StoryEvent } from "../rules";
 import { checkQueue, useGame } from "../store";
 import { capacityLedger, staffDuty } from "../economy";
+import { blockEvent } from "../crisis";
 import { interruptionView, type InterruptionKind } from "../interruption";
 import { Portrait } from "./Portrait";
 
@@ -46,7 +47,7 @@ const displayReason = (reason: string | undefined): string | undefined => {
 /** Story episodes arrive in the main game as a call, a fax or someone at your door. */
 export function Interruption() {
   const g = useGame();
-  const event = g.events[g.block];
+  const event = blockEvent(g);
   const answered = !!event && g.pending.some((p) => p.eventId === event.id);
   const [open, setOpen] = useState(true);
   const [notice, setNotice] = useState("");

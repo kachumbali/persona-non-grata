@@ -1,0 +1,189 @@
+[
+  {
+    "id": "power-cut",
+    "day": 5,
+    "block": 1,
+    "npc": "pavel",
+    "title": "One socket at a time",
+    "omen": "The lights flicker during breakfast. Pavel writes down the time.",
+    "text": "The district has lost its power, and the generator has opinions about load. It will not run everything until tonight. Pavel is on the line with a list of what is plugged in, ranked by who will complain in writing.",
+    "stakes": [
+      {
+        "id": "secure-fax",
+        "label": "Keep the secure fax running",
+        "atRisk": "Capital is halfway through sending something it calls final.",
+        "saved": "All forty pages arrive. Page forty says to disregard the first thirty-nine. Capital notes your readiness.",
+        "lost": "Capital receives an engaged tone for five hours and concludes that you are engaged. A colleague is asked to look into you.",
+        "savedEffects": { "confidence": 2 },
+        "lostEffects": { "confidence": -9 },
+        "scar": { "confidence": 12 }
+      },
+      {
+        "id": "consular-queue",
+        "label": "Light the consular hall",
+        "atRisk": "Sixty people are holding numbered tickets in the dark.",
+        "saved": "The queue moves. Ticket 41 thanks Ines and asks whether the light is included in the fee.",
+        "lost": "The hall is cleared by torchlight. The evening news shows sixty numbered tickets and no numbers being called.",
+        "savedEffects": { "goodwill": 2 },
+        "lostEffects": { "goodwill": -9 },
+        "lostTrust": { "ines": -6 },
+        "scar": { "goodwill": 14 },
+        "favourFrom": "port-officer",
+        "favourLabel": "Mira lends a harbour floodlight"
+      },
+      {
+        "id": "kitchen",
+        "label": "Save Ketu’s cold store",
+        "atRisk": "The reception menu is thawing, in alphabetical order.",
+        "saved": "The cold store holds. Ketu seals the door and lists you among the people who may open it.",
+        "lost": "Ketu serves the entire reception menu to the staff by four o’clock, before it spoils. It is excellent. Nobody mentions you in the toast.",
+        "savedEffects": { "morale": 3 },
+        "savedTrust": { "ketu": 5 },
+        "lostEffects": { "morale": -10 },
+        "lostTrust": { "ketu": -12, "sola": -4 },
+        "lostCash": 400,
+        "staff": true
+      }
+    ]
+  },
+  {
+    "id": "early-inspector",
+    "day": 7,
+    "block": 2,
+    "npc": "maxim",
+    "title": "The inspector is early",
+    "omen": "A hotel in town confirms a room for an inspector from Capital. Nobody in Capital has mentioned an inspector.",
+    "text": "Maxim is whispering. An inspector from Capital is in the lobby, three months early, with an empty notebook. “They asked to see everything. I offered coffee. I think I can offer it once more.”",
+    "stakes": [
+      {
+        "id": "petty-cash",
+        "label": "Sit through the petty cash book",
+        "atRisk": "Four ambassadors have signed for the same umbrella.",
+        "saved": "You explain the umbrella for two hours. The inspector writes “plausible”, which Pavel has framed.",
+        "lost": "The inspector finds the umbrella alone. The report runs to nineteen pages and has a drawing.",
+        "savedEffects": { "confidence": 2 },
+        "savedTrust": { "pavel": 3 },
+        "lostEffects": { "confidence": -9 },
+        "scar": { "confidence": 12 }
+      },
+      {
+        "id": "local-partners",
+        "label": "Protect the local partners’ grant",
+        "atRisk": "The clinic’s receipts are in Ombrazian, and one is on a napkin.",
+        "saved": "The napkin is accepted as an original. Elise asks that it be returned after inspection.",
+        "lost": "The grant is suspended pending a better napkin. The clinic’s director tells the Ministry before you can.",
+        "savedEffects": { "goodwill": 2 },
+        "lostEffects": { "goodwill": -9 },
+        "lostTrust": { "development": -6 },
+        "scar": { "goodwill": 14 },
+        "favourFrom": "eu",
+        "favourLabel": "Celeste declares the grant jointly audited"
+      },
+      {
+        "id": "overtime",
+        "label": "Stand by the overtime sheet",
+        "atRisk": "Sola’s team has been paid for hours that, officially, the day does not have.",
+        "saved": "You sign for every hour. The inspector asks when people sleep. Sola says that this was the question.",
+        "lost": "The overtime is cancelled back to March. Sola thanks you for the information and goes home at five, with everybody.",
+        "savedEffects": { "morale": 3 },
+        "savedTrust": { "sola": 5 },
+        "lostEffects": { "morale": -10 },
+        "lostTrust": { "sola": -12, "pavel": -4, "ketu": -4 },
+        "staff": true
+      }
+    ]
+  },
+  {
+    "id": "margin-notes",
+    "day": 10,
+    "block": 1,
+    "npc": "press",
+    "title": "The version with comments",
+    "omen": "Lucien asks which programme is the final one. Several people answer, with confidence.",
+    "text": "Lucien has published the visit programme. “Engagement is extraordinary. One small thing. It was the version with your comments in the margin.” Three people have already found the comment about themselves.",
+    "stakes": [
+      {
+        "id": "ministers-office",
+        "label": "Call the Minister’s Office first",
+        "atRisk": "Your note beside the Minister’s speech reads “can this be shorter, or not be”.",
+        "saved": "You present the comment as editorial support. The Minister’s Office cuts four minutes and claims them.",
+        "lost": "The Minister reads the comment aloud to a full meeting, twice, the second time slowly.",
+        "savedEffects": { "confidence": 2 },
+        "lostEffects": { "confidence": -10 },
+        "scar": { "confidence": 13 }
+      },
+      {
+        "id": "director-ndao",
+        "label": "Go to Director Ndao in person",
+        "atRisk": "Beside his name it says “decorative?”.",
+        "saved": "You explain that the question mark was sincere. Director Ndao accepts this and has it stamped.",
+        "lost": "Director Ndao finds a decorative irregularity in your landing form. It must be submitted again.",
+        "savedEffects": { "goodwill": 2 },
+        "savedTrust": { "protocol": 3 },
+        "lostEffects": { "goodwill": -8 },
+        "lostTrust": { "protocol": -5 },
+        "scar": { "goodwill": 14 },
+        "reopen": { "task": "clearance", "step": "landing-form" },
+        "favourFrom": "golf",
+        "favourLabel": "Bako tells Ndao it was a compliment"
+      },
+      {
+        "id": "lucien",
+        "label": "Take the blame for Lucien",
+        "atRisk": "Capital would like one name by three o’clock.",
+        "saved": "You give Capital your own name. Capital already had it. Lucien stops posting for almost a day.",
+        "lost": "Capital receives Lucien’s name. Every colleague now sends you the final version, the previous version and a witness.",
+        "savedEffects": { "morale": 3 },
+        "savedTrust": { "press": 6 },
+        "lostEffects": { "morale": -10 },
+        "lostTrust": { "press": -12, "anselm": -4, "maxim": -4 },
+        "staff": true
+      }
+    ]
+  },
+  {
+    "id": "day-before",
+    "day": 14,
+    "block": 0,
+    "npc": "sola",
+    "title": "Everything, by lunchtime",
+    "omen": "Everything is confirmed. Pavel has seen this before and does not unpack his coat.",
+    "text": "Sola has three telephones. “The hotel has given the Minister’s suite to a wedding. The Ministry has two seating plans and one table. And nobody downstairs has slept since the parade. I can hold one line. You cannot hold the others.”",
+    "stakes": [
+      {
+        "id": "suite",
+        "label": "Win back the Minister’s suite",
+        "atRisk": "The bride has already unpacked.",
+        "saved": "The couple accept the honeymoon suite and a signed portrait. The Minister is told the petals are standard.",
+        "lost": "The Minister is given the room above the wedding. The band has been asked to play until the speeches, which are at two.",
+        "savedEffects": { "confidence": 2 },
+        "lostEffects": { "confidence": -12 },
+        "scar": { "confidence": 14 }
+      },
+      {
+        "id": "one-table",
+        "label": "Settle the Ministry’s seating",
+        "atRisk": "Both plans put somebody important beside the kitchen door.",
+        "saved": "You move the kitchen door. On paper, this takes one signature.",
+        "lost": "Both plans are used. Eleven guests have two seats, and the Deputy Foreign Minister has a view.",
+        "savedEffects": { "goodwill": 2 },
+        "lostEffects": { "goodwill": -14 },
+        "scar": { "goodwill": 14 },
+        "favourFrom": "protocol",
+        "favourLabel": "Director Ndao finds a third plan"
+      },
+      {
+        "id": "night-shift",
+        "label": "Send the night shift home",
+        "atRisk": "Bianca is asleep standing up, in a chain of command.",
+        "saved": "You cover the desk yourself. The staff return at six, with breakfast, and do not make a point of it.",
+        "lost": "Everybody stays. By midnight the motorcade has been rehearsed in the corridor, with chairs, and nobody has laughed.",
+        "savedEffects": { "morale": 4 },
+        "savedTrust": { "bianca": 4, "sola": 3 },
+        "lostEffects": { "morale": -12, "sanity": -12 },
+        "lostTrust": { "bianca": -8, "sola": -8, "maxim": -8 },
+        "staff": true
+      }
+    ]
+  }
+]
