@@ -1,4 +1,7 @@
-/** The shapes of the "send people to jobs" content. See docs/work-packages/N-01-send-people.md. */
+/**
+ * The shapes of the "send people to jobs" content. See docs/work-packages/N-01-send-people.md and
+ * N-02-fax-visits-memory.md.
+ */
 
 /** Facts are what the player's choices left behind, for example `permit: "ship"`. */
 export type Facts = Record<string, string>;
@@ -77,6 +80,18 @@ export interface Seen {
 export type Fit = "good" | "maybe" | "risky";
 export type Mark = "ok" | "odd" | "bad" | "open";
 
+/** Something a person in the city does not forget. */
+export interface Memory {
+  /** One of the contacts. */
+  who: string;
+  /** What it was, said to the player: “You asked how he is.” */
+  what: string;
+  /** The person likes the player more or less for it. */
+  likes?: number;
+  /** What the person tells the adviser on the last evening, and what Capital makes of it. */
+  tells?: { text: string; c?: number };
+}
+
 export interface Effect {
   /** What the player got, in a few words. */
   got: string;
@@ -88,6 +103,7 @@ export interface Effect {
   set?: Facts;
   /** Facts that hold during the next day only. */
   tomorrow?: Facts;
+  memory?: Memory;
 }
 
 /** What happened, in one or two short paragraphs. */
@@ -110,10 +126,18 @@ export interface Answer extends Effect, Seen {
   when?: When;
 }
 
-/** Somebody speaks and the player answers. */
+/** One thing the player can say that does not end the talk: the other one asks again. */
+export interface Turn extends Seen {
+  say: string;
+  then: string;
+  when?: When;
+  more: Question;
+}
+
+/** Somebody speaks, in one or two paragraphs, and the player answers. */
 export interface Question {
-  ask: Variants<{ text: string }>;
-  answers: Answer[];
+  ask: Variants<{ text: string | string[] }>;
+  answers: (Answer | Turn)[];
 }
 
 export interface Job extends Seen {
@@ -146,6 +170,33 @@ export interface Call extends Question, Seen {
   away?: { who: string; late: string; outcomes: (Outcome & { when?: When })[] };
 }
 
+/** One paper of the fax machine. */
+export interface Fax extends Seen {
+  from: string;
+  subject: string;
+  text: string;
+  /** It arrives in code and has to be decoded first. */
+  secret?: boolean;
+  /** Without answers the player only reads it. */
+  answers?: (Answer | Turn)[];
+}
+
+/** One conversation with somebody in the city. */
+export interface Meeting extends Question, Seen {
+  id: string;
+  when?: When;
+}
+
+/** Somebody in the city whom the player can visit, always in the same place. */
+export interface Contact {
+  who: string;
+  place: string;
+  /** The line of the adviser's list this person can help with. */
+  check: string;
+  /** A visit plays the first one that holds and has not taken place yet. */
+  meetings: Meeting[];
+}
+
 /** Somebody who wants to talk in the evening. */
 export interface Talk extends Seen {
   who: string;
@@ -164,8 +215,10 @@ export interface Day {
   day: number;
   note: string;
   team: string[];
-  /** The player can go in person. */
-  you: boolean;
+  /** To how many places the player can go in person. */
+  you: number;
+  /** The papers of the morning. Of each entry the first one that holds comes, or none. */
+  faxes: Variants<Fax>[];
   slots: number;
   /** Jobs that come back from earlier days, most important first; at most `backMax` of them. */
   back: string[];
@@ -252,6 +305,11 @@ export interface Stop {
   when?: When;
   /** Each group gives the first line that holds, or nothing. */
   lines: (VisitLine & { when?: When; c?: number; o?: number })[][];
+  /**
+   * Then up to `max` people from the city tell what they remember of the player; `nobody` is
+   * said when there is nobody who remembers anything.
+   */
+  tales?: { max: number; nobody: { text: string; c?: number } };
   question?: Question;
 }
 
@@ -279,6 +337,7 @@ export interface DispatchPack {
   tips: { id: string; who: string; text: string }[];
   jobs: Job[];
   days: Day[];
+  contacts: Contact[];
   extras: Extra[];
   capacities: Capacity[];
   checks: Check[];

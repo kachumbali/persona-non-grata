@@ -169,6 +169,78 @@ describe("checking facts", () => {
   });
 });
 
+describe("checking the fax and the people in the city", () => {
+  const bea = (p: DispatchPack) => p.contacts[0]!;
+  const memory = (p: DispatchPack) => {
+    const reply = bea(p).meetings[2]!.answers[0]!;
+    return "more" in reply ? undefined! : reply.memory!;
+  };
+
+  it("knows the people, their places and the lines of the list they can help with", () => {
+    expect(errors((p) => (bea(p).who = "eve"))).toContain('contacts[0].who: Unknown person "eve"');
+    expect(errors((p) => (bea(p).place = "moon"))).toContain("contacts[0].place");
+    expect(errors((p) => (bea(p).check = "boat"))).toContain('contacts[0].check: Unknown check "boat"');
+    expect(errors((p) => p.contacts.push(bea(p)))).toContain('Duplicate meeting "bea-angry"');
+  });
+
+  it("knows who can remember something: only people who can be visited", () => {
+    expect(errors((p) => (memory(p).who = "cat"))).toContain(
+      'contacts[0].meetings[2].answers[0].memory.who: "cat" cannot be visited',
+    );
+  });
+
+  it("wants a first meeting that needs nothing", () => {
+    expect(errors((p) => (bea(p).meetings[2]!.when = { goat: "hired" }))).toContain(
+      "contacts[0].meetings: Nothing for a first visit",
+    );
+  });
+
+  it("knows which feelings somebody can have", () => {
+    expect(errors((p) => (p.jobs[3]!.when = { "mood.dan": "good" }))).toBe("");
+    expect(errors((p) => (p.jobs[3]!.when = { "mood.dan": "bad" }))).toContain(
+      'jobs[3].when["mood.dan"]: Nothing sets this to "bad"',
+    );
+    expect(errors((p) => (p.jobs[3]!.when = { "mood.ann": "good" }))).toContain("Nothing sets this");
+  });
+
+  it("wants two answers also where a fact is not set yet, and after a talk has gone on", () => {
+    expect(errors((p) => bea(p).meetings[1]!.answers.splice(1, 1))).toContain(
+      'contacts[0].meetings[1].answers: Fewer than two answers when {"permit":"ok"}',
+    );
+    expect(
+      errors((p) => {
+        const turn = bea(p).meetings[2]!.answers[1]!;
+        if ("more" in turn) turn.more.answers.pop();
+      }),
+    ).toContain("contacts[0].meetings[2].answers[1].more.answers: Fewer than two answers");
+  });
+
+  it("lets a slot of the fax machine stay empty, but hides no paper behind another one", () => {
+    expect(errors((p) => p.days[1]!.faxes[0] && void 0)).toBe("");
+    expect(
+      errors((p) => {
+        const slot = p.days[1]!.faxes[0];
+        if (Array.isArray(slot)) slot.reverse();
+      }),
+    ).toContain("days[1].faxes[0][1]: Never reached");
+    // Two papers in a row are not two variants of one.
+    const paper = { from: "Capital", subject: "Hello", text: "Hello." };
+    expect(errors((p) => (p.days[0]!.faxes = [paper, { ...paper }]))).toBe("");
+  });
+
+  it("counts the words of a fax, a memory and a story for the adviser", () => {
+    const long = "word ".repeat(60).trim();
+    const slot = (p: DispatchPack) => [p.days[1]!.faxes[0]!].flat()[0]!;
+    expect(warnings((p) => (slot(p).text = long))).toContain("60 words (at most 45)");
+    expect(warnings((p) => (slot(p).subject = long))).toContain("60 words (at most 6)");
+    expect(warnings((p) => (memory(p).what = long))).toContain("60 words (at most 14)");
+    expect(warnings((p) => (memory(p).tells!.text = long))).toContain("60 words (at most 32)");
+    expect(warnings((p) => (bea(p).meetings[2]!.ask = { text: ["Yes.", long] }))).toContain(
+      "contacts[0].meetings[2].ask.text[1]: 60 words (at most 32)",
+    );
+  });
+});
+
 describe("checking words", () => {
   it("warns about long texts and straight quotes", () => {
     const long = "word ".repeat(60);

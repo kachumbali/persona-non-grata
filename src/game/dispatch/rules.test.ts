@@ -5,17 +5,18 @@ import {
   begin,
   choose,
   free,
+  go,
   holds,
   jobView,
   marks,
   newGame,
   next,
-  openTown,
   personView,
   pick,
   send,
   startDay,
   talkTo,
+  toYou,
   verdict,
   type DispatchState,
 } from "./rules";
@@ -32,13 +33,15 @@ function through(state: DispatchState, stop: (s: DispatchState) => boolean): Dis
   return s;
 }
 const evening = (s: DispatchState) => through(s, (x) => x.phase !== "steps");
+/** Read the newspaper and the faxes, up to the town. */
+const morning = (s: DispatchState) => through(s, (x) => x.phase === "town");
 /** Day 1 with these assignments, a talk, and on to the town of Day 2. */
 function dayTwo(sent: Record<string, string>, talk = 0, reply = 0): DispatchState {
   let s = town();
   for (const [job, who] of Object.entries(sent)) s = send(pack, s, job, who);
   s = evening(startDay(pack, s));
   s = answer(pack, talkTo(pack, s, talk), reply);
-  return openTown(next(pack, s));
+  return morning(next(pack, s));
 }
 
 describe("facts", () => {
@@ -258,7 +261,7 @@ describe("the evening and the next day", () => {
     expect(s).toMatchObject({ day: 2, phase: "paper", today: { cat: "rested" }, tomorrow: {} });
     expect(s.paper?.map((p) => p.head)).toEqual(["NOTHING", "GOAT"]);
     expect(s.o).toBe(5);
-    expect(openTown(s).phase).toBe("town");
+    expect(morning(s).phase).toBe("town");
   });
 
   it("brings back what was left and fills the list with new jobs", () => {
@@ -271,7 +274,7 @@ describe("the evening and the next day", () => {
       startDay(pack, send(pack, send(pack, town(), "permit", "ann"), "story", "bob")),
     );
     s = { ...s, shown: [...s.shown, "ship", "lights"] };
-    s = next(pack, answer(pack, talkTo(pack, s, 0), 0));
+    s = morning(next(pack, answer(pack, talkTo(pack, s, 0), 0)));
     expect(s.jobs).toEqual(["ship", "lights", "road", "chairs"]);
   });
 
@@ -280,11 +283,11 @@ describe("the evening and the next day", () => {
       startDay(pack, send(pack, send(pack, town(), "permit", "bob"), "story", "ann")),
     );
     s = { ...s, facts: { ...s.facts, power: "" } };
-    const morning = (seen: string[]) =>
-      next(pack, answer(pack, talkTo(pack, { ...s, seen }, 0), 0)).jobs;
-    expect(morning([])).toEqual(["road", "chairs", "bed", "nap"]);
-    expect(morning(["nap/ann/0"])).toEqual(["road", "chairs", "bed", "tea"]);
-    expect(morning(["nap/ann/0", "tea/ann/0", "tea/bob/0"])[3]).toBe("nap");
+    const jobs = (seen: string[]) =>
+      morning(next(pack, answer(pack, talkTo(pack, { ...s, seen }, 0), 0))).jobs;
+    expect(jobs([])).toEqual(["road", "chairs", "bed", "nap"]);
+    expect(jobs(["nap/ann/0"])).toEqual(["road", "chairs", "bed", "tea"]);
+    expect(jobs(["nap/ann/0", "tea/ann/0", "tea/bob/0"])[3]).toBe("nap");
   });
 
   it("gives a person two jobs when the evening arranged it", () => {
@@ -309,7 +312,7 @@ describe("the evening and the next day", () => {
     const rested = startDay(pack, send(pack, dayTwo(sent, 0, 0), "road", "cat"));
     expect(rested.now).toMatchObject({ lines: ["road by cat.", "She is rested."], o: 1 });
     let cake = dayTwo(sent, 1, 0);
-    cake = send(pack, send(pack, cake, "road", "ann"), "chairs", "bob");
+    cake = send(pack, send(pack, cake, "lights", "ann"), "chairs", "bob");
     cake = startDay(pack, cake);
     expect(cake.now?.lines).toContain("The cake is gone.");
     expect(next(pack, cake).now?.lines).not.toContain("The cake is gone.");
@@ -318,25 +321,45 @@ describe("the evening and the next day", () => {
 
 describe("going in person", () => {
   const sent = { permit: "ann", story: "bob" };
+  /** Day 2: Ann tests the road and the player does these jobs. */
+  const out = (talk: number, ...jobs: string[]) =>
+    startDay(
+      pack,
+      jobs.reduce(
+        (s, id) => go(pack, s, { kind: "job", id }),
+        toYou(pack, send(pack, dayTwo(sent, talk), "road", "ann")),
+      ),
+    );
 
   it("asks the player and applies the answer", () => {
-    let s = startDay(pack, send(pack, dayTwo(sent), "ship", "you"));
-    expect(s.now).toMatchObject({ lines: ["What about ship?"] });
+    let s = next(pack, out(0, "ship"));
+    expect(s.now).toMatchObject({ faces: ["you"], lines: ["What about ship?"] });
     s = answer(pack, s, 0);
     expect(s.now).toMatchObject({ lines: ["Yes it is."], got: "ship yes", c: 1 });
+    expect(s.log.at(-1)).toMatchObject({ title: "Do ship", who: "you", got: "ship yes" });
   });
 
-  it("lets the intern answer the phone while the player is out", () => {
-    let s = startDay(pack, send(pack, dayTwo(sent), "ship", "you"));
-    s = next(pack, answer(pack, s, 0));
-    expect(s.steps[1]).toEqual({ kind: "call", away: true });
+  it("lets the intern answer the phone while the player is out all day", () => {
+    let s = out(0, "ship", "lights");
+    expect(s.steps.slice(0, 4)).toEqual([
+      { kind: "job", job: "road", who: "ann" },
+      { kind: "job", job: "ship", who: "you" },
+      { kind: "call", away: true },
+      { kind: "job", job: "lights", who: "you" },
+    ]);
+    s = through(s, (x) => x.step === 2);
     expect(s.now).toMatchObject({ lines: ["Max says yes."], got: "Max said yes" });
     expect(s.by["told"]).toBe("max");
   });
 
+  it("lets the player answer the phone who keeps some time free", () => {
+    const s = through(out(0, "ship"), (x) => x.step === 2);
+    expect(s.steps[2]).toEqual({ kind: "call", away: false });
+    expect(s.now?.waiting?.map((a) => a.say)).toContain("Yes.");
+  });
+
   it("hands the call to the player when the intern does not decide", () => {
-    let s = startDay(pack, send(pack, dayTwo(sent, 1), "ship", "you"));
-    s = next(pack, answer(pack, s, 0));
+    const s = through(out(1, "ship", "lights"), (x) => x.step === 2);
     expect(s.now?.lines[0]).toBe("Max finds you and hands you the phone.");
     expect(s.now?.waiting?.map((a) => a.say)).toContain("Yes.");
   });

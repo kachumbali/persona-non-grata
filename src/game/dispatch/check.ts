@@ -1,6 +1,14 @@
 import { z } from "zod";
 import { holds } from "./rules";
-import { PICTURES, THINGS, type Answer, type DispatchPack, type Facts, type When } from "./types";
+import {
+  PICTURES,
+  THINGS,
+  type Answer,
+  type DispatchPack,
+  type Facts,
+  type Memory,
+  type When,
+} from "./types";
 
 /**
  * The content checker of "send people to jobs". It is part of `npm run content:check`:
@@ -23,7 +31,20 @@ export function dispatchSchema(obj: Build): z.ZodTypeAny {
   const opt = <T extends z.ZodTypeAny>(type: T) => type.optional();
   const when = opt(z.record(z.union([z.string(), z.array(z.string()).min(1)])));
   const facts = opt(z.record(str));
-  const effect = { got: str, c: opt(int), o: opt(int), set: facts, tomorrow: facts };
+  const memory = obj({
+    who: str,
+    what: str,
+    likes: opt(int),
+    tells: opt(obj({ text: str, c: opt(int) })),
+  });
+  const effect = {
+    got: str,
+    c: opt(int),
+    o: opt(int),
+    set: facts,
+    tomorrow: facts,
+    memory: opt(memory),
+  };
   const seen = { things: opt(z.array(str).min(1)), dark: opt(z.boolean()) };
   const outcome = {
     say: z.array(str).min(1).max(2),
@@ -33,17 +54,29 @@ export function dispatchSchema(obj: Build): z.ZodTypeAny {
   };
   const line = { text: str, face: opt(str), c: opt(int), o: opt(int), when, ...seen };
   const headline = { head: str, text: str, ...effect, got: opt(str) };
-  // One entry, or a list of entries with conditions.
-  const variants = (shape: z.ZodRawShape) =>
+  /** Checks a value with the type that fits it, so that a finding names the exact field. */
+  const fitting = (type: (value: unknown) => z.ZodTypeAny) =>
     z
       .lazy(() => z.any())
       .superRefine((value, context) => {
-        const type = Array.isArray(value) ? z.array(obj({ ...shape, when })).min(1) : obj(shape);
-        const result = type.safeParse(value);
+        const result = type(value).safeParse(value);
         if (!result.success) for (const issue of result.error.issues) context.addIssue(issue);
       });
-  const answer = obj({ say: str, then: str, when, ...effect, ...seen });
-  const question = { ask: variants({ text: str }), answers: z.array(answer).min(2) };
+  // One entry, or a list of entries with conditions.
+  const variants = (shape: z.ZodRawShape) =>
+    fitting((value) =>
+      Array.isArray(value) ? z.array(obj({ ...shape, when })).min(1) : obj(shape),
+    );
+  // An answer ends the talk with a result, or it goes on with another question.
+  const answer = fitting((value) =>
+    value && typeof value === "object" && "more" in value
+      ? obj({ say: str, then: str, when, more: obj(question), ...seen })
+      : obj({ say: str, then: str, when, ...effect, ...seen }),
+  );
+  const question = {
+    ask: variants({ text: z.union([str, z.array(str).min(1).max(2)]) }),
+    answers: z.array(answer).min(2),
+  };
   const levels = obj({ name: str, what: str, levels: z.array(obj({ to: int, text: str })) });
   const fired = obj({ title: str, who: str, place: str, ...outcome });
   return obj({
@@ -84,7 +117,17 @@ export function dispatchSchema(obj: Build): z.ZodTypeAny {
         day: int.min(1),
         note: str,
         team: z.array(str).min(1),
-        you: z.boolean(),
+        you: int.min(0),
+        faxes: z.array(
+          variants({
+            from: str,
+            subject: str,
+            text: str,
+            secret: opt(z.boolean()),
+            answers: opt(z.array(answer).min(2)),
+            ...seen,
+          }),
+        ),
         slots: int.min(1),
         back: z.array(str),
         backMax: int.min(0),
@@ -111,6 +154,14 @@ export function dispatchSchema(obj: Build): z.ZodTypeAny {
         paper: opt(obj({ main: variants(headline), small: z.array(variants(headline)) })),
       }),
     ),
+    contacts: z.array(
+      obj({
+        who: str,
+        place: str,
+        check: str,
+        meetings: z.array(obj({ id: str, when, ...question, ...seen })).min(1),
+      }),
+    ),
     extras: z.array(
       obj({ when, who: opt(str), place: opt(str), say: str, c: opt(int), o: opt(int) }),
     ),
@@ -132,6 +183,7 @@ export function dispatchSchema(obj: Build): z.ZodTypeAny {
         check: opt(str),
         when,
         lines: z.array(z.array(obj(line))),
+        tales: opt(obj({ max: int.min(1), nobody: obj({ text: str, c: opt(int) }) })),
         question: opt(obj(question)),
       }),
     ),
@@ -148,6 +200,10 @@ export function dispatchSchema(obj: Build): z.ZodTypeAny {
 
 /** How many words a text may have. The first pattern that fits its path counts. */
 const LIMITS: [RegExp, number][] = [
+  [/\.tells\.text$/, 32],
+  [/\.what$/, 14],
+  [/\.subject$/, 6],
+  [/\.from$/, 6],
   [/^checks.*\.text$/, 7],
   [/^checks.*\.note$/, 11],
   [/^visit.*\.text$/, 34],
@@ -162,15 +218,16 @@ const LIMITS: [RegExp, number][] = [
   [/^extras.*\.say$/, 20],
   [/\.say$/, 10],
   [/\.say\[\d+\]$/, 36],
+  [/\.text\[\d+\]$/, 32],
   [/\.(text|note)$/, 45],
 ];
 
 const pathOf = (parts: Part[]): string =>
-  parts.reduce<string>(
-    (path, part) =>
-      typeof part === "number" ? `${path}[${part}]` : path ? `${path}.${part}` : part,
-    "",
-  );
+  parts.reduce<string>((path, part) => {
+    if (typeof part === "number") return `${path}[${part}]`;
+    if (!/^[\w-]+$/.test(part)) return `${path}["${part}"]`;
+    return path ? `${path}.${part}` : part;
+  }, "");
 
 /** Every value in the content with its path. */
 function* values(value: unknown, parts: Part[] = []): Generator<[unknown, Part[]]> {
@@ -237,6 +294,25 @@ export function checkDispatch(pack: DispatchPack, portraits: Set<string>): Dispa
             `"${who}" is never there on the days of this job`,
           );
   });
+  const contacts = new Set(pack.contacts.map((contact) => contact.who));
+  const meetings = new Set<string>();
+  pack.contacts.forEach((contact, i) => {
+    known("person", people, contact.who, "contacts", i, "who");
+    known("place", places, contact.place, "contacts", i, "place");
+    known("check", checks, contact.check, "contacts", i, "check");
+    if (contact.meetings.every((meeting) => meeting.when))
+      error(["contacts", i, "meetings"], "Nothing for a first visit: every meeting has a condition");
+    contact.meetings.forEach(({ id }, m) => {
+      if (meetings.has(id)) error(["contacts", i, "meetings", m, "id"], `Duplicate meeting "${id}"`);
+      meetings.add(id);
+    });
+  });
+  const memories = all.flatMap(([value, parts]): [Memory, Part[]][] =>
+    parts.at(-1) === "memory" ? [[value as Memory, parts]] : [],
+  );
+  for (const [{ who }, parts] of memories)
+    if (!contacts.has(who))
+      error([...parts, "who"], `"${who}" cannot be visited, so nobody can see what they remember`);
   pack.visit.forEach((stop, i) => {
     known("place", places, stop.place, "visit", i, "place");
     known("person", people, stop.face, "visit", i, "face");
@@ -272,6 +348,11 @@ export function checkDispatch(pack: DispatchPack, portraits: Set<string>): Dispa
     ["day", new Set(pack.days.map((day) => String(day.day)))],
     ["ready", new Set(["all", "most", "few"])],
   ]);
+  for (const who of contacts) {
+    const felt = memories.flatMap(([memory]) => (memory.who === who ? (memory.likes ?? 0) : []));
+    const moods = [felt.some((l) => l > 0) && "good", felt.some((l) => l < 0) && "bad"];
+    set.set(`mood.${who}`, new Set(moods.filter((word) => word !== false)));
+  }
   const setAt: [string, Part[]][] = [];
   const asked = new Map<string, Set<string>>();
   const askedAt: [string, string, Part[]][] = [];
@@ -306,14 +387,14 @@ export function checkDispatch(pack: DispatchPack, portraits: Set<string>): Dispa
   });
 
   // --- Variants: one always holds, and none is hidden behind another ---
-  const mayBeEmpty = /\.(small|outcomes)(\[\d+\])?$|\.lines\[\d+\]$/;
+  const mayBeEmpty = /\.(small|outcomes)(\[\d+\])?$|\.(faxes|lines)\[\d+\]$/;
   for (const [value, parts] of all) {
     if (!Array.isArray(value) || !value.length || parts.at(-1) === "answers") continue;
     const path = pathOf(parts);
-    if (!/^(jobs|days|visit|verdicts)/.test(path) || /^(jobs|days|visit|verdicts)$/.test(path))
-      continue;
+    if (!/^(jobs|days|contacts|visit)\W|^verdicts\W/.test(path)) continue;
     if (!value.every((v) => v && typeof v === "object" && !Array.isArray(v))) continue;
-    if (parts.at(-1) === "evening") continue;
+    // These are lists of different things, not variants of one.
+    if (["evening", "faxes", "meetings"].includes(String(parts.at(-1)))) continue;
     const open = value.findIndex((v) => !(v as { when?: When }).when);
     if (open >= 0 && open < value.length - 1)
       error([...parts, open + 1], "Never reached: the entry before it always holds");
@@ -324,13 +405,14 @@ export function checkDispatch(pack: DispatchPack, portraits: Set<string>): Dispa
   // --- Questions: a real choice in every situation ---
   for (const [value, parts] of all) {
     if (parts.at(-1) !== "answers") continue;
-    const answers = value as Answer[];
-    const facts = [...new Set(answers.flatMap((a) => Object.keys(a.when ?? {})))];
+    const answers = value as Pick<Answer, "when">[];
+    const facts = new Map<string, Set<string>>();
+    for (const [fact, options] of answers.flatMap((a) => Object.entries(a.when ?? {})))
+      // Not being set yet counts where an answer asks for it.
+      facts.set(fact, new Set([...(facts.get(fact) ?? set.get(fact) ?? []), ...list(options)]));
     let situations: Facts[] = [{}];
-    for (const fact of facts)
-      situations = situations.flatMap((s) =>
-        [...(set.get(fact) ?? [])].map((v) => ({ ...s, [fact]: v })),
-      );
+    for (const [fact, options] of facts)
+      situations = situations.flatMap((s) => [...options].map((v) => ({ ...s, [fact]: v })));
     const talk = parts.includes("evening");
     for (const situation of situations)
       if (answers.filter((a) => holds(a.when, situation)).length < (talk ? 1 : 2))

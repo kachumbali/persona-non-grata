@@ -1,5 +1,6 @@
 import type {
   Answer,
+  Contact,
   Day,
   DispatchPack,
   Effect,
@@ -8,29 +9,54 @@ import type {
   Headline,
   Job,
   Mark,
+  Meeting,
+  Memory,
   Outcome,
   Question,
   Seen,
   Stop,
+  Turn,
   Variants,
   Verdict,
+  VisitLine,
   When,
 } from "./types";
 
 /**
  * The rules of "send people to jobs". Everything here is a pure function of the content and the
- * saved state: no randomness, no clock. See docs/work-packages/N-01-send-people.md.
+ * saved state: no randomness, no clock. See docs/work-packages/N-01-send-people.md and
+ * N-02-fax-visits-memory.md.
  */
 
-/** The player among the people who can be sent. */
+/** The player among the people of the game. */
 export const YOU = "you";
 export const NUMBER_MAX = 10;
 
 export type Phase =
-  "who" | "hello" | "paper" | "town" | "steps" | "evening" | "talk" | "visit" | "end";
+  | "who"
+  | "hello"
+  | "paper"
+  | "fax"
+  /** The team is sent to jobs. */
+  | "town"
+  /** The player decides where to go in person. */
+  | "you"
+  | "steps"
+  | "evening"
+  | "talk"
+  | "visit"
+  | "end";
+
+/** Where the player goes in person: to a job that nobody else does, or to somebody in the city. */
+export interface Trip {
+  kind: "job" | "person";
+  id: string;
+}
 
 export type Step =
-  { kind: "job"; job: string; who: string | null } | { kind: "call"; away: boolean };
+  | { kind: "job"; job: string; who: string | null }
+  | { kind: "meet"; who: string; meeting: string }
+  | { kind: "call"; away: boolean };
 
 /**
  * What the current scene shows. It is saved, so a reload shows the same words again. The things
@@ -42,7 +68,11 @@ export interface Moment extends Seen {
   place: string;
   /** People in the picture: whoever was sent, then whoever is met. */
   faces: string[];
+  /** A fax: the paper itself. The lines then say what came of the answer. */
+  fax?: { from: string; text: string; secret?: boolean };
   lines: string[];
+  /** Who says each of the lines, where several people speak. An empty string: nobody. */
+  voices?: string[];
   /** Set while the player has to answer. */
   waiting?: { index: number; say: string }[];
   /** What the player answered. */
@@ -53,6 +83,8 @@ export interface Moment extends Seen {
   o: number;
   /** Lines of the adviser's list that this result changed, and how they were marked before. */
   checks?: { id: string; was: Mark }[];
+  /** Who will remember this, and whether they like the player more or less for it. */
+  memory?: { who: string; likes: number };
   phone?: boolean;
   nobody?: boolean;
 }
@@ -83,10 +115,19 @@ export interface DispatchState {
   jobs: string[];
   shown: string[];
   left: string[];
+  /** Which colleague does which job today, and where the player goes, in this order. */
   sent: Record<string, string>;
+  trips: Trip[];
   steps: Step[];
   step: number;
+  /** What the people in the city remember, and the meetings that have taken place. */
+  memories: (Memory & { day: number })[];
+  met: string[];
+  /** The answers given so far in a conversation that goes on. */
+  path: number[];
   paper: Headline[] | null;
+  /** Which paper of the fax machine lies on the desk. */
+  fax: number | null;
   talk: number | null;
   stop: string | null;
   now: Moment | null;
@@ -112,11 +153,13 @@ export function pick<T>(variants: Variants<T>, facts: Facts): T | undefined {
 }
 
 /**
- * What conditions can ask about: the facts of the game and of this day, and `day` itself. During
- * the visit `ready` says how much of the adviser's list was arranged: all, most or few.
+ * What conditions can ask about: the facts of the game and of this day, `day` itself, and as
+ * `mood.<person>` how somebody in the city feels about the player. During the visit `ready` says
+ * how much of the adviser's list was arranged: all, most or few.
  */
 function known(pack: DispatchPack, s: DispatchState): Facts {
   const facts: Facts = { ...s.facts, ...s.today, day: String(s.day) };
+  for (const { who } of pack.contacts) facts[`mood.${who}`] = mood(s, who);
   if (s.phase === "visit") {
     const done = ready(pack, s);
     const all = pack.checks.length;
@@ -131,13 +174,13 @@ export const dayOf = (pack: DispatchPack, day: number): Day | undefined =>
   pack.days.find((d) => d.day === day);
 export const jobOf = (pack: DispatchPack, id: string): Job | undefined =>
   pack.jobs.find((j) => j.id === id);
+const contactOf = (pack: DispatchPack, who: string): Contact | undefined =>
+  pack.contacts.find((contact) => contact.who === who);
 const lastDay = (pack: DispatchPack) => Math.max(...pack.days.map((d) => d.day));
 
-/** Everybody who can be sent today, the player last. */
-export function onDuty(pack: DispatchPack, s: DispatchState): string[] {
-  const day = dayOf(pack, s.day);
-  return day ? [...day.team, ...(day.you ? [YOU] : [])] : [];
-}
+/** Everybody who can be sent today. */
+export const onDuty = (pack: DispatchPack, s: DispatchState): string[] =>
+  dayOf(pack, s.day)?.team ?? [];
 
 function capacity(pack: DispatchPack, s: DispatchState, who: string): number {
   const more = pack.capacities.find((c) => c.who === who && holds(c.when, known(pack, s)));
@@ -150,6 +193,26 @@ const jobsWith = (s: DispatchState, who: string) => s.jobs.filter((id) => s.sent
 export const free = (pack: DispatchPack, s: DispatchState): string[] =>
   onDuty(pack, s).filter((who) => jobsWith(s, who).length < capacity(pack, s, who));
 
+// --- What people remember ---
+
+export const memoriesOf = (s: DispatchState, who: string) =>
+  s.memories.filter((memory) => memory.who === who);
+
+const likes = (s: DispatchState, who: string): number =>
+  memoriesOf(s, who).reduce((sum, memory) => sum + (memory.likes ?? 0), 0);
+
+/** How somebody in the city feels about the player: good, bad, or nothing special. */
+export function mood(s: DispatchState, who: string): "good" | "bad" | "" {
+  const sum = likes(s, who);
+  return sum > 0 ? "good" : sum < 0 ? "bad" : "";
+}
+
+/** What a visit to this person would bring today. */
+const meetingWith = (pack: DispatchPack, s: DispatchState, who: string): Meeting | undefined =>
+  contactOf(pack, who)?.meetings.find(
+    (meeting) => !s.met.includes(meeting.id) && holds(meeting.when, known(pack, s)),
+  );
+
 // --- What the morning shows ---
 
 export interface JobView extends Seen {
@@ -159,9 +222,11 @@ export interface JobView extends Seen {
   text: string;
   skip: string;
   who: string | null;
-  /** The player has no fit: what happens depends on the answer given there. */
-  people: { id: string; fit: Fit | null; why: string; at: string | null }[];
+  people: { id: string; fit: Fit; why: string; at: string | null }[];
 }
+
+const tripTo = (s: DispatchState, kind: Trip["kind"], id: string): number =>
+  s.trips.findIndex((trip) => trip.kind === kind && trip.id === id);
 
 export function jobView(pack: DispatchPack, s: DispatchState, id: string): JobView {
   const job = jobOf(pack, id)!;
@@ -173,16 +238,11 @@ export function jobView(pack: DispatchPack, s: DispatchState, id: string): JobVi
     text: words.text,
     skip: words.skip,
     ...seenIn(job),
-    who: s.sent[id] ?? null,
+    who: s.sent[id] ?? (tripTo(s, "job", id) >= 0 ? YOU : null),
     people: onDuty(pack, s).map((who) => {
-      const sending = who === YOU ? undefined : pick(job.who[who]!, known(pack, s));
+      const { fit, why } = pick(job.who[who]!, known(pack, s))!;
       const busy = free(pack, s).includes(who) ? undefined : jobsWith(s, who)[0];
-      return {
-        id: who,
-        fit: sending?.fit ?? null,
-        why: sending?.why ?? "",
-        at: busy && busy !== id ? busy : null,
-      };
+      return { id: who, fit, why, at: busy && busy !== id ? busy : null };
     }),
   };
 }
@@ -191,17 +251,62 @@ export function jobView(pack: DispatchPack, s: DispatchState, id: string): JobVi
 export function personView(pack: DispatchPack, s: DispatchState, who: string) {
   return s.jobs.map((id) => {
     const view = jobView(pack, s, id);
-    const entry = view.people.find((p) => p.id === who);
+    const { fit, why } = view.people.find((p) => p.id === who)!;
     return {
       job: id,
       title: view.title,
-      fit: entry?.fit ?? null,
-      why: entry?.why ?? "",
+      fit,
+      why,
       here: view.who === who,
       taken: view.who && view.who !== who ? view.who : null,
     };
   });
 }
+
+/** A place where the player could go in person today. */
+export interface Destination extends Trip {
+  /** Who is met there. */
+  who: string | null;
+  place: string;
+  /** 1 or 2 when the player goes there as the first or second thing, else 0. */
+  turn: number;
+  /** The colleague who sees this person today, so that the player cannot. */
+  taken: string | null;
+  /** The person has no time for the player. */
+  closed: boolean;
+}
+
+/** The jobs nobody does, and the people in the city who are not met at one of these jobs. */
+export function destinations(pack: DispatchPack, s: DispatchState): Destination[] {
+  const host = (id: string) => jobOf(pack, id)?.host ?? null;
+  const open = s.jobs.filter((id) => !s.sent[id]);
+  const people = pack.contacts.filter(({ who }) => !open.some((id) => host(id) === who));
+  return [
+    ...open.map((id) => ({
+      kind: "job" as const,
+      id,
+      who: host(id),
+      place: jobOf(pack, id)!.place,
+      turn: tripTo(s, "job", id) + 1,
+      taken: null,
+      closed: false,
+    })),
+    ...people.map(({ who, place }) => ({
+      kind: "person" as const,
+      id: who,
+      who,
+      place,
+      turn: tripTo(s, "person", who) + 1,
+      taken: s.sent[s.jobs.find((id) => host(id) === who) ?? ""] ?? null,
+      closed: !meetingWith(pack, s, who),
+    })),
+  ];
+}
+
+const reachable = (pack: DispatchPack, s: DispatchState, trip: Trip): Destination | undefined =>
+  destinations(pack, s).find(
+    (d) => d.kind === trip.kind && d.id === trip.id && !d.taken && !d.closed,
+  );
 
 // --- Starting ---
 
@@ -219,9 +324,14 @@ export function newGame(pack: DispatchPack, seen: string[] = []): DispatchState 
     shown: [],
     left: [],
     sent: {},
+    trips: [],
     steps: [],
     step: 0,
+    memories: [],
+    met: [],
+    path: [],
     paper: null,
+    fax: null,
     talk: null,
     stop: null,
     now: null,
@@ -259,30 +369,49 @@ function morning(pack: DispatchPack, before: DispatchState, number: number): Dis
     day: number,
     today: before.tomorrow,
     tomorrow: {},
+    jobs: [],
     sent: {},
+    trips: [],
     steps: [],
     step: 0,
     talk: null,
     now: null,
     paper: null,
   };
-  if (day.paper) {
-    const facts = known(pack, s);
-    const stories = [day.paper.main, ...day.paper.small].flatMap((v) => pick(v, facts) ?? []);
-    for (const story of stories) s = apply(s, story, null).state;
-    s = { ...s, paper: stories };
-  }
-  const jobs = jobsFor(day, pack, s);
-  return {
-    ...s,
-    phase: day.paper ? "paper" : "town",
-    jobs,
-    shown: [...new Set([...s.shown, ...jobs])],
-  };
+  if (!day.paper) return desk(pack, s, 0);
+  const facts = known(pack, s);
+  const stories = [day.paper.main, ...day.paper.small].flatMap((v) => pick(v, facts) ?? []);
+  for (const story of stories) s = apply(s, story, null).state;
+  return { ...s, phase: "paper", paper: stories };
 }
 
-export const openTown = (s: DispatchState): DispatchState =>
-  s.phase === "paper" ? { ...s, phase: "town" } : s;
+/** The next paper of the fax machine, from `from` on. After the last one the town opens. */
+function desk(pack: DispatchPack, before: DispatchState, from: number): DispatchState {
+  const { faxes } = dayOf(pack, before.day)!;
+  const facts = known(pack, before);
+  for (let i = from; i < faxes.length; i++) {
+    const variant = indexOfVariant(faxes[i]!, facts);
+    const fax = pick(faxes[i]!, facts);
+    if (!fax) continue;
+    const { from: sender, subject, text, secret, answers } = fax;
+    const now: Moment = {
+      id: `fax/${before.day}/${i}/${variant}`,
+      title: subject,
+      place: "embassy",
+      faces: [],
+      ...seenIn(fax),
+      fax: { from: sender, text, ...(secret ? { secret } : {}) },
+      lines: [],
+      ...(answers ? { waiting: options({ answers }, facts) } : {}),
+      c: 0,
+      o: 0,
+    };
+    return { ...before, phase: "fax", fax: i, path: [], now };
+  }
+  const s: DispatchState = { ...before, phase: "town", fax: null, now: null };
+  const jobs = jobsFor(dayOf(pack, s.day)!, pack, s);
+  return { ...s, jobs, shown: [...new Set([...s.shown, ...jobs])] };
+}
 
 /**
  * Send somebody to a job. The same person again takes them back; somebody who has no time left
@@ -296,28 +425,60 @@ export function send(
 ): DispatchState {
   if (s.phase !== "town" || !s.jobs.includes(job) || !onDuty(pack, s).includes(who)) return s;
   const sent = { ...s.sent };
-  if (sent[job] === who) {
-    delete sent[job];
-    return { ...s, sent };
-  }
+  const back = sent[job] === who;
   const busy = jobsWith(s, who);
-  if (busy.length >= capacity(pack, s, who)) delete sent[busy[0]!];
-  sent[job] = who;
-  return { ...s, sent };
+  if (back) delete sent[job];
+  else {
+    if (busy.length >= capacity(pack, s, who)) delete sent[busy[0]!];
+    sent[job] = who;
+  }
+  // Where a colleague goes now, the player does not go as well.
+  const now = { ...s, sent };
+  return { ...now, trips: now.trips.filter((trip) => reachable(pack, now, trip)) };
+}
+
+/** From the team to the player's own way, and back. */
+export const toYou = (pack: DispatchPack, s: DispatchState): DispatchState =>
+  s.phase === "town" && Object.keys(s.sent).length && dayOf(pack, s.day)!.you
+    ? { ...s, phase: "you" }
+    : s;
+export const toTeam = (s: DispatchState): DispatchState =>
+  s.phase === "you" ? { ...s, phase: "town" } : s;
+
+/**
+ * The player goes somewhere in person. The same place again takes this back; when there is no
+ * time left, the choice made first makes room.
+ */
+export function go(pack: DispatchPack, s: DispatchState, trip: Trip): DispatchState {
+  const there = reachable(pack, s, trip);
+  if (s.phase !== "you" || !there) return s;
+  if (there.turn) return { ...s, trips: s.trips.filter((_, i) => i !== there.turn - 1) };
+  const trips = [...s.trips, { kind: there.kind, id: there.id }];
+  return { ...s, trips: trips.slice(-dayOf(pack, s.day)!.you) };
 }
 
 // --- The day ---
 
 export function startDay(pack: DispatchPack, s: DispatchState): DispatchState {
-  if (s.phase !== "town" || !Object.keys(s.sent).length) return s;
   const going = s.jobs.filter((id) => s.sent[id]);
-  const steps: Step[] = going.map((job) => ({ kind: "job", job, who: s.sent[job]! }));
-  const call = dayOf(pack, s.day)!.call;
-  steps.splice(Math.min(call.after, going.length), 0, {
-    kind: "call",
-    away: going.some((id) => s.sent[id] === YOU),
-  });
-  for (const job of s.jobs) if (!s.sent[job]) steps.push({ kind: "job", job, who: null });
+  if (!["town", "you"].includes(s.phase) || !(going.length + s.trips.length)) return s;
+  const own = s.trips.map(
+    ({ kind, id }): Step =>
+      kind === "job"
+        ? { kind, job: id, who: YOU }
+        : { kind: "meet", who: id, meeting: meetingWith(pack, s, id)!.id },
+  );
+  // What the player does takes turns with the results of the team.
+  const steps = going.flatMap((job): Step[] => [
+    { kind: "job", job, who: s.sent[job]! },
+    ...own.splice(0, 1),
+  ]);
+  steps.push(...own);
+  const { call, you } = dayOf(pack, s.day)!;
+  const away = you > 0 && s.trips.length >= you;
+  steps.splice(Math.min(call.after, steps.length), 0, { kind: "call", away });
+  for (const job of s.jobs)
+    if (!s.sent[job] && tripTo(s, "job", job) < 0) steps.push({ kind: "job", job, who: null });
   return enter(pack, { ...s, phase: "steps", steps, left: [] }, 0);
 }
 
@@ -344,6 +505,7 @@ function apply(
       by,
       facts: { ...s.facts, ...effect.set },
       tomorrow: { ...s.tomorrow, ...effect.tomorrow },
+      memories: effect.memory ? [...s.memories, { day: s.day, ...effect.memory }] : s.memories,
     },
     c: c - s.c,
     o: o - s.o,
@@ -368,6 +530,7 @@ function show(
 ): DispatchState {
   const done = apply(s, effect, who);
   const { waiting: _, ...rest } = moment;
+  const { memory } = effect;
   const checks = marks(pack, s).flatMap(({ id, text, mark: was }, i) =>
     marks(pack, done.state)[i]!.text === text ? [] : [{ id, was }],
   );
@@ -378,8 +541,9 @@ function show(
     c: done.c,
     o: done.o,
     ...(checks.length ? { checks } : {}),
+    ...(memory ? { memory: { who: memory.who, likes: memory.likes ?? 0 } } : {}),
   };
-  return saw({ ...done.state, now }, moment.id);
+  return saw({ ...done.state, path: [], now }, moment.id);
 }
 
 /** What earlier choices add to a scene. Facts of the day are used up by it. */
@@ -409,13 +573,30 @@ function withExtras(
 }
 
 /** The answers that can be given, with their place in the content. */
-const options = (question: Question | { answers: Answer[] }, facts: Facts) =>
+const options = (question: Pick<Question, "answers">, facts: Facts) =>
   question.answers.flatMap((a, index) => (holds(a.when, facts) ? [{ index, say: a.say }] : []));
 
+const asked = (question: Question, facts: Facts): string[] => [pick(question.ask, facts)!.text].flat();
+
 function enter(pack: DispatchPack, before: DispatchState, index: number): DispatchState {
-  const s = { ...before, step: index };
+  const s = { ...before, step: index, path: [] };
   const step = s.steps[index]!;
   const facts = known(pack, s);
+  if (step.kind === "meet") {
+    const meeting = meetingOf(pack, step)!;
+    const now: Moment = {
+      id: `meet/${meeting.id}`,
+      title: pack.people[step.who]!.name,
+      place: contactOf(pack, step.who)!.place,
+      faces: [YOU, step.who],
+      ...seenIn(meeting),
+      lines: asked(meeting, facts),
+      waiting: options(meeting, facts),
+      c: 0,
+      o: 0,
+    };
+    return { ...s, met: [...s.met, meeting.id], now };
+  }
   if (step.kind === "call") {
     const call = dayOf(pack, s.day)!.call;
     const base = {
@@ -437,7 +618,7 @@ function enter(pack: DispatchPack, before: DispatchState, index: number): Dispat
       };
       return show(pack, s, moment, result, away.who);
     }
-    const lines = [...(away ? [away.late] : []), pick(call.ask, facts)!.text];
+    const lines = [...(away ? [away.late] : []), ...asked(call, facts)];
     const waiting = options(call, facts);
     return { ...s, now: { ...base, faces: [call.from], lines, waiting, c: 0, o: 0 } };
   }
@@ -462,7 +643,7 @@ function enter(pack: DispatchPack, before: DispatchState, index: number): Dispat
   }
   if (step.who === YOU) {
     const faces = [YOU, ...met()];
-    const lines = [pick(job.you!.ask, facts)!.text];
+    const lines = asked(job.you!, facts);
     const waiting = options(job.you!, facts);
     return { ...s, now: { ...base, id: `${job.id}/you`, faces, lines, waiting, c: 0, o: 0 } };
   }
@@ -483,35 +664,53 @@ function logged(s: DispatchState, title: string, who: string | null): DispatchSt
   return { ...s, log: [...s.log, { day: s.day, title, who, got, c, o }] };
 }
 
-/** Whose question is open, and who is behind the answer. */
-function openQuestion(pack: DispatchPack, s: DispatchState): { answers: Answer[] } | undefined {
-  if (s.phase === "talk") return dayOf(pack, s.day)?.evening[s.talk ?? -1];
-  if (s.phase === "visit") return pack.visit.find((stop) => stop.id === s.stop)?.question;
+const meetingOf = (pack: DispatchPack, step: Extract<Step, { kind: "meet" }>) =>
+  contactOf(pack, step.who)?.meetings.find((meeting) => meeting.id === step.meeting);
+
+/** The question the player has to answer now. */
+function openQuestion(
+  pack: DispatchPack,
+  s: DispatchState,
+): Pick<Question, "answers"> | undefined {
+  const day = dayOf(pack, s.day);
   const step = s.steps[s.step];
-  if (s.phase !== "steps" || !step) return undefined;
-  return step.kind === "call" ? dayOf(pack, s.day)?.call : jobOf(pack, step.job)?.you;
+  const first = () => {
+    if (s.phase === "fax") return pick(day!.faxes[s.fax!]!, known(pack, s)) as Question;
+    if (s.phase === "talk") return day?.evening[s.talk ?? -1];
+    if (s.phase === "visit") return pack.visit.find((stop) => stop.id === s.stop)?.question;
+    if (s.phase !== "steps" || !step) return undefined;
+    if (step.kind === "meet") return meetingOf(pack, step);
+    return step.kind === "call" ? day?.call : jobOf(pack, step.job)?.you;
+  };
+  return s.path.reduce<Pick<Question, "answers"> | undefined>(
+    (question, index) => (question?.answers[index] as Turn | undefined)?.more,
+    first(),
+  );
 }
 
 export function answer(pack: DispatchPack, s: DispatchState, index: number): DispatchState {
   if (!s.now?.waiting?.some((a) => a.index === index)) return s;
   const reply = openQuestion(pack, s)?.answers[index];
   if (!reply) return s;
-  const step = s.steps[s.step];
-  const job = s.phase === "steps" && step?.kind === "job" ? jobOf(pack, step.job) : undefined;
+  const said = { ...s.now, id: `${s.now.id}/${index}`, picked: reply.say };
+  if ("more" in reply) {
+    const facts = known(pack, s);
+    const lines = [reply.then, ...asked(reply.more, facts)];
+    const now = { ...said, ...seenIn(reply), lines, waiting: options(reply.more, facts) };
+    return { ...s, path: [...s.path, index], now };
+  }
+  const step = s.phase === "steps" ? s.steps[s.step] : undefined;
+  const job = step?.kind === "job" ? jobOf(pack, step.job) : undefined;
   const plain = { ...reply, say: [reply.then] };
   const { state, effect } = job
     ? withExtras(pack, s, job, YOU, plain)
     : { state: s, effect: plain };
-  const moment = {
-    ...s.now,
-    id: `${s.now.id}/${index}`,
-    picked: reply.say,
-    lines: effect.say,
-  };
-  // In the evening the colleague acts, not the player.
+  // In the evening and on a visit it is the other one who acts, not the player.
   const talk = s.phase === "talk" ? dayOf(pack, s.day)?.evening[s.talk ?? -1] : undefined;
-  const done = show(pack, state, moment, effect, talk?.who ?? YOU);
-  return job ? logged(done, job.title, YOU) : done;
+  const other = talk?.who ?? (step?.kind === "meet" ? step.who : YOU);
+  const done = show(pack, state, { ...said, lines: effect.say }, effect, other);
+  if (job) return logged(done, job.title, YOU);
+  return step?.kind === "meet" ? logged(done, `Visit ${said.title}`, YOU) : done;
 }
 
 /** Talk to one of the people who are waiting in the evening. */
@@ -529,7 +728,7 @@ export function talkTo(pack: DispatchPack, s: DispatchState, index: number): Dis
     c: 0,
     o: 0,
   };
-  return { ...s, phase: "talk", talk: index, now };
+  return { ...s, phase: "talk", talk: index, path: [], now };
 }
 
 /** The first stop of the visit, from `from` on, that has something to show. */
@@ -542,17 +741,28 @@ function visit(pack: DispatchPack, before: DispatchState, from: number): Dispatc
       ? stop.lines.flatMap((group) => group.find((line) => holds(line.when, facts)) ?? [])
       : [];
     if (!lines.length) continue;
-    return enterStop(pack, { ...s, stop: stop.id }, stop, lines);
+    return enterStop(pack, { ...s, stop: stop.id, path: [] }, stop, lines);
   }
   return { ...s, phase: "end", now: null };
+}
+
+/** What people from the city tell about the player: those with the strongest feelings first. */
+function tales(pack: DispatchPack, s: DispatchState, { max, nobody }: NonNullable<Stop["tales"]>) {
+  const told = pack.contacts
+    .flatMap(({ who }) => memoriesOf(s, who).filter((memory) => memory.tells).slice(-1))
+    .sort((a, b) => Math.abs(likes(s, b.who)) - Math.abs(likes(s, a.who)) || b.day - a.day)
+    .slice(0, max)
+    .map(({ who, tells }): Stop["lines"][number][number] => ({ ...tells!, face: who }));
+  return told.length ? told : [nobody];
 }
 
 function enterStop(
   pack: DispatchPack,
   s: DispatchState,
   stop: Stop,
-  lines: Stop["lines"][number],
+  first: Stop["lines"][number],
 ): DispatchState {
+  const lines = stop.tales ? [...first, ...tales(pack, s, stop.tales)] : first;
   const sum = (key: "c" | "o") => lines.reduce((total, line) => total + (line[key] ?? 0), 0);
   const done = apply(s, { c: sum("c"), o: sum("o") }, null);
   const faces = [...new Set([stop.face, ...lines.flatMap((line) => line.face ?? [])])].slice(0, 2);
@@ -564,12 +774,13 @@ function enterStop(
     ...seenIn({ things: [...new Set(lines.flatMap((line) => line.things ?? []))] }),
     ...(lines.some((line) => line.dark) ? { dark: true } : {}),
     lines: lines.map((line) => line.text),
+    ...(stop.tales ? { voices: lines.map((line) => line.face ?? "") } : {}),
     c: done.c,
     o: done.o,
   };
   if (stop.question) {
     const facts = known(pack, s);
-    now.lines = [...now.lines, pick(stop.question.ask, facts)!.text];
+    now.lines = [...now.lines, ...asked(stop.question, facts)];
     now.waiting = options(stop.question, facts);
   }
   return { ...done.state, now };
@@ -580,6 +791,8 @@ export function next(pack: DispatchPack, s: DispatchState): DispatchState {
   if (s.now?.waiting) return s;
   const over = s.o <= 0 ? "o" : s.c <= 0 ? "c" : null;
   if (over && s.phase !== "end") return { ...s, phase: "end", over, now: null };
+  if (s.phase === "paper") return desk(pack, s, 0);
+  if (s.phase === "fax") return desk(pack, s, s.fax! + 1);
   if (s.phase === "steps") {
     if (s.step + 1 < s.steps.length) return enter(pack, s, s.step + 1);
     const day = dayOf(pack, s.day)!;
@@ -616,19 +829,28 @@ export function verdict(pack: DispatchPack, s: DispatchState): Verdict {
 export function scenes(pack: DispatchPack): string[] {
   const each = (list: unknown, id: string) =>
     Array.from({ length: Array.isArray(list) ? list.length : 1 }, (_, i) => `${id}/${i}`);
+  /** Every way a conversation can end. */
+  const ends = (answers: (Answer | Turn)[], id: string): string[] =>
+    answers.flatMap((a, i) => ("more" in a ? ends(a.more.answers, `${id}/${i}`) : `${id}/${i}`));
   return [
     ...pack.jobs.flatMap((job) => [
       ...Object.entries(job.who).flatMap(([who, sending]) => each(sending, `${job.id}/${who}`)),
-      ...(job.you ? each(job.you.answers, `${job.id}/${YOU}`) : []),
+      ...(job.you ? ends(job.you.answers, `${job.id}/${YOU}`) : []),
       ...each(job.left, `${job.id}/left`),
     ]),
-    ...pack.days.flatMap(({ day, call, evening }) => [
-      ...each(call.answers, `call/${day}`),
+    ...pack.contacts.flatMap(({ meetings }) =>
+      meetings.flatMap((meeting) => ends(meeting.answers, `meet/${meeting.id}`)),
+    ),
+    ...pack.days.flatMap(({ day, faxes, call, evening }) => [
+      ...faxes.flatMap((slot, i) =>
+        [slot].flat().flatMap((fax, v) => ends(fax.answers ?? [], `fax/${day}/${i}/${v}`)),
+      ),
+      ...ends(call.answers, `call/${day}`),
       ...(call.away ? each(call.away.outcomes, `call/${day}/away`) : []),
-      ...evening.flatMap((talk, i) => each(talk.answers, `talk/${day}/${i}`)),
+      ...evening.flatMap((talk, i) => ends(talk.answers, `talk/${day}/${i}`)),
     ]),
     ...pack.visit.flatMap((stop) =>
-      stop.question ? each(stop.question.answers, `visit/${stop.id}`) : [],
+      stop.question ? ends(stop.question.answers, `visit/${stop.id}`) : [],
     ),
   ];
 }

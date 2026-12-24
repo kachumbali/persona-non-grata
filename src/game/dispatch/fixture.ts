@@ -1,6 +1,6 @@
 import type { DispatchPack, Job, Outcome, Sending } from "./types";
 
-/** A tiny pack for the rules tests: two days, three colleagues, invented jobs. */
+/** A tiny pack for the rules tests: two days, three colleagues, two people in town, invented jobs. */
 const did = (got: string, effect: Partial<Outcome> = {}): Outcome => ({
   say: [`${got}.`],
   got,
@@ -39,9 +39,12 @@ export const fixture = (): DispatchPack => ({
     bob: { name: "Bob", role: "Officer", note: "Walks.", portrait: "npc-pavel" },
     cat: { name: "Cat", role: "Officer", note: "Waits.", portrait: "npc-sola" },
     max: { name: "Max", role: "Intern", note: "Says yes.", portrait: "npc-maxim" },
+    bea: { name: "Bea", role: "Minister", note: "Signs.", portrait: "npc-golf" },
+    dan: { name: "Dan", role: "Captain", note: "Sails.", portrait: "npc-fixer" },
   },
   faces: ["diplomat-1", "diplomat-2"],
   places: {
+    embassy: { name: "Embassy", x: 5, y: 5, picture: "embassy" },
     office: { name: "Office", x: 10, y: 10, picture: "embassy" },
     port: { name: "Port", x: 90, y: 20, picture: "town" },
   },
@@ -90,10 +93,15 @@ export const fixture = (): DispatchPack => ({
         cat: sending("Light"),
       },
     }),
-    job("road", { again: { text: "Again: the road.", skip: "If nobody goes: too late." } }),
+    job("road", {
+      place: "port",
+      host: "dan",
+      again: { text: "Again: the road.", skip: "If nobody goes: too late." },
+    }),
     job("chairs", {
       left: [{ when: { day: "2" }, ...did("no chairs on Day 2") }, did("no chairs")],
     }),
+    job("errand", { when: { errand: "today" } }),
     job("nap"),
     job("tea"),
     job("bed", {
@@ -109,12 +117,13 @@ export const fixture = (): DispatchPack => ({
       day: 1,
       note: "Three jobs, two people.",
       team: ["ann", "bob"],
-      you: false,
+      you: 0,
       slots: 3,
       back: [],
       backMax: 0,
       fresh: ["permit", "diesel", "story"],
       pool: [],
+      faxes: [],
       call: {
         from: "bob",
         after: 1,
@@ -162,12 +171,36 @@ export const fixture = (): DispatchPack => ({
       day: 2,
       note: "The last day.",
       team: ["ann", "bob", "cat"],
-      you: true,
+      you: 2,
       slots: 4,
       back: ["permit-again", "ship", "lights"],
       backMax: 2,
-      fresh: ["road", "chairs", "bed"],
+      fresh: ["errand", "road", "chairs", "bed"],
       pool: ["nap", "tea"],
+      faxes: [
+        [
+          { when: { goat: "moved" }, from: "The vet", subject: "Goat", text: "The goat is sad." },
+          { from: "Capital", subject: "Hello", text: "Nothing to report." },
+        ],
+        [
+          {
+            when: { permit: "ship" },
+            from: "Capital",
+            subject: "Errand",
+            text: "Run an errand for us today.",
+            secret: true,
+            answers: [
+              { say: "No.", then: "They are sad.", got: "A sad Capital", c: -1 },
+              {
+                say: "Yes.",
+                then: "They are happy.",
+                got: "One more job",
+                set: { errand: "today" },
+              },
+            ],
+          },
+        ],
+      ],
       call: {
         from: "ann",
         after: 2,
@@ -213,6 +246,114 @@ export const fixture = (): DispatchPack => ({
         ],
         small: [[{ when: { goat: "hired" }, head: "GOAT", text: "A goat has a job." }]],
       },
+    },
+  ],
+  contacts: [
+    {
+      who: "bea",
+      place: "office",
+      check: "plane",
+      meetings: [
+        {
+          id: "bea-angry",
+          when: { "mood.bea": "bad" },
+          ask: { text: "“You again,” says Bea." },
+          answers: [
+            {
+              say: "Sorry.",
+              then: "She nods.",
+              got: "Peace",
+              memory: { who: "bea", what: "You said sorry.", likes: 2 },
+            },
+            { say: "Yes, me.", then: "She sighs.", got: "A sigh", o: -1 },
+          ],
+        },
+        {
+          id: "bea-friend",
+          when: { "mood.bea": "good" },
+          ask: { text: "“What can I do for you?” asks Bea." },
+          answers: [
+            {
+              say: "Sign the permit.",
+              when: { permit: ["", "ship", "none"] },
+              then: "She signs it.",
+              got: "A permit",
+              set: { permit: "ok" },
+            },
+            { say: "Nothing.", then: "She smiles.", got: "A smile", o: 1 },
+            { say: "Coffee.", then: "She pours it.", got: "Coffee" },
+          ],
+        },
+        {
+          id: "bea-first",
+          things: ["letter"],
+          ask: { text: ["Bea looks up.", "“What do you want?” she asks."] },
+          answers: [
+            {
+              say: "Nothing.",
+              then: "Nobody has ever said that.",
+              got: "A friend",
+              memory: {
+                who: "bea",
+                what: "You wanted nothing.",
+                likes: 1,
+                tells: { text: "“Wanted nothing,” says Bea.", c: 1 },
+              },
+            },
+            {
+              say: "Two things.",
+              then: "She counts.",
+              things: ["page"],
+              more: {
+                ask: [
+                  { when: { goat: "hired" }, text: "“Is one of them a goat?”" },
+                  { text: "“Which two?”" },
+                ],
+                answers: [
+                  {
+                    say: "Your chair.",
+                    then: "She stands up.",
+                    got: "A chair",
+                    c: 1,
+                    memory: {
+                      who: "bea",
+                      what: "You took her chair.",
+                      likes: -1,
+                      tells: { text: "“Took my chair,” says Bea.", c: -1 },
+                    },
+                  },
+                  { say: "I forgot.", then: "She laughs.", got: "A laugh", o: 1 },
+                ],
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      who: "dan",
+      place: "port",
+      check: "light",
+      meetings: [
+        {
+          id: "dan-first",
+          ask: { text: "“Ahoy,” says Dan." },
+          answers: [
+            {
+              say: "Ahoy.",
+              then: "He salutes.",
+              got: "A salute",
+              memory: {
+                who: "dan",
+                what: "You said ahoy.",
+                likes: 1,
+                tells: { text: "“Ahoy,” says Dan." },
+              },
+            },
+            { say: "Hello.", then: "He is hurt.", got: "Nothing", o: -1 },
+          ],
+        },
+      ],
     },
   ],
   extras: [
