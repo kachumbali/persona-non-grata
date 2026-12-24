@@ -541,7 +541,6 @@
   gap: 10px;
   overflow: hidden auto;
   padding: 16px;
-  background: var(--card);
   border: 3px solid var(--bevel-dark);
   border-top: 7px solid var(--primary);
   border-radius: 0;
@@ -579,6 +578,12 @@
   position: absolute;
   bottom: 8px;
   left: 16px;
+}
+.dp-strip .dp-things {
+  position: absolute;
+  right: 62px;
+  bottom: 2px;
+  height: 80px;
 }
 .dp-strip .dp-place {
   position: absolute;
@@ -698,6 +703,9 @@
   .dp-strip .dp-number {
     left: 12px;
   }
+  .dp-strip .dp-things {
+    height: 64px;
+  }
   .dp-strip .dp-place {
     left: 52px;
   }
@@ -736,8 +744,11 @@
 .dp-tale[data-kind="nobody"] .dp-picture {
   filter: grayscale(0.75) brightness(0.85);
 }
-.dp-tale[data-kind="dark"] .dp-picture {
-  filter: brightness(0.5) saturate(0.8);
+.dp-tale[data-dark="true"] .dp-picture {
+  filter: brightness(0.45) saturate(0.8);
+}
+.dp-tale[data-dark="true"][data-kind="nobody"] .dp-picture {
+  filter: grayscale(0.75) brightness(0.45);
 }
 .dp-tale[data-kind="paper"] .dp-picture,
 .dp-tale[data-kind="end"] .dp-picture {
@@ -814,13 +825,76 @@
   font-family: var(--font-serif);
   font-size: 54px;
 }
+/* The things a scene is about. All pictures are 64 pixels high and stand on their lower edge. */
+.dp-things {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+.dp-things img {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  image-rendering: pixelated;
+}
+.dp-people .dp-things {
+  flex: 1 1 0;
+  height: 100%;
+  padding: 0 6px;
+}
+.dp-people .dp-things img {
+  animation: dp-stand 0.3s steps(5) 0.3s backwards;
+}
+.dp-people .dp-things [data-thing="fireworks"] {
+  height: 150%;
+  animation: dp-burst 1.6s steps(6) infinite;
+}
+@keyframes dp-burst {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  50%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes dp-stand {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+/*
+ * A card or sheet that is too long for the screen can be scrolled. The dark edge shows it: the
+ * light layers move with the text and cover the dark ones at the beginning and at the end.
+ */
+.dp-card,
+.dp-sheet {
+  --edge: oklch(0.22 0.025 230 / 0.5);
+
+  background:
+    linear-gradient(var(--card) 40%, transparent) top / 100% 28px no-repeat local,
+    linear-gradient(transparent, var(--card) 60%) bottom / 100% 28px no-repeat local,
+    linear-gradient(var(--edge), transparent) top / 100% 12px no-repeat scroll,
+    linear-gradient(transparent, var(--edge)) bottom / 100% 12px no-repeat scroll,
+    var(--card);
+}
 .dp-card {
   flex: 0 1 auto;
   width: min(780px, 100%);
   min-height: 0;
   overflow: hidden auto;
   padding: 11px 16px 14px;
-  background: var(--card);
   border: 3px solid var(--bevel-dark);
   border-top: 7px solid var(--primary);
   box-shadow: var(--shadow-window);
@@ -1154,6 +1228,13 @@
   }
   .dp-people {
     padding: 0 10px;
+  }
+  /* Several things between two people: the people make room. */
+  .dp-people:has(.dp-things :nth-child(2)):has([data-side="right"]) {
+    align-items: flex-end;
+  }
+  .dp-people:has(.dp-things :nth-child(2)) > .dp-person:not(:only-of-type) {
+    height: max(62%, 84px);
   }
   .dp-card {
     padding: 9px 12px 12px;

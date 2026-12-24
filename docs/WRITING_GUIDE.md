@@ -154,6 +154,7 @@ For “send people to jobs” (dispatch-*.json). Humor comes on top; the reader 
 - Do not lean on an earlier scene. If the goat, the diesel or the plaque comes back, say again in one sentence what it is.
 - A result says what the colleague does, and then what this leads to. The joke comes out of that, at the end of the sentence. If the joke is cut, the reader must still know what happened.
 - An answer is what the player says out loud, in at most ten words. No answer may be the obvious right one.
+- Name in `things` what the text is about, so that the reader sees it before reading. If a result makes something new of it, name the new thing in the result.
 - Words that a visitor would have to look up (démarche, note verbale, chargé) stay out of this form.
 - Limits in words: job text 45, “If nobody goes” 17, why a colleague fits 12, each paragraph of a result 36, an answer 10. The checker counts.
 

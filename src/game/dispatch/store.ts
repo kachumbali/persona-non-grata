@@ -28,6 +28,8 @@ const moment = z.object({
   title: z.string(),
   place: z.string(),
   faces: texts,
+  things: texts.optional(),
+  dark: z.boolean().optional(),
   lines: texts,
   waiting: z.array(z.object({ index: z.number(), say: z.string() })).optional(),
   picked: z.string().optional(),

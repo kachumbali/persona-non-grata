@@ -3,6 +3,7 @@
     "id": "permit",
     "place": "ministry",
     "host": "ndao",
+    "things": ["permit"],
     "title": "Get the landing permit",
     "text": "The adviser comes in the Minister’s own plane, and it may not land here yet. Director Ndao at the Foreign Ministry signs the landing permits, but only until noon.",
     "skip": "If nobody goes: the plane still may not land.",
@@ -14,6 +15,7 @@
           "Anselm and Director Ndao pay each other compliments for two hours.",
           "At one minute to noon Ndao signs a permit without reading it. It is a permit for a ship."
         ],
+        "things": ["permit-ship"],
         "got": "A permit, but for a ship",
         "set": {
           "permit": "ship"
@@ -60,6 +62,7 @@
     "id": "diesel",
     "place": "embassy",
     "host": "ketu",
+    "things": ["barrels"],
     "title": "Buy diesel for the embassy",
     "text": "The embassy makes its own electricity, and the diesel runs out tonight. Pavel normally buys it, but he is on holiday until Day 3. Without diesel there is no light, no fax and no kitchen.",
     "skip": "If nobody goes: the lights go out tonight.",
@@ -71,6 +74,8 @@
           "Anselm writes to four other embassies and asks them for diesel. It is a beautiful letter.",
           "All four answer that they fully understand our problem. At eight the lights go out."
         ],
+        "things": ["letter"],
+        "dark": true,
         "got": "No power",
         "c": -1,
         "set": {
@@ -84,6 +89,7 @@
           "Bianca comes back in an army truck with six barrels of diesel.",
           "The army does not know about it yet. She thinks that it will notice tomorrow."
         ],
+        "things": ["barrels-army"],
         "got": "Power, with the army’s diesel",
         "set": {
           "power": "army"
@@ -108,6 +114,8 @@
         "Nobody buys diesel. At eight the lights go out.",
         "Forty people are still waiting for a visa. Now they are waiting in the dark."
       ],
+      "things": ["candle"],
+      "dark": true,
       "got": "No power",
       "c": -1,
       "set": {
@@ -119,6 +127,7 @@
     "id": "plaque",
     "place": "golf",
     "host": "bako",
+    "things": ["plaque"],
     "title": "Go to Bako’s ceremony",
     "text": "Deputy Foreign Minister Bako unveils a plaque with his own name at the golf club today. He wants a diplomat in the photo. He also decides which guests get a police escort.",
     "skip": "If nobody goes: Bako is offended.",
@@ -155,6 +164,7 @@
           "Bako asks Sola how she likes the plaque. She tells him that his name is spelled wrong.",
           "The photo is taken at exactly this moment."
         ],
+        "things": ["plaque-wrong"],
         "got": "Bako is annoyed",
         "o": -1,
         "set": {
@@ -178,6 +188,7 @@
     "id": "story",
     "place": "press",
     "host": "ruth",
+    "things": ["newspaper"],
     "title": "Talk to the journalist",
     "text": "Ruth Vale writes for the biggest newspaper in the city. She has heard that our embassy is not ready for the Minister. That is true, and she prints it tomorrow if nobody talks to her today.",
     "skip": "If nobody goes: she prints it.",
@@ -189,6 +200,7 @@
           "Anselm tells Ruth that everything is ready, even the fireworks.",
           "There are no fireworks. Now we need some."
         ],
+        "things": ["rocket"],
         "got": "A good article, and a promise",
         "c": 1,
         "set": {
@@ -202,6 +214,7 @@
           "Bianca questions Ruth for twenty minutes and takes her notebook with her.",
           "Without the notebook there is no article. Ruth would like to have it back."
         ],
+        "things": ["notebook"],
         "got": "No article",
         "set": {
           "press": "quiet"
@@ -237,6 +250,7 @@
     "id": "permit-again",
     "place": "ministry",
     "host": "ndao",
+    "things": ["permit"],
     "title": "Get the landing permit after all",
     "text": "The adviser’s plane still may not land here, because we have no landing permit. Director Ndao signs until noon, and the queue at his door is now very long.",
     "skip": "If nobody goes: the plane has to land somewhere else.",
@@ -251,6 +265,7 @@
           "Anselm and Director Ndao pay each other compliments for two hours.",
           "At one minute to noon Ndao signs a permit without reading it. It is a permit for a ship."
         ],
+        "things": ["permit-ship"],
         "got": "A permit, but for a ship",
         "set": {
           "permit": "ship"
@@ -311,6 +326,7 @@
         },
         {
           "say": "“Do you know who I am?”",
+          "things": ["queue"],
           "then": "He does. He has a list of all the people who have asked him that. You are number nineteen. There is no permit.",
           "got": "No landing permit",
           "o": -1,
@@ -333,6 +349,7 @@
         "Nobody asks for the permit.",
         "The pilot calls. He wants to know whether the adviser can swim."
       ],
+      "things": ["plane"],
       "got": "No landing permit",
       "c": -1,
       "set": {
@@ -344,6 +361,7 @@
     "id": "ship",
     "place": "harbour",
     "host": "harbour",
+    "things": ["ship"],
     "title": "Explain the ship to the harbour",
     "text": "Our landing permit is for a ship, not for a plane. So the harbour master has kept the best place in the harbour free for us. He asks when our ship comes.",
     "skip": "If nobody goes: he waits for a ship, and the plane has the wrong permit.",
@@ -370,6 +388,7 @@
           "“It is a plane,” Bianca tells the harbour master.",
           "He has never had a plane. He crosses out “ship”, writes “plane” and stamps the permit again."
         ],
+        "things": ["permit"],
         "got": "Landing permit, corrected",
         "set": {
           "permit": "ok"
@@ -382,6 +401,7 @@
           "Sola tells the harbour master that there is no ship. He takes down the flags, one by one.",
           "Then he corrects the permit. Nobody says a word."
         ],
+        "things": ["permit"],
         "got": "Landing permit, corrected",
         "o": -1,
         "set": {
@@ -395,6 +415,7 @@
           "On the form Pavel finds the box “other ships”. Behind it he writes: “with wings”.",
           "The harbour master stamps it. Everything is correct, and nobody has to be sad."
         ],
+        "things": ["permit"],
         "got": "Landing permit, corrected",
         "o": 1,
         "set": {
@@ -417,6 +438,7 @@
         },
         {
           "say": "“Thirty metres, with the wings.”",
+          "things": ["permit"],
           "then": "He writes down “thirty metres”. At “wings” he stops. He corrects the permit himself, and you are both a little sad.",
           "got": "Landing permit, corrected",
           "set": {
@@ -425,6 +447,7 @@
         },
         {
           "say": "“It has sunk.”",
+          "things": ["permit"],
           "then": "He takes off his hat. Then he gives you a new permit, this time for a plane. “Planes are safer,” he says.",
           "got": "Landing permit, out of sympathy",
           "o": 1,
@@ -449,6 +472,8 @@
     "id": "lights",
     "place": "embassy",
     "host": "ketu",
+    "things": ["candle"],
+    "dark": true,
     "title": "Get the lights back on",
     "text": "The embassy has no power, because we have no diesel. The fax is dead, and Ketu, our cook, works by candlelight. The adviser must not see this.",
     "skip": "If nobody goes: she visits a dark embassy.",
@@ -476,6 +501,8 @@
           "Bianca comes back in an army truck with six barrels of diesel. The lights are on again.",
           "The army does not know about it yet. She thinks that it will notice tomorrow."
         ],
+        "things": ["barrels-army"],
+        "dark": false,
         "got": "Power, with the army’s diesel",
         "set": {
           "power": "army"
@@ -488,6 +515,8 @@
           "Sola calls her neighbour, who sells diesel. The lights are on again within the hour.",
           "The neighbour asks why nobody called him earlier. Nobody has a good answer."
         ],
+        "things": ["lamp"],
+        "dark": false,
         "got": "Power",
         "set": {
           "power": "ok"
@@ -500,6 +529,8 @@
           "Pavel opens a cupboard. Six ambassadors were told that it is empty.",
           "Inside are eleven barrels of diesel and a receipt. Nobody had ever asked him."
         ],
+        "things": ["barrels"],
+        "dark": false,
         "got": "Power",
         "c": 1,
         "set": {
@@ -514,6 +545,8 @@
       "answers": [
         {
           "say": "“We take it from the car.”",
+          "things": ["lamp", "car"],
+          "dark": false,
           "then": "The lights are on again. The Ambassador’s car does not move any more. It is now a very big ornament.",
           "got": "Power, but no car",
           "c": -1,
@@ -523,6 +556,8 @@
         },
         {
           "say": "“Give me the wheelbarrow.”",
+          "things": ["lamp"],
+          "dark": false,
           "then": "You walk eleven times. The whole street comes out to watch, and in the end they help you push. The lights are on again.",
           "got": "Power, and new friends",
           "o": 1,
@@ -556,6 +591,7 @@
   {
     "id": "army",
     "place": "embassy",
+    "things": ["barrels-army"],
     "title": "Talk to the army about its diesel",
     "text": "Bianca took six barrels of diesel from the army without asking. The army has noticed. A sergeant stands at our gate and wants them back today.",
     "skip": "If nobody goes: he takes them, and the lights go out.",
@@ -607,6 +643,7 @@
           "Pavel gives the sergeant a receipt for six barrels, with last week’s date.",
           "Now the diesel is not stolen. It is borrowed, until the year 2031."
         ],
+        "things": ["page", "barrels-army"],
         "got": "Power, on loan",
         "c": 1,
         "set": {
@@ -630,6 +667,8 @@
         },
         {
           "say": "“What lady?”",
+          "things": ["candle"],
+          "dark": true,
           "then": "Behind you Bianca walks across the garden and salutes. The sergeant takes his barrels and leaves without a word.",
           "got": "No power",
           "o": -1,
@@ -639,6 +678,7 @@
         },
         {
           "say": "“Stay for lunch.”",
+          "things": ["soup"],
           "then": "He stays for lunch, for coffee and for a second lunch. At four he helps Ketu to fill the generator with his own diesel.",
           "got": "Power, and a guest",
           "set": {
@@ -652,6 +692,8 @@
         "Nobody talks to the sergeant. He takes the six barrels back to the army.",
         "He is very polite. He even switches off the light for us."
       ],
+      "things": ["candle"],
+      "dark": true,
       "got": "No power",
       "o": -1,
       "set": {
@@ -662,6 +704,8 @@
   {
     "id": "fireworks",
     "place": "harbour",
+    "host": "shop",
+    "things": ["rocket"],
     "title": "Find some fireworks",
     "text": "Anselm told the newspaper that there will be fireworks when the adviser arrives. Now the whole city wants to come and watch. We have no fireworks, and the only shop is at the harbour.",
     "skip": "If nobody goes: the whole city waits for nothing.",
@@ -677,6 +721,8 @@
           "Anselm does not go to the shop. He asks the newspaper to correct the article, and they do.",
           "Now it says that the fireworks start at nine, and that they are very big."
         ],
+        "host": "",
+        "things": ["newspaper"],
         "got": "No fireworks, but a time",
         "set": {
           "fire": "none"
@@ -701,6 +747,7 @@
           "Sola finds a family that has fireworks left over from a wedding.",
           "They are cheap and beautiful. They write two names in the sky."
         ],
+        "host": "",
         "got": "Fireworks with two names",
         "set": {
           "fire": "names"
@@ -713,6 +760,8 @@
           "Pavel fills in the application for a fireworks permit. It is a perfect application.",
           "The answer comes in nine weeks."
         ],
+        "host": "",
+        "things": ["pages"],
         "got": "An application, but no fireworks",
         "set": {
           "fire": "none"
@@ -721,7 +770,7 @@
     },
     "you": {
       "ask": {
-        "text": "The man in the harbour shop puts three boxes on the table. “This one is loud,” he says. “This one is pretty. And this one is cheap.”"
+        "text": "The shop owner puts three boxes on the table. “This one is loud,” he says. “This one is pretty. And this one is cheap.”"
       },
       "answers": [
         {
@@ -766,6 +815,7 @@
     "id": "article",
     "place": "press",
     "host": "ruth",
+    "things": ["newspaper"],
     "title": "Get a better article",
     "text": "The newspaper wrote that we are not ready and that we do not answer the phone. Capital has read it. Ruth Vale still waits in the press club for somebody from the embassy.",
     "skip": "If nobody goes: she writes part two.",
@@ -780,6 +830,7 @@
           "Anselm tells Ruth that everything is ready, even the fireworks.",
           "There are no fireworks. Now we need some."
         ],
+        "things": ["rocket"],
         "got": "A good article, and a promise",
         "c": 1,
         "set": {
@@ -793,6 +844,7 @@
           "Bianca questions Ruth for twenty minutes and takes her notebook with her.",
           "Without the notebook there is no part two. Ruth would like to have it back."
         ],
+        "things": ["notebook"],
         "got": "No second article",
         "set": {
           "press": "quiet"
@@ -818,6 +870,7 @@
           "Pavel reads Ruth the full list of our preparations. It has 212 points.",
           "At point ninety she asks him to stop. She writes that everything is under control."
         ],
+        "things": ["pages"],
         "got": "A good article",
         "c": 2,
         "set": {
@@ -860,6 +913,7 @@
     },
     "left": {
       "say": ["Nobody talks to Ruth.", "She writes part two. It has a photo of our telephone."],
+      "things": ["phone"],
       "got": "Another bad headline",
       "c": -1,
       "set": {
@@ -871,6 +925,7 @@
     "id": "sorry",
     "place": "golf",
     "host": "bako",
+    "things": ["plaque"],
     "title": "Say sorry to Bako",
     "text": "Nobody from the embassy came to the ceremony of Deputy Foreign Minister Bako. He is offended, and he has cancelled the police escort for the adviser’s car.",
     "skip": "If nobody goes: there is no police escort.",
@@ -885,6 +940,7 @@
           "Anselm says sorry for forty minutes. Bako asks him to repeat some parts.",
           "The police escort is back. So is an invitation to play golf."
         ],
+        "things": ["police"],
         "got": "Police escort",
         "o": 1,
         "set": {
@@ -898,6 +954,7 @@
           "“We do not need your police,” Bianca tells Bako.",
           "He sends twice as many police cars, to show us that we do."
         ],
+        "things": ["police-many"],
         "got": "Police escort, twice as big",
         "set": {
           "police": "double"
@@ -923,6 +980,7 @@
           "Pavel brings a written apology with two annexes. Bako signs all of it.",
           "Annex two says that the police go home at five. The adviser lands at six."
         ],
+        "things": ["pages"],
         "got": "Police escort, but only until five",
         "o": 1,
         "set": {
@@ -937,6 +995,7 @@
       "answers": [
         {
           "say": "“I am sorry. I should have come.”",
+          "things": ["police"],
           "then": "He lets you stand there for a while, because he enjoys it. Then he orders two coffees and a police escort.",
           "got": "Police escort",
           "set": {
@@ -945,6 +1004,7 @@
         },
         {
           "say": "“Show me the plaque.”",
+          "things": ["plaque", "police"],
           "then": "He shows you the plaque, the screws and the man who cleans it. After an hour he is your friend, and you have your escort.",
           "got": "Police escort, and a friend",
           "o": 1,
@@ -978,6 +1038,8 @@
   {
     "id": "road",
     "place": "road",
+    "host": "driver",
+    "things": ["car"],
     "title": "Test the road from the airport",
     "text": "The adviser wants to be at the embassy twenty minutes after she lands. Nobody has ever tried this. She lands at six in the evening, when the whole city drives home.",
     "skip": "If nobody goes: we have to do it tomorrow.",
@@ -996,6 +1058,8 @@
           "Anselm takes a taxi and talks to the driver all the way. It takes two hours.",
           "The driver is now his friend. He wants to drive the adviser himself, and he has ideas."
         ],
+        "host": "taxi",
+        "things": ["taxi"],
         "got": "A very keen taxi driver",
         "set": {
           "road": "taxi"
@@ -1065,6 +1129,7 @@
             "goat": "hired"
           },
           "say": "“Follow our goat.”",
+          "things": ["goat-badge", "car"],
           "then": "The goat knows a way that is on no map. It takes six minutes.",
           "got": "The goat’s way",
           "set": {
@@ -1085,6 +1150,7 @@
     "id": "seating",
     "place": "ministry",
     "host": "ndao",
+    "things": ["chair"],
     "title": "Decide who sits where at dinner",
     "text": "We give a dinner for the adviser tomorrow evening. Eleven guests are invited, but our table has nine chairs. Director Ndao at the Foreign Ministry has to agree to the seating plan.",
     "skip": "If nobody goes: we have to do it tomorrow.",
@@ -1209,6 +1275,7 @@
     "id": "eu",
     "place": "eu",
     "host": "celeste",
+    "things": ["statement"],
     "title": "Get our name into the EU statement",
     "text": "The EU embassies write a joint statement about the new harbour this morning. Only countries with somebody in the room are named in it, and Capital always counts the names.",
     "skip": "If nobody goes: our name is missing.",
@@ -1281,6 +1348,7 @@
     "id": "hotel",
     "place": "hotel",
     "host": "manager",
+    "things": ["bed", "wedding"],
     "title": "Save the adviser’s hotel room",
     "text": "The best hotel in the city has given the adviser’s room to a wedding that lasts three days. Somebody has to talk to the hotel today, or she has no bed.",
     "skip": "If nobody goes: she sleeps at the embassy, with the cat.",
@@ -1295,6 +1363,7 @@
           "Anselm gives a toast to the bride and groom. Everybody cries, even the band.",
           "They keep the room. But they have invited the adviser to the party."
         ],
+        "things": ["wedding"],
         "got": "An invitation, but no room",
         "o": 1,
         "set": {
@@ -1308,6 +1377,7 @@
           "Bianca inspects the wedding and finds three fire risks. One of them is the cake.",
           "The party moves into the garden. The room is free, and the bride’s father is a judge."
         ],
+        "things": ["bed"],
         "got": "The room, and an angry judge",
         "o": -2,
         "set": {
@@ -1321,6 +1391,7 @@
           "Sola talks to the bride’s mother.",
           "We get the room back, and they may take the wedding photos in our garden."
         ],
+        "things": ["bed"],
         "got": "The room is back",
         "set": {
           "bed": "room"
@@ -1333,6 +1404,7 @@
           "Pavel shows the hotel our booking, the confirmation and the confirmation of the confirmation.",
           "The hotel gives in and finds another room. It is right above the wedding band."
         ],
+        "things": ["bed", "trumpet"],
         "got": "A loud room",
         "set": {
           "bed": "loud"
@@ -1346,6 +1418,7 @@
       "answers": [
         {
           "say": "“What does another room cost?”",
+          "things": ["bed"],
           "then": "As much as a small car. You pay. Capital will have a question about this.",
           "got": "A room, and a bill",
           "c": -1,
@@ -1355,6 +1428,7 @@
         },
         {
           "say": "“Let the bride keep it.”",
+          "things": ["wedding"],
           "then": "The bride kisses you on both cheeks. The adviser will sleep at the embassy, in the Ambassador’s bed.",
           "got": "A happy bride, but no room",
           "o": 1,
@@ -1364,6 +1438,7 @@
         },
         {
           "say": "“Our guest works for a Minister.”",
+          "things": ["wedding"],
           "then": "“And this is a bride,” says the manager. You both know that a bride is more important. There is no room.",
           "got": "No room",
           "set": {
@@ -1377,6 +1452,7 @@
         "Nobody talks to the hotel.",
         "The adviser will sleep at the embassy, in the Ambassador’s bed. The Ambassador’s cat sleeps there, too."
       ],
+      "things": ["cat"],
       "got": "No room",
       "c": -1,
       "set": {
@@ -1388,6 +1464,7 @@
     "id": "queue",
     "place": "embassy",
     "host": "ines",
+    "things": ["queue"],
     "title": "Do something about the visa queue",
     "text": "Four hundred people are waiting for a visa, and the queue goes once around the embassy. Tonight the adviser has to get through it. Ines, our consul, cannot do this alone.",
     "skip": "If nobody goes: the adviser has to wait in it, too.",
@@ -1495,6 +1572,7 @@
     "id": "wine",
     "place": "bar",
     "host": "marcel",
+    "things": ["wine"],
     "title": "Get wine for the dinner",
     "text": "Our wine for tonight’s dinner is still on a ship. Marcel Deux, who can get anything, has forty bottles in his bar. He wants an answer by noon, and no questions.",
     "skip": "If nobody goes: there is only water tonight.",
@@ -1506,6 +1584,7 @@
           "Anselm comes back with the wine, a carpet and a small boat.",
           "Marcel made him a very good price for the boat. Capital will see the bill."
         ],
+        "things": ["wine", "boat"],
         "got": "Wine, a carpet and a boat",
         "c": -1,
         "set": {
@@ -1567,6 +1646,7 @@
         },
         {
           "say": "“Where is it from?”",
+          "things": ["water"],
           "then": "“From a cellar,” says Marcel, and puts the bottle away again. He does not like this question. You leave without wine.",
           "got": "No wine",
           "set": {
@@ -1588,6 +1668,7 @@
         "Nobody gives Marcel an answer. At noon he sells the bottles to the golf club.",
         "Tonight there will be water, with and without bubbles."
       ],
+      "things": ["water"],
       "got": "No wine",
       "set": {
         "wine": "water"
@@ -1597,6 +1678,8 @@
   {
     "id": "flag",
     "place": "airport",
+    "host": "airport",
+    "things": ["flag-wrong"],
     "title": "Turn our flag around",
     "text": "The airport has put up our flag for the adviser, but it hangs upside down. The lighthouse on it points to the ground. Somebody has to talk to the airport before she lands at six.",
     "skip": "If nobody goes: she is welcomed by an upside-down flag.",
@@ -1621,6 +1704,7 @@
           "Bianca climbs up the flagpole and turns the flag around herself.",
           "For nine minutes no plane may land. Nobody complains, because nobody dares to."
         ],
+        "things": ["flag"],
         "got": "Our flag, the right way up",
         "c": 1,
         "set": {
@@ -1634,6 +1718,7 @@
           "Sola’s cousin sews a new flag with two lighthouses. One points up, and one points down.",
           "Now nobody can hang it wrong. It is a very good flag. It is just not ours."
         ],
+        "things": ["flag-new"],
         "got": "A new flag",
         "o": 1,
         "set": {
@@ -1647,6 +1732,7 @@
           "Pavel gives the airport the official drawing of our flag. Next to the lighthouse there is an arrow and the word “up”.",
           "The airport is very exact. It paints the arrow and the word on the flag, too."
         ],
+        "things": ["flag-arrow"],
         "got": "Our flag, with an arrow",
         "set": {
           "flag": "arrow"
@@ -1655,11 +1741,12 @@
     },
     "you": {
       "ask": {
-        "text": "“Is it really wrong?” asks the man with the ladder. “I have never seen a lighthouse in your country. Perhaps they stand like this.”"
+        "text": "“Is it really wrong?” asks the airport director. He is holding the ladder himself. “I have never seen a lighthouse in your country. Perhaps they stand like this.”"
       },
       "answers": [
         {
           "say": "“They do not. I promise.”",
+          "things": ["flag"],
           "then": "He climbs up and turns the flag around. He does it very slowly, because he does not believe you.",
           "got": "Our flag, the right way up",
           "set": {
@@ -1668,6 +1755,7 @@
         },
         {
           "say": "“Give me the ladder.”",
+          "things": ["flag"],
           "then": "Half the airport watches you climb and takes photos. On the photos the flag is the right way up. You are not.",
           "got": "Our flag, and some photos of you",
           "c": -1,
@@ -1702,6 +1790,7 @@
     "id": "protest",
     "place": "ministry",
     "host": "ndao",
+    "things": ["cheese"],
     "title": "Deliver a protest",
     "text": "Capital protests against Ombrazia’s new tax on cheese. Somebody has to read the protest to Director Ndao today, with a serious face. Capital will ask how he looked.",
     "skip": "If nobody goes: Capital is angry.",
@@ -1790,6 +1879,7 @@
     "id": "tourist",
     "place": "harbour",
     "host": "police",
+    "things": ["camera"],
     "title": "Get a tourist out of prison",
     "text": "A tourist from home took a photo of a navy ship. Now he is locked up at the harbour, and his mother has called us eleven times. The police only let him go with somebody from the embassy.",
     "skip": "If nobody goes: he stays there, and his mother calls Capital.",
@@ -1811,6 +1901,7 @@
           "Bianca tells the police that the ship is forty years old, and that everybody has a photo of it.",
           "The tourist is free. The navy is a little hurt."
         ],
+        "things": ["ship"],
         "got": "The tourist is free",
         "c": 2,
         "o": -1
@@ -1822,6 +1913,7 @@
           "Sola calls the tourist’s mother and then gives the phone to the police.",
           "Ten minutes later they carry his bags to the taxi."
         ],
+        "things": ["phone"],
         "got": "The tourist is free",
         "c": 2
       },
@@ -1832,6 +1924,7 @@
           "There is no form for a lost tourist. Pavel uses the one for lost luggage.",
           "The police stamp it and hand him over. He has to wear the label until he is home."
         ],
+        "things": ["suitcase"],
         "got": "The tourist is free",
         "c": 1
       }
@@ -1874,6 +1967,8 @@
   {
     "id": "cat",
     "place": "fish",
+    "host": "fish",
+    "things": ["cat"],
     "title": "Find the Ambassador’s cat",
     "text": "The Ambassador’s cat is gone. Somebody saw it at the fish shop this morning. The Ambassador calls every evening at seven to talk to it.",
     "skip": "If nobody goes: the cat has to find the way home alone.",
@@ -1885,6 +1980,8 @@
           "Anselm comes back with a cat. It is not the Ambassador’s cat.",
           "At seven the Ambassador talks to it for ten minutes and does not notice anything."
         ],
+        "host": "",
+        "things": ["cat-other"],
         "got": "A cat",
         "set": {
           "cat": "wrong"
@@ -1922,6 +2019,7 @@
           "Pavel does not go to the fish shop. He puts a bowl at the door and looks at his watch.",
           "At six minutes to seven the cat comes home. It does this every day. It is in the file."
         ],
+        "host": "",
         "got": "The cat is back",
         "set": {
           "cat": "home"
@@ -1968,6 +2066,7 @@
     "id": "logos",
     "place": "un",
     "host": "chen",
+    "things": ["pump"],
     "title": "End a fight about logos",
     "text": "Six UN agencies have built one water pump together. Now each of them wants the biggest logo on the sign. Dr Chen from the UN needs somebody neutral who decides before four.",
     "skip": "If nobody goes: the pump opens without a sign.",

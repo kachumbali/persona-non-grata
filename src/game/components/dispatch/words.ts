@@ -4,6 +4,10 @@ import type { DispatchPack } from "../../dispatch/types";
 export const nameOf = (pack: DispatchPack, id: string): string =>
   id === YOU ? "You" : (pack.people[id]?.name ?? id);
 
+/** The name on a picture, where there is little space: “Harbour master” for “The harbour master”. */
+export const labelOf = (pack: DispatchPack, id: string): string =>
+  nameOf(pack, id).replace(/^The (.)/, (_, first: string) => first.toUpperCase());
+
 /** “Sola goes”, “You go”. */
 export const goes = (pack: DispatchPack, id: string): string =>
   `${nameOf(pack, id)} ${id === YOU ? "go" : "goes"}`;

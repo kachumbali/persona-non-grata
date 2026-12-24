@@ -21,7 +21,7 @@ export function Evening({ pack, game, onMenu }: View) {
       part="Evening"
       line="There is time for one talk. Then you go to bed."
     >
-      <div className="dp-tale" data-kind="dark">
+      <div className="dp-tale" data-dark>
         <PlacePicture place={pack.places["embassy"]!} />
         <div className="dp-evening">
           <h2 className="dp-title">The evening of Day {game.day}</h2>

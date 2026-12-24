@@ -76,6 +76,32 @@ describe("checking names", () => {
     );
   });
 
+  it("knows the things that can be seen in a scene, wherever they are named", () => {
+    expect(errors((p) => (p.jobs[1]!.things = ["cake"]))).toBe("");
+    expect(errors((p) => (p.jobs[1]!.things = ["crown"]))).toBe(
+      'jobs[1].things: Unknown thing "crown"',
+    );
+    expect(errors((p) => (p.days[0]!.call.things = ["crown"]))).toContain("days[0].call.things");
+    expect(errors((p) => (p.days[0]!.evening[1]!.things = ["crown"]))).toContain(
+      "days[0].evening[1].things",
+    );
+    expect(errors((p) => (p.visit[0]!.lines[0]![0]!.things = ["crown"]))).toContain(
+      "visit[0].lines[0][0].things",
+    );
+    expect(errors((p) => (p.jobs[1]!.you!.answers[0]!.things = ["crown"]))).toContain(
+      "jobs[1].you.answers[0].things",
+    );
+  });
+
+  it("knows who is met in a result: a person of the cast, or nobody", () => {
+    const met = (host: string) =>
+      errors((p) => Object.assign(p.jobs[1]!.left, { host })) ||
+      errors((p) => Object.assign(p.jobs[1]!.who["ann"]!, { host }));
+    expect(met("cat")).toBe("");
+    expect(met("")).toBe("");
+    expect(met("eve")).toBe('jobs[1].left.host: Unknown person "eve"');
+  });
+
   it("knows the jobs and refuses a second one with the same id", () => {
     expect(errors((p) => p.days[1]!.fresh.push("siesta"))).toContain(
       'days[1].fresh: Unknown job "siesta"',

@@ -231,7 +231,8 @@
             "when": {
               "permit": "ok"
             },
-            "text": "The adviser’s plane lands at exactly six. A man checks the landing permit and finds no mistake in it. He looks disappointed."
+            "text": "The adviser’s plane lands at exactly six. A man checks the landing permit and finds no mistake in it. He looks disappointed.",
+            "things": ["plane"]
           },
           {
             "when": {
@@ -239,6 +240,7 @@
               "wine": "boat"
             },
             "text": "The landing permit is for a ship. Luckily, Anselm bought a boat this morning. The harbour master welcomes the boat with flags, and nobody asks about the plane.",
+            "things": ["boat"],
             "face": "harbour"
           },
           {
@@ -246,10 +248,12 @@
               "permit": "ship"
             },
             "text": "The landing permit is for a ship. So the harbour master comes to the airport, welcomes the plane and ties it to a post.",
+            "things": ["plane-tied"],
             "face": "harbour"
           },
           {
             "text": "The plane has no landing permit, so it has to land in the next country. The adviser comes back by bus, an hour late.",
+            "things": ["bus"],
             "c": -1
           }
         ],
@@ -258,25 +262,29 @@
             "when": {
               "flag": "ok"
             },
-            "text": "Our flag flies at the airport, and the lighthouse on it stands the right way up. The adviser looks at it twice."
+            "text": "Our flag flies at the airport, and the lighthouse on it stands the right way up. The adviser looks at it twice.",
+            "things": ["flag"]
           },
           {
             "when": {
               "flag": "arrow"
             },
-            "text": "Our flag flies at the airport. Next to the lighthouse there is a big black arrow and the word “up”. The adviser nods."
+            "text": "Our flag flies at the airport. Next to the lighthouse there is a big black arrow and the word “up”. The adviser nods.",
+            "things": ["flag-arrow"]
           },
           {
             "when": {
               "flag": "new"
             },
-            "text": "At the airport flies a flag with two lighthouses. The adviser has never seen it before. She salutes it, to be safe."
+            "text": "At the airport flies a flag with two lighthouses. The adviser has never seen it before. She salutes it, to be safe.",
+            "things": ["flag-new"]
           },
           {
             "when": {
               "flag": "wrong"
             },
             "text": "Our flag hangs upside down. The adviser looks at it for a long time, with her head on one side.",
+            "things": ["flag-wrong"],
             "c": -1
           }
         ]
@@ -293,22 +301,26 @@
             "when": {
               "gift": "flowers"
             },
-            "text": "Bako has brought four hundred kilos of flowers. For ten minutes nobody can find the adviser."
+            "text": "Bako has brought four hundred kilos of flowers. For ten minutes nobody can find the adviser.",
+            "things": ["flowers"]
           },
           {
             "when": {
               "gift": "music"
             },
-            "text": "Bako has brought sixty musicians. They play our national anthem with all four verses. Then they play it again."
+            "text": "Bako has brought sixty musicians. They play our national anthem with all four verses. Then they play it again.",
+            "things": ["trumpet"]
           },
           {
             "when": {
               "gift": "both"
             },
-            "text": "Bako has brought four hundred kilos of flowers and sixty musicians. You can hear the musicians. You cannot see them."
+            "text": "Bako has brought four hundred kilos of flowers and sixty musicians. You can hear the musicians. You cannot see them.",
+            "things": ["flowers", "trumpet"]
           },
           {
-            "text": "Bako has promised something quiet. He stands there alone with one rose and says nothing for three minutes. Nobody dares to cough."
+            "text": "Bako has promised something quiet. He stands there alone with one rose and says nothing for three minutes. Nobody dares to cough.",
+            "things": ["rose"]
           }
         ],
         [
@@ -317,6 +329,7 @@
               "speech": "long"
             },
             "text": "Then Anselm reads his speech. At page four the adviser sits down on her suitcase. Bako would like to hear page five again.",
+            "things": ["pages"],
             "face": "anselm",
             "c": -1,
             "o": 1
@@ -326,6 +339,7 @@
               "speech": "short"
             },
             "text": "Then Anselm reads his speech. It is one page long, and it is good. The adviser smiles. It is a small smile, but people have seen it.",
+            "things": ["page"],
             "face": "anselm",
             "c": 1
           }
@@ -344,13 +358,15 @@
             "when": {
               "police": "ok"
             },
-            "text": "The police drive in front of our car with blue lights, as Bako promised."
+            "text": "The police drive in front of our car with blue lights, as Bako promised.",
+            "things": ["police"]
           },
           {
             "when": {
               "police": "double"
             },
-            "text": "Bako has sent so many police cars that there is hardly any space on the road for ours."
+            "text": "Bako has sent so many police cars that there is hardly any space on the road for ours.",
+            "things": ["police-many"]
           },
           {
             "when": {
@@ -367,52 +383,70 @@
             "when": {
               "road": "fast"
             },
-            "text": "The drive takes eleven minutes, as Bianca promised. The adviser looks at her watch, and then at you."
+            "text": "The drive takes eleven minutes, as Bianca promised. The adviser looks at her watch, and then at you.",
+            "face": "driver",
+            "things": ["car"]
           },
           {
             "when": {
               "road": "friendly"
             },
-            "text": "Sola’s shortcut goes through the old town. At every corner somebody stops the car and asks the adviser how Sola is."
+            "text": "Sola’s shortcut goes through the old town. At every corner somebody stops the car and asks the adviser how Sola is.",
+            "face": "driver",
+            "things": ["car"]
           },
           {
             "when": {
               "road": "sea"
             },
-            "text": "The road along the sea takes half an hour. The adviser looks out of the window and writes nothing down."
+            "text": "The road along the sea takes half an hour. The adviser looks out of the window and writes nothing down.",
+            "face": "driver",
+            "things": ["car"]
           },
           {
             "when": {
               "road": "goat"
             },
-            "text": "Our driver follows the goat, and it takes six minutes. The adviser asks who planned this road."
+            "text": "Our driver follows the goat, and it takes six minutes. The adviser asks who planned this road.",
+            "face": "driver",
+            "things": ["goat-badge", "car"]
           },
           {
             "when": {
               "road": "slow"
             },
-            "text": "Our driver keeps to every speed limit, as Pavel showed him. After fifty minutes the adviser has read every traffic sign in the city."
+            "text": "Our driver keeps to every speed limit, as Pavel showed him. After fifty minutes the adviser has read every traffic sign in the city.",
+            "face": "driver",
+            "things": ["car"]
           },
           {
             "when": {
               "road": "taxi"
             },
-            "text": "Anselm’s taxi driver drives the adviser himself. He stops twice, so that she can meet his family."
+            "text": "Anselm’s taxi driver drives the adviser himself. He stops twice, so that she can meet his family.",
+            "face": "taxi",
+            "things": ["taxi"]
           },
           {
             "when": {
               "road": "market"
             },
-            "text": "The short way goes through the market, and in the evening the market is full. The car stands still, and the adviser buys a chicken through the window."
+            "text": "The short way goes through the market, and in the evening the market is full. The car stands still, and the adviser buys a chicken through the window.",
+            "face": "driver",
+            "things": ["car", "chicken"]
           },
           {
             "when": {
               "road": "night"
             },
-            "text": "Bianca tested this road at three in the morning. It took nine minutes. In the evening it takes an hour."
+            "text": "Bianca tested this road at three in the morning. It took nine minutes. In the evening it takes an hour.",
+            "face": "driver",
+            "things": ["car"]
           },
           {
             "text": "Nobody has tested the road. The whole city is on its way home, and our car stands still for an hour.",
+            "face": "driver",
+            "things": ["car"],
             "c": -1
           }
         ]
@@ -432,10 +466,12 @@
             "when": {
               "goat": "hired"
             },
-            "text": "At the last corner stands our goat. It stops all the other cars and lets only ours through."
+            "text": "At the last corner stands our goat. It stops all the other cars and lets only ours through.",
+            "things": ["goat-badge"]
           },
           {
-            "text": "At the last corner lies the goat. It has come back, and it does not move. The adviser has to get out and walk."
+            "text": "At the last corner lies the goat. It has come back, and it does not move. The adviser has to get out and walk.",
+            "things": ["goat-lying"]
           }
         ]
       ],
@@ -483,36 +519,39 @@
       }
     },
     {
-      "id": "embassy",
-      "title": "The embassy",
-      "place": "embassy",
+      "id": "queue",
+      "title": "The visa queue",
+      "place": "street",
       "face": "adviser",
-      "check": "light",
       "lines": [
         [
           {
             "when": {
               "queue": "short"
             },
-            "text": "Only a few people are waiting for a visa. One of them holds the door open for the adviser."
+            "text": "Only a few people are waiting for a visa. One of them holds the door open for the adviser.",
+            "things": ["queue"]
           },
           {
             "when": {
               "queue": "numbers"
             },
-            "text": "The street in front of the embassy is empty. The adviser asks where the visa queue is. “It comes back in March,” says Pavel."
+            "text": "The street in front of the embassy is empty. The adviser asks where the visa queue is. “It comes back in March,” says Pavel.",
+            "face": "pavel"
           },
           {
             "when": {
               "queue": "parade"
             },
-            "text": "Four hundred people stand in front of the embassy in rows of four. The adviser thinks that they are there for her, and waves."
+            "text": "Four hundred people stand in front of the embassy in rows of four. The adviser thinks that they are there for her, and waves.",
+            "things": ["queue"]
           },
           {
             "when": {
               "queue": "garden"
             },
-            "text": "There is music in our garden. It is the visa queue. They ask the adviser whether she has eaten."
+            "text": "There is music in our garden. It is the visa queue. They ask the adviser whether she has eaten.",
+            "things": ["queue"]
           },
           {
             "when": {
@@ -525,6 +564,7 @@
               "queue": "sitting"
             },
             "text": "Four hundred people sit on the street in front of the embassy. The adviser has to climb over all of them.",
+            "things": ["queue"],
             "c": -1
           },
           {
@@ -532,28 +572,43 @@
               "queue": "longer"
             },
             "text": "The visa queue now goes twice around the embassy, because people hope for another speech. The adviser has to walk around twice, too.",
+            "things": ["queue"],
             "c": -1
           },
           {
             "text": "The visa queue still goes around the whole embassy. The adviser waits in it for twenty minutes before somebody finds her.",
+            "things": ["queue"],
             "c": -1
           }
-        ],
+        ]
+      ]
+    },
+    {
+      "id": "embassy",
+      "title": "The embassy",
+      "place": "embassy",
+      "face": "adviser",
+      "check": "light",
+      "lines": [
         [
           {
             "when": {
               "power": "ok"
             },
-            "text": "Inside, all the lights are on. The adviser switches one of them off and on again, to be sure."
+            "text": "Inside, all the lights are on. The adviser switches one of them off and on again, to be sure.",
+            "things": ["lamp"]
           },
           {
             "when": {
               "power": "army"
             },
-            "text": "Inside, all the lights are on. Next to the generator stands a sergeant of the army and counts his barrels."
+            "text": "Inside, all the lights are on. Next to the generator stands a sergeant of the army and counts his barrels.",
+            "things": ["barrels-army"]
           },
           {
             "text": "Inside there is no light. You show her the embassy with a candle. In the dark she shakes hands with a coat stand.",
+            "things": ["candle"],
+            "dark": true,
             "c": -1
           }
         ],
@@ -562,7 +617,8 @@
             "when": {
               "cat": "wrong"
             },
-            "text": "On the stairs sit two cats. The Ambassador’s cat has come home by itself, and it does not like the one that Anselm found."
+            "text": "On the stairs sit two cats. The Ambassador’s cat has come home by itself, and it does not like the one that Anselm found.",
+            "things": ["cats"]
           }
         ]
       ]
@@ -579,31 +635,35 @@
             "when": {
               "seating": "perfect"
             },
-            "text": "Every guest has a chair. Director Ndao looks for a mistake in the seating plan until dessert. There is none."
+            "text": "Every guest has a chair. Director Ndao looks for a mistake in the seating plan until dessert. There is none.",
+            "things": ["chair"]
           },
           {
             "when": {
               "seating": "all"
             },
-            "text": "Anselm has promised eleven people the chair next to the adviser. So they take turns. Everybody gets four minutes."
+            "text": "Anselm has promised eleven people the chair next to the adviser. So they take turns. Everybody gets four minutes.",
+            "things": ["chair"]
           },
           {
             "when": {
               "seating": "walls"
             },
-            "text": "Every guest sits with their back to a wall, as Bianca planned it. They have to shout. The adviser likes it, because nobody asks her anything."
+            "text": "Every guest sits with their back to a wall, as Bianca planned it. They have to shout. The adviser likes it, because nobody asks her anything.",
+            "things": ["chair"]
           },
           {
             "when": {
               "seating": "nine"
             },
-            "text": "Nine guests sit on nine chairs. The other two stand outside at the window and watch."
+            "text": "Nine guests sit on nine chairs. The other two stand outside at the window and watch.",
+            "things": ["chair"]
           },
           {
             "when": {
               "seating": "standing"
             },
-            "text": "There are no chairs. Everybody eats standing up, and Director Ndao explains to the guests that this is modern."
+            "text": "Nobody sits down. Everybody eats standing up, and Director Ndao explains to the guests that this is modern."
           },
           {
             "text": "Director Ndao made the seating plan, so he sits next to the adviser. You eat in the kitchen with Ketu.",
@@ -615,41 +675,48 @@
             "when": {
               "wine": "present"
             },
-            "text": "The wine is a present from the French ambassador. He tells everybody about it, twice."
+            "text": "The wine is a present from the French ambassador. He tells everybody about it, twice.",
+            "things": ["wine"]
           },
           {
             "when": {
               "wine": "receipt"
             },
-            "text": "The French ambassador tastes the wine. It is from his own cellar. Pavel shows him the receipt."
+            "text": "The French ambassador tastes the wine. It is from his own cellar. Pavel shows him the receipt.",
+            "things": ["wine"]
           },
           {
             "when": {
               "wine": "debt"
             },
             "text": "The French ambassador tastes the wine. It is from his own cellar. He looks at you for the rest of the evening.",
+            "things": ["wine"],
             "c": -1
           },
           {
             "when": {
               "wine": "boat"
             },
-            "text": "The wine is good. But all the guests only want to hear about the boat that Anselm has bought."
+            "text": "The wine is good. But all the guests only want to hear about the boat that Anselm has bought.",
+            "things": ["wine", "boat"]
           },
           {
             "when": {
               "wine": "farmer"
             },
-            "text": "The wine comes from a farmer. Nobody knows the name on the bottle, so nobody dares to criticise it."
+            "text": "The wine comes from a farmer. Nobody knows the name on the bottle, so nobody dares to criticise it.",
+            "things": ["wine"]
           },
           {
             "when": {
               "wine": "ten"
             },
-            "text": "There are only ten bottles of wine. Everybody gets one glass and drinks it very slowly."
+            "text": "There are only ten bottles of wine. Everybody gets one glass and drinks it very slowly.",
+            "things": ["wine"]
           },
           {
-            "text": "There is no wine, only water. The speeches are much shorter than usual."
+            "text": "There is no wine, only water. The speeches are much shorter than usual.",
+            "things": ["water"]
           }
         ],
         [
@@ -658,6 +725,7 @@
               "speech": "pocket"
             },
             "text": "After the soup Anselm takes a small square of paper out of his pocket and unfolds it. It is eleven pages long.",
+            "things": ["pages"],
             "face": "anselm"
           },
           {
@@ -665,6 +733,7 @@
               "menu": "plain"
             },
             "text": "The soup has no garlic, no onions and no name. The adviser eats all of it, as the rules say, and looks a little sad.",
+            "things": ["soup"],
             "face": "ketu"
           },
           {
@@ -672,14 +741,29 @@
               "menu": "real"
             },
             "text": "The adviser asks what is in the soup. “Garlic,” says Ketu. “I have misunderstood the rules.” The adviser takes a second plate.",
+            "things": ["soup-garlic"],
             "face": "ketu",
             "c": 1
+          }
+        ]
+      ]
+    },
+    {
+      "id": "dessert",
+      "title": "The dessert",
+      "place": "dining",
+      "face": "adviser",
+      "lines": [
+        [
+          {
+            "text": "The adviser has finished her dessert. She opens her notebook and looks at you.",
+            "things": ["cake", "notebook"]
           }
         ]
       ],
       "question": {
         "ask": {
-          "text": "“Tell me,” says the adviser over dessert. “Who organised all of this?”"
+          "text": "“Tell me,” she says. “Who organised all of this?”"
         },
         "answers": [
           {
@@ -717,7 +801,7 @@
     {
       "id": "fireworks",
       "title": "Nine o’clock: the fireworks",
-      "place": "embassy",
+      "place": "street",
       "face": "adviser",
       "when": {
         "press": "fireworks"
@@ -729,6 +813,8 @@
               "fire": "big"
             },
             "text": "Bianca lights something behind the embassy. The whole city sees it, and so does the next city. Nobody asks her what it was.",
+            "things": ["fireworks"],
+            "dark": true,
             "face": "bianca",
             "o": 1
           },
@@ -737,6 +823,8 @@
               "fire": "names"
             },
             "text": "The fireworks write “Rosa and Emil” in the sky. The whole city claps. The adviser asks who Emil is.",
+            "things": ["fireworks"],
+            "dark": true,
             "o": 1
           },
           {
@@ -744,22 +832,29 @@
               "fire": "pretty"
             },
             "text": "The fireworks are blue, gold and very expensive. For one minute nobody in the city says a word.",
+            "things": ["fireworks"],
+            "dark": true,
             "o": 1
           },
           {
             "when": {
               "fire": "loud"
             },
-            "text": "Ships use these fireworks when they are in trouble. After ten minutes the coastguard comes to save us."
+            "text": "Ships use these fireworks when they are in trouble. After ten minutes the coastguard comes to save us.",
+            "things": ["fireworks", "ship"],
+            "dark": true
           },
           {
             "when": {
               "fire": "cheap"
             },
-            "text": "It is one rocket. It is a good rocket. Then everybody goes home."
+            "text": "It is one rocket. It is a good rocket. Then everybody goes home.",
+            "things": ["rocket"],
+            "dark": true
           },
           {
             "text": "The newspaper promised fireworks, but there are none. The whole city stands in front of the embassy until ten and looks at the sky.",
+            "dark": true,
             "o": -2
           }
         ]
@@ -780,17 +875,23 @@
             "when": {
               "bed": "wedding"
             },
-            "text": "There is no room for the adviser, but there is a wedding. She only wants to look at it for five minutes. At three in the morning she is still dancing."
+            "text": "There is no room for the adviser, but there is a wedding. She only wants to look at it for five minutes. At three in the morning she is still dancing.",
+            "things": ["wedding"],
+            "dark": true
           },
           {
             "when": {
               "bed": "loud"
             },
             "text": "The adviser’s room is above the wedding band. It plays until four. At five it starts to practise for the next evening.",
+            "things": ["bed", "trumpet"],
+            "dark": true,
             "c": -1
           },
           {
-            "text": "The adviser has her room in the best hotel. She sleeps for eight hours and does not write anything down."
+            "text": "The adviser has her room in the best hotel. She sleeps for eight hours and does not write anything down.",
+            "things": ["bed"],
+            "dark": true
           }
         ]
       ]
@@ -808,6 +909,8 @@
         [
           {
             "text": "There is no hotel room, so the adviser sleeps in the Ambassador’s bed. So does the cat. In the morning the cat has the blanket.",
+            "things": ["bed", "cat"],
+            "dark": true,
             "c": -1
           }
         ]
@@ -827,42 +930,49 @@
               "ready": ["all", "most"]
             },
             "text": "Ruth Vale writes: “The embassy told me that it was not ready. It was more ready than it said.”",
+            "things": ["newspaper"],
             "c": 1
           },
           {
             "when": {
               "press": "ok"
             },
-            "text": "Ruth Vale writes: “The embassy told me that it was not ready. This was true.”"
+            "text": "Ruth Vale writes: “The embassy told me that it was not ready. This was true.”",
+            "things": ["newspaper"]
           },
           {
             "when": {
               "press": "quiet"
             },
-            "text": "There is not one word about the visit in the newspaper. Ruth Vale still wants to know who has her notebook."
+            "text": "There is not one word about the visit in the newspaper. Ruth Vale still wants to know who has her notebook.",
+            "things": ["newspaper"]
           },
           {
             "when": {
               "press": "weather"
             },
-            "text": "Ruth Vale has written a long article about the weather during the visit. The weather was good."
+            "text": "Ruth Vale has written a long article about the weather during the visit. The weather was good.",
+            "things": ["newspaper"]
           },
           {
             "when": {
               "press": "fireworks",
               "fire": ["big", "names", "pretty", "loud"]
             },
-            "text": "The newspaper has three pages about the fireworks and one sentence about the adviser."
+            "text": "The newspaper has three pages about the fireworks and one sentence about the adviser.",
+            "things": ["newspaper"]
           },
           {
             "when": {
               "press": "fireworks"
             },
             "text": "Ruth Vale has counted our fireworks. It is a very short article.",
+            "things": ["newspaper"],
             "c": -1
           },
           {
             "text": "Ruth Vale wrote that this visit would go wrong. Last night she stood in our street to see it, and she has filled a whole notebook.",
+            "things": ["newspaper"],
             "c": -1
           }
         ]
@@ -881,6 +991,7 @@
               "ready": "all"
             },
             "text": "“On the phone you told me that everything was ready,” says the adviser. “It was. I am not used to that.”",
+            "things": ["notebook"],
             "c": 1
           },
           {
@@ -888,24 +999,28 @@
               "told": "yes"
             },
             "text": "“On the phone you told me that everything was ready,” says the adviser. She shows you her notebook. She has underlined the word “everything” three times.",
+            "things": ["notebook"],
             "c": -2
           },
           {
             "when": {
               "told": "almost"
             },
-            "text": "“On the phone you told me that almost everything was ready,” says the adviser. “That was almost true.”"
+            "text": "“On the phone you told me that almost everything was ready,” says the adviser. “That was almost true.”",
+            "things": ["notebook"]
           },
           {
             "when": {
               "told": "all"
             },
             "text": "“Your young man told me everything on the phone,” says the adviser. “I already knew about the goat.”",
+            "things": ["notebook"],
             "face": "maxim",
             "c": 1
           },
           {
             "text": "“On the phone I asked whether everything was ready, and I heard ‘no’,” says the adviser. “It was the first honest answer I have had this year.”",
+            "things": ["notebook"],
             "c": 1
           }
         ]
@@ -988,6 +1103,7 @@
         "Capital calls. It is a very short call: “Come home. Bring the keys.”",
         "Sola drives you to the airport. “You were the best boss we have had this week,” she says. She never flatters."
       ],
+      "things": ["suitcase"],
       "got": "Called home"
     },
     "o": {
@@ -998,6 +1114,7 @@
         "Director Ndao gives you a letter with three stamps. You are now “persona non grata”. This means that you have to leave Ombrazia by tomorrow evening.",
         "“I wrote the letter myself,” he says. “It is the best letter I have ever written.”"
       ],
+      "things": ["suitcase"],
       "got": "Persona non grata"
     }
   }

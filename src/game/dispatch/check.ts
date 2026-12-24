@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { holds } from "./rules";
-import { PICTURES, type Answer, type DispatchPack, type Facts, type When } from "./types";
+import { PICTURES, THINGS, type Answer, type DispatchPack, type Facts, type When } from "./types";
 
 /**
  * The content checker of "send people to jobs". It is part of `npm run content:check`:
@@ -24,8 +24,14 @@ export function dispatchSchema(obj: Build): z.ZodTypeAny {
   const when = opt(z.record(z.union([z.string(), z.array(z.string()).min(1)])));
   const facts = opt(z.record(str));
   const effect = { got: str, c: opt(int), o: opt(int), set: facts, tomorrow: facts };
-  const outcome = { say: z.array(str).min(1).max(2), ...effect };
-  const line = { text: str, face: opt(str), c: opt(int), o: opt(int), when };
+  const seen = { things: opt(z.array(str).min(1)), dark: opt(z.boolean()) };
+  const outcome = {
+    say: z.array(str).min(1).max(2),
+    host: opt(z.string()),
+    ...effect,
+    ...seen,
+  };
+  const line = { text: str, face: opt(str), c: opt(int), o: opt(int), when, ...seen };
   const headline = { head: str, text: str, ...effect, got: opt(str) };
   // One entry, or a list of entries with conditions.
   const variants = (shape: z.ZodRawShape) =>
@@ -36,7 +42,7 @@ export function dispatchSchema(obj: Build): z.ZodTypeAny {
         const result = type.safeParse(value);
         if (!result.success) for (const issue of result.error.issues) context.addIssue(issue);
       });
-  const answer = obj({ say: str, then: str, when, ...effect });
+  const answer = obj({ say: str, then: str, when, ...effect, ...seen });
   const question = { ask: variants({ text: str }), answers: z.array(answer).min(2) };
   const levels = obj({ name: str, what: str, levels: z.array(obj({ to: int, text: str })) });
   const fired = obj({ title: str, who: str, place: str, ...outcome });
@@ -62,6 +68,7 @@ export function dispatchSchema(obj: Build): z.ZodTypeAny {
         id: str,
         place: str,
         host: opt(str),
+        ...seen,
         title: str,
         text: str,
         skip: str,
@@ -85,6 +92,7 @@ export function dispatchSchema(obj: Build): z.ZodTypeAny {
         pool: z.array(str),
         call: obj({
           from: str,
+          ...seen,
           after: int.min(0),
           ...question,
           away: opt(
@@ -92,7 +100,13 @@ export function dispatchSchema(obj: Build): z.ZodTypeAny {
           ),
         }),
         evening: z.array(
-          obj({ who: str, wants: str, say: z.array(str).min(1), answers: z.array(answer).min(1) }),
+          obj({
+            who: str,
+            wants: str,
+            ...seen,
+            say: z.array(str).min(1),
+            answers: z.array(answer).min(1),
+          }),
         ),
         paper: opt(obj({ main: variants(headline), small: z.array(variants(headline)) })),
       }),
@@ -189,6 +203,13 @@ export function checkDispatch(pack: DispatchPack, portraits: Set<string>): Dispa
   for (const face of pack.faces) known("portrait", portraits, face, "faces");
   for (const [id, place] of Object.entries(pack.places))
     known("picture", pictures, place.picture, "places", id, "picture");
+  const things = new Set<string>(THINGS);
+  const all = [...values(pack)];
+  for (const [value, parts] of all) {
+    if (parts.at(-1) === "things")
+      for (const thing of value as string[]) known("thing", things, thing, ...parts);
+    if (parts.at(-1) === "host" && value) known("person", people, value as string, ...parts);
+  }
   known("person", people, pack.hello.who, "hello", "who");
   pack.tips.forEach((tip, i) => known("person", people, tip.who, "tips", i, "who"));
   pack.extras.forEach((extra, i) => {
@@ -202,7 +223,6 @@ export function checkDispatch(pack: DispatchPack, portraits: Set<string>): Dispa
   }
   pack.jobs.forEach((job, i) => {
     known("place", places, job.place, "jobs", i, "place");
-    known("person", people, job.host, "jobs", i, "host");
     for (const who of Object.keys(job.who)) known("person", people, who, "jobs", i, "who");
     if (pack.jobs.findIndex((other) => other.id === job.id) !== i)
       error(["jobs", i, "id"], `Duplicate job "${job.id}"`);
@@ -255,7 +275,6 @@ export function checkDispatch(pack: DispatchPack, portraits: Set<string>): Dispa
   const setAt: [string, Part[]][] = [];
   const asked = new Map<string, Set<string>>();
   const askedAt: [string, string, Part[]][] = [];
-  const all = [...values(pack)];
   for (const [value, parts] of all) {
     const key = parts.at(-1);
     if (key === "set" || key === "tomorrow")

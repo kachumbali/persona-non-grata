@@ -9,6 +9,71 @@ export type When = Record<string, string | string[]>;
 /** One entry, or a list from which the first one whose `when` holds is used. */
 export type Variants<T> = T | (T & { when?: When })[];
 
+/** The things that can be seen in a scene. Their pictures belong to the screens: src/assets/things. */
+export const THINGS = [
+  "barrels",
+  "barrels-army",
+  "bed",
+  "boat",
+  "bus",
+  "cake",
+  "camera",
+  "candle",
+  "car",
+  "cat",
+  "cat-other",
+  "cats",
+  "chair",
+  "cheese",
+  "chicken",
+  "fireworks",
+  "flag",
+  "flag-arrow",
+  "flag-new",
+  "flag-wrong",
+  "flowers",
+  "goat",
+  "goat-badge",
+  "goat-lying",
+  "lamp",
+  "letter",
+  "newspaper",
+  "notebook",
+  "page",
+  "pages",
+  "permit",
+  "permit-ship",
+  "phone",
+  "plane",
+  "plane-tied",
+  "plaque",
+  "plaque-wrong",
+  "police",
+  "police-many",
+  "pump",
+  "queue",
+  "rocket",
+  "rose",
+  "ship",
+  "soup",
+  "soup-garlic",
+  "statement",
+  "suitcase",
+  "taxi",
+  "trumpet",
+  "water",
+  "wedding",
+  "wine",
+] as const;
+
+/** What is seen in a scene besides the place and the people. */
+export interface Seen {
+  /** From THINGS. */
+  things?: string[];
+  /** It is night, or there is no light. */
+  dark?: boolean;
+}
+
 export type Fit = "good" | "maybe" | "risky";
 export type Mark = "ok" | "odd" | "bad" | "open";
 
@@ -26,8 +91,10 @@ export interface Effect {
 }
 
 /** What happened, in one or two short paragraphs. */
-export interface Outcome extends Effect {
+export interface Outcome extends Effect, Seen {
   say: string[];
+  /** Who is met there, when it is not the host of the job. An empty string: nobody. */
+  host?: string;
 }
 
 /** Sending one person to one job: how well it fits, why, and what happens. */
@@ -37,7 +104,7 @@ export interface Sending extends Outcome {
 }
 
 /** One thing the player can say, and what follows from it. */
-export interface Answer extends Effect {
+export interface Answer extends Effect, Seen {
   say: string;
   then: string;
   when?: When;
@@ -49,7 +116,7 @@ export interface Question {
   answers: Answer[];
 }
 
-export interface Job {
+export interface Job extends Seen {
   id: string;
   place: string;
   /** Who is met there, if anybody: an id from the cast. */
@@ -68,7 +135,7 @@ export interface Job {
   left: Variants<Outcome>;
 }
 
-export interface Call extends Question {
+export interface Call extends Question, Seen {
   from: string;
   /** Rings after this many scenes. */
   after: number;
@@ -80,7 +147,7 @@ export interface Call extends Question {
 }
 
 /** Somebody who wants to talk in the evening. */
-export interface Talk {
+export interface Talk extends Seen {
   who: string;
   /** What it is about, as shown before the player chooses. */
   wants: string;
@@ -169,7 +236,7 @@ export interface Check {
   states: Record<string, { text: string; mark: Mark; note: string }>;
 }
 
-export interface VisitLine {
+export interface VisitLine extends Seen {
   text: string;
   face?: string;
 }

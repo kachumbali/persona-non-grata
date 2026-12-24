@@ -171,6 +171,61 @@ describe("the day", () => {
   });
 });
 
+describe("the picture of a scene", () => {
+  const diesel = (who: string) => startDay(pack, send(pack, town(), "diesel", who)).now;
+  const nobody = through(
+    startDay(pack, send(pack, town(), "permit", "ann")),
+    (s) => s.now?.title === "Do diesel",
+  ).now;
+
+  it("shows the thing a job is about, unless the result names another one", () => {
+    expect(diesel("bob")?.things).toEqual(["barrels"]);
+    expect(diesel("ann")?.things).toEqual(["letter"]);
+    expect(nobody?.things).toEqual(["barrels"]);
+    expect(startDay(pack, send(pack, town(), "permit", "ann")).now?.things).toBeUndefined();
+  });
+
+  it("shows who is met there, unless the result names somebody else or nobody", () => {
+    expect(nobody?.faces).toEqual(["max"]);
+    expect(diesel("ann")?.faces).toEqual(["ann", "cat"]);
+    expect(diesel("bob")?.faces).toEqual(["bob"]);
+  });
+
+  it("shows the thing somebody calls or comes about, and what an answer makes of it", () => {
+    const call = next(pack, startDay(pack, send(pack, town(), "permit", "bob")));
+    expect(call.now?.things).toEqual(["goat"]);
+    expect(answer(pack, call, 0).now?.things).toEqual(["goat-badge"]);
+    expect(answer(pack, call, 1).now?.things).toEqual(["goat"]);
+    const late = evening(answer(pack, call, 1));
+    expect(late.phase).toBe("end");
+    const talk = talkTo(pack, { ...late, phase: "evening" }, 1);
+    expect(talk.now?.things).toEqual(["cake"]);
+    expect(answer(pack, talk, 0).now?.things).toEqual(["cake"]);
+  });
+
+  it("is dark at night and without light", () => {
+    expect(diesel("bob")?.dark).toBe(true);
+    expect(diesel("ann")?.dark).toBe(false);
+    expect(nobody?.dark).toBe(true);
+    const talk = talkTo(pack, { ...town(), phase: "evening" }, 0);
+    expect(answer(pack, talk, 0).now?.dark).toBe(true);
+    const two = dayTwo({ permit: "ann", story: "bob" });
+    const landing = evening(startDay(pack, send(pack, two, "road", "ann")));
+    expect(landing.now?.dark).toBeUndefined();
+    const inside = next(pack, answer(pack, landing, 0));
+    expect(inside).toMatchObject({ stop: "dark", now: { dark: true } });
+  });
+
+  it("shows during the visit what its lines are about", () => {
+    const landing = (permit: string) => {
+      const s = { ...dayTwo({ permit: "ann", story: "bob" }), facts: { permit, goat: "hired" } };
+      return evening(startDay(pack, send(pack, s, "road", "ann"))).now;
+    };
+    expect(landing("ok")?.things).toEqual(["plane", "goat-badge"]);
+    expect(landing("ship")?.things).toEqual(["goat-badge"]);
+  });
+});
+
 describe("the evening and the next day", () => {
   const sent = { permit: "ann", story: "bob" };
 

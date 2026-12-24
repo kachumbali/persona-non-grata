@@ -33,6 +33,7 @@ export function End({ pack, game, onMenu }: View) {
           game={game}
           place={fired.place}
           faces={["you", fired.who]}
+          things={fired.things}
           where={pack.places[fired.place]?.name ?? ""}
           title={fired.title}
           lines={fired.say}

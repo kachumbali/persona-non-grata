@@ -8,7 +8,9 @@ import type {
   Headline,
   Job,
   Mark,
+  Outcome,
   Question,
+  Seen,
   Stop,
   Variants,
   Verdict,
@@ -30,8 +32,11 @@ export type Phase =
 export type Step =
   { kind: "job"; job: string; who: string | null } | { kind: "call"; away: boolean };
 
-/** What the current scene shows. It is saved, so a reload shows the same words again. */
-export interface Moment {
+/**
+ * What the current scene shows. It is saved, so a reload shows the same words again. The things
+ * and the light are those of the result, else those of the job, the call or the talk.
+ */
+export interface Moment extends Seen {
   id: string;
   title: string;
   place: string;
@@ -147,7 +152,7 @@ export const free = (pack: DispatchPack, s: DispatchState): string[] =>
 
 // --- What the morning shows ---
 
-export interface JobView {
+export interface JobView extends Seen {
   id: string;
   place: string;
   title: string;
@@ -167,6 +172,7 @@ export function jobView(pack: DispatchPack, s: DispatchState, id: string): JobVi
     title: job.title,
     text: words.text,
     skip: words.skip,
+    ...seenIn(job),
     who: s.sent[id] ?? null,
     people: onDuty(pack, s).map((who) => {
       const sending = who === YOU ? undefined : pick(job.who[who]!, known(pack, s));
@@ -344,6 +350,11 @@ function apply(
   };
 }
 
+const seenIn = ({ things, dark }: Seen): Seen => ({
+  ...(things?.length ? { things } : {}),
+  ...(dark === undefined ? {} : { dark }),
+});
+
 const saw = (s: DispatchState, id: string): DispatchState =>
   s.seen.includes(id) ? s : { ...s, seen: [...s.seen, id] };
 
@@ -352,7 +363,7 @@ function show(
   pack: DispatchPack,
   s: DispatchState,
   moment: Omit<Moment, "c" | "o" | "got" | "checks">,
-  effect: Effect,
+  effect: Effect & Seen,
   who: string | null,
 ): DispatchState {
   const done = apply(s, effect, who);
@@ -362,6 +373,7 @@ function show(
   );
   const now: Moment = {
     ...rest,
+    ...seenIn(effect),
     got: effect.got,
     c: done.c,
     o: done.o,
@@ -376,8 +388,8 @@ function withExtras(
   s: DispatchState,
   job: Job,
   who: string,
-  effect: Effect & { say: string[] },
-): { state: DispatchState; effect: Effect & { say: string[] } } {
+  effect: Outcome,
+): { state: DispatchState; effect: Outcome } {
   let state = s;
   let result = effect;
   for (const extra of pack.extras) {
@@ -406,7 +418,13 @@ function enter(pack: DispatchPack, before: DispatchState, index: number): Dispat
   const facts = known(pack, s);
   if (step.kind === "call") {
     const call = dayOf(pack, s.day)!.call;
-    const base = { id: `call/${s.day}`, title: "The phone rings", place: "embassy", phone: true };
+    const base = {
+      id: `call/${s.day}`,
+      title: "The phone rings",
+      place: "embassy",
+      phone: true,
+      ...seenIn(call),
+    };
     const away = step.away ? call.away : undefined;
     const outcome = away?.outcomes.findIndex((v) => holds(v.when, facts)) ?? -1;
     if (away && outcome >= 0) {
@@ -424,36 +442,40 @@ function enter(pack: DispatchPack, before: DispatchState, index: number): Dispat
     return { ...s, now: { ...base, faces: [call.from], lines, waiting, c: 0, o: 0 } };
   }
   const job = jobOf(pack, step.job)!;
-  const { title, place } = job;
-  const met = job.host ? [job.host] : [];
+  const base = { title: job.title, place: job.place, ...seenIn(job) };
+  const met = (host = job.host) => (host ? [host] : []);
   if (!step.who) {
     const variant = indexOfVariant(job.left, facts);
     const outcome = pick(job.left, facts)!;
     const moment = {
+      ...base,
       id: `${job.id}/left/${variant}`,
-      title,
-      place,
-      faces: met,
+      faces: met(outcome.host),
       lines: outcome.say,
       nobody: true,
     };
     return logged(
       show(pack, { ...s, left: [...s.left, job.id] }, moment, outcome, null),
-      title,
+      job.title,
       null,
     );
   }
-  const faces = [step.who, ...met];
   if (step.who === YOU) {
+    const faces = [YOU, ...met()];
     const lines = [pick(job.you!.ask, facts)!.text];
     const waiting = options(job.you!, facts);
-    return { ...s, now: { id: `${job.id}/you`, title, place, faces, lines, waiting, c: 0, o: 0 } };
+    return { ...s, now: { ...base, id: `${job.id}/you`, faces, lines, waiting, c: 0, o: 0 } };
   }
   const variants = job.who[step.who]!;
   const variant = indexOfVariant(variants, facts);
   const { state, effect } = withExtras(pack, s, job, step.who, pick(variants, facts)!);
-  const moment = { id: `${job.id}/${step.who}/${variant}`, title, place, faces, lines: effect.say };
-  return logged(show(pack, state, moment, effect, step.who), title, step.who);
+  const moment = {
+    ...base,
+    id: `${job.id}/${step.who}/${variant}`,
+    faces: [step.who, ...met(effect.host)],
+    lines: effect.say,
+  };
+  return logged(show(pack, state, moment, effect, step.who), job.title, step.who);
 }
 
 function logged(s: DispatchState, title: string, who: string | null): DispatchState {
@@ -501,6 +523,7 @@ export function talkTo(pack: DispatchPack, s: DispatchState, index: number): Dis
     title: pack.people[talk.who]?.name ?? talk.who,
     place: "embassy",
     faces: [talk.who],
+    ...seenIn({ dark: true, ...talk }),
     lines: talk.say,
     waiting: options(talk, known(pack, s)),
     c: 0,
@@ -538,6 +561,8 @@ function enterStop(
     title: stop.title,
     place: stop.place,
     faces,
+    ...seenIn({ things: lines.flatMap((line) => line.things ?? []) }),
+    ...(lines.some((line) => line.dark) ? { dark: true } : {}),
     lines: lines.map((line) => line.text),
     c: done.c,
     o: done.o,

@@ -11,6 +11,7 @@
     "pool": [],
     "call": {
       "from": "bianca",
+      "things": ["goat"],
       "after": 2,
       "ask": {
         "text": "“This is Bianca. There is a goat in the middle of the airport road. It does not move for my horn, and it does not move for me. I respect that. May I hire it, so that it keeps the road free for us?”"
@@ -18,6 +19,7 @@
       "answers": [
         {
           "say": "“Yes. Hire the goat.”",
+          "things": ["goat-badge"],
           "then": "The goat starts today. It is paid in carrots and has its own badge.",
           "got": "A goat works for us",
           "set": {
@@ -38,6 +40,7 @@
       {
         "who": "sola",
         "wants": "Everybody asks her to “translate something quickly”. She has had enough.",
+        "things": ["letter"],
         "say": [
           "“Three colleagues asked me today to translate something quickly. One was a menu. One was a novel. One was a love letter.”",
           "“I also have my own work. Can you make them stop?”"
@@ -62,6 +65,7 @@
       {
         "who": "ketu",
         "wants": "She has baked one ginger cake and wants to know who gets it.",
+        "things": ["cake"],
         "say": [
           "“Director Ndao says no to everybody. He has never said no to my ginger cake.”",
           "“But I have only one. Who gets it?”"
@@ -86,6 +90,7 @@
       {
         "who": "bianca",
         "wants": "She would like to test the airport road tonight, while it is empty.",
+        "things": ["car"],
         "say": [
           "“The adviser wants to be here twenty minutes after she lands. I can test the road tonight, while it is empty.”",
           "“Or I sleep. I have heard that people do that.”"
@@ -101,6 +106,7 @@
           },
           {
             "say": "“Sleep. That is an order.”",
+            "things": ["bed"],
             "then": "She salutes, lies down in her uniform and is asleep at once.",
             "got": "Bianca is well rested tomorrow",
             "tomorrow": {
@@ -187,6 +193,7 @@
     },
     "call": {
       "from": "bako",
+      "things": ["flowers", "trumpet"],
       "after": 2,
       "ask": [
         {
@@ -202,6 +209,7 @@
       "answers": [
         {
           "say": "“Flowers.”",
+          "things": ["flowers"],
           "then": "In the background you hear him ask how many trucks may drive onto the runway.",
           "got": "Bako brings flowers",
           "set": {
@@ -210,6 +218,7 @@
         },
         {
           "say": "“Music.”",
+          "things": ["trumpet"],
           "then": "In the background you hear him ask whether sixty musicians are enough.",
           "got": "Bako brings music",
           "set": {
@@ -218,6 +227,7 @@
         },
         {
           "say": "“She likes it quiet.”",
+          "things": ["rose"],
           "then": "He says nothing for a while. “Then I will do something quiet,” says Bako. You cannot imagine what that will be.",
           "got": "Bako plans something quiet",
           "set": {
@@ -246,6 +256,7 @@
       {
         "who": "maxim",
         "wants": "He would like to know what he should say on the phone.",
+        "things": ["phone"],
         "say": [
           "“When somebody calls and wants something, I say yes. Then they are happy.”",
           "“Is that right? Nobody has explained the phone to me.”"
@@ -272,6 +283,7 @@
       {
         "who": "anselm",
         "wants": "He has written a speech for the airport. It has eleven pages.",
+        "things": ["pages"],
         "say": [
           "“It is a good speech. I quote a promising young man in it, twice.”",
           "“The young man is me. May I read it when the adviser lands?”"
@@ -287,6 +299,7 @@
           },
           {
             "say": "“Yes, but only one page.”",
+            "things": ["page"],
             "then": "He cuts all night. In the morning there is one page left, and it is really good.",
             "got": "A short speech at the airport",
             "set": {
@@ -306,6 +319,7 @@
       {
         "who": "ketu",
         "wants": "The adviser’s office has sent her rules for the dinner. She does not like them.",
+        "things": ["soup"],
         "say": [
           "“No garlic, no onions and no foreign words on the menu. These are the rules from Capital.”",
           "“We are in a foreign country. Every word on the menu is foreign. What do I cook?”"
@@ -321,6 +335,7 @@
           },
           {
             "say": "“Cook what you always cook.”",
+            "things": ["soup-garlic"],
             "then": "“With garlic?” asks Ketu. “With garlic,” you say. She kisses you on the forehead.",
             "got": "A dinner with garlic",
             "set": {
@@ -436,6 +451,7 @@
     },
     "call": {
       "from": "adviser",
+      "things": ["plane"],
       "after": 3,
       "ask": {
         "text": "“I am on the plane,” says a woman’s voice. It is the Minister’s adviser. “I land at six. Tell me honestly: is everything ready?”"

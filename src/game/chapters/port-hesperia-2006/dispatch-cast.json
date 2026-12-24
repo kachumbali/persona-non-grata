@@ -96,6 +96,36 @@
       "note": "Has one room too few.",
       "portrait": "player-23"
     },
+    "shop": {
+      "name": "The shop owner",
+      "role": "Harbour shop",
+      "note": "Likes it loud.",
+      "portrait": "diplomat-1"
+    },
+    "driver": {
+      "name": "Our driver",
+      "role": "Embassy",
+      "note": "Says that there is no problem.",
+      "portrait": "young-02"
+    },
+    "taxi": {
+      "name": "The taxi driver",
+      "role": "Knows every street",
+      "note": "Has ideas.",
+      "portrait": "player-22"
+    },
+    "airport": {
+      "name": "The airport director",
+      "role": "Port Hesperia Airport",
+      "note": "Very exact.",
+      "portrait": "player-19"
+    },
+    "fish": {
+      "name": "The fish seller",
+      "role": "Fish shop",
+      "note": "Has a good customer.",
+      "portrait": "player-24"
+    },
     "adviser": {
       "name": "The adviser",
       "role": "Works for our Minister",
@@ -110,6 +140,17 @@
       "x": 16,
       "y": 42,
       "picture": "embassy"
+    },
+    "street": {
+      "name": "In front of our embassy",
+      "x": 16,
+      "y": 42,
+      "picture": "town",
+      "zoom": {
+        "x": 6,
+        "y": 32,
+        "scale": 2.6
+      }
     },
     "ministry": {
       "name": "Foreign Ministry",
@@ -164,7 +205,7 @@
       "y": 8,
       "picture": "town",
       "zoom": {
-        "x": 60,
+        "x": 100,
         "y": 0,
         "scale": 3.6
       }

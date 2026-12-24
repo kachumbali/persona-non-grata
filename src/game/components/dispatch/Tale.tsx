@@ -2,8 +2,9 @@ import type { ReactNode } from "react";
 import type { DispatchState } from "../../dispatch/rules";
 import type { DispatchPack } from "../../dispatch/types";
 import { Face } from "./people";
-import { nameOf } from "./words";
+import { labelOf } from "./words";
 import { PlacePicture } from "./PlacePicture";
+import { Things } from "./Things";
 
 /**
  * A story is told: the place fills the screen, the people stand in it, and the words are on a
@@ -14,6 +15,8 @@ export function Tale({
   game,
   place,
   faces,
+  things,
+  dark,
   kind,
   where,
   title,
@@ -26,8 +29,12 @@ export function Tale({
   game: DispatchState;
   place: string;
   faces: string[];
+  /** What it is about: it stands between the people. */
+  things?: string[] | undefined;
+  /** At night and without light. */
+  dark?: boolean | undefined;
   /** Nobody went, or the phone rings. */
-  kind?: "nobody" | "phone" | "dark" | undefined;
+  kind?: "nobody" | "phone" | undefined;
   where: ReactNode;
   title: string;
   /** What the player just said. */
@@ -39,14 +46,14 @@ export function Tale({
   const here = pack.places[place]!;
   const [left, right] = kind === "nobody" ? [undefined, faces[0]] : faces;
   return (
-    <div className="dp-tale" data-kind={kind}>
+    <div className="dp-tale" data-kind={kind} data-dark={dark}>
       <PlacePicture place={here} />
       <div className="dp-tale-front">
         <div className="dp-people">
           {left ? (
             <figure className="dp-person">
               <Face pack={pack} game={game} id={left} size={144} />
-              <figcaption>{nameOf(pack, left)}</figcaption>
+              <figcaption>{labelOf(pack, left)}</figcaption>
             </figure>
           ) : (
             <figure className="dp-person" data-empty="true">
@@ -56,10 +63,11 @@ export function Tale({
               <figcaption>Nobody went</figcaption>
             </figure>
           )}
+          <Things things={things} />
           {right && (
             <figure className="dp-person" data-side="right">
               <Face pack={pack} game={game} id={right} size={144} />
-              <figcaption>{nameOf(pack, right)}</figcaption>
+              <figcaption>{labelOf(pack, right)}</figcaption>
             </figure>
           )}
         </div>

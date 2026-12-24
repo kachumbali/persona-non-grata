@@ -62,7 +62,17 @@ export const fixture = (): DispatchPack => ({
       },
       left: did("No permit", { set: { permit: "none" } }),
     }),
-    job("diesel", { left: did("No light", { c: -2, set: { power: "off" } }) }),
+    job("diesel", {
+      host: "max",
+      things: ["barrels"],
+      dark: true,
+      who: {
+        ann: sending("diesel by ann", { things: ["letter"], host: "cat", dark: false }),
+        bob: sending("diesel by bob", { host: "" }),
+        cat: sending("diesel by cat"),
+      },
+      left: did("No light", { c: -2, set: { power: "off" } }),
+    }),
     job("story", { place: "port", left: did("Bad story", { c: -3, o: -6 }) }),
     job("permit-again", {
       when: { permit: "none" },
@@ -109,8 +119,15 @@ export const fixture = (): DispatchPack => ({
         from: "bob",
         after: 1,
         ask: { text: "A goat?" },
+        things: ["goat"],
         answers: [
-          { say: "Hire it.", then: "Hired.", got: "Goat hired", set: { goat: "hired" } },
+          {
+            say: "Hire it.",
+            then: "Hired.",
+            got: "Goat hired",
+            things: ["goat-badge"],
+            set: { goat: "hired" },
+          },
           { say: "Move it.", then: "Moved.", got: "Goat moved", set: { goat: "moved" } },
         ],
       },
@@ -128,6 +145,7 @@ export const fixture = (): DispatchPack => ({
           who: "ann",
           wants: "Cake.",
           say: ["I have cake."],
+          things: ["cake"],
           answers: [
             {
               say: "Send it.",
@@ -232,11 +250,11 @@ export const fixture = (): DispatchPack => ({
       face: "ann",
       lines: [
         [
-          { when: { permit: "ok" }, text: "She lands." },
+          { when: { permit: "ok" }, text: "She lands.", things: ["plane"] },
           { when: { permit: "ship" }, text: "She is tied up.", face: "bob" },
           { text: "She comes by bus.", c: -1 },
         ],
-        [{ when: { goat: "hired" }, text: "The goat waves." }],
+        [{ when: { goat: "hired" }, text: "The goat waves.", things: ["goat-badge"] }],
       ],
       question: {
         ask: { text: "Is that your goat?" },
@@ -259,7 +277,7 @@ export const fixture = (): DispatchPack => ({
       title: "The light",
       place: "office",
       face: "cat",
-      lines: [[{ when: { power: "off" }, text: "It is dark." }]],
+      lines: [[{ when: { power: "off" }, text: "It is dark.", dark: true }]],
     },
     {
       id: "bye",

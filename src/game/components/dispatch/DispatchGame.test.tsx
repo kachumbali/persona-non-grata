@@ -181,6 +181,25 @@ describe("a scene", () => {
     expect(game().step).toBe(2);
   });
 
+  it("shows the thing it is about, between the people", () => {
+    const things = (state: DispatchState) => {
+      const { container } = open(state);
+      const count = container.querySelectorAll(".dp-people .dp-things img").length;
+      cleanup();
+      return count;
+    };
+    expect(things(rules.startDay(pack, sending(town(), { diesel: "sola" })))).toBe(1);
+    expect(things(until(town(), (s) => s.phase === "visit"))).toBe(2);
+    open(town());
+    press(/Buy diesel for the embassy/);
+    expect(document.querySelectorAll(".dp-strip .dp-things img")).toHaveLength(1);
+  });
+
+  it("is dark when the lights go out", () => {
+    const { container } = open(rules.startDay(pack, sending(town(), { diesel: "anselm" })));
+    expect(container.querySelector(".dp-tale")).toHaveAttribute("data-dark", "true");
+  });
+
   it("says so when nobody went", () => {
     open(until(rules.startDay(pack, sending(town(), everybody)), (s) => !!s.now?.nobody));
     expect(screen.getByText("Nobody went")).toBeInTheDocument();

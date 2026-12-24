@@ -11,7 +11,7 @@ export function Who({ pack, game, onMenu }: View) {
   const choose = useDispatch((s) => s.choose);
   return (
     <Frame pack={pack} game={game} onMenu={onMenu} part="" bare>
-      <div className="dp-tale" data-kind="dark">
+      <div className="dp-tale" data-dark>
         <PlacePicture place={pack.places["embassy"]!} />
         <section className="dp-start dp-panel" aria-labelledby="dp-who">
           <h2 id="dp-who" className="dp-title">

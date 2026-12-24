@@ -6,6 +6,7 @@ import { Face, FitSign } from "./people";
 import { Sheet } from "./Sheet";
 import { goes, nameOf, youGo } from "./words";
 import { PlacePicture } from "./PlacePicture";
+import { Things } from "./Things";
 
 /** One job: what it is about, what happens if nobody goes, and who could go. */
 export function JobSheet({
@@ -31,6 +32,7 @@ export function JobSheet({
         <PlacePicture place={place} />
         <span className="dp-number">{number}</span>
         <span className="dp-place">{place.name}</span>
+        <Things things={job.things} />
       </div>
       <DialogTitle className="dp-title">{job.title}</DialogTitle>
       <DialogDescription className="dp-text">{job.text}</DialogDescription>

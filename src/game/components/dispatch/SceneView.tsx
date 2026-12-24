@@ -50,9 +50,9 @@ export function SceneView({ pack, game, onMenu }: View) {
         game={game}
         place={now.place}
         faces={facesOf(now, game.phase === "talk")}
-        kind={
-          now.nobody ? "nobody" : now.phone ? "phone" : game.phase === "talk" ? "dark" : undefined
-        }
+        things={now.things}
+        dark={now.dark}
+        kind={now.nobody ? "nobody" : now.phone ? "phone" : undefined}
         where={whereOf(pack, game)}
         title={now.title}
         picked={now.picked}
