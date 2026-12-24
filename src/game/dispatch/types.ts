@@ -179,6 +179,8 @@ export interface Stop {
   title: string;
   place: string;
   face: string;
+  /** The line of her list that is tested here: her note about it follows the scene. */
+  check?: string;
   /** Shown only while this holds. */
   when?: When;
   /** Each group gives the first line that holds, or nothing. */
@@ -205,6 +207,8 @@ export interface DispatchPack {
   >;
   start: { c: number; o: number };
   hello: { who: string; say: string[] };
+  /** The name of the newspaper that opens a day. */
+  newspaper: string;
   tips: { id: string; who: string; text: string }[];
   jobs: Job[];
   days: Day[];

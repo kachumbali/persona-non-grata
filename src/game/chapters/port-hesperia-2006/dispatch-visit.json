@@ -8,22 +8,22 @@
         "": {
           "text": "No landing permit yet",
           "mark": "open",
-          "note": "There was no permit."
+          "note": "There was no permit. There was a plane."
         },
         "ok": {
           "text": "Landing permit, signed",
           "mark": "ok",
-          "note": "It landed. Nothing to report."
+          "note": "The plane landed. Nothing to report."
         },
         "ship": {
           "text": "A landing permit, but for a ship",
           "mark": "odd",
-          "note": "It landed, with a permit for a ship."
+          "note": "Our plane is now a ship. I did not ask."
         },
         "none": {
           "text": "No landing permit",
           "mark": "bad",
-          "note": "It was not allowed to land here. I came by bus."
+          "note": "I now know the bus driver and all of his songs."
         }
       }
     },
@@ -35,27 +35,27 @@
         "": {
           "text": "Nobody has tested the road",
           "mark": "open",
-          "note": "One hour. We stood still most of the time."
+          "note": "One hour. We could have walked."
         },
         "fast": {
           "text": "Tested: eleven minutes",
           "mark": "ok",
-          "note": "Eleven minutes. That is suspiciously good."
+          "note": "Eleven minutes. This is suspicious."
         },
         "friendly": {
           "text": "A friendly shortcut",
           "mark": "ok",
-          "note": "I now know everybody in the old town."
+          "note": "Everybody asked about Sola. I said that she is fine."
         },
         "sea": {
           "text": "The long way, along the sea",
           "mark": "ok",
-          "note": "Half an hour. Very beautiful."
+          "note": "(This page is empty.)"
         },
         "goat": {
           "text": "The goat’s way: six minutes",
           "mark": "ok",
-          "note": "Six minutes. A goat showed us the way."
+          "note": "Six minutes. A goat should plan all our roads."
         },
         "slow": {
           "text": "Tested: fifty minutes",
@@ -65,17 +65,17 @@
         "taxi": {
           "text": "Anselm’s taxi driver drives her",
           "mark": "odd",
-          "note": "I have met the driver’s family. Nice people."
+          "note": "The driver’s mother makes very good soup."
         },
         "market": {
           "text": "The short way, past the market",
           "mark": "odd",
-          "note": "We stood still in the market. I bought a chicken."
+          "note": "I now own a chicken."
         },
         "night": {
           "text": "Tested, but only at night",
           "mark": "odd",
-          "note": "One hour. At night it takes nine minutes, they say."
+          "note": "One hour. At night it is faster, they say."
         }
       }
     },
@@ -92,17 +92,17 @@
         "ok": {
           "text": "There is enough diesel",
           "mark": "ok",
-          "note": "All the lights were on."
+          "note": "The light works. I have tested it."
         },
         "army": {
           "text": "Diesel that belongs to the army",
           "mark": "odd",
-          "note": "The lights were on. The diesel is stolen."
+          "note": "The light works. It belongs to the army."
         },
         "off": {
           "text": "No diesel, no light",
           "mark": "bad",
-          "note": "No light. I shook hands with a coat stand."
+          "note": "The coat stand has a firm handshake."
         }
       }
     },
@@ -119,32 +119,32 @@
         "perfect": {
           "text": "A perfect seating plan",
           "mark": "ok",
-          "note": "Everybody had a chair, and it was the right one."
+          "note": "Everybody had a chair. Director Ndao was sad about it."
         },
         "all": {
           "text": "Eleven people want the same chair",
           "mark": "odd",
-          "note": "I talked to eleven people, four minutes each."
+          "note": "I met eleven people, for four minutes each."
         },
         "walls": {
           "text": "A safe seating plan",
           "mark": "odd",
-          "note": "The guests sat so far away that they had to shout."
+          "note": "A quiet dinner, except for the shouting."
         },
         "nine": {
           "text": "Nine guests, nine chairs",
           "mark": "odd",
-          "note": "Two people watched us through the window."
+          "note": "Two people watched us eat. One of them waved."
         },
         "standing": {
           "text": "Everybody eats standing up",
           "mark": "odd",
-          "note": "We ate standing up. They say that this is modern."
+          "note": "We ate standing up. My feet are not modern."
         },
         "ndao": {
           "text": "Director Ndao made the plan",
           "mark": "bad",
-          "note": "The head of the embassy ate in the kitchen."
+          "note": "The head of the embassy was in the kitchen. Why?"
         }
       }
     },
@@ -161,22 +161,22 @@
         "room": {
           "text": "A room in the best hotel",
           "mark": "ok",
-          "note": "There was a bed, and I slept in it."
+          "note": "There was a bed. I slept in it."
         },
         "wedding": {
           "text": "No room, but a wedding party",
           "mark": "odd",
-          "note": "I did not need a bed. I danced."
+          "note": "I did not sleep. I can dance now."
         },
         "loud": {
           "text": "A room above the wedding band",
           "mark": "odd",
-          "note": "The bed was good. The band was louder."
+          "note": "The band plays eleven songs. I know all of them."
         },
         "home": {
           "text": "The Ambassador’s bed, with the cat",
           "mark": "bad",
-          "note": "I had to share the bed with a cat."
+          "note": "The cat won."
         }
       }
     },
@@ -188,32 +188,32 @@
         "": {
           "text": "Ruth Vale is asking questions",
           "mark": "open",
-          "note": "It asks many questions."
+          "note": "The newspaper asks many questions."
         },
         "ok": {
           "text": "An honest article",
           "mark": "ok",
-          "note": "It says that this embassy is honest."
+          "note": "The newspaper is honest. So is the embassy."
         },
         "quiet": {
           "text": "No article",
           "mark": "odd",
-          "note": "It writes nothing about us. How did they do that?"
+          "note": "The newspaper writes nothing about us. How did they do that?"
         },
         "weather": {
           "text": "An article about the weather",
           "mark": "odd",
-          "note": "It writes about the weather. The weather was good."
+          "note": "The newspaper writes about the weather. I agree with it."
         },
         "fireworks": {
           "text": "It has promised fireworks",
           "mark": "odd",
-          "note": "It only writes about the fireworks."
+          "note": "The newspaper likes rockets more than advisers."
         },
         "bad": {
           "text": "A bad headline",
           "mark": "bad",
-          "note": "It does not like us."
+          "note": "The newspaper does not like us. It is well written."
         }
       }
     }
@@ -224,6 +224,7 @@
       "title": "Six o’clock: the landing",
       "place": "airport",
       "face": "adviser",
+      "check": "plane",
       "lines": [
         [
           {
@@ -336,6 +337,7 @@
       "title": "The drive to the embassy",
       "place": "road",
       "face": "adviser",
+      "check": "road",
       "lines": [
         [
           {
@@ -485,6 +487,7 @@
       "title": "The embassy",
       "place": "embassy",
       "face": "adviser",
+      "check": "light",
       "lines": [
         [
           {
@@ -569,6 +572,7 @@
       "title": "The dinner",
       "place": "dining",
       "face": "adviser",
+      "check": "dinner",
       "lines": [
         [
           {
@@ -766,6 +770,7 @@
       "title": "The night",
       "place": "hotel",
       "face": "adviser",
+      "check": "bed",
       "when": {
         "bed": ["", "room", "wedding", "loud"]
       },
@@ -795,6 +800,7 @@
       "title": "The night",
       "place": "embassy",
       "face": "adviser",
+      "check": "bed",
       "when": {
         "bed": "home"
       },
@@ -812,6 +818,7 @@
       "title": "The next morning: the newspaper",
       "place": "press",
       "face": "ruth",
+      "check": "newspaper",
       "lines": [
         [
           {

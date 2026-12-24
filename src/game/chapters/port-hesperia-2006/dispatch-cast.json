@@ -105,54 +105,113 @@
   },
   "faces": ["player-15", "player-18", "diplomat-8", "player-20", "player-10", "diplomat-3"],
   "places": {
-    "embassy": { "name": "Our embassy", "x": 16, "y": 42, "picture": "embassy" },
-    "ministry": { "name": "Foreign Ministry", "x": 39, "y": 24, "picture": "ministry" },
-    "un": { "name": "UN House", "x": 68, "y": 33, "picture": "un" },
-    "eu": { "name": "EU Delegation", "x": 90, "y": 42, "picture": "eu" },
-    "golf": { "name": "Golf club", "x": 85, "y": 13, "picture": "golf" },
-    "press": { "name": "Press club", "x": 71, "y": 80, "picture": "press" },
-    "bar": { "name": "Marcel’s bar", "x": 92, "y": 86, "picture": "bar" },
+    "embassy": {
+      "name": "Our embassy",
+      "x": 16,
+      "y": 42,
+      "picture": "embassy"
+    },
+    "ministry": {
+      "name": "Foreign Ministry",
+      "x": 39,
+      "y": 24,
+      "picture": "ministry"
+    },
+    "un": {
+      "name": "UN House",
+      "x": 68,
+      "y": 33,
+      "picture": "un"
+    },
+    "eu": {
+      "name": "EU Delegation",
+      "x": 90,
+      "y": 42,
+      "picture": "eu"
+    },
+    "golf": {
+      "name": "Golf club",
+      "x": 85,
+      "y": 13,
+      "picture": "golf"
+    },
+    "press": {
+      "name": "Press club",
+      "x": 71,
+      "y": 80,
+      "picture": "press"
+    },
+    "bar": {
+      "name": "Marcel’s bar",
+      "x": 92,
+      "y": 86,
+      "picture": "bar"
+    },
     "road": {
       "name": "Airport road",
       "x": 30,
       "y": 72,
       "picture": "town",
-      "zoom": { "x": 26, "y": 84, "scale": 2.1 }
+      "zoom": {
+        "x": 26,
+        "y": 84,
+        "scale": 2.1
+      }
     },
     "airport": {
       "name": "Airport",
       "x": 58,
       "y": 8,
       "picture": "town",
-      "zoom": { "x": 60, "y": 0, "scale": 3.6 }
+      "zoom": {
+        "x": 60,
+        "y": 0,
+        "scale": 3.6
+      }
     },
     "harbour": {
       "name": "Harbour",
       "x": 12,
       "y": 13,
       "picture": "town",
-      "zoom": { "x": 2, "y": 4, "scale": 3.4 }
+      "zoom": {
+        "x": 2,
+        "y": 4,
+        "scale": 3.4
+      }
     },
     "hotel": {
       "name": "Grand Hotel",
       "x": 50,
       "y": 60,
       "picture": "town",
-      "zoom": { "x": 52, "y": 66, "scale": 2.4 }
+      "zoom": {
+        "x": 52,
+        "y": 66,
+        "scale": 2.4
+      }
     },
     "fish": {
       "name": "Fish shop",
       "x": 14,
       "y": 88,
       "picture": "town",
-      "zoom": { "x": 4, "y": 98, "scale": 2.4 }
+      "zoom": {
+        "x": 4,
+        "y": 98,
+        "scale": 2.4
+      }
     },
     "dining": {
       "name": "Our dining room",
       "x": 16,
       "y": 42,
       "picture": "eu",
-      "zoom": { "x": 47, "y": 78, "scale": 1.6 }
+      "zoom": {
+        "x": 47,
+        "y": 78,
+        "scale": 1.6
+      }
     }
   },
   "numbers": {
@@ -160,28 +219,67 @@
       "name": "Capital",
       "what": "What our own government at home thinks of you.",
       "levels": [
-        { "to": 0, "text": "They have called you home." },
-        { "to": 2, "text": "They are looking for somebody else for your job." },
-        { "to": 4, "text": "They want a second report about everything." },
-        { "to": 6, "text": "They read your reports. Not all of them." },
-        { "to": 8, "text": "They have started to spell your name right." },
-        { "to": 10, "text": "They call you their best embassy." }
+        {
+          "to": 0,
+          "text": "They have called you home."
+        },
+        {
+          "to": 2,
+          "text": "They are looking for somebody else for your job."
+        },
+        {
+          "to": 4,
+          "text": "They want a second report about everything."
+        },
+        {
+          "to": 6,
+          "text": "They read your reports. Not all of them."
+        },
+        {
+          "to": 8,
+          "text": "They have started to spell your name right."
+        },
+        {
+          "to": 10,
+          "text": "They call you their best embassy."
+        }
       ]
     },
     "o": {
       "name": "Ombrazia",
       "what": "What the country you live in thinks of you.",
       "levels": [
-        { "to": 0, "text": "You have to leave the country." },
-        { "to": 2, "text": "Nobody here calls you back." },
-        { "to": 4, "text": "They are polite to you, but slow." },
-        { "to": 6, "text": "They answer your letters." },
-        { "to": 8, "text": "They greet you in the street." },
-        { "to": 10, "text": "They have given you your own parking space." }
+        {
+          "to": 0,
+          "text": "You have to leave the country."
+        },
+        {
+          "to": 2,
+          "text": "Nobody here calls you back."
+        },
+        {
+          "to": 4,
+          "text": "They are polite to you, but slow."
+        },
+        {
+          "to": 6,
+          "text": "They answer your letters."
+        },
+        {
+          "to": 8,
+          "text": "They greet you in the street."
+        },
+        {
+          "to": 10,
+          "text": "They have given you your own parking space."
+        }
       ]
     }
   },
-  "start": { "c": 5, "o": 5 },
+  "start": {
+    "c": 5,
+    "o": 5
+  },
   "hello": {
     "who": "sola",
     "say": [
@@ -190,6 +288,7 @@
       "“You cannot do all of it yourself. So send us.”"
     ]
   },
+  "newspaper": "The Hesperian Herald",
   "tips": [
     {
       "id": "town",
@@ -209,7 +308,12 @@
     {
       "id": "numbers",
       "who": "sola",
-      "text": "“Capital is our own government at home. Ombrazia is the country we live in. If one of them falls to zero, you have to go.”"
+      "text": "“Capital is our government at home. Ombrazia is the country we live in. If one of the two falls to zero, you have to go.”"
+    },
+    {
+      "id": "list",
+      "who": "sola",
+      "text": "“Look at the list at the top. It shows what is ready for the adviser, and what is not.”"
     },
     {
       "id": "you",
@@ -224,17 +328,29 @@
   ],
   "extras": [
     {
-      "when": { "cake": "ndao" },
+      "when": {
+        "cake": "ndao"
+      },
       "place": "ministry",
       "say": "Ketu’s ginger cake helps. Director Ndao asks for the recipe, in writing.",
       "o": 2
     },
     {
-      "when": { "bianca": "rested" },
+      "when": {
+        "bianca": "rested"
+      },
       "who": "bianca",
       "say": "She has slept for eight hours. People say that she almost smiled.",
       "o": 1
     }
   ],
-  "capacities": [{ "who": "sola", "when": { "sola": "two" }, "jobs": 2 }]
+  "capacities": [
+    {
+      "who": "sola",
+      "when": {
+        "sola": "two"
+      },
+      "jobs": 2
+    }
+  ]
 }

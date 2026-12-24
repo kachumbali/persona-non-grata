@@ -69,6 +69,13 @@ describe("checking names", () => {
     expect(errors((p) => p.faces.push("player-0"))).toContain("faces");
   });
 
+  it("knows the lines of the adviser's list that a stop of the visit is about", () => {
+    expect(errors((p) => (p.visit[0]!.check = "plane"))).toBe("");
+    expect(errors((p) => (p.visit[0]!.check = "boat"))).toContain(
+      'visit[0].check: Unknown check "boat"',
+    );
+  });
+
   it("knows the jobs and refuses a second one with the same id", () => {
     expect(errors((p) => p.days[1]!.fresh.push("siesta"))).toContain(
       'days[1].fresh: Unknown job "siesta"',

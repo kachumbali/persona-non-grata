@@ -55,6 +55,7 @@ export function dispatchSchema(obj: Build): z.ZodTypeAny {
     numbers: obj({ c: levels, o: levels }),
     start: obj({ c: int, o: int }),
     hello: obj({ who: str, say: z.array(str).min(1) }),
+    newspaper: str,
     tips: z.array(obj({ id: str, who: str, text: str })),
     jobs: z.array(
       obj({
@@ -114,6 +115,7 @@ export function dispatchSchema(obj: Build): z.ZodTypeAny {
         title: str,
         place: str,
         face: str,
+        check: opt(str),
         when,
         lines: z.array(z.array(obj(line))),
         question: opt(obj(question)),
@@ -180,6 +182,7 @@ export function checkDispatch(pack: DispatchPack, portraits: Set<string>): Dispa
   const people = new Set(Object.keys(pack.people));
   const places = new Set(Object.keys(pack.places));
   const jobs = new Set(pack.jobs.map((job) => job.id));
+  const checks = new Set(pack.checks.map((check) => check.id));
   const pictures = new Set<string>(PICTURES);
   for (const [id, person] of Object.entries(pack.people))
     known("portrait", portraits, person.portrait, "people", id, "portrait");
@@ -217,6 +220,7 @@ export function checkDispatch(pack: DispatchPack, portraits: Set<string>): Dispa
   pack.visit.forEach((stop, i) => {
     known("place", places, stop.place, "visit", i, "place");
     known("person", people, stop.face, "visit", i, "face");
+    known("check", checks, stop.check, "visit", i, "check");
     stop.lines.forEach((group, g) =>
       group.forEach((line, l) =>
         known("person", people, line.face, "visit", i, "lines", g, l, "face"),

@@ -51,6 +51,7 @@ export const fixture = (): DispatchPack => ({
   },
   start: { c: 5, o: 5 },
   hello: { who: "cat", say: ["Hello."] },
+  newspaper: "The Times",
   tips: [],
   jobs: [
     job("permit", {
