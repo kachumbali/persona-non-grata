@@ -103,8 +103,10 @@ export interface Day {
   /** Jobs that come back from earlier days, most important first; at most `backMax` of them. */
   back: string[];
   backMax: number;
-  /** New jobs, in the order in which they fill the rest of the list. */
+  /** New jobs that belong to this day. */
   fresh: string[];
+  /** Jobs that fill up the list, those the player has seen least first. */
+  pool: string[];
   call: Call;
   /** Empty on the last day: the visit takes its place. */
   evening: Talk[];
@@ -119,11 +121,24 @@ export interface Person {
   portrait: string;
 }
 
+/** The painted pictures a place can use; the files belong to the screens. */
+export const PICTURES = [
+  "town",
+  "embassy",
+  "ministry",
+  "un",
+  "eu",
+  "golf",
+  "press",
+  "bar",
+] as const;
+
 export interface Place {
   name: string;
   /** Position of its sign on the town picture, in percent. */
   x: number;
   y: number;
+  /** One of PICTURES. */
   picture: string;
   /** For places without a picture of their own: the part of the town that is shown. */
   zoom?: { x: number; y: number; scale: number };
@@ -172,11 +187,8 @@ export interface Stop {
 }
 
 export interface Verdict {
-  /** Conditions: at least so many good marks, at most so many bad ones, at least these numbers. */
+  /** At least so many things on the list are arranged. */
   good?: number;
-  bad?: number;
-  c?: number;
-  o?: number;
   stamp: string;
   say: Variants<{ text: string }>;
 }

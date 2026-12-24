@@ -7,7 +7,6 @@ import type {
   Fit,
   Headline,
   Job,
-  Mark,
   Question,
   Stop,
   Variants,
@@ -111,8 +110,9 @@ export function pick<T>(variants: Variants<T>, facts: Facts): T | undefined {
 function known(pack: DispatchPack, s: DispatchState): Facts {
   const facts: Facts = { ...s.facts, ...s.today, day: String(s.day) };
   if (s.phase === "visit") {
-    const { bad } = score(pack, s);
-    facts["ready"] = !bad ? "all" : bad * 2 <= pack.checks.length ? "most" : "few";
+    const done = ready(pack, s);
+    const all = pack.checks.length;
+    facts["ready"] = done === all ? "all" : done * 2 >= all ? "most" : "few";
   }
   return facts;
 }
@@ -228,19 +228,19 @@ export const choose = (pack: DispatchPack, s: DispatchState, face: string): Disp
 export const begin = (pack: DispatchPack, s: DispatchState): DispatchState =>
   s.phase === "hello" ? morning(pack, s, s.day) : s;
 
-/** The jobs of a day: first what comes back, then new ones until the list is full. */
+/** The jobs of a day: what comes back, what belongs to the day, and the pool to fill it up. */
 function jobsFor(day: Day, pack: DispatchPack, s: DispatchState): string[] {
   const facts = known(pack, s);
-  const open = (id: string) =>
-    holds(jobOf(pack, id)?.when, facts) && (!s.shown.includes(id) || s.left.includes(id));
-  // A new job that was left comes back only where the day lists it under `back`.
+  const there = (id: string) => holds(jobOf(pack, id)?.when, facts);
+  // A job with a condition comes back until it is solved, others only if nobody went yesterday.
   const back = day.back
-    .filter((id) => open(id) && (jobOf(pack, id)?.when || s.left.includes(id)))
+    .filter((id) => there(id) && (jobOf(pack, id)?.when || s.left.includes(id)))
     .slice(0, day.backMax);
-  const fresh = day.fresh.filter(
-    (id) => !s.shown.includes(id) && holds(jobOf(pack, id)?.when, facts),
-  );
-  return [...back, ...fresh].slice(0, day.slots);
+  const unused = (id: string) => there(id) && !s.shown.includes(id);
+  // The pool turns over: jobs of which the player has seen least, also in earlier games, first.
+  const times = (id: string) => s.seen.filter((scene) => scene.startsWith(`${id}/`)).length;
+  const pool = day.pool.filter(unused).sort((a, b) => times(a) - times(b));
+  return [...back, ...day.fresh.filter(unused), ...pool].slice(0, day.slots);
 }
 
 function morning(pack: DispatchPack, before: DispatchState, number: number): DispatchState {
@@ -561,21 +561,32 @@ export function marks(pack: DispatchPack, s: DispatchState) {
   });
 }
 
-/** How many things are arranged and how many are missing. What is still open is missing, too. */
-export function score(pack: DispatchPack, s: DispatchState): { good: number; bad: number } {
-  const count = (mark: Mark) => marks(pack, s).filter((m) => m.mark === mark).length;
-  return { good: count("ok"), bad: count("bad") + count("open") };
-}
+/** How many things on the list are really arranged. */
+export const ready = (pack: DispatchPack, s: DispatchState): number =>
+  marks(pack, s).filter((m) => m.mark === "ok").length;
 
 export function verdict(pack: DispatchPack, s: DispatchState): Verdict {
-  const { good, bad } = score(pack, s);
-  return (
-    pack.verdicts.find(
-      (v) =>
-        good >= (v.good ?? 0) &&
-        bad <= (v.bad ?? Infinity) &&
-        s.c >= (v.c ?? 0) &&
-        s.o >= (v.o ?? 0),
-    ) ?? pack.verdicts.at(-1)!
-  );
+  const done = ready(pack, s);
+  return pack.verdicts.find((v) => done >= (v.good ?? 0)) ?? pack.verdicts.at(-1)!;
+}
+
+/** Every result that can be seen, by the ids in `seen`. */
+export function scenes(pack: DispatchPack): string[] {
+  const each = (list: unknown, id: string) =>
+    Array.from({ length: Array.isArray(list) ? list.length : 1 }, (_, i) => `${id}/${i}`);
+  return [
+    ...pack.jobs.flatMap((job) => [
+      ...Object.entries(job.who).flatMap(([who, sending]) => each(sending, `${job.id}/${who}`)),
+      ...(job.you ? each(job.you.answers, `${job.id}/${YOU}`) : []),
+      ...each(job.left, `${job.id}/left`),
+    ]),
+    ...pack.days.flatMap(({ day, call, evening }) => [
+      ...each(call.answers, `call/${day}`),
+      ...(call.away ? each(call.away.outcomes, `call/${day}/away`) : []),
+      ...evening.flatMap((talk, i) => each(talk.answers, `talk/${day}/${i}`)),
+    ]),
+    ...pack.visit.flatMap((stop) =>
+      stop.question ? each(stop.question.answers, `visit/${stop.id}`) : [],
+    ),
+  ];
 }

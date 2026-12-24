@@ -21,6 +21,8 @@ import {
   type HospitalityScene,
   type PressData,
 } from "./chapters/types";
+import { checkDispatch, dispatchSchema } from "./dispatch/check";
+import type { DispatchPack } from "./dispatch/types";
 import { parseStepRef } from "./mission";
 import npcTraits from "./data/npc-traits.json";
 import languages from "./data/languages.json";
@@ -721,6 +723,7 @@ function buildSchemas(strict: boolean) {
         ),
       }),
     ),
+    dispatch: dispatchSchema(obj),
   } satisfies Record<keyof ChapterPack, z.ZodTypeAny>;
 }
 
@@ -774,6 +777,7 @@ const FILE_NAMES: Record<keyof ChapterPack, string> = {
   idle: "idle.json",
   crises: "crises.json",
   demarches: "demarches.json",
+  dispatch: "dispatch-*.json",
 };
 
 type Part = string | number;
@@ -2374,6 +2378,13 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
     for (const id of characterIds)
       if (!idle[id]) error(f, id, `Character "${id}" has no idle lines`);
   }
+
+  const dispatch = (
+    pack.dispatch === undefined ? undefined : parseFile("dispatch", pack.dispatch, add)
+  ) as DispatchPack | undefined;
+  if (dispatch)
+    for (const f of checkDispatch(dispatch, new Set(portraitById.keys())))
+      add(f.level, FILE_NAMES.dispatch, f.path, f.message);
 
   const crises = (pack.crises === undefined ? undefined : parseFile("crises", pack.crises, add)) as
     Crisis[] | undefined;

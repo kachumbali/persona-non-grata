@@ -1,0 +1,2050 @@
+[
+  {
+    "id": "permit",
+    "place": "ministry",
+    "host": "ndao",
+    "title": "Get the landing permit",
+    "text": "The adviser comes in the Minister’s own plane, and it may not land here yet. Director Ndao at the Foreign Ministry signs the landing permits, but only until noon.",
+    "skip": "If nobody goes: the plane still may not land.",
+    "who": {
+      "anselm": {
+        "fit": "maybe",
+        "why": "He is very polite. So is Ndao. It could take all day.",
+        "say": [
+          "Anselm and Director Ndao pay each other compliments for two hours.",
+          "At one minute to noon Ndao signs a permit without reading it. It is a permit for a ship."
+        ],
+        "got": "A permit, but for a ship",
+        "set": {
+          "permit": "ship"
+        }
+      },
+      "bianca": {
+        "fit": "maybe",
+        "why": "She will get it. She will not wait in line for it.",
+        "say": [
+          "Bianca walks past the whole queue, puts the form on Director Ndao’s desk and stands there until he signs it.",
+          "Then he asks you to send somebody who knocks next time."
+        ],
+        "got": "Landing permit",
+        "o": -1,
+        "set": {
+          "permit": "ok"
+        }
+      },
+      "sola": {
+        "fit": "good",
+        "why": "She went to school with Ndao’s secretary.",
+        "say": [
+          "Sola drinks one coffee with Director Ndao’s secretary.",
+          "The permit is signed and stamped before Ndao has finished his newspaper."
+        ],
+        "got": "Landing permit",
+        "set": {
+          "permit": "ok"
+        }
+      }
+    },
+    "left": {
+      "say": [
+        "Nobody asks for the permit today.",
+        "The plane still may not land, and the queue at Director Ndao’s door is longer than yesterday."
+      ],
+      "got": "No landing permit",
+      "set": {
+        "permit": "none"
+      }
+    }
+  },
+  {
+    "id": "diesel",
+    "place": "embassy",
+    "host": "ketu",
+    "title": "Buy diesel for the embassy",
+    "text": "The embassy makes its own electricity, and the diesel runs out tonight. Pavel normally buys it, but he is on holiday until Day 3. Without diesel there is no light, no fax and no kitchen.",
+    "skip": "If nobody goes: the lights go out tonight.",
+    "who": {
+      "anselm": {
+        "fit": "risky",
+        "why": "He has never bought anything himself.",
+        "say": [
+          "Anselm writes to four other embassies and asks them for diesel. It is a beautiful letter.",
+          "All four answer that they fully understand our problem. At eight the lights go out."
+        ],
+        "got": "No power",
+        "c": -1,
+        "set": {
+          "power": "off"
+        }
+      },
+      "bianca": {
+        "fit": "maybe",
+        "why": "She knows where the army keeps its diesel.",
+        "say": [
+          "Bianca comes back in an army truck with six barrels of diesel.",
+          "The army does not know about it yet. She thinks that it will notice tomorrow."
+        ],
+        "got": "Power, with the army’s diesel",
+        "set": {
+          "power": "army"
+        }
+      },
+      "sola": {
+        "fit": "good",
+        "why": "Her neighbour sells it.",
+        "say": [
+          "Sola calls her neighbour, who sells diesel.",
+          "It arrives within the hour and costs half the usual price. The neighbour stays for lunch."
+        ],
+        "got": "Power",
+        "c": 1,
+        "set": {
+          "power": "ok"
+        }
+      }
+    },
+    "left": {
+      "say": [
+        "Nobody buys diesel. At eight the lights go out.",
+        "Forty people are still waiting for a visa. Now they are waiting in the dark."
+      ],
+      "got": "No power",
+      "c": -1,
+      "set": {
+        "power": "off"
+      }
+    }
+  },
+  {
+    "id": "plaque",
+    "place": "golf",
+    "host": "bako",
+    "title": "Go to Bako’s ceremony",
+    "text": "Deputy Foreign Minister Bako unveils a plaque with his own name at the golf club today. He wants a diplomat in the photo. He also decides which guests get a police escort.",
+    "skip": "If nobody goes: Bako is offended.",
+    "who": {
+      "anselm": {
+        "fit": "good",
+        "why": "He loves ceremonies.",
+        "say": [
+          "Anselm claps at the right moment and gives a short speech that nobody asked for.",
+          "Bako has the speech framed. He promises a police escort for the adviser’s car."
+        ],
+        "got": "Police escort",
+        "o": 1,
+        "set": {
+          "police": "ok"
+        }
+      },
+      "bianca": {
+        "fit": "maybe",
+        "why": "She will come. She will also search the building.",
+        "say": [
+          "Bianca checks the plaque, the flowers and two caddies for bombs.",
+          "Bako has never felt so important. He promises a police escort for the adviser’s car."
+        ],
+        "got": "Police escort",
+        "set": {
+          "police": "ok"
+        }
+      },
+      "sola": {
+        "fit": "risky",
+        "why": "If he asks for her opinion, he will get it.",
+        "say": [
+          "Bako asks Sola how she likes the plaque. She tells him that his name is spelled wrong.",
+          "The photo is taken at exactly this moment."
+        ],
+        "got": "Bako is annoyed",
+        "o": -1,
+        "set": {
+          "plaque": "wrong"
+        }
+      }
+    },
+    "left": {
+      "say": [
+        "Bako unveils the plaque in front of two caddies and a waiter.",
+        "The waiter has to write down who did not come. You are the first name on his list."
+      ],
+      "got": "Bako is offended",
+      "o": -2,
+      "set": {
+        "police": "none"
+      }
+    }
+  },
+  {
+    "id": "story",
+    "place": "press",
+    "host": "ruth",
+    "title": "Talk to the journalist",
+    "text": "Ruth Vale writes for the biggest newspaper in the city. She has heard that our embassy is not ready for the Minister. That is true, and she prints it tomorrow if nobody talks to her today.",
+    "skip": "If nobody goes: she prints it.",
+    "who": {
+      "anselm": {
+        "fit": "risky",
+        "why": "He likes to be quoted, and then he cannot stop.",
+        "say": [
+          "Anselm tells Ruth that everything is ready, even the fireworks.",
+          "There are no fireworks. Now we need some."
+        ],
+        "got": "A good article, and a promise",
+        "c": 1,
+        "set": {
+          "press": "fireworks"
+        }
+      },
+      "bianca": {
+        "fit": "maybe",
+        "why": "She does not answer questions. She asks them.",
+        "say": [
+          "Bianca questions Ruth for twenty minutes and takes her notebook with her.",
+          "Without the notebook there is no article. Ruth would like to have it back."
+        ],
+        "got": "No article",
+        "set": {
+          "press": "quiet"
+        }
+      },
+      "sola": {
+        "fit": "good",
+        "why": "Ruth trusts her, because she never flatters.",
+        "say": [
+          "Sola tells Ruth exactly what is missing and when it will be done.",
+          "No embassy has ever told Ruth the truth before. She prints it as good news."
+        ],
+        "got": "An honest article",
+        "c": 2,
+        "set": {
+          "press": "ok"
+        }
+      }
+    },
+    "left": {
+      "say": [
+        "Nobody talks to Ruth.",
+        "The headline says: “Embassy not ready, and not answering the phone.” Capital reads it at breakfast."
+      ],
+      "got": "A bad headline",
+      "c": -2,
+      "set": {
+        "press": "bad"
+      }
+    }
+  },
+  {
+    "id": "permit-again",
+    "place": "ministry",
+    "host": "ndao",
+    "title": "Get the landing permit after all",
+    "text": "The adviser’s plane still may not land here, because nobody has asked for the permit. Director Ndao signs until noon, and the queue at his door is now very long.",
+    "skip": "If nobody goes: the plane has to land somewhere else.",
+    "when": {
+      "permit": "none"
+    },
+    "who": {
+      "anselm": {
+        "fit": "maybe",
+        "why": "He is very polite. So is Ndao. It could take all day.",
+        "say": [
+          "Anselm and Director Ndao pay each other compliments for two hours.",
+          "At one minute to noon Ndao signs a permit without reading it. It is a permit for a ship."
+        ],
+        "got": "A permit, but for a ship",
+        "set": {
+          "permit": "ship"
+        }
+      },
+      "bianca": {
+        "fit": "maybe",
+        "why": "She will get it. She will not wait in line for it.",
+        "say": [
+          "Bianca walks past the whole queue, puts the form on Director Ndao’s desk and stands there until he signs it.",
+          "Then he asks you to send somebody who knocks next time."
+        ],
+        "got": "Landing permit",
+        "o": -1,
+        "set": {
+          "permit": "ok"
+        }
+      },
+      "sola": {
+        "fit": "good",
+        "why": "She went to school with Ndao’s secretary.",
+        "say": [
+          "“Yesterday it was easier,” says Director Ndao’s secretary. But she and Sola went to school together.",
+          "After two coffees the permit is signed and stamped."
+        ],
+        "got": "Landing permit",
+        "set": {
+          "permit": "ok"
+        }
+      },
+      "pavel": {
+        "fit": "good",
+        "why": "He and Ndao love the same forms.",
+        "say": [
+          "Pavel brings the form, a copy, a copy of the copy and his own chair.",
+          "Director Ndao stamps all of it, also the chair. He has rarely had such a nice morning."
+        ],
+        "got": "Landing permit",
+        "o": 1,
+        "set": {
+          "permit": "ok"
+        }
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "“There are forty people in front of you,” says Director Ndao. “Why should I sign your permit first?”"
+      },
+      "answers": [
+        {
+          "say": "“You should not. I will wait.”",
+          "then": "You wait for four hours. At one minute to noon he waves you in. “Nobody ever waits,” he says, and stamps the permit twice.",
+          "got": "Landing permit",
+          "o": 1,
+          "set": {
+            "permit": "ok"
+          }
+        },
+        {
+          "say": "“Do you know who I am?”",
+          "then": "He does. He has a list of all the people who have asked him that. You are number nineteen. There is no permit.",
+          "got": "No landing permit",
+          "o": -1,
+          "set": {
+            "permit": "none"
+          }
+        },
+        {
+          "say": "“Because the plane has to land somewhere.”",
+          "then": "“That is true for all planes,” says Director Ndao. He thinks about it for a while, and then he signs.",
+          "got": "Landing permit",
+          "set": {
+            "permit": "ok"
+          }
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody asks for the permit.",
+        "The pilot calls. He wants to know whether the adviser can swim."
+      ],
+      "got": "No landing permit",
+      "c": -1,
+      "set": {
+        "permit": "none"
+      }
+    }
+  },
+  {
+    "id": "ship",
+    "place": "harbour",
+    "host": "harbour",
+    "title": "Explain the ship to the harbour",
+    "text": "Our landing permit is for a ship, not for a plane. So the harbour master has kept the best place in the harbour free for us. He asks when our ship comes.",
+    "skip": "If nobody goes: he waits for a ship, and the plane has the wrong permit.",
+    "when": {
+      "permit": "ship"
+    },
+    "who": {
+      "anselm": {
+        "fit": "risky",
+        "why": "He does not like to disappoint people.",
+        "say": [
+          "The harbour master has already hung up flags for our ship. Anselm cannot tell him the truth.",
+          "He says that it comes tomorrow. Now there are two people who believe in this ship."
+        ],
+        "got": "The permit is still for a ship",
+        "set": {
+          "permit": "ship"
+        }
+      },
+      "bianca": {
+        "fit": "good",
+        "why": "She can explain it in one sentence.",
+        "say": [
+          "“It is a plane,” Bianca tells the harbour master.",
+          "He has never had a plane. He crosses out “ship”, writes “plane” and stamps the permit again."
+        ],
+        "got": "Landing permit, corrected",
+        "set": {
+          "permit": "ok"
+        }
+      },
+      "sola": {
+        "fit": "maybe",
+        "why": "She will tell him the truth. It will make him sad.",
+        "say": [
+          "Sola tells the harbour master that there is no ship. He takes down the flags, one by one.",
+          "Then he corrects the permit. Nobody says a word."
+        ],
+        "got": "Landing permit, corrected",
+        "o": -1,
+        "set": {
+          "permit": "ok"
+        }
+      },
+      "pavel": {
+        "fit": "good",
+        "why": "He will find the right box on the form.",
+        "say": [
+          "On the form Pavel finds the box “other ships”. Behind it he writes: “with wings”.",
+          "The harbour master stamps it. Everything is correct, and nobody has to be sad."
+        ],
+        "got": "Landing permit, corrected",
+        "o": 1,
+        "set": {
+          "permit": "ok"
+        }
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "“I have kept the best place free for you,” says the harbour master. He is very proud of it. “How long is your ship?”"
+      },
+      "answers": [
+        {
+          "say": "“It is a plane.”",
+          "then": "He looks at the sky, and then at his harbour. “Then I need a longer rope,” he says. The permit stays as it is.",
+          "got": "The permit is still for a ship",
+          "set": {
+            "permit": "ship"
+          }
+        },
+        {
+          "say": "“Thirty metres, with the wings.”",
+          "then": "He writes down “thirty metres”. At “wings” he stops. He corrects the permit himself, and you are both a little sad.",
+          "got": "Landing permit, corrected",
+          "set": {
+            "permit": "ok"
+          }
+        },
+        {
+          "say": "“It has sunk.”",
+          "then": "He takes off his hat. Then he gives you a new permit, this time for a plane. “Planes are safer,” he says.",
+          "got": "Landing permit, out of sympathy",
+          "o": 1,
+          "set": {
+            "permit": "ok"
+          }
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody explains anything to the harbour master.",
+        "He has our place painted. It should look nice when the ship comes."
+      ],
+      "got": "The permit is still for a ship",
+      "set": {
+        "permit": "ship"
+      }
+    }
+  },
+  {
+    "id": "lights",
+    "place": "embassy",
+    "host": "ketu",
+    "title": "Get the lights back on",
+    "text": "The embassy has no power, because we have no diesel. The fax is dead, and Ketu, our cook, works by candlelight. The adviser must not see this.",
+    "skip": "If nobody goes: she visits a dark embassy.",
+    "when": {
+      "power": "off"
+    },
+    "who": {
+      "anselm": {
+        "fit": "risky",
+        "why": "He will cheer everybody up. That is not diesel.",
+        "say": [
+          "Anselm tells everybody that darkness is also a chance. They clap.",
+          "There is still no light."
+        ],
+        "got": "No power",
+        "c": -1,
+        "set": {
+          "power": "off"
+        }
+      },
+      "bianca": {
+        "fit": "maybe",
+        "why": "She knows where the army keeps its diesel.",
+        "say": [
+          "Bianca comes back in an army truck with six barrels of diesel. The lights are on again.",
+          "The army does not know about it yet. She thinks that it will notice tomorrow."
+        ],
+        "got": "Power, with the army’s diesel",
+        "set": {
+          "power": "army"
+        }
+      },
+      "sola": {
+        "fit": "good",
+        "why": "Her neighbour sells diesel.",
+        "say": [
+          "Sola calls her neighbour, who sells diesel. The lights are on again within the hour.",
+          "The neighbour asks why nobody called him earlier. Nobody has a good answer."
+        ],
+        "got": "Power",
+        "set": {
+          "power": "ok"
+        }
+      },
+      "pavel": {
+        "fit": "good",
+        "why": "He has the keys to everything.",
+        "say": [
+          "Pavel opens a cupboard. Six ambassadors were told that it is empty.",
+          "Inside are eleven barrels of diesel and a receipt. Nobody had ever asked him."
+        ],
+        "got": "Power",
+        "c": 1,
+        "set": {
+          "power": "ok"
+        }
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "Ketu holds a candle over the generator. “It needs diesel,” she says. “The Ambassador’s car is full of it. Or you walk to the petrol station. We have a wheelbarrow.”"
+      },
+      "answers": [
+        {
+          "say": "“We take it from the car.”",
+          "then": "The lights are on again. The Ambassador’s car does not move any more. It is now a very big ornament.",
+          "got": "Power, but no car",
+          "c": -1,
+          "set": {
+            "power": "ok"
+          }
+        },
+        {
+          "say": "“Give me the wheelbarrow.”",
+          "then": "You walk eleven times. The whole street comes out to watch, and in the end they help you push. The lights are on again.",
+          "got": "Power, and new friends",
+          "o": 1,
+          "set": {
+            "power": "ok"
+          }
+        },
+        {
+          "say": "“Candles are nice, too.”",
+          "then": "Ketu gives you the candle and goes home. There is still no light, and now there is no dinner.",
+          "got": "No power",
+          "c": -1,
+          "set": {
+            "power": "off"
+          }
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody looks for diesel. The power stays off.",
+        "Ketu cooks in the dark. She says that the soup is red, or perhaps green."
+      ],
+      "got": "No power",
+      "c": -1,
+      "set": {
+        "power": "off"
+      }
+    }
+  },
+  {
+    "id": "army",
+    "place": "embassy",
+    "title": "Talk to the army about its diesel",
+    "text": "Bianca took six barrels of diesel from the army without asking. The army has noticed. A sergeant stands at our gate and wants them back today.",
+    "skip": "If nobody goes: he takes them, and the lights go out.",
+    "when": {
+      "power": "army"
+    },
+    "who": {
+      "anselm": {
+        "fit": "good",
+        "why": "He can turn a theft into a friendship.",
+        "say": [
+          "Anselm thanks the sergeant for the army’s generous present, very loudly, in front of a photographer.",
+          "The sergeant did not know that it was a present. Now it is one."
+        ],
+        "got": "Power, and a new friend",
+        "set": {
+          "power": "ok"
+        }
+      },
+      "bianca": {
+        "fit": "risky",
+        "why": "She is the reason why he is here.",
+        "say": [
+          "Bianca shows the sergeant how easy it was to take the barrels. He stops shouting and starts to take notes.",
+          "We may keep the diesel. The army would like a second lesson."
+        ],
+        "got": "Power, and a new pupil",
+        "set": {
+          "power": "ok"
+        }
+      },
+      "sola": {
+        "fit": "maybe",
+        "why": "She will simply pay for it.",
+        "say": [
+          "Sola asks what six barrels cost, and pays.",
+          "Nobody has ever paid the sergeant for something that was stolen. He salutes and leaves."
+        ],
+        "got": "Power, and a bill",
+        "c": -1,
+        "set": {
+          "power": "ok"
+        }
+      },
+      "pavel": {
+        "fit": "good",
+        "why": "He will write a receipt with an older date.",
+        "say": [
+          "Pavel gives the sergeant a receipt for six barrels, with last week’s date.",
+          "Now the diesel is not stolen. It is borrowed, until the year 2031."
+        ],
+        "got": "Power, on loan",
+        "c": 1,
+        "set": {
+          "power": "ok"
+        }
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "“Somebody took six barrels from us,” says the sergeant. “A lady in uniform. She saluted, so we opened the gate for her.”"
+      },
+      "answers": [
+        {
+          "say": "“That was our colonel. I am sorry.”",
+          "then": "In twenty years nobody has ever said sorry to him. He is so surprised that he leaves the barrels here.",
+          "got": "Power, and a happy sergeant",
+          "o": 1,
+          "set": {
+            "power": "ok"
+          }
+        },
+        {
+          "say": "“What lady?”",
+          "then": "Behind you Bianca walks across the garden and salutes. The sergeant takes his barrels and leaves without a word.",
+          "got": "No power",
+          "o": -1,
+          "set": {
+            "power": "off"
+          }
+        },
+        {
+          "say": "“Stay for lunch.”",
+          "then": "He stays for lunch, for coffee and for a second lunch. At four he helps Ketu to fill the generator with his own diesel.",
+          "got": "Power, and a guest",
+          "set": {
+            "power": "ok"
+          }
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody talks to the sergeant. He takes the six barrels back to the army.",
+        "He is very polite. He even switches off the light for us."
+      ],
+      "got": "No power",
+      "o": -1,
+      "set": {
+        "power": "off"
+      }
+    }
+  },
+  {
+    "id": "fireworks",
+    "place": "harbour",
+    "title": "Find some fireworks",
+    "text": "Anselm told the newspaper that there will be fireworks when the adviser arrives. Now the whole city wants to come and watch. We have no fireworks, and the only shop is at the harbour.",
+    "skip": "If nobody goes: the whole city waits for nothing.",
+    "when": {
+      "press": "fireworks",
+      "fire": ["", "none"]
+    },
+    "who": {
+      "anselm": {
+        "fit": "risky",
+        "why": "This was his idea.",
+        "say": [
+          "Anselm does not go to the shop. He asks the newspaper to correct the article, and they do.",
+          "Now it says that the fireworks start at nine, and that they are very big."
+        ],
+        "got": "No fireworks, but a time",
+        "set": {
+          "fire": "none"
+        }
+      },
+      "bianca": {
+        "fit": "good",
+        "why": "She has something in the basement.",
+        "say": [
+          "Bianca does not need a shop. She has something in the basement.",
+          "She does not say what it is. She only asks for a bucket of sand and a lot of space."
+        ],
+        "got": "Fireworks, probably",
+        "set": {
+          "fire": "big"
+        }
+      },
+      "sola": {
+        "fit": "maybe",
+        "why": "She knows who has some left from a wedding.",
+        "say": [
+          "Sola finds a family that has fireworks left over from a wedding.",
+          "They are cheap and beautiful. They write two names in the sky."
+        ],
+        "got": "Fireworks with two names",
+        "set": {
+          "fire": "names"
+        }
+      },
+      "pavel": {
+        "fit": "risky",
+        "why": "Fireworks need a permit, and he will ask for one.",
+        "say": [
+          "Pavel fills in the application for a fireworks permit. It is a perfect application.",
+          "The answer comes in nine weeks."
+        ],
+        "got": "An application, but no fireworks",
+        "set": {
+          "fire": "none"
+        }
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "The man in the harbour shop puts three boxes on the table. “This one is loud,” he says. “This one is pretty. And this one is cheap.”"
+      },
+      "answers": [
+        {
+          "say": "“The loud one.”",
+          "then": "“Good choice,” he says. “Ships use it when they are in trouble.”",
+          "got": "Loud fireworks",
+          "set": {
+            "fire": "loud"
+          }
+        },
+        {
+          "say": "“The pretty one.”",
+          "then": "It costs more than your desk. He wraps it like a present.",
+          "got": "Pretty fireworks, and a bill",
+          "c": -1,
+          "set": {
+            "fire": "pretty"
+          }
+        },
+        {
+          "say": "“The cheap one.”",
+          "then": "The box is very light. You decide not to look inside before tonight.",
+          "got": "Cheap fireworks",
+          "set": {
+            "fire": "cheap"
+          }
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody looks for fireworks.",
+        "The first people are already carrying chairs and children to our street."
+      ],
+      "got": "No fireworks",
+      "set": {
+        "fire": "none"
+      }
+    }
+  },
+  {
+    "id": "article",
+    "place": "press",
+    "host": "ruth",
+    "title": "Get a better article",
+    "text": "The newspaper wrote that we are not ready and that we do not answer the phone. Capital has read it. Ruth Vale still waits in the press club for somebody from the embassy.",
+    "skip": "If nobody goes: she writes part two.",
+    "when": {
+      "press": "bad"
+    },
+    "who": {
+      "anselm": {
+        "fit": "risky",
+        "why": "He likes to be quoted, and then he cannot stop.",
+        "say": [
+          "Anselm tells Ruth that everything is ready, even the fireworks.",
+          "There are no fireworks. Now we need some."
+        ],
+        "got": "A good article, and a promise",
+        "c": 1,
+        "set": {
+          "press": "fireworks"
+        }
+      },
+      "bianca": {
+        "fit": "maybe",
+        "why": "She does not answer questions. She asks them.",
+        "say": [
+          "Bianca questions Ruth for twenty minutes and takes her notebook with her.",
+          "Without the notebook there is no part two. Ruth would like to have it back."
+        ],
+        "got": "No second article",
+        "set": {
+          "press": "quiet"
+        }
+      },
+      "sola": {
+        "fit": "good",
+        "why": "Ruth trusts her, because she never flatters.",
+        "say": [
+          "Sola tells Ruth why nobody came: there were more jobs than people.",
+          "Ruth knows this problem. She writes an honest article, and Capital reads it twice."
+        ],
+        "got": "An honest article",
+        "c": 2,
+        "set": {
+          "press": "ok"
+        }
+      },
+      "pavel": {
+        "fit": "good",
+        "why": "He will simply show her the list.",
+        "say": [
+          "Pavel reads Ruth the full list of our preparations. It has 212 points.",
+          "At point ninety she asks him to stop. She writes that everything is under control."
+        ],
+        "got": "A good article",
+        "c": 2,
+        "set": {
+          "press": "ok"
+        }
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "“So somebody does work there,” says Ruth Vale. “Is the embassy ready for the Minister? Yes or no?”"
+      },
+      "answers": [
+        {
+          "say": "“No. But we will be.”",
+          "then": "She puts down her pen. “I have waited eleven years for an embassy to say no,” she says. It is a very friendly article.",
+          "got": "An honest article",
+          "c": 2,
+          "set": {
+            "press": "ok"
+          }
+        },
+        {
+          "say": "“Yes.”",
+          "then": "“Then show me the landing permit,” says Ruth. You quickly talk about the weather. That is what she prints.",
+          "got": "An article about the weather",
+          "set": {
+            "press": "weather"
+          }
+        },
+        {
+          "say": "“No comment.”",
+          "then": "The headline is “No comment”. Under it there is a photo of you. At least it is a good photo.",
+          "got": "Another bad headline",
+          "c": -1,
+          "set": {
+            "press": "bad"
+          }
+        }
+      ]
+    },
+    "left": {
+      "say": ["Nobody talks to Ruth.", "She writes part two. It has a photo of our telephone."],
+      "got": "Another bad headline",
+      "c": -1,
+      "set": {
+        "press": "bad"
+      }
+    }
+  },
+  {
+    "id": "sorry",
+    "place": "golf",
+    "host": "bako",
+    "title": "Say sorry to Bako",
+    "text": "Nobody from the embassy came to the ceremony of Deputy Foreign Minister Bako. He is offended, and he has cancelled the police escort for the adviser’s car.",
+    "skip": "If nobody goes: there is no police escort.",
+    "when": {
+      "police": "none"
+    },
+    "who": {
+      "anselm": {
+        "fit": "good",
+        "why": "He says sorry beautifully.",
+        "say": [
+          "Anselm says sorry for forty minutes. Bako asks him to repeat some parts.",
+          "The police escort is back. So is an invitation to play golf."
+        ],
+        "got": "Police escort",
+        "o": 1,
+        "set": {
+          "police": "ok"
+        }
+      },
+      "bianca": {
+        "fit": "maybe",
+        "why": "She does not say sorry.",
+        "say": [
+          "“We do not need your police,” Bianca tells Bako.",
+          "He sends twice as many police cars, to show us that we do."
+        ],
+        "got": "Police escort, twice as big",
+        "set": {
+          "police": "double"
+        }
+      },
+      "sola": {
+        "fit": "risky",
+        "why": "She will tell him that it was only a plaque.",
+        "say": [
+          "Bako shows Sola his plaque and asks her to say sorry to it.",
+          "She has never talked to a plaque, and she does not want to start today."
+        ],
+        "got": "Bako is still offended",
+        "o": -1,
+        "set": {
+          "police": "none"
+        }
+      },
+      "pavel": {
+        "fit": "maybe",
+        "why": "He will do it in writing.",
+        "say": [
+          "Pavel brings a written apology with two annexes. Bako signs all of it.",
+          "Annex two says that the police go home at five. The adviser lands at six."
+        ],
+        "got": "Police escort, but only until five",
+        "o": 1,
+        "set": {
+          "police": "five"
+        }
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "“Two caddies and a waiter,” says Bako. “That was my audience. What do you say to that?”"
+      },
+      "answers": [
+        {
+          "say": "“I am sorry. I should have come.”",
+          "then": "He lets you stand there for a while, because he enjoys it. Then he orders two coffees and a police escort.",
+          "got": "Police escort",
+          "set": {
+            "police": "ok"
+          }
+        },
+        {
+          "say": "“Show me the plaque.”",
+          "then": "He shows you the plaque, the screws and the man who cleans it. After an hour he is your friend, and you have your escort.",
+          "got": "Police escort, and a friend",
+          "o": 1,
+          "set": {
+            "police": "ok"
+          }
+        },
+        {
+          "say": "“It was a small plaque.”",
+          "then": "It is a small plaque. That is exactly the problem. He orders a bigger one, and no police.",
+          "got": "No police escort",
+          "o": -1,
+          "set": {
+            "police": "none"
+          }
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody says sorry to Bako.",
+        "He has a second plaque made. On it are the names of everybody who did not come."
+      ],
+      "got": "No police escort",
+      "o": -1,
+      "set": {
+        "police": "none"
+      }
+    }
+  },
+  {
+    "id": "road",
+    "place": "road",
+    "title": "Test the road from the airport",
+    "text": "The adviser wants to be at the embassy twenty minutes after she lands. Nobody has ever tried this. She lands at six in the evening, when the whole city drives home.",
+    "skip": "If nobody goes: we have to do it tomorrow.",
+    "again": {
+      "text": "Nobody has tested the road from the airport yet. The adviser lands today at six, when the whole city drives home, and she wants to be here twenty minutes later.",
+      "skip": "If nobody goes: we find out together with her."
+    },
+    "when": {
+      "road": ""
+    },
+    "who": {
+      "anselm": {
+        "fit": "risky",
+        "why": "He does not drive. He is driven.",
+        "say": [
+          "Anselm takes a taxi and talks to the driver all the way. It takes two hours.",
+          "The driver is now his friend. He wants to drive the adviser himself, and he has ideas."
+        ],
+        "got": "A very keen taxi driver",
+        "set": {
+          "road": "taxi"
+        }
+      },
+      "bianca": {
+        "fit": "good",
+        "why": "This is what she was trained for.",
+        "say": [
+          "Bianca drives the road six times, once in reverse.",
+          "It takes eleven minutes if you know where to turn. Now our driver knows."
+        ],
+        "got": "Road tested: eleven minutes",
+        "c": 1,
+        "set": {
+          "road": "fast"
+        }
+      },
+      "sola": {
+        "fit": "maybe",
+        "why": "She knows a shortcut, and everybody who lives there.",
+        "say": [
+          "Sola shows our driver a shortcut through the old town.",
+          "It is short. But at every corner somebody stops the car to say hello to her."
+        ],
+        "got": "A friendly shortcut",
+        "set": {
+          "road": "friendly"
+        }
+      },
+      "pavel": {
+        "fit": "maybe",
+        "why": "He will be careful. Very careful.",
+        "say": [
+          "Pavel shows our driver how to keep to every speed limit. Nobody has ever done this here.",
+          "It takes fifty minutes. The forty cars behind them do not say hello."
+        ],
+        "got": "Road tested: fifty minutes",
+        "set": {
+          "road": "slow"
+        }
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "You test the road with our driver. At the fountain he stops. “Left is short and goes past the market,” he says. “Right is long and goes along the sea. Which way do I take with her?”"
+      },
+      "answers": [
+        {
+          "say": "“Left, past the market.”",
+          "then": "This morning it takes nine minutes. “At six it is different,” says the driver. He does not say how.",
+          "got": "The short way",
+          "set": {
+            "road": "market"
+          }
+        },
+        {
+          "say": "“Right, along the sea.”",
+          "then": "It takes half an hour. Nobody says a word, because it is so beautiful.",
+          "got": "The long way, with a view",
+          "set": {
+            "road": "sea"
+          }
+        },
+        {
+          "when": {
+            "goat": "hired"
+          },
+          "say": "“Follow our goat.”",
+          "then": "The goat knows a way that is on no map. It takes six minutes.",
+          "got": "The goat’s way",
+          "set": {
+            "road": "goat"
+          }
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody tests the road.",
+        "Our driver says that there will be no problem. He says that about everything."
+      ],
+      "got": "Road not tested"
+    }
+  },
+  {
+    "id": "seating",
+    "place": "ministry",
+    "host": "ndao",
+    "title": "Decide who sits where at dinner",
+    "text": "We give a dinner for the adviser tomorrow evening. Eleven guests are invited, but our table has nine chairs. Director Ndao at the Foreign Ministry has to agree to the seating plan.",
+    "skip": "If nobody goes: we have to do it tomorrow.",
+    "again": {
+      "text": "We give a dinner for the adviser tonight. Eleven guests are invited, but our table has nine chairs. Director Ndao at the Foreign Ministry still has no seating plan from us.",
+      "skip": "If nobody goes: Director Ndao decides alone."
+    },
+    "when": {
+      "seating": ""
+    },
+    "who": {
+      "anselm": {
+        "fit": "risky",
+        "why": "He cannot say no to anybody.",
+        "say": [
+          "Anselm calls all eleven guests and asks where they would like to sit.",
+          "He has now promised eleven people the chair next to the adviser."
+        ],
+        "got": "Eleven happy guests, for now",
+        "o": 1,
+        "set": {
+          "seating": "all"
+        }
+      },
+      "bianca": {
+        "fit": "maybe",
+        "why": "She plans for safety, not for conversation.",
+        "say": [
+          "Bianca finds two more chairs and puts every guest with their back to a wall.",
+          "It will be a very safe dinner. Nobody can reach the salt."
+        ],
+        "got": "A safe seating plan",
+        "set": {
+          "seating": "walls"
+        }
+      },
+      "sola": {
+        "fit": "maybe",
+        "why": "She will tell two guests not to come.",
+        "say": [
+          "Sola calls two guests and tells them the truth: we have no chair for them.",
+          "Nine guests, nine chairs. Two people in this city will never say hello to us again."
+        ],
+        "got": "A plan for nine guests",
+        "o": -1,
+        "set": {
+          "seating": "nine"
+        }
+      },
+      "pavel": {
+        "fit": "good",
+        "why": "He has done this for six ambassadors.",
+        "say": [
+          "Pavel finds two more chairs, and the rule that says who gets them.",
+          "Director Ndao reads the plan twice. The second time is only for pleasure."
+        ],
+        "got": "A perfect seating plan",
+        "o": 1,
+        "set": {
+          "seating": "perfect"
+        }
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "“Eleven guests and nine chairs,” says Director Ndao and puts down his pen. “So two people have to stand. Who?”"
+      },
+      "answers": [
+        {
+          "say": "“You and I.”",
+          "then": "Director Ndao says nothing for a long time. Nobody has ever offered him this. Then he lends you two chairs from his own office.",
+          "got": "Two more chairs, and a friend",
+          "o": 1,
+          "set": {
+            "seating": "perfect"
+          }
+        },
+        {
+          "say": "“The two youngest.”",
+          "then": "The two youngest are his daughter and her husband. He takes his pen again and makes the plan himself.",
+          "got": "Director Ndao’s seating plan",
+          "o": -1,
+          "set": {
+            "seating": "ndao"
+          }
+        },
+        {
+          "say": "“Nobody. We all eat standing up.”",
+          "then": "He has never heard of this. He writes “modern” on the plan and underlines it twice.",
+          "got": "A dinner without chairs",
+          "set": {
+            "seating": "standing"
+          }
+        }
+      ]
+    },
+    "left": [
+      {
+        "when": {
+          "day": "2"
+        },
+        "say": [
+          "Nobody talks to Director Ndao about the dinner.",
+          "There are still eleven guests and nine chairs."
+        ],
+        "got": "No seating plan"
+      },
+      {
+        "say": [
+          "Nobody goes, so Director Ndao makes the seating plan himself. He sits next to the adviser.",
+          "Your name is on a second list. It is called “kitchen”."
+        ],
+        "got": "Director Ndao’s seating plan",
+        "c": -1,
+        "set": {
+          "seating": "ndao"
+        }
+      }
+    ]
+  },
+  {
+    "id": "eu",
+    "place": "eu",
+    "host": "celeste",
+    "title": "Get our name into the EU statement",
+    "text": "The EU embassies write a joint statement about the new harbour this morning. Only countries with somebody in the room are named in it, and Capital always counts the names.",
+    "skip": "If nobody goes: our name is missing.",
+    "who": {
+      "anselm": {
+        "fit": "good",
+        "why": "He can discuss one word for an hour.",
+        "say": [
+          "Anselm discusses a comma until everybody is hungry.",
+          "The others accept everything he wants and go to lunch. Our name comes first."
+        ],
+        "got": "Our name, in first place",
+        "c": 2
+      },
+      "bianca": {
+        "fit": "maybe",
+        "why": "She likes short meetings.",
+        "say": [
+          "Bianca reads the statement out loud and asks who objects.",
+          "Nobody objects. It is the shortest meeting the EU has ever had here."
+        ],
+        "got": "Our name",
+        "c": 1
+      },
+      "sola": {
+        "fit": "risky",
+        "why": "She will ask what the statement is good for.",
+        "say": [
+          "Sola asks what the statement is good for. Nobody knows.",
+          "They decide not to publish it. No country is named, so no country is missing."
+        ],
+        "got": "No statement at all"
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "“We are nearly finished,” says Celeste Norren, who leads the meeting. “Does your country agree, or does your country have a comment?”"
+      },
+      "answers": [
+        {
+          "say": "“We agree.”",
+          "then": "Our name is on the list, between two others. Capital is satisfied. Capital does not get happier than that.",
+          "got": "Our name",
+          "c": 1
+        },
+        {
+          "say": "“We have a comment.”",
+          "then": "You talk about paragraph four until they give you paragraph five as well. Nobody thanks you, and lunch is cold.",
+          "got": "Our name, and paragraph five",
+          "c": 2
+        },
+        {
+          "say": "“What does it say?”",
+          "then": "It turns out that nobody has read it. The meeting starts again from the beginning, and in the end our name is forgotten.",
+          "got": "Our name is missing",
+          "c": -1
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "The statement names every country except ours.",
+        "Capital counts the names. Then it counts them again."
+      ],
+      "got": "Our name is missing",
+      "c": -2
+    }
+  },
+  {
+    "id": "hotel",
+    "place": "hotel",
+    "host": "manager",
+    "title": "Save the adviser’s hotel room",
+    "text": "The best hotel in the city has given the adviser’s room to a wedding that lasts three days. Somebody has to talk to the hotel today, or she has no bed.",
+    "skip": "If nobody goes: she sleeps at the embassy, with the cat.",
+    "when": {
+      "bed": ""
+    },
+    "who": {
+      "anselm": {
+        "fit": "maybe",
+        "why": "He is wonderful at weddings.",
+        "say": [
+          "Anselm gives a toast to the bride and groom. Everybody cries, even the band.",
+          "They keep the room. But they have invited the adviser to the party."
+        ],
+        "got": "An invitation, but no room",
+        "o": 1,
+        "set": {
+          "bed": "wedding"
+        }
+      },
+      "bianca": {
+        "fit": "risky",
+        "why": "She will stop the wedding.",
+        "say": [
+          "Bianca inspects the wedding and finds three fire risks. One of them is the cake.",
+          "The party moves into the garden. The room is free, and the bride’s father is a judge."
+        ],
+        "got": "The room, and an angry judge",
+        "o": -2,
+        "set": {
+          "bed": "room"
+        }
+      },
+      "sola": {
+        "fit": "good",
+        "why": "She knows the bride’s mother, who decides everything.",
+        "say": [
+          "Sola talks to the bride’s mother.",
+          "We get the room back, and they may take the wedding photos in our garden."
+        ],
+        "got": "The room is back",
+        "set": {
+          "bed": "room"
+        }
+      },
+      "pavel": {
+        "fit": "maybe",
+        "why": "He has the booking, and a copy of it.",
+        "say": [
+          "Pavel shows the hotel our booking, the confirmation and the confirmation of the confirmation.",
+          "The hotel gives in and finds another room. It is right above the wedding band."
+        ],
+        "got": "A loud room",
+        "set": {
+          "bed": "loud"
+        }
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "“The bride has the room now,” says the hotel manager. “I can ask her to leave. But I would have to say that it was your idea.”"
+      },
+      "answers": [
+        {
+          "say": "“What does another room cost?”",
+          "then": "As much as a small car. You pay. Capital will have a question about this.",
+          "got": "A room, and a bill",
+          "c": -1,
+          "set": {
+            "bed": "room"
+          }
+        },
+        {
+          "say": "“Let the bride keep it.”",
+          "then": "The bride kisses you on both cheeks. The adviser will sleep at the embassy, in the Ambassador’s bed.",
+          "got": "A happy bride, but no room",
+          "o": 1,
+          "set": {
+            "bed": "home"
+          }
+        },
+        {
+          "say": "“Our guest works for a Minister.”",
+          "then": "“And this is a bride,” says the manager. You both know that a bride is more important. There is no room.",
+          "got": "No room",
+          "set": {
+            "bed": "home"
+          }
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody talks to the hotel.",
+        "The adviser will sleep at the embassy, in the Ambassador’s bed. The Ambassador’s cat sleeps there, too."
+      ],
+      "got": "No room",
+      "c": -1,
+      "set": {
+        "bed": "home"
+      }
+    }
+  },
+  {
+    "id": "queue",
+    "place": "embassy",
+    "host": "ines",
+    "title": "Do something about the visa queue",
+    "text": "Four hundred people are waiting for a visa, and the queue goes once around the embassy. Tonight the adviser has to get through it. Ines, our consul, cannot do this alone.",
+    "skip": "If nobody goes: the adviser has to wait in it, too.",
+    "who": {
+      "anselm": {
+        "fit": "risky",
+        "why": "He will give them a speech.",
+        "say": [
+          "Anselm gives the queue a speech about patience. They clap.",
+          "Now more people come from the next street, because they have heard that there are speeches."
+        ],
+        "got": "An even longer queue",
+        "c": -1,
+        "set": {
+          "queue": "longer"
+        }
+      },
+      "bianca": {
+        "fit": "maybe",
+        "why": "She will make it straight.",
+        "say": [
+          "Bianca puts the queue in rows of four and teaches them to stand up straight.",
+          "There are still four hundred people. But now they look like a guard of honour."
+        ],
+        "got": "A very straight queue",
+        "set": {
+          "queue": "parade"
+        }
+      },
+      "sola": {
+        "fit": "good",
+        "why": "She talks to people, not to queues.",
+        "say": [
+          "Sola asks every person what they need.",
+          "Half of them wanted the bakery next door and were in the wrong queue. The rest goes quickly."
+        ],
+        "got": "A short queue",
+        "o": 1,
+        "set": {
+          "queue": "short"
+        }
+      },
+      "pavel": {
+        "fit": "good",
+        "why": "He gives everybody a number. People like numbers.",
+        "say": [
+          "Pavel gives everybody a number and a date, and they all go home.",
+          "Number 400 should come back in March, at a quarter past ten."
+        ],
+        "got": "An empty street",
+        "c": 1,
+        "o": -1,
+        "set": {
+          "queue": "numbers"
+        }
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "The queue has elected a chairman, and he is waiting for you. “We are four hundred people,” he says, “and we have a proposal.”"
+      },
+      "answers": [
+        {
+          "say": "“I am listening.”",
+          "then": "They will wait behind the building if they may sit in the garden. They have even planned who cleans it. It is a better plan than any of yours.",
+          "got": "The queue moves to the garden",
+          "o": 1,
+          "set": {
+            "queue": "garden"
+          }
+        },
+        {
+          "say": "“I do not talk to queues.”",
+          "then": "The chairman nods and sits down on the street. So do the other three hundred and ninety-nine.",
+          "got": "A queue that sits",
+          "o": -1,
+          "set": {
+            "queue": "sitting"
+          }
+        },
+        {
+          "say": "“Do you need a job?”",
+          "then": "He starts at once. An hour later the queue is the best department of the embassy.",
+          "got": "A new colleague",
+          "c": 1,
+          "set": {
+            "queue": "chairman"
+          }
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody helps Ines with the queue.",
+        "At six it is still there. Somebody has started to sell coffee."
+      ],
+      "got": "A long queue",
+      "o": -1,
+      "set": {
+        "queue": "long"
+      }
+    }
+  },
+  {
+    "id": "wine",
+    "place": "bar",
+    "host": "marcel",
+    "title": "Get wine for the dinner",
+    "text": "Our wine for tonight’s dinner is still on a ship. Marcel Deux, who can get anything, has forty bottles in his bar. He wants an answer by noon, and no questions.",
+    "skip": "If nobody goes: there is only water tonight.",
+    "who": {
+      "anselm": {
+        "fit": "risky",
+        "why": "He buys whatever somebody shows him.",
+        "say": [
+          "Anselm comes back with the wine, a carpet and a small boat.",
+          "Marcel made him a very good price for the boat. Capital will see the bill."
+        ],
+        "got": "Wine, a carpet and a boat",
+        "c": -1,
+        "set": {
+          "wine": "boat"
+        }
+      },
+      "bianca": {
+        "fit": "good",
+        "why": "She will ask where the bottles come from.",
+        "say": [
+          "The bottles come from the cellar of the French ambassador. He does not know it yet.",
+          "Bianca brings them back to him. He is so grateful that he gives us half of them."
+        ],
+        "got": "Twenty bottles, as a present",
+        "c": 1,
+        "set": {
+          "wine": "present"
+        }
+      },
+      "sola": {
+        "fit": "maybe",
+        "why": "She does not trust Marcel, and he knows it.",
+        "say": [
+          "“Whose wine is this?” asks Sola. Marcel talks about the weather.",
+          "She leaves the bottles there and buys wine from a farmer she knows."
+        ],
+        "got": "Wine from a farmer",
+        "o": 1,
+        "set": {
+          "wine": "farmer"
+        }
+      },
+      "pavel": {
+        "fit": "maybe",
+        "why": "He will ask for a receipt.",
+        "say": [
+          "Nobody has ever asked Marcel for a receipt. He needs an hour to write one.",
+          "He is so proud of it that we pay only half. Where the wine comes from is not on the receipt."
+        ],
+        "got": "Forty bottles and a receipt",
+        "c": 1,
+        "set": {
+          "wine": "receipt"
+        }
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "“Everything is possible,” says Marcel and puts a bottle on the bar. “The only question is who owes whom afterwards. Do you take the wine?”"
+      },
+      "answers": [
+        {
+          "say": "“What does it cost?”",
+          "then": "“Nothing,” says Marcel. “For now.” You carry forty bottles to the car and feel that somebody is watching you.",
+          "got": "Forty bottles, and a debt",
+          "set": {
+            "wine": "debt"
+          }
+        },
+        {
+          "say": "“Where is it from?”",
+          "then": "“From a cellar,” says Marcel, and puts the bottle away again. He does not like this question. You leave without wine.",
+          "got": "No wine",
+          "set": {
+            "wine": "water"
+          }
+        },
+        {
+          "say": "“You owe me something, Marcel.”",
+          "then": "He does not. But he cannot remember, and this has never happened to him before. He gives you ten bottles.",
+          "got": "Ten bottles",
+          "set": {
+            "wine": "ten"
+          }
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody gives Marcel an answer. At noon he sells the bottles to the golf club.",
+        "Tonight there will be water, with and without bubbles."
+      ],
+      "got": "No wine",
+      "set": {
+        "wine": "water"
+      }
+    }
+  },
+  {
+    "id": "flag",
+    "place": "airport",
+    "title": "Turn our flag around",
+    "text": "The airport has put up our flag for the adviser, but it hangs upside down. The lighthouse on it points to the ground. Somebody has to talk to the airport before she lands at six.",
+    "skip": "If nobody goes: she is welcomed by an upside-down flag.",
+    "who": {
+      "anselm": {
+        "fit": "risky",
+        "why": "He is too polite to say what is wrong.",
+        "say": [
+          "Anselm praises the flag for ten minutes. Then he says that the lighthouse might look even better the other way round.",
+          "The airport director thanks him for the praise. The flag stays as it is."
+        ],
+        "got": "The flag still hangs upside down",
+        "o": 1,
+        "set": {
+          "flag": "wrong"
+        }
+      },
+      "bianca": {
+        "fit": "good",
+        "why": "She can climb.",
+        "say": [
+          "Bianca climbs up the flagpole and turns the flag around herself.",
+          "For nine minutes no plane may land. Nobody complains, because nobody dares to."
+        ],
+        "got": "Our flag, the right way up",
+        "c": 1,
+        "set": {
+          "flag": "ok"
+        }
+      },
+      "sola": {
+        "fit": "maybe",
+        "why": "Her cousin can sew.",
+        "say": [
+          "Sola’s cousin sews a new flag with two lighthouses. One points up, and one points down.",
+          "Now nobody can hang it wrong. It is a very good flag. It is just not ours."
+        ],
+        "got": "A new flag",
+        "o": 1,
+        "set": {
+          "flag": "new"
+        }
+      },
+      "pavel": {
+        "fit": "maybe",
+        "why": "He has the official drawing of our flag.",
+        "say": [
+          "Pavel gives the airport the official drawing of our flag. Next to the lighthouse there is an arrow and the word “up”.",
+          "The airport is very exact. It paints the arrow and the word on the flag, too."
+        ],
+        "got": "Our flag, with an arrow",
+        "set": {
+          "flag": "arrow"
+        }
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "“Is it really wrong?” asks the man with the ladder. “I have never seen a lighthouse in your country. Perhaps they stand like this.”"
+      },
+      "answers": [
+        {
+          "say": "“They do not. I promise.”",
+          "then": "He climbs up and turns the flag around. He does it very slowly, because he does not believe you.",
+          "got": "Our flag, the right way up",
+          "set": {
+            "flag": "ok"
+          }
+        },
+        {
+          "say": "“Give me the ladder.”",
+          "then": "Half the airport watches you climb and takes photos. On the photos the flag is the right way up. You are not.",
+          "got": "Our flag, and some photos of you",
+          "c": -1,
+          "o": 2,
+          "set": {
+            "flag": "ok"
+          }
+        },
+        {
+          "say": "“Leave it. It looks modern.”",
+          "then": "He is very proud. He tells everybody that the new head of the embassy understands art.",
+          "got": "The flag still hangs upside down",
+          "o": 1,
+          "set": {
+            "flag": "wrong"
+          }
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody goes to the airport.",
+        "The lighthouse on our flag points to the ground all day. People take photos of it."
+      ],
+      "got": "The flag still hangs upside down",
+      "set": {
+        "flag": "wrong"
+      }
+    }
+  },
+  {
+    "id": "protest",
+    "place": "ministry",
+    "host": "ndao",
+    "title": "Deliver a protest",
+    "text": "Capital protests against Ombrazia’s new tax on cheese. Somebody has to read the protest to Director Ndao today, with a serious face. Capital will ask how he looked.",
+    "skip": "If nobody goes: Capital is angry.",
+    "who": {
+      "anselm": {
+        "fit": "maybe",
+        "why": "He can make a protest sound like a present.",
+        "say": [
+          "Anselm is so polite that Director Ndao thanks him for the protest.",
+          "He would like to have a copy for his wall. The tax stays."
+        ],
+        "got": "A very friendly protest",
+        "o": 1
+      },
+      "bianca": {
+        "fit": "maybe",
+        "why": "She has the right face for it.",
+        "say": [
+          "Bianca reads the protest standing up, and very slowly.",
+          "Director Ndao asks whether this is about cheese or about war. “Cheese,” says Bianca."
+        ],
+        "got": "A protest he will not forget",
+        "c": 2,
+        "o": -2
+      },
+      "sola": {
+        "fit": "risky",
+        "why": "She thinks that the tax is right.",
+        "say": [
+          "Director Ndao asks Sola what she thinks of the protest. She tells him.",
+          "Capital asks how he looked. He looked very happy."
+        ],
+        "got": "A protest that nobody believes",
+        "c": -1,
+        "o": 2
+      },
+      "pavel": {
+        "fit": "good",
+        "why": "He reads every word, also the small ones.",
+        "say": [
+          "Pavel reads all nineteen pages and both annexes. At annex one Director Ndao falls asleep.",
+          "Pavel reads to the end, notes the time and closes the door quietly. The protest is delivered."
+        ],
+        "got": "Protest delivered",
+        "c": 1
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "“You look serious,” says Director Ndao. “Is it about the cheese?”"
+      },
+      "answers": [
+        {
+          "say": "“Yes. I protest.”",
+          "then": "“Good,” he says. “I was afraid that nobody at your ministry reads our laws.” You report to Capital that he looked worried.",
+          "got": "Protest delivered",
+          "c": 2,
+          "o": -1
+        },
+        {
+          "say": "“Officially, yes.”",
+          "then": "“Then I am officially shocked,” says Director Ndao. You both look out of the window for a minute, shocked.",
+          "got": "A protest between friends",
+          "c": 1,
+          "o": 1
+        },
+        {
+          "say": "“I have to read it to you.”",
+          "then": "At page six he offers you a chair. At page twelve he offers you cheese. It is very good cheese, and very expensive.",
+          "got": "Protest delivered, slowly",
+          "c": 2,
+          "o": -1
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody reads the protest to Director Ndao.",
+        "At four Capital calls and asks how he looked. “Tall,” you say."
+      ],
+      "got": "No protest",
+      "c": -2
+    }
+  },
+  {
+    "id": "tourist",
+    "place": "harbour",
+    "host": "police",
+    "title": "Get a tourist out of prison",
+    "text": "A tourist from home took a photo of a navy ship. Now he is locked up at the harbour, and his mother has called us eleven times. The police only give him to somebody from the embassy.",
+    "skip": "If nobody goes: he stays there, and his mother calls Capital.",
+    "who": {
+      "anselm": {
+        "fit": "maybe",
+        "why": "He will talk until they give up.",
+        "say": [
+          "Anselm talks to the police about art, freedom and the sea.",
+          "After two hours they open the cell, so that he stops."
+        ],
+        "got": "The tourist is free",
+        "c": 1
+      },
+      "bianca": {
+        "fit": "maybe",
+        "why": "She knows this ship.",
+        "say": [
+          "Bianca tells the police that the ship is forty years old, and that everybody has a photo of it.",
+          "The tourist is free. The navy is a little hurt."
+        ],
+        "got": "The tourist is free",
+        "c": 2,
+        "o": -1
+      },
+      "sola": {
+        "fit": "good",
+        "why": "She will start with the mother.",
+        "say": [
+          "Sola calls the tourist’s mother and then gives the phone to the police.",
+          "Ten minutes later they carry his bags to the taxi."
+        ],
+        "got": "The tourist is free",
+        "c": 2
+      },
+      "pavel": {
+        "fit": "maybe",
+        "why": "He knows the form for this.",
+        "say": [
+          "There is no form for a lost tourist. Pavel uses the one for lost luggage.",
+          "The police stamp it and hand him over. He has to wear the label until he is home."
+        ],
+        "got": "The tourist is free",
+        "c": 1
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "“He says that he only wanted to photograph a seagull,” says the police officer. “Do you believe him?”"
+      },
+      "answers": [
+        {
+          "say": "“Show me the photo.”",
+          "then": "There is a seagull. It is very small, and it sits on a very big ship. You both look at it for a long time. Then he opens the cell.",
+          "got": "The tourist is free",
+          "c": 1
+        },
+        {
+          "say": "“Of course. He loves seagulls.”",
+          "then": "The officer asks the tourist for the Latin name of the seagull. He knows it. Nobody is more surprised than you.",
+          "got": "The tourist is free",
+          "c": 2
+        },
+        {
+          "say": "“Keep him until Monday.”",
+          "then": "The tourist likes it there, because there is fish on Fridays. But his mother now has your private number.",
+          "got": "The tourist stays in prison",
+          "c": -1,
+          "o": 1
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody goes to the harbour.",
+        "The tourist’s mother has called Capital. Capital has given her your private number."
+      ],
+      "got": "The tourist stays in prison",
+      "c": -2
+    }
+  },
+  {
+    "id": "cat",
+    "place": "fish",
+    "title": "Find the Ambassador’s cat",
+    "text": "The Ambassador’s cat is gone. Somebody saw it at the fish shop this morning. The Ambassador calls every evening at seven to talk to it.",
+    "skip": "If nobody goes: the cat has to find the way home alone.",
+    "who": {
+      "anselm": {
+        "fit": "risky",
+        "why": "He is afraid of cats, and cats know it.",
+        "say": [
+          "Anselm comes back with a cat. It is not the Ambassador’s cat.",
+          "At seven the Ambassador talks to it for ten minutes and does not notice anything."
+        ],
+        "got": "A cat",
+        "set": {
+          "cat": "wrong"
+        }
+      },
+      "bianca": {
+        "fit": "maybe",
+        "why": "She will give it an order.",
+        "say": [
+          "Bianca finds the cat at the fish shop and orders it to come with her. They look at each other for an hour.",
+          "Then the cat goes home. It walks in front."
+        ],
+        "got": "The cat is back",
+        "set": {
+          "cat": "home"
+        }
+      },
+      "sola": {
+        "fit": "good",
+        "why": "She knows where it has lunch.",
+        "say": [
+          "The cat has an account at the fish shop, in the name of the embassy.",
+          "Sola pays the bill and takes the cat home. The fish seller waves for a long time."
+        ],
+        "got": "The cat is back",
+        "o": 1,
+        "set": {
+          "cat": "home"
+        }
+      },
+      "pavel": {
+        "fit": "maybe",
+        "why": "He has a file about the cat.",
+        "say": [
+          "Pavel does not go to the fish shop. He puts a bowl at the door and looks at his watch.",
+          "At six minutes to seven the cat comes home. It does this every day. It is in the file."
+        ],
+        "got": "The cat is back",
+        "set": {
+          "cat": "home"
+        }
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "The cat sits in the window of the fish shop. “It has eaten here for three weeks,” says the fish seller. “Who pays for that?”"
+      },
+      "answers": [
+        {
+          "say": "“The embassy.”",
+          "then": "The bill has two pages. The cat follows you home, because now there is fish in your pocket.",
+          "got": "The cat is back, with a bill",
+          "c": -1,
+          "o": 1,
+          "set": {
+            "cat": "home"
+          }
+        },
+        {
+          "say": "“The cat.”",
+          "then": "The fish seller laughs. The cat does not. It walks home alone, on the other side of the street.",
+          "got": "The cat is back, and offended",
+          "set": {
+            "cat": "home"
+          }
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody looks for the cat.",
+        "At six minutes to seven it comes home by itself. It does this every day."
+      ],
+      "got": "The cat is back",
+      "set": {
+        "cat": "home"
+      }
+    }
+  },
+  {
+    "id": "logos",
+    "place": "un",
+    "host": "chen",
+    "title": "End a fight about logos",
+    "text": "Six UN agencies have built one water pump together. Now each of them wants the biggest logo on the sign. Dr Chen from the UN needs somebody neutral who decides before four.",
+    "skip": "If nobody goes: the pump opens without a sign.",
+    "who": {
+      "anselm": {
+        "fit": "risky",
+        "why": "He will want to add a logo.",
+        "say": [
+          "Anselm listens to all six agencies and finds a solution: a seventh logo. It is ours, and it is the biggest.",
+          "For the first time all six agree about something. They are angry with us."
+        ],
+        "got": "The biggest logo",
+        "c": 1,
+        "o": -1
+      },
+      "bianca": {
+        "fit": "maybe",
+        "why": "She decides fast.",
+        "say": [
+          "Bianca paints over all six logos.",
+          "Dr Chen says that it is the first UN sign that is easy to read."
+        ],
+        "got": "A sign without logos",
+        "o": 1
+      },
+      "sola": {
+        "fit": "good",
+        "why": "She will ask the people who need the water.",
+        "say": [
+          "Sola asks the people who need the water. They do not want a logo. They want to know where to push.",
+          "Now the sign has one big arrow."
+        ],
+        "got": "A sign that helps",
+        "o": 2
+      },
+      "pavel": {
+        "fit": "maybe",
+        "why": "He owns a very exact ruler.",
+        "say": [
+          "Pavel makes all six logos exactly the same size. Everybody is satisfied.",
+          "The sign is now four metres wide. The pump is somewhere behind it."
+        ],
+        "got": "Six equal logos",
+        "c": 1
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "“Six agencies, one pump, one sign,” says Dr Chen. She has not slept much. “Who gets the biggest logo?”"
+      },
+      "answers": [
+        {
+          "say": "“The pump.”",
+          "then": "Dr Chen looks at you for a long time. Then she has a big pump painted on the sign, and six very small logos.",
+          "got": "A picture of a pump",
+          "o": 1
+        },
+        {
+          "say": "“Whoever paid for it.”",
+          "then": "It turns out that nobody has paid for it yet. Dr Chen sits down.",
+          "got": "A bigger problem",
+          "o": -1
+        },
+        {
+          "say": "“We go by the alphabet.”",
+          "then": "Now they argue about the alphabet. You leave quietly while they are still at B.",
+          "got": "No decision"
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody goes. The pump opens without a sign.",
+        "People use it anyway. It gives water."
+      ],
+      "got": "A pump without a sign",
+      "o": -1
+    }
+  }
+]

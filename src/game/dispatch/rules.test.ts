@@ -194,6 +194,27 @@ describe("the evening and the next day", () => {
     expect(dayTwo({ permit: "bob", diesel: "ann", story: "cat" }).jobs).not.toContain("lights");
   });
 
+  it("lists a job with a condition again for as long as the condition holds", () => {
+    let s = evening(
+      startDay(pack, send(pack, send(pack, town(), "permit", "ann"), "story", "bob")),
+    );
+    s = { ...s, shown: [...s.shown, "ship", "lights"] };
+    s = next(pack, answer(pack, talkTo(pack, s, 0), 0));
+    expect(s.jobs).toEqual(["ship", "lights", "road", "chairs"]);
+  });
+
+  it("fills up from the pool, first with the jobs of which the player has seen least", () => {
+    let s = evening(
+      startDay(pack, send(pack, send(pack, town(), "permit", "bob"), "story", "ann")),
+    );
+    s = { ...s, facts: { ...s.facts, power: "" } };
+    const morning = (seen: string[]) =>
+      next(pack, answer(pack, talkTo(pack, { ...s, seen }, 0), 0)).jobs;
+    expect(morning([])).toEqual(["road", "chairs", "bed", "nap"]);
+    expect(morning(["nap/ann/0"])).toEqual(["road", "chairs", "bed", "tea"]);
+    expect(morning(["nap/ann/0", "tea/ann/0", "tea/bob/0"])[3]).toBe("nap");
+  });
+
   it("gives a person two jobs when the evening arranged it", () => {
     let s = dayTwo(sent, 0, 1);
     s = send(pack, send(pack, s, "road", "cat"), "chairs", "cat");
@@ -283,6 +304,7 @@ describe("the visit", () => {
       return through(s, (x) => x.stop === "bye").now?.lines[1];
     };
     expect(bye({ permit: "ok" })).toBe("All was ready.");
+    expect(bye({ permit: "ship" })).toBe("Most was ready.");
     expect(bye({ permit: "none" })).toBe("Most was ready.");
     expect(bye({ permit: "none", power: "off" })).toBe("Little was ready.");
   });
@@ -293,8 +315,8 @@ describe("the visit", () => {
       ["plane", "odd", "ann"],
       ["light", "bad", null],
     ]);
-    expect(verdict(pack, s).stamp).toBe("ALMOST");
     expect(verdict(pack, { ...s, facts: { permit: "ok" } }).stamp).toBe("READY");
-    expect(verdict(pack, { ...s, facts: { permit: "none", power: "off" } }).stamp).toBe("NO");
+    expect(verdict(pack, { ...s, facts: { permit: "none" } }).stamp).toBe("ALMOST");
+    expect(verdict(pack, s).stamp).toBe("NO");
   });
 });

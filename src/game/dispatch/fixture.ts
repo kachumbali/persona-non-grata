@@ -83,7 +83,15 @@ export const fixture = (): DispatchPack => ({
     job("chairs", {
       left: [{ when: { day: "2" }, ...did("no chairs on Day 2") }, did("no chairs")],
     }),
-    job("bed"),
+    job("nap"),
+    job("tea"),
+    job("bed", {
+      who: {
+        ann: sending("bed by ann"),
+        bob: sending("bed by bob", { set: { fire: "yes" } }),
+        cat: sending("bed by cat"),
+      },
+    }),
   ],
   days: [
     {
@@ -95,6 +103,7 @@ export const fixture = (): DispatchPack => ({
       back: [],
       backMax: 0,
       fresh: ["permit", "diesel", "story"],
+      pool: [],
       call: {
         from: "bob",
         after: 1,
@@ -139,6 +148,7 @@ export const fixture = (): DispatchPack => ({
       back: ["permit-again", "ship", "lights"],
       backMax: 2,
       fresh: ["road", "chairs", "bed"],
+      pool: ["nap", "tea"],
       call: {
         from: "ann",
         after: 2,
@@ -154,6 +164,13 @@ export const fixture = (): DispatchPack => ({
             then: "It nods.",
             got: "Asked",
             set: { told: "goat" },
+          },
+          {
+            when: { goat: "moved" },
+            say: "No.",
+            then: "Pity.",
+            got: "Said no",
+            set: { told: "no" },
           },
         ],
         away: {
@@ -260,7 +277,7 @@ export const fixture = (): DispatchPack => ({
   ],
   verdicts: [
     { good: 2, stamp: "READY", say: { text: "Come." } },
-    { bad: 1, stamp: "ALMOST", say: { text: "Come later." } },
+    { good: 1, stamp: "ALMOST", say: { text: "Come later." } },
     { stamp: "NO", say: { text: "Stay at home." } },
   ],
   fired: {
