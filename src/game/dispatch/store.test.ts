@@ -90,6 +90,19 @@ describe("the saved game of the new form", () => {
     expect(store.getState().game.phase).toBe("who");
   });
 
+  it("starts a new game when the saved scene is in a place that no longer exists", async () => {
+    let store = await reload();
+    store.getState().choose("diplomat-1");
+    store.getState().begin();
+    store.getState().send("permit", "ann");
+    store.getState().startDay();
+    const file = saved();
+    file.state.game.now!.place = "gone";
+    localStorage.setItem(KEY, JSON.stringify(file));
+    store = await reload();
+    expect(store.getState().game.phase).toBe("who");
+  });
+
   it("does not touch the save slots of the old form", async () => {
     localStorage.setItem("persona-non-grata-slots", "slots");
     const store = await reload();

@@ -561,7 +561,7 @@ function enterStop(
     title: stop.title,
     place: stop.place,
     faces,
-    ...seenIn({ things: lines.flatMap((line) => line.things ?? []) }),
+    ...seenIn({ things: [...new Set(lines.flatMap((line) => line.things ?? []))] }),
     ...(lines.some((line) => line.dark) ? { dark: true } : {}),
     lines: lines.map((line) => line.text),
     c: done.c,

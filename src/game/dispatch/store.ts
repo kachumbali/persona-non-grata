@@ -81,7 +81,7 @@ const stateSchema = z.object({
   seen: texts,
 });
 
-/** A saved game this version can go on with: complete, and about days, jobs and stops that exist. */
+/** A saved game this version can go on with: complete, and about jobs and places that exist. */
 export function readGame(pack: DispatchPack, value: unknown): DispatchState | null {
   const result = stateSchema.safeParse(value);
   if (!result.success) return null;
@@ -94,7 +94,8 @@ export function readGame(pack: DispatchPack, value: unknown): DispatchState | nu
     jobs.every((id) => rules.jobOf(pack, id)) &&
     rules.dayOf(pack, game.day) !== undefined &&
     (game.phase !== "visit" || pack.visit.some((stop) => stop.id === game.stop)) &&
-    (!["steps", "talk", "visit"].includes(game.phase) || game.now !== null);
+    (!["steps", "talk", "visit"].includes(game.phase) || game.now !== null) &&
+    (!game.now || pack.places[game.now.place] !== undefined);
   return usable ? game : null;
 }
 

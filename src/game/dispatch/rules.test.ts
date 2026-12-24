@@ -224,6 +224,16 @@ describe("the picture of a scene", () => {
     expect(landing("ok")?.things).toEqual(["plane", "goat-badge"]);
     expect(landing("ship")?.things).toEqual(["goat-badge"]);
   });
+
+  it("shows a thing once, even if two lines of the visit are about it", () => {
+    const lines = [[{ text: "The goat.", things: ["goat"] }], [{ text: "It.", things: ["goat"] }]];
+    const twice = { ...pack, visit: [{ ...pack.visit[0]!, lines }] };
+    const last = through(
+      startDay(pack, send(pack, dayTwo({ permit: "ann", story: "bob" }), "road", "ann")),
+      (x) => x.step === x.steps.length - 1,
+    );
+    expect(next(twice, last)).toMatchObject({ phase: "visit", now: { things: ["goat"] } });
+  });
 });
 
 describe("the evening and the next day", () => {
