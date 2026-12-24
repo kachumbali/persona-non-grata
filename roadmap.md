@@ -64,3 +64,5 @@
 - [x] C-07: four crises in which something is always lost, with lasting ceilings, favours and a debrief of what you let go.
 - [x] U-05: picture first, step 1: full-screen town and rooms, one-line next step, talk sheets, tips instead of the briefing pop-up.
 - [ ] U-05, step 2: staff diary and planning desk.
+- [x] N-01: “send people to jobs”, a new form of the game: Days 1 to 3, next to the old form, with their own entry on the title screen.
+- [ ] N-01, next: the owner plays the three days and decides whether Days 4 to 15 follow. Nothing further is built before that.

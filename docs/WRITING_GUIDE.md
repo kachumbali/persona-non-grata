@@ -145,6 +145,18 @@ A crisis (crises.json) is a telephone call with three things in trouble, and the
 - A `favourLabel` says what the favour does, starting with the person’s name.
 - Limits in words: title 6, text 60, `atRisk` 20, saved and lost text 30, stake label 12.
 
+## Jobs people are sent to
+
+For “send people to jobs” (dispatch-*.json). Humor comes on top; the reader must first understand what is going on.
+
+- A job text says who wants what, by when, and why it matters. The line below it says what happens if nobody goes, and starts with “If nobody goes:”.
+- One fact per sentence, and short sentences. Name people by name or by what they do (“the harbour master”), and say “he” or “she” only when the name stands right before it.
+- Do not lean on an earlier scene. If the goat, the diesel or the plaque comes back, say again in one sentence what it is.
+- A result says what the colleague does, and then what this leads to. The joke comes out of that, at the end of the sentence. If the joke is cut, the reader must still know what happened.
+- An answer is what the player says out loud, in at most ten words. No answer may be the obvious right one.
+- Words that a visitor would have to look up (démarche, note verbale, chargé) stay out of this form.
+- Limits in words: job text 45, “If nobody goes” 17, why a colleague fits 12, each paragraph of a result 36, an answer 10. The checker counts.
+
 ## Setting rules
 
 - **Bellaluxe** is the fictional player country and the embassy's home.

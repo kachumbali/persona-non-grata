@@ -17,8 +17,10 @@ One new thing a day: Day 1 is four jobs and three people; on Day 2 the player ca
 ## Rules
 
 - A person does one job a day. Only two numbers exist, Capital and Ombrazia, from 0 to 10. At 0 the posting ends.
-- Nothing is random. The same choice always has the same result, so a player can learn from it.
-- What was left or half done comes back as a new job, a headline or a scene.
+- Nothing is random. The same choice always has the same result, so a player can learn from it. A game that starts again shows the side jobs first that the player has seen least.
+- What was left or half done comes back as a new job, a headline or a scene. At most two such jobs come back on Day 2 and three on Day 3; then come the jobs of the day, then side jobs until the list is full (4, 5 and 6 jobs).
+- **The adviser’s list** is always one tap away: six lines, each arranged (✓), not quite right (~), gone wrong (✗) or still open. It is the only goal a player has to remember. Her verdict on the evening of Day 3 counts the lines that are arranged: 6 “Ready”, 4 “Almost ready”, 2 “Not quite ready”, fewer “Not ready”.
+- A scene tells first and counts afterwards: the numbers and the list only move once the result has been read, and small signs say which of them moved.
 - **Text:** every job names who wants what, by when, and what happens if nobody goes. Every button says what the player will do. A joke may come on top of a fact, never in its place. No sentence needs a previous scene to be understood.
 - Results are at most two short paragraphs. A job text has at most 45 words.
 
@@ -32,16 +34,33 @@ One new thing a day: Day 1 is four jobs and three people; on Day 2 the player ca
 | Rules (pure)                           | `src/game/dispatch/rules.ts`                                   |
 | Saved state                            | `src/game/dispatch/store.ts`, key `persona-non-grata-dispatch` |
 | Checks for the content                 | `src/game/dispatch/check.ts`, run by `npm run content:check`   |
-| Screens                                | `src/game/components/dispatch/`                                |
+| Screens                                | `src/game/components/dispatch/`, styles in `dispatch.css`      |
+| Entry on the title screen              | `DaysPanel.tsx`, opened by `src/routes/index.tsx`              |
 
 A result may `set` facts (they stay), set facts for `tomorrow` (they hold for one day) and change Capital (`c`) and Ombrazia (`o`). Everything that depends on earlier choices reads facts through `when`; an empty string means "not set". In a list of variants the first one that holds is used.
 
+The careers and saves of the old form are not touched: the new form has its own saved game and never reads or writes theirs.
+
+## Balance
+
+1,500 simulated games for each way of playing, with random answers in conversations and on the phone:
+
+| How the player sends people        | Has to leave early | “Ready” | “Almost ready” |
+| ---------------------------------- | -----------------: | ------: | -------------: |
+| Without looking                    |                19% |    0.3% |            32% |
+| Always the best fit                |               0.4% |     13% |            71% |
+| Down the list, best free colleague |               0.3% |      0% |            89% |
+| Always the worst fit               |                67% |    0.1% |            11% |
+| Only two people a day              |                92% |      0% |             1% |
+
+So sending somebody is nearly always better than sending nobody, the fit matters, and “Ready” needs good answers as well. `src/game/dispatch/playthrough.test.ts` keeps these limits and also checks that every written scene can be reached.
+
 ## Steps
 
-- [ ] Rules and saving, test first
-- [ ] Content for Days 1 to 3 and its checker
-- [ ] Screens for phone and computer
-- [ ] Balance: play all jobs with every person, and random players
+- [x] Rules and saving, test first
+- [x] Content for Days 1 to 3 and its checker
+- [x] Screens for phone and computer
+- [x] Balance: play all jobs with every person, and random players
 - [ ] Jonas plays it. Nothing further is built before that.
 
 After that, if he wants to go on: Days 4 to 15, then the old planning windows go, then the humor pass.

@@ -9,6 +9,12 @@ Every posting carries two kinds of story at the same time:
 
 Both arcs should remain present as the game grows. Daily stories should offer room for humour and meaningful choices without replacing the chapter mission; mission pressure should give those choices context without crowding out the daily stories. Decisions should produce consequences wherever practical, including later payoffs when appropriate.
 
+## On trial: send people to jobs
+
+A second form of the game stands next to the first one, for Days 1 to 3 only, behind its own entry on the title screen (N-01). The player runs the embassy for the absent Ambassador. Each morning the town shows more jobs than there are people; the player decides who goes where and what stays undone; every job then plays as a short scene, the phone rings once, and in the evening there is time for one conversation. What was left or half done comes back as a job, a headline or a scene. On the evening of Day 3 the Minister’s adviser lands and tests six things: plane, road, light, dinner, bed and newspaper.
+
+There are only two numbers, Capital and Ombrazia, no planning windows, no money and no randomness: the same choice always has the same result. The fit of a colleague is shown before the choice, the result only in the scene. The rest of this document describes the first form, which stays as it is until the owner has played the new days and decided. Rules, content and balance: docs/work-packages/N-01-send-people.md.
+
 ## Mission steps, setbacks and the arrival
 
 Each mission task is an ordered chain of steps authored in `chapter.json`. Six Port Hesperia steps have a gatekeeper and routes chosen in the diary. Other steps can still be delegated, done in person, or confirmed by mail. Mail for a gated step can be answered, but the player must choose a route to complete the step. The official route needs no favours, facts, money or trust; it costs 3 DP and a delivery delay. Shortcuts may cost money, goodwill, favours or future obligations. A delivery is completed on its due morning; the step remains open until then.
