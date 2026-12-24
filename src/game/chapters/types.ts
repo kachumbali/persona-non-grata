@@ -2,6 +2,7 @@ import type { Aftermath } from "../aftermath";
 import type { Invitation } from "../calendar";
 import type { ChoiceGate } from "../character";
 import type { Topic } from "../dialogues";
+import type { DispatchPack } from "../dispatch/types";
 import type { Clipping } from "../press";
 import type { Action, Effects, Email, MeterKey, Meters, StoryChoice, StoryEvent } from "../rules";
 
@@ -456,4 +457,6 @@ export interface ChapterPack {
   aftermaths?: Aftermath[];
   /** Small talk for a character with no new topic, by character id. */
   idle?: Record<string, { warm: string; cool: string }>;
+  /** The form "send people to jobs" (docs/work-packages/N-01-send-people.md), beside the old one. */
+  dispatch?: DispatchPack;
 }

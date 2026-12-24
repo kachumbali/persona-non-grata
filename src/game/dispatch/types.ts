@@ -1,0 +1,205 @@
+/** The shapes of the "send people to jobs" content. See docs/work-packages/N-01-send-people.md. */
+
+/** Facts are what the player's choices left behind, for example `permit: "ship"`. */
+export type Facts = Record<string, string>;
+
+/** Every fact named here must have one of its values. An empty string means "not set". */
+export type When = Record<string, string | string[]>;
+
+/** One entry, or a list from which the first one whose `when` holds is used. */
+export type Variants<T> = T | (T & { when?: When })[];
+
+export type Fit = "good" | "maybe" | "risky";
+export type Mark = "ok" | "odd" | "bad" | "open";
+
+export interface Effect {
+  /** What the player got, in a few words. */
+  got: string;
+  /** Change of Capital, the government at home. */
+  c?: number;
+  /** Change of Ombrazia, the host country. */
+  o?: number;
+  /** Facts that stay. */
+  set?: Facts;
+  /** Facts that hold during the next day only. */
+  tomorrow?: Facts;
+}
+
+/** What happened, in one or two short paragraphs. */
+export interface Outcome extends Effect {
+  say: string[];
+}
+
+/** Sending one person to one job: how well it fits, why, and what happens. */
+export interface Sending extends Outcome {
+  fit: Fit;
+  why: string;
+}
+
+/** One thing the player can say, and what follows from it. */
+export interface Answer extends Effect {
+  say: string;
+  then: string;
+  when?: When;
+}
+
+/** Somebody speaks and the player answers. */
+export interface Question {
+  ask: Variants<{ text: string }>;
+  answers: Answer[];
+}
+
+export interface Job {
+  id: string;
+  place: string;
+  /** Who is met there, if anybody: an id from the cast. */
+  host?: string;
+  title: string;
+  text: string;
+  /** What happens if nobody goes. */
+  skip: string;
+  /** Used instead when the job was left the day before. */
+  again?: { text: string; skip: string };
+  /** The job exists only while this holds. */
+  when?: When;
+  who: Record<string, Variants<Sending>>;
+  /** The player goes in person. */
+  you?: Question;
+  left: Variants<Outcome>;
+}
+
+export interface Call extends Question {
+  from: string;
+  /** Rings after this many scenes. */
+  after: number;
+  /**
+   * The player is out: who answers, and what comes of it. When no outcome holds, that person
+   * hands the call to the player, with `late` as the first line.
+   */
+  away?: { who: string; late: string; outcomes: (Outcome & { when?: When })[] };
+}
+
+/** Somebody who wants to talk in the evening. */
+export interface Talk {
+  who: string;
+  /** What it is about, as shown before the player chooses. */
+  wants: string;
+  say: string[];
+  answers: Answer[];
+}
+
+export interface Headline extends Partial<Effect> {
+  head: string;
+  text: string;
+}
+
+export interface Day {
+  day: number;
+  note: string;
+  team: string[];
+  /** The player can go in person. */
+  you: boolean;
+  slots: number;
+  /** Jobs that come back from earlier days, most important first; at most `backMax` of them. */
+  back: string[];
+  backMax: number;
+  /** New jobs, in the order in which they fill the rest of the list. */
+  fresh: string[];
+  call: Call;
+  /** Empty on the last day: the visit takes its place. */
+  evening: Talk[];
+  /** The morning newspaper: a main story and small ones. */
+  paper?: { main: Variants<Headline>; small: Variants<Headline>[] };
+}
+
+export interface Person {
+  name: string;
+  role: string;
+  note: string;
+  portrait: string;
+}
+
+export interface Place {
+  name: string;
+  /** Position of its sign on the town picture, in percent. */
+  x: number;
+  y: number;
+  picture: string;
+  /** For places without a picture of their own: the part of the town that is shown. */
+  zoom?: { x: number; y: number; scale: number };
+}
+
+/** Something extra that happens in a scene because of an earlier choice. */
+export interface Extra {
+  when: When;
+  who?: string;
+  place?: string;
+  say: string;
+  c?: number;
+  o?: number;
+}
+
+/** A person who can do more than one job while `when` holds. */
+export interface Capacity {
+  who: string;
+  when: When;
+  jobs: number;
+}
+
+/** One line of the adviser's list. */
+export interface Check {
+  id: string;
+  label: string;
+  fact: string;
+  states: Record<string, { text: string; mark: Mark; note: string }>;
+}
+
+export interface VisitLine {
+  text: string;
+  face?: string;
+}
+
+export interface Stop {
+  id: string;
+  title: string;
+  place: string;
+  face: string;
+  /** Shown only while this holds. */
+  when?: When;
+  /** Each group gives the first line that holds, or nothing. */
+  lines: (VisitLine & { when?: When; c?: number; o?: number })[][];
+  question?: Question;
+}
+
+export interface Verdict {
+  /** Conditions: at least so many good marks, at most so many bad ones, at least these numbers. */
+  good?: number;
+  bad?: number;
+  c?: number;
+  o?: number;
+  stamp: string;
+  say: Variants<{ text: string }>;
+}
+
+export interface DispatchPack {
+  people: Record<string, Person>;
+  /** Faces the player can choose from (portrait ids). */
+  faces: string[];
+  places: Record<string, Place>;
+  /** Names of the two numbers and what a value means, from low to high. */
+  numbers: Record<
+    "c" | "o",
+    { name: string; what: string; levels: { to: number; text: string }[] }
+  >;
+  start: { c: number; o: number };
+  hello: { who: string; say: string[] };
+  tips: { id: string; who: string; text: string }[];
+  jobs: Job[];
+  days: Day[];
+  extras: Extra[];
+  capacities: Capacity[];
+  checks: Check[];
+  visit: Stop[];
+  verdicts: Verdict[];
+  fired: Record<"c" | "o", Outcome & { title: string; who: string; place: string }>;
+}
