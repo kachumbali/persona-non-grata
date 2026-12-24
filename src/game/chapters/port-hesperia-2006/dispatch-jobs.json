@@ -238,7 +238,7 @@
     "place": "ministry",
     "host": "ndao",
     "title": "Get the landing permit after all",
-    "text": "The adviser’s plane still may not land here, because nobody has asked for the permit. Director Ndao signs until noon, and the queue at his door is now very long.",
+    "text": "The adviser’s plane still may not land here, because we have no landing permit. Director Ndao signs until noon, and the queue at his door is now very long.",
     "skip": "If nobody goes: the plane has to land somewhere else.",
     "when": {
       "permit": "none"
@@ -684,9 +684,9 @@
       },
       "bianca": {
         "fit": "good",
-        "why": "She has something in the basement.",
+        "why": "She has kept something for a day like this.",
         "say": [
-          "Bianca does not need a shop. She has something in the basement.",
+          "Bianca looks at the shop and shakes her head. She has something better in our basement.",
           "She does not say what it is. She only asks for a bucket of sand and a lot of space."
         ],
         "got": "Fireworks, probably",
@@ -743,7 +743,7 @@
         },
         {
           "say": "“The cheap one.”",
-          "then": "The box is very light. You decide not to look inside before tonight.",
+          "then": "The box is very light. You decide not to open it before the adviser is here.",
           "got": "Cheap fireworks",
           "set": {
             "fire": "cheap"
@@ -1575,7 +1575,7 @@
         },
         {
           "say": "“You owe me something, Marcel.”",
-          "then": "He does not. But he cannot remember, and this has never happened to him before. He gives you ten bottles.",
+          "then": "This is not true. But Marcel cannot remember, and that has never happened to him before. He gives you ten bottles.",
           "got": "Ten bottles",
           "set": {
             "wine": "ten"
@@ -1791,7 +1791,7 @@
     "place": "harbour",
     "host": "police",
     "title": "Get a tourist out of prison",
-    "text": "A tourist from home took a photo of a navy ship. Now he is locked up at the harbour, and his mother has called us eleven times. The police only give him to somebody from the embassy.",
+    "text": "A tourist from home took a photo of a navy ship. Now he is locked up at the harbour, and his mother has called us eleven times. The police only let him go with somebody from the embassy.",
     "skip": "If nobody goes: he stays there, and his mother calls Capital.",
     "who": {
       "anselm": {

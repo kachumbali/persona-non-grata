@@ -2,9 +2,6 @@ import type { DispatchPack, Fit } from "../../dispatch/types";
 import { YOU, type DispatchState } from "../../dispatch/rules";
 import { Portrait } from "../Portrait";
 
-export const nameOf = (pack: DispatchPack, id: string): string =>
-  id === YOU ? "You" : (pack.people[id]?.name ?? id);
-
 /** A face for the eye only: the name always stands beside it. */
 export function Face({
   pack,
@@ -37,7 +34,3 @@ export function FitSign({ fit }: { fit: Fit | null }) {
     )
   );
 }
-
-/** “Anselm”, “Anselm and Sola”, “Anselm, Sola and Pavel”. */
-export const listed = (names: string[]): string =>
-  names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;

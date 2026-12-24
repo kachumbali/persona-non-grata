@@ -76,7 +76,7 @@
   cursor: pointer;
 }
 .dp-count {
-  animation: stamp-down 0.3s 0.15s steps(4) backwards;
+  animation: stamp-down 0.3s steps(4);
 }
 .dp-bar[hidden] {
   display: none;
@@ -242,6 +242,17 @@
 .dp-changes li[data-good="false"] {
   background: oklch(0.83 0.09 28);
   color: var(--foreground);
+}
+.dp-check-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 3px !important;
+}
+.dp-check-chip .dp-mark {
+  width: 22px;
+  height: 22px;
+  font-size: 15px;
 }
 .dp-stamp {
   display: inline-block;
@@ -712,6 +723,7 @@
   height: 100%;
   object-fit: cover;
   object-position: var(--at);
+  --zoom: var(--zoom-in);
   transform: scale(var(--zoom));
   transform-origin: var(--at);
   animation: dp-drift 16s linear both;
@@ -816,6 +828,30 @@
 .dp-card .dp-title {
   margin-top: 2px;
 }
+/*
+ * An upright screen: the card is the lower part of the screen, and the painting only fills the
+ * part above it, so that more of its width can be seen.
+ */
+@container (max-aspect-ratio: 1 / 1) {
+  .dp-tale:has(.dp-card) .dp-picture {
+    --zoom: calc(1 + (var(--zoom-in) - 1) * 0.5);
+
+    height: 57%;
+  }
+  .dp-tale .dp-tale-front {
+    padding: 0;
+  }
+  .dp-tale-front .dp-people {
+    width: 100%;
+    padding: 0 12px;
+  }
+  .dp-tale-front .dp-card {
+    width: 100%;
+    min-height: 44%;
+    border-width: 7px 0 0;
+    box-shadow: none;
+  }
+}
 .dp-lines {
   margin-top: 8px;
   font-size: 18px;
@@ -824,7 +860,7 @@
 .dp-lines p + p {
   margin-top: 8px;
 }
-.dp-lines p {
+.dp-lines p[data-told="true"] {
   animation: dp-appear 0.2s steps(3) both;
 }
 @keyframes dp-appear {
@@ -1069,6 +1105,30 @@
   color: var(--muted-foreground);
   font-size: 16px;
 }
+.dp-days {
+  margin-top: 20px;
+  padding: 12px 14px 14px;
+  background: var(--screen);
+  color: var(--foreground);
+  border: 3px solid var(--primary);
+  font-size: 16px;
+  line-height: 1.45;
+  text-align: left;
+}
+.dp-days p {
+  margin-top: 6px;
+}
+.dp-days .dp-primary {
+  font-family: var(--font-mono);
+  font-size: 26px;
+}
+.dp-days-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
 @media (max-width: 639px) {
   .dp-day {
     font-size: 24px;
@@ -1084,7 +1144,10 @@
     padding: 6px 4px;
   }
   .dp-orb {
-    width: 68px;
+    width: 64px;
+  }
+  .dp-orb .hud-label {
+    letter-spacing: 0;
   }
   .dp-tale-front {
     padding: 8px;
@@ -1102,6 +1165,18 @@
   .dp-answer,
   .dp-picked {
     font-size: 17px;
+  }
+  .dp-lines,
+  .dp-lines p + p {
+    margin-top: 6px;
+  }
+  .dp-answers {
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .dp-answer {
+    min-height: 44px;
+    padding: 6px 12px;
   }
   .dp-faces {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1125,6 +1200,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .dp-game *,
+  .dp-sheet,
   .dp-sheet * {
     animation: none !important;
     transition: none !important;

@@ -7,6 +7,7 @@ import type {
   Fit,
   Headline,
   Job,
+  Mark,
   Question,
   Stop,
   Variants,
@@ -45,6 +46,8 @@ export interface Moment {
   /** The real change of the two numbers. */
   c: number;
   o: number;
+  /** Lines of the adviser's list that this result changed, and how they were marked before. */
+  checks?: { id: string; was: Mark }[];
   phone?: boolean;
   nobody?: boolean;
 }
@@ -346,14 +349,24 @@ const saw = (s: DispatchState, id: string): DispatchState =>
 
 /** Show a result and apply it. `who` is remembered as the one behind it. */
 function show(
+  pack: DispatchPack,
   s: DispatchState,
-  moment: Omit<Moment, "c" | "o" | "got">,
+  moment: Omit<Moment, "c" | "o" | "got" | "checks">,
   effect: Effect,
   who: string | null,
 ): DispatchState {
   const done = apply(s, effect, who);
   const { waiting: _, ...rest } = moment;
-  const now: Moment = { ...rest, got: effect.got, c: done.c, o: done.o };
+  const checks = marks(pack, s).flatMap(({ id, text, mark: was }, i) =>
+    marks(pack, done.state)[i]!.text === text ? [] : [{ id, was }],
+  );
+  const now: Moment = {
+    ...rest,
+    got: effect.got,
+    c: done.c,
+    o: done.o,
+    ...(checks.length ? { checks } : {}),
+  };
   return saw({ ...done.state, now }, moment.id);
 }
 
@@ -404,7 +417,7 @@ function enter(pack: DispatchPack, before: DispatchState, index: number): Dispat
         faces: [away.who, call.from],
         lines: result.say,
       };
-      return show(s, moment, result, away.who);
+      return show(pack, s, moment, result, away.who);
     }
     const lines = [...(away ? [away.late] : []), pick(call.ask, facts)!.text];
     const waiting = options(call, facts);
@@ -424,7 +437,11 @@ function enter(pack: DispatchPack, before: DispatchState, index: number): Dispat
       lines: outcome.say,
       nobody: true,
     };
-    return logged(show({ ...s, left: [...s.left, job.id] }, moment, outcome, null), title, null);
+    return logged(
+      show(pack, { ...s, left: [...s.left, job.id] }, moment, outcome, null),
+      title,
+      null,
+    );
   }
   const faces = [step.who, ...met];
   if (step.who === YOU) {
@@ -436,7 +453,7 @@ function enter(pack: DispatchPack, before: DispatchState, index: number): Dispat
   const variant = indexOfVariant(variants, facts);
   const { state, effect } = withExtras(pack, s, job, step.who, pick(variants, facts)!);
   const moment = { id: `${job.id}/${step.who}/${variant}`, title, place, faces, lines: effect.say };
-  return logged(show(state, moment, effect, step.who), title, step.who);
+  return logged(show(pack, state, moment, effect, step.who), title, step.who);
 }
 
 function logged(s: DispatchState, title: string, who: string | null): DispatchState {
@@ -471,7 +488,7 @@ export function answer(pack: DispatchPack, s: DispatchState, index: number): Dis
   };
   // In the evening the colleague acts, not the player.
   const talk = s.phase === "talk" ? dayOf(pack, s.day)?.evening[s.talk ?? -1] : undefined;
-  const done = show(state, moment, effect, talk?.who ?? YOU);
+  const done = show(pack, state, moment, effect, talk?.who ?? YOU);
   return job ? logged(done, job.title, YOU) : done;
 }
 

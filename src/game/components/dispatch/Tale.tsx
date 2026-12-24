@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import type { DispatchState } from "../../dispatch/rules";
 import type { DispatchPack } from "../../dispatch/types";
-import { Face, nameOf } from "./people";
-import { PlacePicture } from "./pictures";
+import { Face } from "./people";
+import { nameOf } from "./words";
+import { PlacePicture } from "./PlacePicture";
 
 /**
  * A story is told: the place fills the screen, the people stand in it, and the words are on a
@@ -72,7 +73,11 @@ export function Tale({
           )}
           <div className="dp-lines" aria-live="polite">
             {lines.map((text, i) => (
-              <p key={i} style={i < shown ? undefined : { visibility: "hidden" }}>
+              <p
+                key={i}
+                data-told={i < shown}
+                style={i < shown ? undefined : { visibility: "hidden" }}
+              >
                 {text}
               </p>
             ))}

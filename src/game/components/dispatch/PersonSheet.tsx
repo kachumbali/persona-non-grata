@@ -1,9 +1,9 @@
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { personView, YOU } from "../../dispatch/rules";
 import type { View } from "./Frame";
-import { youGo } from "./JobSheet";
-import { Face, FitSign, nameOf } from "./people";
+import { Face, FitSign } from "./people";
 import { Sheet } from "./Sheet";
+import { goes, nameOf, youGo } from "./words";
 
 /** One colleague, and how well every job of the day fits. */
 export function PersonSheet({
@@ -47,11 +47,7 @@ export function PersonSheet({
                   <strong>{j.title}</strong>
                   <FitSign fit={j.fit} />
                   {j.here && <span className="dp-now">goes here</span>}
-                  {j.taken && (
-                    <span className="dp-now">
-                      {nameOf(pack, j.taken)} {j.taken === YOU ? "go" : "goes"} there
-                    </span>
-                  )}
+                  {j.taken && <span className="dp-now">{goes(pack, j.taken)} there</span>}
                 </span>
                 {j.why && <span>{j.why}</span>}
               </span>

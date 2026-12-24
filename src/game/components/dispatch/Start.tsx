@@ -2,9 +2,9 @@ import { YOU } from "../../dispatch/rules";
 import { useDispatch } from "../../dispatch/store";
 import { Portrait } from "../Portrait";
 import { Frame, type View } from "./Frame";
-import { PlacePicture } from "./pictures";
 import { useReveal } from "./reveal";
 import { Tale } from "./Tale";
+import { PlacePicture } from "./PlacePicture";
 
 /** The player chooses a face. */
 export function Who({ pack, game, onMenu }: View) {

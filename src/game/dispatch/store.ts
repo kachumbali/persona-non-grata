@@ -34,6 +34,9 @@ const moment = z.object({
   got: z.string().optional(),
   c: z.number(),
   o: z.number(),
+  checks: z
+    .array(z.object({ id: z.string(), was: z.enum(["ok", "odd", "bad", "open"]) }))
+    .optional(),
   phone: z.boolean().optional(),
   nobody: z.boolean().optional(),
 });

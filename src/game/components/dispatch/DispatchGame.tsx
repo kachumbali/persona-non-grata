@@ -1,7 +1,9 @@
-import { useEffect } from "react";
+import { memo, useEffect } from "react";
 import { player, type TrackId } from "../../music";
 import type { Phase } from "../../dispatch/rules";
 import { dispatchPack, useDispatch } from "../../dispatch/store";
+import type { DispatchPack } from "../../dispatch/types";
+import { Portrait } from "../Portrait";
 import { End } from "./End";
 import { Evening } from "./Evening";
 import type { View } from "./Frame";
@@ -40,10 +42,25 @@ export function DispatchGame({ onMenu }: { onMenu: () => void }) {
   const pack = dispatchPack();
   const game = useDispatch((s) => s.game);
   useEffect(() => player.want(MUSIC[game.phase]), [game.phase]);
-  // The paintings are loaded before they are needed, so that a scene never opens empty.
-  useEffect(() => {
-    for (const src of new Set(Object.values(pack.places).map(pictureOf))) new Image().src = src;
-  }, [pack]);
   const Screen = SCREENS[game.phase];
-  return <Screen pack={pack} game={game} onMenu={onMenu} />;
+  return (
+    <>
+      <Screen pack={pack} game={game} onMenu={onMenu} />
+      <Preload pack={pack} />
+    </>
+  );
 }
+
+/** Loads every painting and every face before it is needed, so that no scene opens empty. */
+const Preload = memo(function Preload({ pack }: { pack: DispatchPack }) {
+  return (
+    <div hidden>
+      {[...new Set(Object.values(pack.places).map(pictureOf))].map((src) => (
+        <img key={src} src={src} alt="" />
+      ))}
+      {Object.values(pack.people).map(({ portrait }) => (
+        <Portrait key={portrait} portrait={portrait} />
+      ))}
+    </div>
+  );
+});

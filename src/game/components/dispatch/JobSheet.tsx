@@ -2,16 +2,10 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { dayOf, YOU, type JobView } from "../../dispatch/rules";
 import type { View } from "./Frame";
-import { Face, FitSign, nameOf } from "./people";
-import { PlacePicture } from "./pictures";
+import { Face, FitSign } from "./people";
 import { Sheet } from "./Sheet";
-
-/** What a player who goes in person should know: there is no fit, but the phone is not answered. */
-export function youGo(pack: View["pack"], day: number): string {
-  const answers = dayOf(pack, day)?.call.away?.who;
-  const phone = answers ? ` ${nameOf(pack, answers)} answers the phone while you are out.` : "";
-  return `You decide there what to say.${phone}`;
-}
+import { goes, nameOf, youGo } from "./words";
+import { PlacePicture } from "./PlacePicture";
 
 /** One job: what it is about, what happens if nobody goes, and who could go. */
 export function JobSheet({

@@ -1,16 +1,22 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ClipboardList, Menu } from "lucide-react";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { marks, NUMBER_MAX, ready, type DispatchState } from "../../dispatch/rules";
-import type { DispatchPack, Mark } from "../../dispatch/types";
+import { marks, NUMBER_MAX, type DispatchState, type Moment } from "../../dispatch/rules";
+import type { DispatchPack } from "../../dispatch/types";
 import { MusicToggle } from "../MusicToggle";
-import { Face, nameOf } from "./people";
+import { MarkSign } from "./MarkSign";
+import { Face } from "./people";
 import { Sheet } from "./Sheet";
+import { goes, nameOf, signed } from "./words";
 
 export interface View {
   pack: DispatchPack;
   game: DispatchState;
   onMenu: () => void;
+}
+
+export interface Change extends Pick<Moment, "id" | "c" | "o" | "checks"> {
+  told: boolean;
 }
 
 /** The one button that goes on. It is always in the same place. */
@@ -42,8 +48,8 @@ export function Frame({
   part: string;
   line?: ReactNode;
   action?: Action | undefined;
-  /** What the open scene changes. Before its result is told, the old numbers stay. */
-  change?: { id: string; c: number; o: number; told: boolean } | undefined;
+  /** What the open scene changes. Before its result is told, everything shows what was before. */
+  change?: Change | undefined;
   /** The button gets the focus again when this changes. */
   focusKey?: string;
   /** Before the first morning there are no numbers and no list yet. */
@@ -68,7 +74,9 @@ export function Frame({
           {bare ? "Persona Non Grata" : `Day ${game.day} of ${pack.days.length}`}
           {part && <span className="dp-part">{part}</span>}
         </h1>
-        {!bare && <AdviserList pack={pack} game={game} />}
+        {!bare && (
+          <AdviserList pack={pack} game={game} hidden={change?.told ? undefined : change} />
+        )}
         <MusicToggle />
         <button type="button" className="hud-phone" aria-label="Main menu" onClick={onMenu}>
           <Menu className="size-5" />
@@ -155,28 +163,18 @@ function NumberOrb({
   );
 }
 
-export const signed = (change: number): string => `${change > 0 ? "+" : "−"}${Math.abs(change)}`;
-
-const SIGN: Record<Mark, { sign: string; text: string }> = {
-  ok: { sign: "✓", text: "Arranged" },
-  odd: { sign: "~", text: "Arranged, more or less" },
-  bad: { sign: "✗", text: "Not arranged" },
-  open: { sign: "?", text: "Still open" },
-};
-
-export function MarkSign({ mark }: { mark: Mark }) {
-  return (
-    <span className="dp-mark" data-mark={mark} title={SIGN[mark].text}>
-      <span aria-hidden>{SIGN[mark].sign}</span>
-      <span className="sr-only">{SIGN[mark].text}.</span>
-    </span>
-  );
-}
-
 /** The six things the adviser will test, how they stand and who arranged them. */
-function AdviserList({ pack, game }: { pack: DispatchPack; game: DispatchState }) {
+function AdviserList({
+  pack,
+  game,
+  hidden,
+}: Omit<View, "onMenu"> & {
+  /** A result that has not been told yet. */
+  hidden?: Change | undefined;
+}) {
   const [open, setOpen] = useState(false);
-  const done = ready(pack, game);
+  const before = new Map(hidden?.checks?.map((check) => [check.id, check.was]));
+  const done = marks(pack, game).filter((m) => (before.get(m.id) ?? m.mark) === "ok").length;
   return (
     <>
       <button

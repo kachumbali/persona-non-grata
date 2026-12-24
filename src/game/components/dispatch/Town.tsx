@@ -4,9 +4,11 @@ import { dayOf, free, jobView, onDuty, YOU, type JobView } from "../../dispatch/
 import { useDispatch } from "../../dispatch/store";
 import { Frame, type View } from "./Frame";
 import { JobSheet } from "./JobSheet";
-import { Face, listed, nameOf } from "./people";
+import { Face } from "./people";
 import { PersonSheet } from "./PersonSheet";
-import { TipBubble, useTip } from "./Tip";
+import { TipBubble } from "./Tip";
+import { goes, listed, nameOf } from "./words";
+import { useTip } from "./tips";
 
 /** The morning: the town with a number for every job, and the people who can go. */
 export function Town({ pack, game, onMenu }: View) {
@@ -88,7 +90,7 @@ export function Town({ pack, game, onMenu }: View) {
                   {j.who ? (
                     <span className="dp-goes">
                       <Face pack={pack} game={game} id={j.who} size={36} />
-                      <span>{goes(nameOf(pack, j.who), j.who)}</span>
+                      <span>{goes(pack, j.who)}</span>
                     </span>
                   ) : (
                     <span className="dp-goes" data-empty="true">
@@ -163,7 +165,6 @@ export function Town({ pack, game, onMenu }: View) {
   );
 }
 
-const goes = (name: string, id: string): string => `${name} ${id === YOU ? "go" : "goes"}`;
 const consequence = (skip: string): string => skip.replace(/^If nobody goes: /, "");
 
 function tipFor(day: number, sent: number, idle: number, you: boolean): string | null {

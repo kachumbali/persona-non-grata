@@ -1,9 +1,11 @@
 import { marks, NUMBER_MAX, pick, scenes, verdict } from "../../dispatch/rules";
 import { useDispatch } from "../../dispatch/store";
-import { Frame, MarkSign, type View } from "./Frame";
-import { Face, nameOf } from "./people";
-import { PlacePicture } from "./pictures";
+import { Frame, type View } from "./Frame";
+import { MarkSign } from "./MarkSign";
+import { Face } from "./people";
 import { Tale } from "./Tale";
+import { nameOf } from "./words";
+import { PlacePicture } from "./PlacePicture";
 
 /** Her notebook and her verdict, or the reason why the player has to go. */
 export function End({ pack, game, onMenu }: View) {

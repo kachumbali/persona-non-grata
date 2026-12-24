@@ -2,7 +2,7 @@ import { useDispatch } from "../../dispatch/store";
 import type { Headline } from "../../dispatch/types";
 import { Changes } from "./Changes";
 import { Frame, type View } from "./Frame";
-import { PlacePicture } from "./pictures";
+import { PlacePicture } from "./PlacePicture";
 
 /** The newspaper of the morning tells what the city made of yesterday. */
 export function Paper({ pack, game, onMenu }: View) {

@@ -1,9 +1,11 @@
 import { dayOf } from "../../dispatch/rules";
 import { useDispatch } from "../../dispatch/store";
-import { Frame, signed, type View } from "./Frame";
-import { Face, nameOf } from "./people";
-import { PlacePicture } from "./pictures";
-import { TipBubble, useTip } from "./Tip";
+import { Frame, type View } from "./Frame";
+import { Face } from "./people";
+import { TipBubble } from "./Tip";
+import { nameOf, signed } from "./words";
+import { PlacePicture } from "./PlacePicture";
+import { useTip } from "./tips";
 
 /** The evening: what the day brought, and three people who want to talk to you. */
 export function Evening({ pack, game, onMenu }: View) {

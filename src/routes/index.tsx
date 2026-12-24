@@ -4,6 +4,7 @@ import { CharacterBuilder } from "@/game/components/CharacterBuilder";
 import { TitleScreen } from "@/game/components/TitleScreen";
 import { IntroScreen } from "@/game/components/IntroScreen";
 import { GameScreen } from "@/game/components/GameScreen";
+import { DispatchGame } from "@/game/components/dispatch/DispatchGame";
 import { ErrorBoundary } from "@/game/components/ErrorBoundary";
 import { activeChapter } from "@/game/chapters";
 import { initSaves } from "@/game/saves";
@@ -35,11 +36,14 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+type ScreenName = "intro" | "title" | "play" | "days";
+
 function Index() {
-  const [screen, setScreen] = useState<"intro" | "title" | "play">("intro");
+  const [screen, setScreen] = useState<ScreenName>("intro");
   const toTitle = () => setScreen("title");
-  // The intro, menu and character builder play the title track; GameScreen picks the music in play.
-  const playing = useGame((s) => s.character !== null) && screen === "play";
+  // The intro, menu and character builder play the title track; the games pick the music in play.
+  const inCareer = useGame((s) => s.character !== null) && screen === "play";
+  const playing = inCareer || screen === "days";
   useEffect(() => {
     if (!playing) player.want("title");
   }, [playing]);
@@ -50,6 +54,7 @@ function Index() {
         screen={screen}
         onIntroDone={toTitle}
         onPlay={() => setScreen("play")}
+        onDays={() => setScreen("days")}
         onTitle={toTitle}
       />
     </ErrorBoundary>
@@ -60,15 +65,18 @@ function Screen({
   screen,
   onIntroDone,
   onPlay,
+  onDays,
   onTitle,
 }: {
-  screen: "intro" | "title" | "play";
+  screen: ScreenName;
   onIntroDone: () => void;
   onPlay: () => void;
+  onDays: () => void;
   onTitle: () => void;
 }) {
   const hasCharacter = useGame((s) => s.character !== null);
   if (screen === "intro") return <IntroScreen onComplete={onIntroDone} />;
-  if (screen === "title") return <TitleScreen onNew={onPlay} onLoad={onPlay} />;
+  if (screen === "title") return <TitleScreen onNew={onPlay} onLoad={onPlay} onDays={onDays} />;
+  if (screen === "days") return <DispatchGame onMenu={onTitle} />;
   return hasCharacter ? <GameScreen onMenu={onTitle} /> : <CharacterBuilder />;
 }

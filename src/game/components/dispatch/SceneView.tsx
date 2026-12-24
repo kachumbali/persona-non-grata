@@ -3,10 +3,12 @@ import { marks, ready, YOU, type Moment } from "../../dispatch/rules";
 import { useDispatch } from "../../dispatch/store";
 import type { DispatchPack } from "../../dispatch/types";
 import { Changes } from "./Changes";
-import { Frame, MarkSign, type View } from "./Frame";
+import { Frame, type View } from "./Frame";
+import { MarkSign } from "./MarkSign";
 import { useReveal } from "./reveal";
 import { Tale } from "./Tale";
-import { TipBubble, useTip } from "./Tip";
+import { TipBubble } from "./Tip";
+import { useTip } from "./tips";
 
 /** One result, one phone call, one evening talk or one stop of the visit, told as a story. */
 export function SceneView({ pack, game, onMenu }: View) {
@@ -39,7 +41,7 @@ export function SceneView({ pack, game, onMenu }: View) {
       part={PART[game.phase] ?? "The day"}
       line={asked ? "What do you say?" : undefined}
       action={asked ? undefined : { label: "Next", onClick: onNext }}
-      change={now.waiting ? undefined : { id: now.id, c: now.c, o: now.o, told: done }}
+      change={now.waiting ? undefined : { ...now, told: done }}
       focusKey={now.id}
     >
       <Tale
@@ -73,7 +75,14 @@ export function SceneView({ pack, game, onMenu }: View) {
           </div>
         )}
         {!now.waiting && (now.got || moved) && (
-          <Changes pack={pack} got={now.got} c={now.c} o={now.o} hidden={!done} />
+          <Changes
+            pack={pack}
+            got={now.got}
+            c={now.c}
+            o={now.o}
+            checks={marks(pack, game).filter((m) => now.checks?.some((c) => c.id === m.id))}
+            hidden={!done}
+          />
         )}
         {mark && !now.waiting && (
           <p className="dp-slip" style={done ? undefined : { visibility: "hidden" }}>

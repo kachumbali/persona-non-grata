@@ -159,6 +159,18 @@ describe("a scene", () => {
     expect(screen.getByRole("button", { name: "“Yes. Hire the goat.”" })).toBeVisible();
   });
 
+  it("ticks the adviser's list only when the result has been told", () => {
+    reducedMotion(false);
+    vi.useFakeTimers();
+    open(rules.startDay(pack, sending(town(), { permit: "sola" })));
+    expect(screen.getByRole("button", { name: /adviser’s list, 0 of 6/ })).toBeInTheDocument();
+    press("Next");
+    expect(screen.getByRole("button", { name: /adviser’s list, 1 of 6/ })).toBeInTheDocument();
+    const results = within(screen.getByRole("list", { name: "What you got" }));
+    expect(results.getByText("The plane")).toBeVisible();
+    expect(results.getByText("Arranged.")).toBeInTheDocument();
+  });
+
   it("waits for your answer and then shows what comes of it", () => {
     open(rules.next(pack, rules.startDay(pack, sending(town(), { plaque: "anselm" }))));
     expect(screen.queryByRole("button", { name: "Next" })).toBeNull();

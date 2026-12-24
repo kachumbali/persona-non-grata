@@ -139,6 +139,13 @@ describe("the day", () => {
     expect(s.now?.waiting).toBeUndefined();
   });
 
+  it("names the lines of the adviser's list that a result changes, and what they were", () => {
+    const s = startDay(pack, send(pack, town(), "permit", "bob"));
+    expect(s.now?.checks).toEqual([{ id: "plane", was: "open" }]);
+    // The phone call has nothing to do with the list.
+    expect(answer(pack, next(pack, s), 1).now?.checks).toBeUndefined();
+  });
+
   it("waits for an answer on the phone and ignores Next until there is one", () => {
     let s = next(pack, startDay(pack, send(pack, town(), "permit", "bob")));
     expect(s.now?.waiting?.map((a) => a.say)).toEqual(["Hire it.", "Move it."]);

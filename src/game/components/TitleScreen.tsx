@@ -16,10 +16,20 @@ import {
 import { activeChapter } from "../chapters";
 import { Portrait } from "./Portrait";
 import { MusicToggle } from "./MusicToggle";
+import { DaysPanel } from "./dispatch/DaysPanel";
 
 type Panel = { slot: SlotIndex; kind: "delete" | "replace" | "export" };
 
-export function TitleScreen({ onNew, onLoad }: { onNew: () => void; onLoad: () => void }) {
+export function TitleScreen({
+  onNew,
+  onLoad,
+  onDays,
+}: {
+  onNew: () => void;
+  onLoad: () => void;
+  /** Opens the new form, "send people to jobs". */
+  onDays?: () => void;
+}) {
   const slots = useSaves((s) => s.slots);
   const notice = useSaveNotice((s) => s.message);
   const chapter = activeChapter().manifest;
@@ -70,6 +80,7 @@ export function TitleScreen({ onNew, onLoad }: { onNew: () => void; onLoad: () =
               <p className="text-sm">{notice}</p>
             </div>
           )}
+          {onDays && <DaysPanel onPlay={onDays} />}
           <ul className="mt-6 flex flex-col gap-3 text-left" aria-label="Save slots">
             {Array.from({ length: SLOT_COUNT }, (_, i) => i as SlotIndex).map((i) => {
               const slot = slots[i];
