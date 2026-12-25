@@ -13,7 +13,12 @@ import type { StepRef } from "./chapters/types";
 import type { Email, StoryChoice, StoryEvent } from "./rules";
 import {
   PLACE_BLOCKS,
+  PROLOGUE_PICTURES,
+  SCREENS,
   TIP_MOMENTS,
+  type CableData,
+  type PrologueData,
+  type SecretaryData,
   type Campaign,
   type ChapterManifest,
   type ChapterPack,
@@ -21,6 +26,8 @@ import {
   type HospitalityScene,
   type PressData,
 } from "./chapters/types";
+import { checkDispatch, dispatchSchema } from "./dispatch/check";
+import { THINGS, type DispatchPack } from "./dispatch/types";
 import { parseStepRef } from "./mission";
 import npcTraits from "./data/npc-traits.json";
 import languages from "./data/languages.json";
@@ -90,7 +97,7 @@ export const TEXT_LIMITS = {
  *   `social:` (a social outing with someone), `dialogue:` (a finished dialogue topic),
  *   `reward:` (a one-off score reward for a source), `groundwork:` / `groundwork-by:` (a prepared
  *   mission step), `aftermath:` (a delayed consequence has arrived), `crisis:` (what was saved
- *   and lost in a crisis).
+ *   and lost in a crisis), `evening:` (an evening talk with a colleague, `evening:day:person`).
  */
 export const CODE_SET_FLAGS = {
   exact: [
@@ -111,6 +118,7 @@ export const CODE_SET_FLAGS = {
     "groundwork-by:",
     "aftermath:",
     "crisis:",
+    "evening:",
   ],
 } as const;
 
@@ -303,6 +311,12 @@ function buildSchemas(strict: boolean) {
     z.array(
       obj({
         id: str,
+        when: opt(
+          obj({
+            after: opt(z.array(str).min(1)),
+            until: opt(z.array(str).min(1)),
+          }),
+        ),
         context: opt(str),
         start: str,
         nodes: z.record(str, obj({ text: str, choices: z.array(talkChoice) })),
@@ -611,7 +625,7 @@ function buildSchemas(strict: boolean) {
       subject: str,
       intro: str,
       sections: z.array(obj({ title: str, text: str })),
-      tips: z.array(obj({ id: str, when: z.enum(TIP_MOMENTS), npc: str, text: str })),
+      tips: z.array(obj({ id: str, when: z.enum(TIP_MOMENTS), text: str })),
     }),
     conversationPayoffs: z.array(obj({ source: str, flag: str, text: str, effects })),
     staffDuties: z.record(str, str),
@@ -721,6 +735,66 @@ function buildSchemas(strict: boolean) {
         ),
       }),
     ),
+    dispatch: dispatchSchema(obj),
+    secretary: obj({
+      people: z
+        .array(obj({ id: str, name: str, gender: z.enum(GENDERS), portrait: str, spare: str }))
+        .min(1),
+      notes: obj(Object.fromEntries(SCREENS.map((id) => [id, str]))),
+      meeting: z.record(str),
+      invite: str,
+      call: obj({ text: str, send: str, look: str, leave: str }),
+      texts: obj({
+        faxes: str,
+        open: str,
+        newJob: str,
+        talks: str,
+        cable: str,
+        lapsed: str,
+        found: str,
+      }),
+    }),
+    prologue: obj({
+      steps: z
+        .array(
+          obj({
+            id: str,
+            picture: z.enum(PROLOGUE_PICTURES),
+            where: str,
+            things: opt(z.array(z.enum(THINGS))),
+            secretary: opt(z.boolean()),
+            lines: z.array(str).min(1),
+            next: opt(str),
+            answers: opt(
+              z
+                .array(
+                  obj({
+                    say: str,
+                    then: str,
+                    got: opt(str),
+                    effect: opt(
+                      obj({
+                        funds: opt(int),
+                        confidence: opt(int),
+                        goodwill: opt(int),
+                        energy: opt(int),
+                        trust: opt(z.record(int)),
+                      }),
+                    ),
+                  }),
+                )
+                .min(2),
+            ),
+          }),
+        )
+        .min(1),
+    }),
+    cables: obj({
+      shine: z.record(str),
+      other: str,
+      quiet: obj({ title: str, plain: str, shine: str }),
+      replies: obj({ plain: z.array(str).min(1), shine: z.array(str).min(1) }),
+    }),
   } satisfies Record<keyof ChapterPack, z.ZodTypeAny>;
 }
 
@@ -774,6 +848,10 @@ const FILE_NAMES: Record<keyof ChapterPack, string> = {
   idle: "idle.json",
   crises: "crises.json",
   demarches: "demarches.json",
+  dispatch: "dispatch-*.json",
+  secretary: "secretary.json",
+  prologue: "prologue.json",
+  cables: "cables.json",
 };
 
 type Part = string | number;
@@ -982,7 +1060,7 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
   const press = parseFile("press", pack.press, add) as PressData | undefined;
   const demarches = parseFile("demarches", pack.demarches, add) as DemarchePack | undefined;
   const briefing = parseFile("postingBriefing", pack.postingBriefing, add) as
-    { subject: string; intro: string; tips: { npc: string; text: string }[] } | undefined;
+    { subject: string; intro: string; tips: { text: string }[] } | undefined;
   const payoffs = parseFile("conversationPayoffs", pack.conversationPayoffs, add) as
     { source: string; flag: string; text: string }[] | undefined;
   const staffDuties = parseFile("staffDuties", pack.staffDuties, add) as
@@ -1681,6 +1759,19 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
           [...tp, "context"],
           "Dialogue context",
         );
+        for (const side of ["after", "until"] as const)
+          (topic.when?.[side] ?? []).forEach((name, j) => {
+            const at = pathOf([...tp, "when", side, j]);
+            const [kind, who, id] = name.split(":");
+            if (eventById.has(name)) return;
+            if (kind === "day") {
+              if (!(Number(who) >= 1 && Number(who) <= days))
+                error(f, at, `"${name}" is not a day of this posting`);
+            } else if (kind === "dialogue") {
+              if (!dialogues[who ?? ""]?.some((t) => t.id === id && t !== topic))
+                error(f, at, `"${name}" is not another conversation in this chapter`);
+            } else readFlag(name, f, at);
+          });
         const nodeNames = Object.keys(topic.nodes);
         if (!topic.nodes[topic.start])
           error(
@@ -2315,7 +2406,6 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
     needText(briefing.subject, F.postingBriefing, ["subject"], "subject");
     needText(briefing.intro, F.postingBriefing, ["intro"], "intro");
     briefing.tips.forEach((tip, i) => {
-      refCheck(characterIds, "character id", tip.npc, F.postingBriefing, `tips[${i}].npc`);
       needText(tip.text, F.postingBriefing, ["tips", i, "text"], "tip");
     });
   }
@@ -2373,6 +2463,53 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
     for (const id of Object.keys(idle)) refCheck(characterIds, "character id", id, f, id);
     for (const id of characterIds)
       if (!idle[id]) error(f, id, `Character "${id}" has no idle lines`);
+  }
+
+  const dispatch = (
+    pack.dispatch === undefined ? undefined : parseFile("dispatch", pack.dispatch, add)
+  ) as DispatchPack | undefined;
+  if (dispatch)
+    for (const f of checkDispatch(dispatch, new Set(portraitById.keys())))
+      add(f.level, FILE_NAMES.dispatch, f.path, f.message);
+
+  const secretary = (
+    pack.secretary === undefined ? undefined : parseFile("secretary", pack.secretary, add)
+  ) as SecretaryData | undefined;
+  if (secretary) {
+    secretary.people.forEach((person, i) => {
+      for (const key of ["portrait", "spare"] as const) {
+        const portrait = portraitById.get(person[key]);
+        if (!portrait)
+          error("secretary.json", pathOf(["people", i, key]), `Unknown portrait "${person[key]}"`);
+        else if (portrait.gender !== person.gender)
+          error(
+            "secretary.json",
+            pathOf(["people", i, key]),
+            `This portrait is ${portrait.gender}`,
+          );
+      }
+    });
+    if (!secretary.meeting["later"])
+      error("secretary.json", "meeting", 'The entry "later" is missing');
+  }
+  const prologue = (
+    pack.prologue === undefined ? undefined : parseFile("prologue", pack.prologue, add)
+  ) as PrologueData | undefined;
+  prologue?.steps.forEach((step, i) => {
+    if (!step.next === !step.answers)
+      error("prologue.json", pathOf(["steps", i]), "A step needs either `next` or `answers`");
+    for (const answer of step.answers ?? [])
+      for (const id of Object.keys(answer.effect?.trust ?? {}))
+        refCheck(characterIds, "character id", id, "prologue.json", pathOf(["steps", i]));
+  });
+  const cables = (pack.cables === undefined ? undefined : parseFile("cables", pack.cables, add)) as
+    CableData | undefined;
+  if (cables && dispatch) {
+    const jobIds = new Set(dispatch.jobs.map((job) => job.id));
+    for (const id of Object.keys(cables.shine))
+      refCheck(jobIds, "job id", id, "cables.json", pathOf(["shine", id]));
+    for (const id of jobIds)
+      if (!cables.shine[id]) error("cables.json", "shine", `The job "${id}" has no sentence`);
   }
 
   const crises = (pack.crises === undefined ? undefined : parseFile("crises", pack.crises, add)) as

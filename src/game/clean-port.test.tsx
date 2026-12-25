@@ -83,14 +83,14 @@ describe("clean-port coordination", () => {
     expect(screen.getByText(/Insufficient discretionary funds/)).toBeInTheDocument();
     expect(useGame.getState().pending.map((item) => item.id)).toEqual(["prior"]);
   });
-  it("places the new contacts in the city with two authored conversations each", () => {
+  it("places the new contacts in the city with authored conversations each", () => {
     for (const [id, location] of [
       ["port-officer", "ministry"],
       ["bar-insurer", "bar"],
       ["un-coordinator", "un"],
     ] as const) {
       expect(campaign().characters.find((person) => person.id === id)?.location).toBe(location);
-      expect(topicsFor(id)).toHaveLength(2);
+      expect(topicsFor(id).length).toBeGreaterThanOrEqual(2);
     }
   });
 });

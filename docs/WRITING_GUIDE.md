@@ -88,6 +88,13 @@ Every final reply without a trait or reputation gate leaves something behind, or
 
 `aftermaths.json` entries are `{ flag, days, source, text, effects?, trust?, favour?, teaches?, groundwork? }`. They arrive once, at the start of a day, at least `days` (1 to 3) after the choice. The text recalls what the player said, in one or two sentences, and places nobody where they are not: use notes, calls and reports. Keep effects within -4 to 4 and trust within -6 to 6, roughly zero across the options of a topic, and no option strictly better than the others. If a result says something happened, one of these makes it true.
 
+A topic may only talk about what the player can know. If it leans on a story event, a project, a person or an earlier conversation, give it a `when`:
+
+- `after`: a list; one of these must have happened. Names are finished story events (`eu-clean-port`), flags, finished conversations (`dialogue:eu:team-europe`), evening talks (`evening:1:sola`) or a day (`day:4`, for what Capital or the press tells everybody by then).
+- `until`: a list; once one of these has happened, the topic is out of date.
+
+A topic without `when` can come up on the first morning. Read it as somebody who has just got off the plane: people introduce themselves, and nothing is “again”.
+
 Finished topics never repeat. `idle.json` gives each character a `warm` and a `cool` line (trust 50 and above, or below) for when nothing new is left.
 
 ## Escalating running gags
@@ -144,6 +151,22 @@ A crisis (crises.json) is a telephone call with three things in trouble, and the
 - A scar `label` is a short motto for a permanent limit (“One socket at a time”). It is shown on the HUD weeks later, so it must make sense on its own.
 - A `favourLabel` says what the favour does, starting with the person’s name.
 - Limits in words: title 6, text 60, `atRisk` 20, saved and lost text 30, stake label 12.
+
+## Jobs people are sent to
+
+For “send people to jobs” (dispatch-*.json). Humor comes on top; the reader must first understand what is going on.
+
+- A job text says who wants what, by when, and why it matters. The line below it says what happens if nobody goes, and starts with “If nobody goes:”.
+- One fact per sentence, and short sentences. Name people by name or by what they do (“the harbour master”), and say “he” or “she” only when the name stands right before it.
+- Do not lean on an earlier scene. If the goat, the diesel or the plaque comes back, say again in one sentence what it is.
+- A result says what the colleague does, and then what this leads to. The joke comes out of that, at the end of the sentence. If the joke is cut, the reader must still know what happened.
+- An answer is what the player says out loud, in at most ten words. No answer may be the obvious right one.
+- Name in `things` what the text is about, so that the reader sees it before reading. If a result makes something new of it, name the new thing in the result.
+- Words that a visitor would have to look up (démarche, note verbale, chargé) stay out of the jobs, the faxes and the flight.
+- A fax says who wants what from the embassy, and every answer to it leads somewhere: a job, a line in tomorrow’s newspaper, a second fax or a memory.
+- A first visit offers three ways: be kind and get nothing now, take something now, or something in between. What the person remembers is one plain fact about the player (“You asked him how he is.”), so that it can be read alone a day later. What they tell the adviser at the dinner names the speaker.
+- Limits in words: job text 45, “If nobody goes” 17, why a colleague fits 12, each paragraph of a result 36, an answer 10, a fax 45, a memory 14, what a guest tells the adviser 32. The checker counts.
+- The secretary explains what the player can do on this screen and what it costs, in at most three short sentences, and never comments on a decision.
 
 ## Setting rules
 

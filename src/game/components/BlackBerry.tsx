@@ -26,7 +26,12 @@ import { badgeLabel, ignoredAtBlockEnd, waitingItems, countNoun, type Device } f
 import { useUi } from "../ui";
 import { WaitingBadge } from "./WaitingBadge";
 import { MusicToggle } from "./MusicToggle";
+import { StaffButton } from "./StaffPoints";
 import { VisitPanel } from "./VisitPanel";
+import { SecretaryNote } from "./team/Secretary";
+import { useSceneOpen } from "./team/use-team";
+import { Texts } from "./team/Texts";
+import { faxes, openJobs, teamPack } from "../team";
 import { activeChapter } from "../chapters";
 
 const DEVICE_NAMES: Record<Device, string> = {
@@ -94,7 +99,7 @@ function Orb({
 export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
   const g = useGame();
   const [up, setUp] = useState(false);
-  const [tab, setTab] = useState<"status" | "mail" | "calendar">("status");
+  const [tab, setTab] = useState<"status" | "mail" | "calendar" | "texts">("status");
   const [briefingOpen, setBriefingOpen] = useState(false);
   const [confirmEnd, setConfirmEnd] = useState(false);
   const urgent = agendaItems(g, activeChapter()).filter(
@@ -114,8 +119,17 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
     setUp(true);
     setTab("status");
   };
+  const scene = useSceneOpen();
+  const newTexts = g.texts.length - g.textsRead;
+  const pack = g.team ? teamPack() : null;
+  // Jobs that nobody can do any more after this part of the day.
+  const lost = pack
+    ? openJobs(pack, g.team!, g.block).filter((job) => !job.who && job.until === g.block)
+    : [];
+  const papers =
+    pack && g.block === blocks().length - 1 ? faxes(pack, g.team!).filter((f) => f.open) : [];
   const requestEnd = () => {
-    if (urgent.length || ignored.length) setConfirmEnd(true);
+    if (urgent.length || ignored.length || lost.length || papers.length) setConfirmEnd(true);
     else endBlock();
   };
   useEffect(() => {
@@ -141,12 +155,13 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
   );
   return (
     <>
-      {up && (
+      {up && !scene && (
         <section className="bb-popup" data-mail={tab === "mail"} aria-label="BlockBerry">
           <div className="mb-2 flex flex-wrap items-center gap-1 text-primary-foreground">
-            <strong className="mr-auto font-mono text-accent">BlockBerry</strong>
+            <strong className="mr-auto hidden font-mono text-accent sm:block">BlockBerry</strong>
             <Button
               size="sm"
+              className="px-2 sm:px-3"
               variant={tab === "status" ? "secondary" : "ghost"}
               onClick={() => setTab("status")}
             >
@@ -154,6 +169,7 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
             </Button>
             <Button
               size="sm"
+              className="px-2 sm:px-3"
               variant={tab === "calendar" ? "secondary" : "ghost"}
               onClick={() => setTab("calendar")}
             >
@@ -161,6 +177,7 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
             </Button>
             <Button
               size="sm"
+              className="px-2 sm:px-3"
               variant={tab === "mail" ? "secondary" : "ghost"}
               onClick={() => {
                 setTab("mail");
@@ -175,10 +192,26 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
                 label={phoneLabel}
               />
             </Button>
+            {g.team && (
+              <Button
+                size="sm"
+                className="px-2 sm:px-3"
+                variant={tab === "texts" ? "secondary" : "ghost"}
+                onClick={() => setTab("texts")}
+              >
+                Texts
+                <WaitingBadge
+                  className="ml-1"
+                  urgent={0}
+                  unread={newTexts}
+                  label={`${newTexts} new`}
+                />
+              </Button>
+            )}
             <Button
               size="icon"
               variant="ghost"
-              className="size-7"
+              className="ml-auto size-7"
               aria-label="Put phone away"
               onClick={() => setUp(false)}
             >
@@ -186,7 +219,10 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
             </Button>
           </div>
           <div className="bb-screen">
-            {tab === "status" ? (
+            <SecretaryNote screen="phone" />
+            {tab === "texts" ? (
+              <Texts />
+            ) : tab === "status" ? (
               <div className="space-y-2 text-sm">
                 {(g.report.length > 0 || (g.block === 0 && g.day > 1)) && (
                   <section aria-label="What happened">
@@ -351,6 +387,8 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
             <AlertDialogTitle>Still awaiting a response</AlertDialogTitle>
             <AlertDialogDescription>
               {urgent.length > 0 && "These appointments will go unanswered if you end the block. "}
+              {lost.length > 0 && "Nobody goes to these jobs, and after this it is too late. "}
+              {papers.length > 0 && "Capital wanted an answer to these faxes today. "}
               {ignored.length > 0 &&
                 "Mail still unanswered will be marked ignored at the end of this block."}
             </AlertDialogDescription>
@@ -361,6 +399,22 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
                 <li key={i.id}>
                   {i.what} · {i.where}
                 </li>
+              ))}
+            </ul>
+          )}
+          {lost.length > 0 && (
+            <ul aria-label="Jobs nobody goes to">
+              {lost.map((job) => (
+                <li key={job.id}>
+                  <strong>{job.title}</strong> · {job.skip}
+                </li>
+              ))}
+            </ul>
+          )}
+          {papers.length > 0 && (
+            <ul aria-label="Faxes without an answer">
+              {papers.map((fax) => (
+                <li key={fax.index}>{fax.subject}</li>
               ))}
             </ul>
           )}
@@ -382,7 +436,7 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-      <footer className="hud-bar" aria-label="Resources">
+      <footer className="hud-bar" aria-label="Resources" inert={scene}>
         <Orb
           label="HQ"
           value={g.meters.confidence}
@@ -403,6 +457,7 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
               <span key={i} className="hud-gem" data-on={i < left} />
             ))}
           </div>
+          <StaffButton />
           <div className="hud-slot">
             <span className="sr-only">Funds</span>
             <span className="font-mono text-lg">{money(availableFunds(g.economy, g.pending))}</span>
@@ -422,12 +477,13 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
               "BlockBerry phone",
               due ? "invitation awaiting a response" : "",
               phoneLabel,
+              newTexts > 0 ? `${newTexts} new ${newTexts === 1 ? "text" : "texts"}` : "",
             ]
               .filter(Boolean)
               .join(" · ")}
           >
             <Smartphone className="size-5" />
-            <WaitingBadge urgent={phoneUrgent} unread={phoneUnread} label={phoneLabel} />
+            <WaitingBadge urgent={phoneUrgent} unread={phoneUnread + newTexts} label={phoneLabel} />
             <span className="bb-led" data-on={g.report.length > 0 || !!g.planError || due} />
           </button>
           <MusicToggle />

@@ -1,0 +1,46 @@
+{
+  "shine": {
+    "permit": "The Foreign Ministry signed everything with a smile.",
+    "diesel": "Our embassy shines day and night.",
+    "plaque": "Deputy Foreign Minister Bako calls our embassy his best friend.",
+    "story": "The newspaper loves us.",
+    "permit-again": "Our landing permit is perfect. The ministry thanked us for asking twice.",
+    "ship": "The harbour honours our plane as a guest of the sea.",
+    "lights": "Our embassy is testing a modern idea. It is called light.",
+    "army": "The army of Ombrazia supports our embassy with all its energy.",
+    "fireworks": "The whole city is looking forward to our fireworks.",
+    "article": "The newspaper has understood us much better the second time.",
+    "sorry": "Deputy Foreign Minister Bako and we have never been closer.",
+    "road": "The airport road is ready. Professionals have tested it.",
+    "seating": "All the guests love our seating plan.",
+    "eu": "Without us there would be no EU statement.",
+    "hotel": "The best hotel in the city has a very special room for the adviser.",
+    "queue": "Hundreds of people stand in front of our embassy, because they love our country.",
+    "wine": "We have chosen an excellent wine after a careful comparison.",
+    "flag": "Our flag flies at the airport, and everybody looks at it.",
+    "protest": "Director Ndao went pale when he heard our protest.",
+    "tourist": "Our tourists feel so much at home here that one of them did not want to leave.",
+    "cat": "The situation around the cat is stable.",
+    "logos": "Under our leadership, six UN agencies have made peace.",
+    "photo": "The Minister’s photo has found the place that it deserves.",
+    "present": "The adviser will get a present that she will never forget."
+  },
+  "other": "“{title}” was a complete success.",
+  "quiet": {
+    "title": "A quiet day",
+    "plain": "Nothing important happened today.",
+    "shine": "The city was calm today, thanks to our work."
+  },
+  "replies": {
+    "plain": [
+      "“Thank you for the clear words,” writes Capital. “We had to read them twice, because we are not used to it.”",
+      "“We have your cable,” writes Capital. “Nobody here had a question. This has never happened before.”",
+      "“Thank you,” writes Capital. “We have put your cable in the folder ‘True’. It is a thin folder.”"
+    ],
+    "shine": [
+      "“Excellent,” writes Capital. “Somebody has read your cable aloud in the canteen.”",
+      "“This is how an embassy works,” writes Capital. “We have sent your cable to all the others.”",
+      "“Wonderful,” writes Capital. “We have already told the Minister. She will ask you about it.”"
+    ]
+  }
+}

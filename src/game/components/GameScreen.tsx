@@ -22,10 +22,16 @@ import { BlackBerry } from "./BlackBerry";
 import { Interruption } from "./Interruption";
 import { Crisis } from "./Crisis";
 import { PressReview } from "./PressReview";
-import { Tip } from "./Tip";
+import { JobSheet } from "./team/JobSheet";
+import { Meeting } from "./team/Meeting";
+import { Secretary } from "./team/Secretary";
+import { TeamScene } from "./team/TeamScene";
+import { useSceneOpen } from "./team/use-team";
 import { WhatNow } from "./WhatNow";
 import type { ActionTarget } from "../next-actions";
 import { useUi } from "../ui";
+import type { ScreenId } from "../chapters";
+import { teamPack, jobs } from "../team";
 import { player, trackFor } from "../music";
 import {
   Dialog,
@@ -39,8 +45,19 @@ export function GameScreen({ onMenu }: { onMenu?: () => void }) {
   const g = useGame();
   const [peopleOpen, setPeopleOpen] = useState(false);
   const [fileOpen, setFileOpen] = useState(false);
-  const [view, setView] = useState<"city" | "place">("city");
+  // Whoever has just come from the plane starts in the office, with the team waiting.
+  const [view, setView] = useState<"city" | "place">(g.team ? "place" : "city");
   const [reopened, setReopened] = useState(false);
+  const [meeting, setMeeting] = useState(false);
+  const [job, setJob] = useState<string | null>(null);
+  const scene = useSceneOpen();
+  const request = useUi((u) => u.request);
+  useEffect(() => {
+    if (request?.target === "meeting") setMeeting(true);
+    else if (request?.target === "job" && request.id) setJob(request.id);
+    else return;
+    useUi.getState().clear();
+  }, [request]);
   useEffect(() => {
     if (g.block === 0) g.preparePress();
   }, [g.day, g.block, g.preparePress]);
@@ -50,6 +67,7 @@ export function GameScreen({ onMenu }: { onMenu?: () => void }) {
     player.want(trackFor({ screen: "play", ended, evening, view, location: g.location }));
   }, [ended, evening, view, g.location]);
   const pressOpen =
+    !scene &&
     g.block === 0 &&
     g.pressDay === g.day &&
     // The first morning has enough in it: the press waits on the phone until it is asked for.
@@ -68,6 +86,7 @@ export function GameScreen({ onMenu }: { onMenu?: () => void }) {
       case "fax":
       case "pc":
       case "demarches":
+      case "cable":
         setView("place");
         ui.open(target.kind);
         return;
@@ -85,6 +104,13 @@ export function GameScreen({ onMenu }: { onMenu?: () => void }) {
         return;
       case "place":
         setView("place");
+        return;
+      case "job":
+        ui.open("job", target.job);
+        return;
+      case "evening":
+        setView("place");
+        g.eveningTalk(target.index);
         return;
       case "talk":
         setView("place");
@@ -122,10 +148,17 @@ export function GameScreen({ onMenu }: { onMenu?: () => void }) {
             {onMenu && <DropdownMenuItem onSelect={onMenu}>Main menu</DropdownMenuItem>}
           </DropdownMenuContent>
         </DropdownMenu>
-        <Tip view={view} />
+        {!scene && !meeting && (
+          <Secretary screen={view === "city" ? "town" : (g.location as ScreenId)} view={view} />
+        )}
+        <TeamScene />
       </div>
       <BlackBerry onOpenPress={() => setReopened(true)} />
 
+      {meeting && <Meeting onClose={() => setMeeting(false)} />}
+      {job && g.team && jobs(teamPack(), g.team).some((item) => item.id === job) && (
+        <JobSheet id={job} onClose={() => setJob(null)} />
+      )}
       <Dialog open={fileOpen} onOpenChange={setFileOpen}>
         <DialogContent className="max-h-[85dvh] max-w-[calc(100vw-1rem)] overflow-y-auto bg-card sm:max-w-2xl">
           <DialogHeader>
@@ -152,8 +185,8 @@ export function GameScreen({ onMenu }: { onMenu?: () => void }) {
           }}
         />
       )}
-      {!pressOpen && <Interruption />}
-      {!pressOpen && <Crisis />}
+      {!pressOpen && !scene && !meeting && <Interruption />}
+      {!pressOpen && !scene && !meeting && <Crisis />}
     </main>
   );
 }

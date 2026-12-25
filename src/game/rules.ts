@@ -319,6 +319,10 @@ export interface PendingDecision {
   examAnswers?: { question: string; answer: number }[] | undefined;
   /** The answer to a crisis: the stakes to save, one of them optionally by favour. */
   crisis?: { id: string; saved: string[]; favour?: string | undefined } | undefined;
+  /** A colleague is on the way to this job of the team; its result is a scene (team.ts). */
+  job?: string | undefined;
+  /** The player has already done this: it only takes time. */
+  done?: boolean | undefined;
 }
 export interface StoryChoice extends ChoiceGate {
   id: string;

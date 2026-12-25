@@ -1,4 +1,5 @@
 import { eligible, gateLabel, withInterpreter } from "../character";
+import { TickBox } from "./TickBox";
 import { InterpreterSelect } from "./InterpreterSelect";
 import { computeStats } from "../rules";
 import { useState } from "react";
@@ -6,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogDescription } from "@/components/ui/dialog";
 import { capacityLedger, decisionCash, firstName, money, staffDuty } from "../economy";
 import { campaign, locationStories, type StoryChoice } from "../rules";
-import { isPresent } from "../presence";
+import { peopleHere } from "../team";
 import { useGame } from "../store";
 import { SceneMark } from "./Scene";
 import { Answer, TalkSheet } from "./TalkSheet";
@@ -29,7 +30,7 @@ export function LocationLead() {
   ).filter(
     (lead) =>
       lead.location === g.location &&
-      isPresent(lead.npc, g.block) &&
+      peopleHere(g).some((person) => person.id === lead.npc) &&
       (lead.id !== "fuel-quay" || g.storyFlags.includes("fuel-lead")),
   );
   const event = leads.find((lead) => lead.id === selectedId) ?? leads[0];
@@ -161,14 +162,9 @@ export function LocationLead() {
                   );
                 })}
               </details>
-              <label className="mt-1 flex gap-2">
-                <input
-                  type="checkbox"
-                  checked={overload}
-                  onChange={(e) => setOverload(e.target.checked)}
-                />
+              <TickBox checked={overload} onChange={setOverload}>
                 Allow displaced routine work (fatigue and backlog)
-              </label>
+              </TickBox>
             </div>
           )}
           {queued ? (

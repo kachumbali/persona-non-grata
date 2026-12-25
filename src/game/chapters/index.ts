@@ -1,6 +1,8 @@
 import type { Aftermath } from "../aftermath";
 import type { Invitation } from "../calendar";
 import type { Topic } from "../dialogues";
+import type { DispatchPack } from "../dispatch/types";
+import type { CableData, PrologueData, SecretaryData } from "./types";
 import type { Action, Email } from "../rules";
 import type {
   Campaign,
@@ -31,6 +33,14 @@ import demarches from "./port-hesperia-2006/demarches.json";
 import aftermaths from "./port-hesperia-2006/aftermaths.json";
 import idle from "./port-hesperia-2006/idle.json";
 import crises from "./port-hesperia-2006/crises.json";
+import cables from "./port-hesperia-2006/cables.json";
+import prologue from "./port-hesperia-2006/prologue.json";
+import secretary from "./port-hesperia-2006/secretary.json";
+import dispatchCast from "./port-hesperia-2006/dispatch-cast.json";
+import dispatchContacts from "./port-hesperia-2006/dispatch-contacts.json";
+import dispatchDays from "./port-hesperia-2006/dispatch-days.json";
+import dispatchJobs from "./port-hesperia-2006/dispatch-jobs.json";
+import dispatchVisit from "./port-hesperia-2006/dispatch-visit.json";
 
 export type * from "./types";
 
@@ -54,6 +64,16 @@ export const portHesperia2006: ChapterPack = {
   aftermaths: aftermaths as unknown as Aftermath[],
   idle: idle as Record<string, { warm: string; cool: string }>,
   crises: crises as unknown as Crisis[],
+  dispatch: {
+    ...dispatchCast,
+    ...dispatchVisit,
+    jobs: dispatchJobs,
+    days: dispatchDays,
+    contacts: dispatchContacts,
+  } as unknown as DispatchPack,
+  secretary: secretary as unknown as SecretaryData,
+  prologue: prologue as unknown as PrologueData,
+  cables: cables as CableData,
 };
 
 const registry = new Map<string, ChapterPack>([[portHesperia2006.manifest.id, portHesperia2006]]);

@@ -1,6 +1,62 @@
 import { describe, expect, it } from "vitest";
-import { conversationDp, pickTopic, splitEffects, topicsFor } from "./dialogues";
+import { conversationDp, isOpen, pickTopic, splitEffects, topicsFor } from "./dialogues";
 import { campaign } from "./rules";
+
+const at = (state: Partial<Parameters<typeof pickTopic>[1]> = {}) => ({
+  day: 1,
+  block: 0,
+  storyFlags: [] as string[],
+  completedEvents: [] as string[],
+  pending: [],
+  ...state,
+});
+/** Every topic somebody can raise in some block of the day, given what the player has seen. */
+const raised = (npc: string, state: Partial<Parameters<typeof pickTopic>[1]> = {}) =>
+  topicsFor(npc)
+    .filter((topic) => isOpen(topic, at(state)))
+    .map((topic) => topic.id);
+
+describe("nobody talks about something the player cannot know yet", () => {
+  it("Mira introduces herself first and keeps the photo map until the port project is known", () => {
+    expect(raised("port-officer")).toEqual(["hello"]);
+    expect(pickTopic("port-officer", at({ storyFlags: ["dialogue:port-officer:hello"] }))).toBe(
+      undefined,
+    );
+    expect(raised("port-officer", { storyFlags: ["dialogue:press:port-background"] })).toContain(
+      "routes",
+    );
+    expect(raised("port-officer", { day: 2, completedEvents: ["eu-clean-port"] })).toEqual([
+      "hello",
+      "routes",
+      "crews",
+    ]);
+    // On Day 4 Capital itself asks for a word with her about the port.
+    expect(raised("port-officer", { day: 3 })).toEqual(["hello"]);
+    expect(raised("port-officer", { day: 4 })).toContain("routes");
+  });
+  it("the biscuits come up only after the meeting about the biscuits", () => {
+    expect(raised("ketu", { day: 5 })).not.toContain("cookies");
+    expect(raised("eu", { day: 5 })).not.toContain("cookies");
+    const after = { day: 5, completedEvents: ["eu-budget-share-meeting"] };
+    expect(raised("ketu", after)).toContain("cookies");
+    expect(raised("eu", after)).toContain("cookies");
+  });
+  it("Celeste no longer proposes the port project once it has been decided", () => {
+    expect(raised("eu")).toContain("team-europe");
+    expect(raised("eu", { day: 2, completedEvents: ["eu-clean-port"] })).not.toContain(
+      "team-europe",
+    );
+  });
+  it("an evening talk is not repeated as a conversation in the office", () => {
+    expect(raised("sola")).not.toContain("translator");
+    expect(raised("sola", { day: 2 })).toContain("translator");
+    expect(raised("sola", { day: 2, storyFlags: ["evening:1:sola"] })).not.toContain("translator");
+  });
+  it("nobody runs out of things to say because of it", () => {
+    for (const c of campaign().characters)
+      expect(raised(c.id, { day: 15 }).length, c.id).toBeGreaterThan(0);
+  });
+});
 
 describe("character dialogues", () => {
   it("every character has their own topics", () => {
@@ -15,7 +71,9 @@ describe("character dialogues", () => {
   it("finished topics are skipped while others remain", () => {
     const [a, b] = topicsFor("pavel") as [import("./dialogues").Topic, import("./dialogues").Topic];
     for (let block = 0; block < 4; block++)
-      expect(pickTopic("pavel", 1, block, [`pavel:${a.id}`])?.id).toBe(b.id);
+      expect(pickTopic("pavel", at({ block, storyFlags: [`dialogue:pavel:${a.id}`] }))?.id).toBe(
+        b.id,
+      );
   });
   it("every topic frames the scene before the spoken line", () => {
     for (const character of campaign().characters)

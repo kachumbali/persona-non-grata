@@ -31,7 +31,7 @@ it("lets Personnel fill in a file that can be sent at once", () => {
   }
 });
 it("keeps the current topic and its result visible after a reply is queued", () => {
-  useGame.setState({ selectedNpc: "anselm", day: 1, block: 0 });
+  useGame.setState({ selectedNpc: "anselm", day: 3, block: 0 });
   render(<Conversation />);
   fireEvent.click(screen.getByRole("button", { name: /Who is the promising young voice/ }));
   fireEvent.click(screen.getByRole("button", { name: /I'll quote you at the reception/ }));

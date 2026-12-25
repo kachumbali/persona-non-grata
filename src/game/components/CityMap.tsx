@@ -17,12 +17,15 @@ import { firstName } from "../economy";
 import { waitingItems } from "../inbox";
 import { dpLeft, openCalls } from "../next-actions";
 import { visibleInvitations } from "../calendar";
-import { closedText, nowPhrase, peopleAt } from "../presence";
+import { closedText, nowPhrase } from "../presence";
 import { TRAVEL_DP, useGame } from "../store";
+import { peopleHere } from "../team";
 import { useUi } from "../ui";
+import { TickBox } from "./TickBox";
 import { Portrait } from "./Portrait";
 import { Scene, SceneMark } from "./Scene";
 import { WaitingBadge } from "./WaitingBadge";
+import { JobsOnMap } from "./team/JobSigns";
 
 // Hotspot positions (% of the painting) for each campaign location.
 export const SPOTS: Record<string, { x: number; y: number }> = {
@@ -48,6 +51,7 @@ export function CityMap({ onEnter, onCall }: { onEnter: () => void; onCall?: () 
     useUi.getState().clear();
   }, [request, g.location]);
   const left = dpLeft(g);
+  const peopleAt = (location: string) => peopleHere({ ...g, location });
   const invitations = visibleInvitations(g.day, g.block, g.storyOutcomes);
   const leads = locationStories(
     g.day,
@@ -60,7 +64,7 @@ export function CityMap({ onEnter, onCall }: { onEnter: () => void; onCall?: () 
   const dest = campaign().locations.find((l) => l.id === target);
   // Travel is immediate: the player arrives in the current block.
   const whoIsIn = (id: string) => {
-    const names = peopleAt(id, g.block).map((c) => c.name);
+    const names = peopleAt(id).map((c) => c.name);
     return names.length ? `in: ${names.join(", ")}` : closedText(id, g.block);
   };
   const travel = () => {
@@ -111,7 +115,7 @@ export function CityMap({ onEnter, onCall }: { onEnter: () => void; onCall?: () 
             key={l.id}
             className="map-spot"
             data-here={here}
-            data-closed={!peopleAt(l.id, g.block).length}
+            data-closed={!peopleAt(l.id).length}
             style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
           >
             {call ? (
@@ -144,6 +148,7 @@ export function CityMap({ onEnter, onCall }: { onEnter: () => void; onCall?: () 
             </button>
           </div>
         ))}
+        <JobsOnMap spots={SPOTS} />
       </Scene>
       <AlertDialog open={!!target} onOpenChange={(o) => !o && setTarget(null)}>
         <AlertDialogContent className="retro-builder">
@@ -154,10 +159,10 @@ export function CityMap({ onEnter, onCall }: { onEnter: () => void; onCall?: () 
               {target && (
                 <span className="mt-2 block text-foreground">
                   You arrive {nowPhrase(g.block)}.{" "}
-                  {peopleAt(target, g.block).length ? (
+                  {peopleAt(target).length ? (
                     <span className="sr-only">
                       In then:{" "}
-                      {peopleAt(target, g.block)
+                      {peopleAt(target)
                         .map((c) => c.name)
                         .join(", ")}
                       .
@@ -170,7 +175,7 @@ export function CityMap({ onEnter, onCall }: { onEnter: () => void; onCall?: () 
             </AlertDialogDescription>
             {target && (
               <div className="flex flex-wrap gap-2" aria-hidden>
-                {peopleAt(target, g.block).map((c) => (
+                {peopleAt(target).map((c) => (
                   <span key={c.id} className="text-center font-mono text-sm">
                     <Portrait portrait={c.portrait} size={48} />
                     {firstName(c.id)}
@@ -179,14 +184,13 @@ export function CityMap({ onEnter, onCall }: { onEnter: () => void; onCall?: () 
               </div>
             )}
           </AlertDialogHeader>
-          <label className="flex items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={taxiLesson}
-              onChange={(event) => setTaxiLesson(event.target.checked)}
-            />{" "}
-            Practise Ombrazian in the fixer’s taxi · no extra DP
-          </label>
+          <TickBox
+            checked={taxiLesson}
+            onChange={setTaxiLesson}
+            note="It costs no extra Diplo-Points."
+          >
+            Practise Ombrazian with the taxi driver
+          </TickBox>
           {error && (
             <p role="alert" className="text-sm text-destructive">
               {error}

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useUi } from "../ui";
 import { activeChapter } from "../chapters";
 import { gateLabel, withInterpreter } from "../character";
+import { TickBox } from "./TickBox";
 import { InterpreterSelect } from "./InterpreterSelect";
 import { MapPin, Plus, Trash2, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -427,14 +428,9 @@ export function PlanningDesk() {
             </p>
           )}
           <div className="my-3 flex flex-wrap items-center gap-3 text-sm">
-            <label className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                checked={overload}
-                onChange={(e) => setOverload(e.target.checked)}
-              />
+            <TickBox checked={overload} onChange={setOverload}>
               Displace baseline duties (fatigue & backlog)
-            </label>
+            </TickBox>
             {worker === "self" && !(route && g.location === "embassy") && (
               <label>
                 Service
@@ -599,24 +595,14 @@ export function PlanningDesk() {
               </p>
             )}
             {venue !== "embassy" && (
-              <label className="my-2 flex gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  checked={drinks}
-                  onChange={(e) => setDrinks(e.target.checked)}
-                />
+              <TickBox checked={drinks} onChange={setDrinks}>
                 Drink alcohol (can reduce DP in later blocks; liver affects tolerance)
-              </label>
+              </TickBox>
             )}
             {g.block === 3 && (
-              <label className="my-2 flex gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  checked={workDinner}
-                  onChange={(e) => setWorkDinner(e.target.checked)}
-                />
+              <TickBox checked={workDinner} onChange={setWorkDinner}>
                 Discuss work at dinner (colleagues resent overtime)
-              </label>
+              </TickBox>
             )}
             {outing && guestPerson ? (
               <HospitalityScene

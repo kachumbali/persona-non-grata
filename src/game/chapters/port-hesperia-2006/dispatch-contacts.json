@@ -1,0 +1,1125 @@
+[
+  {
+    "who": "ndao",
+    "place": "ministry",
+    "check": "plane",
+    "meetings": [
+      {
+        "id": "ndao-bad",
+        "when": {
+          "mood.ndao": "bad"
+        },
+        "things": ["queue"],
+        "ask": {
+          "text": "Director Ndao is annoyed with you. “We are closed,” he says. His door is open, his lamp is on, and forty people are waiting in front of his desk."
+        },
+        "answers": [
+          {
+            "say": "“Then I will wait until you open.”",
+            "then": "At six in the evening he closes the door, opens it again and says: “Good morning.” You are the first in the queue.",
+            "got": "He talks to us again",
+            "o": 1,
+            "memory": {
+              "who": "ndao",
+              "what": "You waited until his open office opened.",
+              "likes": 2,
+              "tells": {
+                "text": "“One person waited here all day until we opened,” Director Ndao tells the adviser. “We were open the whole time.”",
+                "c": 1
+              }
+            }
+          },
+          {
+            "say": "“I can see forty people.”",
+            "then": "“They are closed, too,” says Director Ndao. All forty nod, because nobody wants to lose their place in the queue.",
+            "got": "A closed door",
+            "o": -1,
+            "memory": {
+              "who": "ndao",
+              "what": "You did not believe that he was closed.",
+              "likes": -1,
+              "tells": {
+                "text": "“This person walked into my closed office and counted the people,” Director Ndao tells the adviser. “I want to say nothing more about it.”",
+                "c": -1
+              }
+            }
+          },
+          {
+            "say": "“I am sorry. Here it is in writing.”",
+            "things": ["page"],
+            "then": "He has never had a written apology before. He corrects two commas and hangs it on the wall. Capital would have liked to read it first.",
+            "got": "An apology on his wall",
+            "c": -1,
+            "memory": {
+              "who": "ndao",
+              "what": "You said sorry to him in writing.",
+              "likes": 2,
+              "tells": {
+                "text": "“This embassy has said sorry to me in writing,” Director Ndao tells the adviser. “I have corrected it. Now it is perfect.”",
+                "c": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "ndao-good",
+        "when": {
+          "mood.ndao": "good"
+        },
+        "things": ["chair"],
+        "ask": {
+          "text": "Director Ndao signs papers all day, and his visitors have to stand. Today there is a chair in front of his desk. “It is for you,” he says. “What can I do?”"
+        },
+        "answers": [
+          {
+            "when": {
+              "permit": ["", "none", "ship"]
+            },
+            "say": "“Please sign our landing permit.”",
+            "things": ["permit"],
+            "then": "He takes the golden pen that he only uses for the President. The permit is perfect. He reads it to you, because he likes it so much.",
+            "got": "Landing permit",
+            "set": {
+              "permit": "ok"
+            }
+          },
+          {
+            "when": {
+              "permit": "ok",
+              "seating": ["", "all", "nine", "ndao", "reports", "standing", "walls"]
+            },
+            "say": "“We have eleven guests and nine chairs.”",
+            "things": ["chair"],
+            "then": "“Then you need two more,” says Director Ndao. He takes them out of his boss’s office. “He is never there,” he says.",
+            "got": "A chair for every guest",
+            "set": {
+              "seating": "perfect"
+            }
+          },
+          {
+            "say": "“What can I write to Capital?”",
+            "then": "“Write that we are thinking about it,” says Director Ndao. “We always are.” Capital reads this sentence three times and is very happy.",
+            "got": "Good news for Capital",
+            "c": 2
+          },
+          {
+            "say": "“Nothing. I only want to sit here.”",
+            "then": "You sit there for ten minutes, and nobody says a word. The people in front of the door think that it must be very important.",
+            "got": "Ten important minutes",
+            "o": 1,
+            "memory": {
+              "who": "ndao",
+              "what": "You sat in his office and wanted nothing.",
+              "likes": 1,
+              "tells": {
+                "text": "“This person visits me and wants nothing,” Director Ndao tells the adviser. “At first I was worried. Now I look forward to it.”",
+                "c": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "ndao-first",
+        "things": ["stamp"],
+        "ask": {
+          "text": "“Where is your form?” asks Director Ndao and looks at your empty hands. “Everybody who comes in here wants a signature from me. What do you want?”"
+        },
+        "answers": [
+          {
+            "say": "“Nothing. How are you?”",
+            "things": ["coffee"],
+            "then": "Nobody has asked him this since 1994. He thinks about it for a while. “Tired,” he says then, and makes you a coffee.",
+            "got": "A coffee with Director Ndao",
+            "memory": {
+              "who": "ndao",
+              "what": "You asked him how he is.",
+              "likes": 1,
+              "tells": {
+                "text": "“This is the person who asked me how I am,” Director Ndao tells the adviser. “The whole ministry knows about it.”",
+                "c": 1
+              }
+            }
+          },
+          {
+            "say": "“A signature on this empty page.”",
+            "things": ["page"],
+            "then": "He signs it without looking up. “Next, please,” he says. There is nobody else in the room. Capital already has three ideas for the empty space.",
+            "got": "A signature for later",
+            "c": 2,
+            "memory": {
+              "who": "ndao",
+              "what": "You wanted a signature, like everybody else.",
+              "likes": -1,
+              "tells": {
+                "text": "“I have signed something for this person,” Director Ndao tells the adviser. “I remember the paper, but not the face.”"
+              }
+            }
+          },
+          {
+            "say": "“Capital says that you always say no.”",
+            "things": ["letter"],
+            "then": "“No,” says Director Ndao. Then he hears it himself, and he laughs for the first time this year. Capital gets an official letter about it.",
+            "got": "Director Ndao laughs",
+            "c": -1,
+            "o": 1,
+            "memory": {
+              "who": "ndao",
+              "what": "You made him laugh in his own office.",
+              "likes": 1,
+              "tells": {
+                "text": "“I have laughed in my office,” Director Ndao tells the adviser. “It happened once. This person was there.”",
+                "c": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "who": "bako",
+    "place": "golf",
+    "check": "road",
+    "meetings": [
+      {
+        "id": "bako-bad",
+        "when": {
+          "mood.bako": "bad"
+        },
+        "things": ["golf"],
+        "ask": {
+          "text": "Deputy Foreign Minister Bako is annoyed with you, so he only talks to his caddie. “Tell this person that I am playing golf,” he says. “He is playing golf,” says the caddie to you."
+        },
+        "answers": [
+          {
+            "say": "“Tell him that he plays very well.”",
+            "then": "“Say that again,” says Bako to the caddie. The caddie has to say it four times. Then Bako talks to you himself.",
+            "got": "Bako talks to us again",
+            "memory": {
+              "who": "bako",
+              "what": "You told his caddie how well he plays.",
+              "likes": 2,
+              "tells": {
+                "text": "“Ask my caddie how well I play,” Bako tells the adviser. “This embassy has told him four times.”",
+                "c": 1
+              }
+            }
+          },
+          {
+            "when": {
+              "road": ["", "slow", "taxi", "market", "night"]
+            },
+            "say": "“Tell him that his ball is in the water.”",
+            "things": ["barrier"],
+            "then": "Bako runs. Now you can talk to the caddie. His brother closes roads for the city, and he will close the airport road for our guest.",
+            "got": "An empty airport road",
+            "set": {
+              "road": "closed"
+            },
+            "memory": {
+              "who": "bako",
+              "what": "You sent him to the water to look for his ball.",
+              "likes": -1,
+              "tells": {
+                "text": "“My ball was not in the water,” Bako tells the adviser very loudly. She does not know what he is talking about."
+              }
+            }
+          },
+          {
+            "say": "“I am sorry. May I play with you?”",
+            "then": "You play nine games and lose all of them. After every game Bako likes you a little more. At the embassy the phone rings all afternoon.",
+            "got": "Nine lost games",
+            "c": -1,
+            "o": 1,
+            "memory": {
+              "who": "bako",
+              "what": "You lost nine games of golf against him.",
+              "likes": 2,
+              "tells": {
+                "text": "“Nobody loses as well as this person,” Bako tells the adviser. “This is what I call diplomacy.”",
+                "c": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "bako-good",
+        "when": {
+          "mood.bako": "good"
+        },
+        "things": ["golf"],
+        "ask": {
+          "text": "“My friend!” shouts Deputy Foreign Minister Bako across the whole golf course. “Do you need anything? But ask for something big. I do not do small things.”"
+        },
+        "answers": [
+          {
+            "when": {
+              "road": ["", "slow", "taxi", "market", "night"]
+            },
+            "say": "“An empty road from the airport.”",
+            "things": ["barrier"],
+            "then": "“Only one?” asks Bako. When our guest lands, he will close eleven roads for her. One of them is in another country.",
+            "got": "An empty airport road",
+            "set": {
+              "road": "closed"
+            }
+          },
+          {
+            "when": {
+              "police": ["", "bikes", "five", "none"]
+            },
+            "say": "“A police escort for our guest.”",
+            "things": ["police-many"],
+            "then": "“How many cars?” asks Bako. “Two,” you say. “Twenty,” Bako writes down.",
+            "got": "Police escort, and a big one",
+            "set": {
+              "police": "double"
+            }
+          },
+          {
+            "say": "“How did you become so important?”",
+            "then": "It is a long story. It starts with his grandfather and ends when it is dark. You write a report about it, and Capital reads it twice.",
+            "got": "A long story for Capital",
+            "c": 2
+          },
+          {
+            "say": "“Nothing big. Only a photo with you.”",
+            "things": ["camera"],
+            "then": "It takes an hour, because Bako wants to look surprised in the photo. From tomorrow it hangs in every police station.",
+            "got": "Your face in every police station",
+            "o": 1,
+            "memory": {
+              "who": "bako",
+              "what": "You wanted a photo with him.",
+              "likes": 1,
+              "tells": {
+                "text": "“This is us,” Bako tells the adviser and shows her a photo of the two of you. He has eleven copies with him.",
+                "c": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "bako-first",
+        "things": ["golf"],
+        "ask": {
+          "text": "Deputy Foreign Minister Bako is alone on the golf course. He pushes his ball into the hole with his foot. Then he sees you. “How long have you been standing there?” he asks."
+        },
+        "answers": [
+          {
+            "say": "“I have just arrived.”",
+            "then": "He looks at you for a while. Then he puts his arm around your shoulders. “You will go far,” he says.",
+            "got": "Bako trusts you",
+            "memory": {
+              "who": "bako",
+              "what": "You saw him cheat at golf, and you said nothing.",
+              "likes": 1,
+              "tells": {
+                "text": "“This person sees everything and says nothing,” Bako tells the adviser. “An excellent diplomat. Do not ask me why.”",
+                "c": 1
+              }
+            }
+          },
+          {
+            "when": {
+              "road": ["", "slow", "taxi", "market", "night"]
+            },
+            "say": "“Long enough. We need the airport road.”",
+            "things": ["barrier"],
+            "then": "He understands at once. When our guest lands, nobody else may drive on the airport road. He does not say goodbye to you.",
+            "got": "An empty airport road",
+            "set": {
+              "road": "closed"
+            },
+            "memory": {
+              "who": "bako",
+              "what": "You saw him cheat at golf, and you made use of it.",
+              "likes": -1,
+              "tells": {
+                "text": "“I play golf with my hands,” Bako tells the adviser. She had not asked him anything."
+              }
+            }
+          },
+          {
+            "say": "“May I try that, too?”",
+            "then": "You both play the rest of the game with your feet. It is the best game of his life. The caddies look at the sky.",
+            "got": "A very good game",
+            "o": 1,
+            "memory": {
+              "who": "bako",
+              "what": "You played golf with your feet, together with him.",
+              "likes": 1,
+              "tells": {
+                "text": "“The head of your embassy plays golf exactly like me,” Bako tells the adviser. He shows her how, with his foot.",
+                "c": -1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "who": "ruth",
+    "place": "press",
+    "check": "newspaper",
+    "meetings": [
+      {
+        "id": "ruth-bad",
+        "when": {
+          "mood.ruth": "bad"
+        },
+        "things": ["notebook"],
+        "ask": {
+          "text": "“I am not angry with you,” says Ruth Vale from the newspaper. She says it very slowly, and she writes something down while she says it."
+        },
+        "answers": [
+          {
+            "when": {
+              "press": "quiet"
+            },
+            "say": "“Our colonel had your notebook. Here it is.”",
+            "things": ["notebook"],
+            "then": "Ruth counts the pages. None is missing. But the colonel has corrected three mistakes. “She is good,” says Ruth, and starts a friendly article.",
+            "got": "An honest article",
+            "set": {
+              "press": "ok"
+            },
+            "memory": {
+              "who": "ruth",
+              "what": "You brought her notebook back.",
+              "likes": 2,
+              "tells": {
+                "text": "“The colonel of this embassy took my notebook,” Ruth tells the adviser. “It came back with fewer mistakes in it.”",
+                "c": 1
+              }
+            }
+          },
+          {
+            "say": "“Ask me anything. I have time.”",
+            "things": ["newspaper"],
+            "then": "She has two hundred questions. At the end you do not know your own name any more. But the article is honest.",
+            "got": "An honest article",
+            "c": -1,
+            "set": {
+              "press": "ok"
+            },
+            "memory": {
+              "who": "ruth",
+              "what": "You answered two hundred questions.",
+              "likes": 2,
+              "tells": {
+                "text": "“I asked this person two hundred questions,” Ruth tells the adviser. “I got two hundred answers. Then I had to lie down.”",
+                "c": 1
+              }
+            }
+          },
+          {
+            "say": "“Then I do not have to worry.”",
+            "things": ["newspaper"],
+            "then": "“No,” says Ruth and writes that down, too. The next headline is: “Embassy does not have to worry”.",
+            "got": "A bad headline",
+            "c": -1,
+            "set": {
+              "press": "bad"
+            },
+            "memory": {
+              "who": "ruth",
+              "what": "You did not ask her why she was angry.",
+              "likes": -1,
+              "tells": {
+                "text": "“This embassy is never worried,” Ruth tells the adviser. “I am. That is why I have brought two notebooks.”",
+                "c": -1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "ruth-good",
+        "when": {
+          "mood.ruth": "good"
+        },
+        "things": ["newspaper"],
+        "ask": {
+          "text": "“I have space for one sentence on tomorrow’s front page,” says Ruth Vale from the newspaper. “I have kept it free for you. What should it say?”"
+        },
+        "answers": [
+          {
+            "when": {
+              "press": ["", "bad", "parrot", "quiet", "valdoria", "weather"]
+            },
+            "say": "“The truth: we are almost ready.”",
+            "then": "“‘Almost’ has never been on our front page before,” says Ruth. The whole city reads it. Nobody from Capital calls. It is a good sign.",
+            "got": "An honest sentence on page one",
+            "set": {
+              "press": "ok"
+            }
+          },
+          {
+            "when": {
+              "press": "fireworks",
+              "fire": ["", "none"]
+            },
+            "say": "“There will be no fireworks. I am sorry.”",
+            "then": "Ruth prints it under a big photo of an empty sky. The city is a little sad. But nobody will stand in our street and wait.",
+            "got": "An honest sentence on page one",
+            "set": {
+              "press": "ok"
+            }
+          },
+          {
+            "say": "“That Sola does all the work.”",
+            "then": "The next morning Sola reads it three times. She cuts it out and puts it into her bag. Then she says that there is a comma missing.",
+            "got": "Sola on the front page",
+            "o": 1,
+            "memory": {
+              "who": "ruth",
+              "what": "You gave your place on page one to Sola.",
+              "likes": 1,
+              "tells": {
+                "text": "“This person could write anything on my front page,” Ruth tells the adviser, “and wrote something nice about somebody else.”",
+                "c": 1
+              }
+            }
+          },
+          {
+            "say": "“Nothing. Leave it empty.”",
+            "things": ["page"],
+            "then": "Everybody talks about the empty space. Capital calls and asks what your plan is. “It is working,” you say.",
+            "got": "An empty space that everybody reads",
+            "c": 2
+          }
+        ]
+      },
+      {
+        "id": "ruth-first",
+        "things": ["parrot"],
+        "ask": {
+          "text": "Our embassy has a parrot, and this morning it flew away. Now it sits on Ruth Vale’s shoulder in the press club. “It has told me your computer password,” says the journalist. “What else does it know?”"
+        },
+        "answers": [
+          {
+            "say": "“Nothing. This is not our parrot.”",
+            "then": "“Not our parrot!” says the parrot. “Not our parrot!” It says this all day, to everybody, and in your voice.",
+            "got": "A parrot with your voice",
+            "memory": {
+              "who": "ruth",
+              "what": "You said that our parrot is not our parrot.",
+              "likes": -1,
+              "tells": {
+                "text": "Ruth has brought our parrot to the dinner. “Not our parrot!” it tells the adviser, in your voice.",
+                "c": -1
+              }
+            }
+          },
+          {
+            "when": {
+              "press": ["", "bad", "parrot", "quiet", "valdoria", "weather"]
+            },
+            "say": "“Ask the parrot.”",
+            "things": ["parrot", "newspaper"],
+            "then": "“Not ready! Not ready!” says the parrot. It has heard this at the embassy all week. Ruth prints the whole interview, with a photo.",
+            "got": "An interview with our parrot",
+            "set": {
+              "press": "parrot"
+            },
+            "memory": {
+              "who": "ruth",
+              "what": "You let her interview our parrot.",
+              "likes": 1,
+              "tells": {
+                "text": "“I have interviewed every embassy in the city,” Ruth tells the adviser. “Only yours sent somebody honest. It had feathers.”",
+                "c": 1
+              }
+            }
+          },
+          {
+            "when": {
+              "press": ["fireworks", "ok"]
+            },
+            "say": "“Ask the parrot.”",
+            "then": "“Cracker!” says the parrot. It says this for two hours. Then Ruth closes her notebook. “The best spokesman in the city,” she says.",
+            "got": "A very good spokesman",
+            "c": 1,
+            "memory": {
+              "who": "ruth",
+              "what": "You let her interview our parrot.",
+              "likes": 1,
+              "tells": {
+                "text": "“I have interviewed every embassy in the city,” Ruth tells the adviser. “Yours was the friendliest. It wanted a cracker.”",
+                "c": 1
+              }
+            }
+          },
+          {
+            "say": "“May I have it back, please?”",
+            "things": ["parrot", "phone"],
+            "then": "“For one true sentence,” says Ruth. You tell her that Capital has not paid our phone since March. The next morning the phone is paid.",
+            "got": "The parrot, and a paid phone",
+            "c": -1,
+            "memory": {
+              "who": "ruth",
+              "what": "You told her who does not pay our phone.",
+              "likes": 1,
+              "tells": {
+                "text": "“One true sentence was enough, and the phone was paid,” Ruth tells the adviser. “Try it at home. It works.”",
+                "c": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "who": "marcel",
+    "place": "bar",
+    "check": "bed",
+    "meetings": [
+      {
+        "id": "marcel-bad",
+        "when": {
+          "mood.marcel": "bad"
+        },
+        "things": ["key"],
+        "ask": {
+          "text": "“You took my key to the best hotel room in the city, and then you left,” says Marcel Deux. He is annoyed, so there is no glass for you on his bar. “What do you want this time?”"
+        },
+        "answers": [
+          {
+            "when": {
+              "bed": ["", "home", "key", "loud", "wedding"]
+            },
+            "say": "“Who else has a key to this room?”",
+            "things": ["bed"],
+            "then": "“Only an opera singer,” says Marcel. He makes a phone call. Now the opera singer has to sing on a ship until Sunday, and the room is ours.",
+            "got": "The best room, only for us",
+            "set": {
+              "bed": "room"
+            }
+          },
+          {
+            "say": "“Nothing. How are you, Marcel?”",
+            "things": ["coffee"],
+            "then": "He puts down his glass. Then he tells you everything, from his childhood to last Tuesday. At the end he cries a little and makes you a coffee.",
+            "got": "A coffee with Marcel",
+            "memory": {
+              "who": "marcel",
+              "what": "You asked him how he is.",
+              "likes": 2,
+              "tells": {
+                "text": "“I get everything for everybody,” Marcel tells the adviser. “This person came and asked how I am. I had nothing ready.”",
+                "c": 1
+              }
+            }
+          },
+          {
+            "say": "“From today you are our consul.”",
+            "things": ["sash"],
+            "then": "He hugs you across the bar. An hour later there is a sign on his door: “Consulate. Open until three in the morning.”",
+            "got": "A new consul",
+            "set": {
+              "marcel": "consul"
+            },
+            "memory": {
+              "who": "marcel",
+              "what": "You made him a consul.",
+              "likes": 2,
+              "tells": {
+                "text": "“I am your new consul,” Marcel tells the adviser. “Since when?” she asks. “It was a very short interview,” says Marcel.",
+                "c": -1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "marcel-good",
+        "when": {
+          "mood.marcel": "good"
+        },
+        "things": ["wine"],
+        "ask": {
+          "text": "Marcel Deux puts a clean glass on the bar. He does this only for friends. “I can get everything,” he says. “For you I can also get it today. What do you need?”"
+        },
+        "answers": [
+          {
+            "when": {
+              "bed": ["", "home", "key", "loud", "wedding"]
+            },
+            "say": "“A hotel room for our guest.”",
+            "things": ["bed"],
+            "then": "He makes a phone call. He only says: “It is me.” The Grand Hotel gives us its best room and thanks us for taking it.",
+            "got": "The best room in the hotel",
+            "set": {
+              "bed": "room"
+            }
+          },
+          {
+            "when": {
+              "press": "fireworks",
+              "fire": ["", "none"]
+            },
+            "say": "“Fireworks. We have promised some.”",
+            "things": ["rocket"],
+            "then": "“For a wedding, a victory or an apology?” asks Marcel. He has a box for each of them. You take the most beautiful one.",
+            "got": "Beautiful fireworks",
+            "set": {
+              "fire": "pretty"
+            }
+          },
+          {
+            "say": "“What should Capital know?”",
+            "then": "Marcel tells you who in this city owes whom. It takes until midnight. Capital asks for a map of it.",
+            "got": "A report that Capital reads",
+            "c": 2
+          },
+          {
+            "say": "“Nothing. Only a coffee, please.”",
+            "things": ["coffee"],
+            "then": "Marcel looks for the trick for ten minutes. There is none. Then he tells the whole bar that you are a good person.",
+            "got": "A good name in the city",
+            "o": 1,
+            "memory": {
+              "who": "marcel",
+              "what": "You only wanted a coffee from him.",
+              "likes": 1,
+              "tells": {
+                "text": "“This person came to my bar and only wanted a coffee,” Marcel tells the adviser. “I am still thinking about it.”",
+                "c": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "marcel-first",
+        "things": ["wine"],
+        "ask": {
+          "text": "“I can get everything,” says Marcel Deux in his bar. “Wine, visas, a piano. But I would like to be a consul, and nobody can get me that. Can you?”"
+        },
+        "answers": [
+          {
+            "say": "“From today you are our consul.”",
+            "things": ["sash"],
+            "then": "He hugs you across the bar. An hour later there is a sign on his door: “Consulate. Open until three in the morning.”",
+            "got": "A new consul",
+            "set": {
+              "marcel": "consul"
+            },
+            "memory": {
+              "who": "marcel",
+              "what": "You made him a consul.",
+              "likes": 2,
+              "tells": {
+                "text": "“I am your new consul,” Marcel tells the adviser. “Since when?” she asks. “It was a very short interview,” says Marcel.",
+                "c": -1
+              }
+            }
+          },
+          {
+            "when": {
+              "bed": ["", "home", "key", "loud", "wedding"]
+            },
+            "say": "“First I need a hotel room.”",
+            "things": ["key"],
+            "then": "He puts a key on the bar. It is for the best room in the Grand Hotel. “Do not ask who else has one,” he says. You take it and leave.",
+            "got": "A key to the best room",
+            "set": {
+              "bed": "key"
+            },
+            "memory": {
+              "who": "marcel",
+              "what": "You took his key and forgot his question.",
+              "likes": -1,
+              "tells": {
+                "text": "“Sleep well tonight,” Marcel tells the adviser. “And do not worry if somebody comes in. He has a key, too.”"
+              }
+            }
+          },
+          {
+            "say": "“A consul has to be honest, Marcel.”",
+            "things": ["coffee"],
+            "then": "“Every day?” he asks. He thinks about it while he dries three glasses. “Then no,” he says. “But thank you for the warning.”",
+            "got": "Marcel respects you",
+            "memory": {
+              "who": "marcel",
+              "what": "You told him that a consul has to be honest.",
+              "likes": 1,
+              "tells": {
+                "text": "“This embassy warned me in time,” Marcel tells the adviser. “I almost got an honest job.”",
+                "c": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "who": "celeste",
+    "place": "eu",
+    "check": "dinner",
+    "meetings": [
+      {
+        "id": "celeste-bad",
+        "when": {
+          "mood.celeste": "bad"
+        },
+        "things": ["statement"],
+        "ask": {
+          "text": "“Our meetings took one hour before your embassy came. Now they take six,” says Celeste Norren at the EU Delegation. “What do you want, so that you say nothing tomorrow?”"
+        },
+        "answers": [
+          {
+            "when": {
+              "seating": ["", "all", "nine", "ndao", "reports", "standing", "walls"]
+            },
+            "say": "“Two chairs. We have too few.”",
+            "things": ["chair"],
+            "then": "No chair may leave the EU building through the door. That is a rule. So Celeste gives you two chairs through the window.",
+            "got": "A chair for every guest",
+            "set": {
+              "seating": "eu"
+            },
+            "memory": {
+              "who": "celeste",
+              "what": "You sold her your silence for two chairs.",
+              "likes": 1,
+              "tells": {
+                "text": "“They got two chairs, and they say nothing,” Celeste tells the adviser. “It is the best agreement we have made this year.”"
+              }
+            }
+          },
+          {
+            "say": "“Nothing. I will bring biscuits.”",
+            "things": ["biscuit"],
+            "then": "The next day everybody in the meeting eats, and nobody talks. It takes nine minutes. Celeste asks where you bought them.",
+            "got": "A meeting of nine minutes",
+            "memory": {
+              "who": "celeste",
+              "what": "You brought biscuits, and nobody talked.",
+              "likes": 2,
+              "tells": {
+                "text": "“One meeting this year took nine minutes,” Celeste tells the adviser. “This person had brought biscuits.”",
+                "c": 1
+              }
+            }
+          },
+          {
+            "say": "“I cannot promise to say nothing.”",
+            "then": "“At least you tell me,” says Celeste. “The others promise it every week.” She puts your chair next to hers, close to the switch for your microphone.",
+            "got": "A better place in the room",
+            "c": 1,
+            "memory": {
+              "who": "celeste",
+              "what": "You did not promise to be quiet.",
+              "likes": -1,
+              "tells": {
+                "text": "“I like your embassy most when it is eating,” Celeste tells the adviser. Then she passes you the bread."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "celeste-good",
+        "when": {
+          "mood.celeste": "good"
+        },
+        "things": ["statement"],
+        "ask": {
+          "text": "“Because of your embassy, we have decided something this year,” says Celeste Norren at the EU Delegation. “The others are still talking about it. Can we do something for you?”"
+        },
+        "answers": [
+          {
+            "when": {
+              "seating": ["", "all", "nine", "ndao", "reports", "standing", "walls"]
+            },
+            "say": "“We need two chairs for a dinner.”",
+            "things": ["chair"],
+            "then": "No chair may leave the EU building through the door. That is a rule. So Celeste gives you two chairs through the window.",
+            "got": "A chair for every guest",
+            "set": {
+              "seating": "eu"
+            }
+          },
+          {
+            "say": "“Put our name first next time.”",
+            "then": "“In front of everybody else?” asks Celeste. She closes the door and does it. Capital hangs the statement on the wall.",
+            "got": "Our name, in first place",
+            "c": 2
+          },
+          {
+            "say": "“No, thank you. I just like it here.”",
+            "things": ["biscuit"],
+            "then": "Nobody has ever said this in this building. Celeste needs a moment. Then she shows you the cupboard with the good biscuits.",
+            "got": "The cupboard with the good biscuits",
+            "o": 1,
+            "memory": {
+              "who": "celeste",
+              "what": "You said that you like it there.",
+              "likes": 1,
+              "tells": {
+                "text": "“This person likes our meetings,” Celeste tells the adviser. She says it very quietly, as if it were an illness.",
+                "c": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "celeste-first",
+        "things": ["biscuit"],
+        "ask": {
+          "text": "At the EU Delegation one last biscuit lies on the table. It has been there since Monday. “Nobody wants to be the country that takes it,” says Celeste Norren. “What do we do?”"
+        },
+        "answers": [
+          {
+            "say": "“I will eat it.”",
+            "then": "You eat it. For a moment nobody breathes. Then everybody claps. “The first decision this year,” says Celeste.",
+            "got": "The first decision this year",
+            "memory": {
+              "who": "celeste",
+              "what": "You ate the last biscuit.",
+              "likes": 1,
+              "tells": {
+                "text": "“Your embassy ate the last biscuit,” Celeste tells the adviser. “Somebody had to. We still talk about it every day.”",
+                "c": 1
+              }
+            }
+          },
+          {
+            "say": "“We cut it into equal parts.”",
+            "then": "One country wants a bigger part, because it pays more. Somebody brings a ruler. At nine in the evening every country has a crumb. Capital is proud of ours.",
+            "got": "A crumb for every country",
+            "c": 2,
+            "memory": {
+              "who": "celeste",
+              "what": "You wanted to cut a biscuit into equal parts.",
+              "likes": -1,
+              "tells": {
+                "text": "“Please do not say the word ‘biscuit’,” Celeste tells the adviser. The adviser puts her biscuit back."
+              }
+            }
+          },
+          {
+            "say": "“We need a second biscuit.”",
+            "then": "Everybody agrees. The EU now has a working group for the second biscuit, and you lead it. The first biscuit stays on the table.",
+            "got": "You lead a working group",
+            "set": {
+              "biscuit": "group"
+            },
+            "memory": {
+              "who": "celeste",
+              "what": "You lead the working group on the second biscuit.",
+              "likes": 1,
+              "tells": {
+                "text": "“We have forty working groups,” Celeste tells the adviser. “Your embassy leads the one with the biscuit. It is the only one with a goal.”",
+                "c": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "who": "chen",
+    "place": "un",
+    "check": "light",
+    "meetings": [
+      {
+        "id": "chen-bad",
+        "when": {
+          "mood.chen": "bad"
+        },
+        "things": ["reports"],
+        "ask": {
+          "text": "Dr Chen from the UN is annoyed with you, so she has written an exam about her report. “You have four hours,” she says. There is only one question: “What do people need?”"
+        },
+        "answers": [
+          {
+            "say": "“Water.”",
+            "things": ["water"],
+            "then": "“Correct,” says Dr Chen. She is so surprised that she gives you a certificate. Only one other person has it, and that is Dr Chen.",
+            "got": "A certificate from the UN",
+            "o": 1,
+            "memory": {
+              "who": "chen",
+              "what": "You passed her exam about water.",
+              "likes": 2,
+              "tells": {
+                "text": "“This person knows what people need,” Dr Chen tells the adviser. “I have tested it. It took ten seconds.”",
+                "c": 1
+              }
+            }
+          },
+          {
+            "say": "“A bigger logo.”",
+            "then": "Dr Chen reads it twice. “This is what my six agencies wrote, too,” she says. You get half a point. Capital wants to know who wrote the question.",
+            "got": "Half a point",
+            "c": 1,
+            "memory": {
+              "who": "chen",
+              "what": "You think that people need a bigger logo.",
+              "likes": -1,
+              "tells": {
+                "text": "“What do people need?” Dr Chen asks the adviser. “A bigger logo,” says the adviser. Dr Chen looks at you for a long time."
+              }
+            }
+          },
+          {
+            "say": "“I am sorry. I have not read it.”",
+            "then": "“Nobody has,” says Dr Chen and throws the exam away. Then she tells you about the report. It takes two minutes, and it is really good.",
+            "got": "The short version of the report",
+            "memory": {
+              "who": "chen",
+              "what": "You told her that you had not read her report.",
+              "likes": 2,
+              "tells": {
+                "text": "“Nobody has read my report,” Dr Chen tells the adviser. “But only one person has told me. I respect that.”",
+                "c": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "chen-good",
+        "when": {
+          "mood.chen": "good"
+        },
+        "things": ["generator"],
+        "ask": {
+          "text": "In the garden of UN House stands a big blue generator. “It makes light in an emergency,” says Dr Chen. “It has waited for one for eleven years. Do you have an emergency?”"
+        },
+        "answers": [
+          {
+            "when": {
+              "power": ["", "army", "off", "saved"]
+            },
+            "say": "“Yes. Our embassy needs light.”",
+            "things": ["generator", "lamp"],
+            "then": "Twelve people in blue helmets bring it to us. They put a UN sticker on everything that now has power, and one on the cat.",
+            "got": "A blue generator from the UN",
+            "set": {
+              "power": "un"
+            }
+          },
+          {
+            "say": "“Yes. You never go home.”",
+            "then": "Nobody has told her this in eleven years. She takes her bag and goes. Then she comes back, because she has forgotten where she lives.",
+            "got": "Dr Chen goes home",
+            "o": 1,
+            "memory": {
+              "who": "chen",
+              "what": "You told her to go home.",
+              "likes": 1,
+              "tells": {
+                "text": "“I was at home this week,” Dr Chen tells the adviser. “It was this person’s idea. I have a balcony.”",
+                "c": 1
+              }
+            }
+          },
+          {
+            "say": "“No. Keep it for a real one.”",
+            "then": "She writes this sentence down. From tomorrow it is on page one of a UN report, with your name, and with only one mistake in it.",
+            "got": "Your name in a UN report",
+            "c": 2
+          }
+        ]
+      },
+      {
+        "id": "chen-first",
+        "things": ["reports"],
+        "ask": {
+          "text": "Dr Chen from the UN puts a report on the table. It has four hundred pages. “I have worked on it for six years,” she says. “Have you read it?”"
+        },
+        "answers": [
+          {
+            "say": "“No. What does it say?”",
+            "things": ["water"],
+            "then": "“That people need water,” says Dr Chen. “The rest is annexes.” You are the first person who has asked her this.",
+            "got": "The short version of the report",
+            "memory": {
+              "who": "chen",
+              "what": "You asked her what her report says.",
+              "likes": 1,
+              "tells": {
+                "text": "“This person asked me what my report says,” Dr Chen tells the adviser. “Everybody else asks me how long it is.”",
+                "c": 1
+              }
+            }
+          },
+          {
+            "say": "“Yes. It is very good.”",
+            "then": "Dr Chen smiles and opens the report.",
+            "more": {
+              "ask": {
+                "text": "“And which page did you like best?” she asks."
+              },
+              "answers": [
+                {
+                  "say": "“Page 212.”",
+                  "things": ["page"],
+                  "then": "She looks it up. Page 212 is empty. “That is my favourite page, too,” says Dr Chen. “Nobody has ever complained about it.”",
+                  "got": "The same favourite page",
+                  "c": 1,
+                  "memory": {
+                    "who": "chen",
+                    "what": "Your favourite page of her report is empty.",
+                    "likes": 1,
+                    "tells": {
+                      "text": "“We have the same favourite page,” Dr Chen tells the adviser and shows it to her. The adviser turns it over twice."
+                    }
+                  }
+                },
+                {
+                  "say": "“The last one.”",
+                  "things": ["pages"],
+                  "then": "“On the last page are the names of all the people who have not read it,” says Dr Chen. She takes out a pen.",
+                  "got": "Your name on the last page",
+                  "memory": {
+                    "who": "chen",
+                    "what": "You said that you had read her report.",
+                    "likes": -1,
+                    "tells": {
+                      "text": "“The head of your embassy likes the last page of my report,” Dr Chen tells the adviser. “Look for the name.”",
+                      "c": -1
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "when": {
+              "seating": ["", "all", "ndao", "standing"]
+            },
+            "say": "“May I have twenty copies?”",
+            "things": ["reports"],
+            "then": "She has to sit down for a moment. Twenty copies are as high as two chairs, and our dinner needs two more chairs. You do not tell her that.",
+            "got": "Two piles of paper to sit on",
+            "set": {
+              "seating": "reports"
+            },
+            "memory": {
+              "who": "chen",
+              "what": "You took twenty copies of her report.",
+              "likes": 1,
+              "tells": {
+                "text": "“Two guests are sitting on my report,” Dr Chen tells the adviser. “It is the first time that it has supported somebody.”"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { clippings, outlets } from "../press";
 import { useGame } from "../store";
+import { SecretaryNote } from "./team/Secretary";
 import { campaign } from "../rules";
 
 export function PressReview({ onClose }: { onClose: () => void }) {
@@ -49,6 +50,13 @@ export function PressReview({ onClose }: { onClose: () => void }) {
           <DialogDescription className="border-b-2 border-double border-border pb-2 text-center text-xs">
             {g.pressCompiler === "press" ? "compiled by Lucien Falk" : "compiled by Maxim (intern)"}
           </DialogDescription>
+          <SecretaryNote screen="press" />
+          {(g.team?.play.paper ?? []).map((story) => (
+            <article key={story.head} className="press-main">
+              <h3>{story.head}</h3>
+              <p>{story.text}</p>
+            </article>
+          ))}
           <div className="mt-3 grid gap-3">
             {items.map((c, i) => {
               const copy = hostLevel < 2 && c.maxim ? { ...c, ...c.maxim } : c;
