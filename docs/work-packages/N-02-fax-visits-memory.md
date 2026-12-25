@@ -19,14 +19,14 @@ There are exactly as many jobs as the team and the player can do together. So **
 
 Six people in the city, always in their own place. Each can help with one line of the adviser’s list, each has a small problem that says who they are, and each speaks to the adviser at the dinner on Day 3.
 
-| Person         | Place            | Can help with | The first visit                                                  |
-| -------------- | ---------------- | ------------- | ---------------------------------------------------------------- |
-| Director Ndao  | Foreign Ministry | The plane     | Everybody wants a signature from him. What do you want?          |
-| Bako           | Golf club        | The road      | You see him push his golf ball with his foot. Did you see it?    |
-| Ruth Vale      | Press club       | The newspaper | Her parrot repeats everything. What do you tell it?              |
-| Marcel Deux    | His bar          | Her bed       | He can get everything, except a title. He wants to be a consul.  |
-| Celeste Norren | EU Delegation    | The dinner    | One last biscuit, and nobody may take it. What do you think?     |
-| Dr Chen        | UN House         | The light     | Four hundred pages of report. Have you read them?                |
+| Person         | Place            | Can help with | The first visit                                                 |
+| -------------- | ---------------- | ------------- | --------------------------------------------------------------- |
+| Director Ndao  | Foreign Ministry | The plane     | Everybody wants a signature from him. What do you want?         |
+| Bako           | Golf club        | The road      | You see him push his golf ball with his foot. Did you see it?   |
+| Ruth Vale      | Press club       | The newspaper | Her parrot repeats everything. What do you tell it?             |
+| Marcel Deux    | His bar          | Her bed       | He can get everything, except a title. He wants to be a consul. |
+| Celeste Norren | EU Delegation    | The dinner    | One last biscuit, and nobody may take it. What do you think?    |
+| Dr Chen        | UN House         | The light     | Four hundred pages of report. Have you read them?               |
 
 - **The first visit** is a choice between making a friend (nothing now), taking something now (it helps at once, and it is remembered), and something in between.
 - **Somebody who likes the player** offers help on the next visit: they arrange their line of the list, or something else.
@@ -57,11 +57,26 @@ The rules of N-01 hold: who wants what, one fact per short sentence, no leaning 
 - A saved game of N-01: it has no faxes and no visits, so a new game starts.
 - The length: a game should stay near 20 minutes.
 
+## Balance
+
+600 simulated games for each way of playing, with random answers. The two numbers start at 4 instead of 5, because the player now does more in a day.
+
+| How the player sends the team | Where the player goes | Has to leave early | “Ready” | “Almost ready” |
+| ----------------------------- | --------------------- | -----------------: | ------: | -------------: |
+| Without looking               | Anywhere              |                15% |      1% |            34% |
+| Without looking               | To people only        |                21% |      1% |            29% |
+| Without looking               | To jobs nobody does   |                 5% |      0% |            40% |
+| Without looking               | Nowhere               |                36% |      0% |            17% |
+| Always the best fit           | Anywhere              |                 1% |      8% |            77% |
+| One person a day              | Nowhere               |               100% |      0% |             0% |
+
+So going somewhere is always better than staying, a job is the safe choice and a visit the one with a story. A game has about 60 screens and 1,600 words of story, plus the job texts.
+
 ## Steps
 
-- [ ] Rules, test first: fax, own ways, meetings with several turns, memory, dinner
-- [ ] Checker and saving
-- [ ] Content: 7 faxes a game, six people, what they remember, new jobs in person on Day 1
-- [ ] Screens for phone and computer
-- [ ] Balance and playthroughs
+- [x] Rules, test first: fax, own ways, meetings with several turns, memory, dinner
+- [x] Checker and saving
+- [x] Content: 6 or 7 faxes a game, six people, what they remember, new jobs in person on Day 1
+- [x] Screens for phone and computer
+- [x] Balance and playthroughs
 - [ ] Jonas plays it. Nothing further is built before that.

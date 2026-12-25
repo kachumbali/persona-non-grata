@@ -156,7 +156,9 @@ For “send people to jobs” (dispatch-*.json). Humor comes on top; the reader 
 - An answer is what the player says out loud, in at most ten words. No answer may be the obvious right one.
 - Name in `things` what the text is about, so that the reader sees it before reading. If a result makes something new of it, name the new thing in the result.
 - Words that a visitor would have to look up (démarche, note verbale, chargé) stay out of this form.
-- Limits in words: job text 45, “If nobody goes” 17, why a colleague fits 12, each paragraph of a result 36, an answer 10. The checker counts.
+- A fax says who wants what from the embassy, and every answer to it leads somewhere: a job, a line in tomorrow’s newspaper, a second fax or a memory.
+- A first visit offers three ways: be kind and get nothing now, take something now, or something in between. What the person remembers is one plain fact about the player (“You asked him how he is.”), so that it can be read alone a day later. What they tell the adviser at the dinner names the speaker.
+- Limits in words: job text 45, “If nobody goes” 17, why a colleague fits 12, each paragraph of a result 36, an answer 10, a fax 45, a memory 14, what a guest tells the adviser 32. The checker counts.
 
 ## Setting rules
 

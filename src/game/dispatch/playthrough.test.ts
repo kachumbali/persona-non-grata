@@ -134,10 +134,11 @@ describe("playing the three days", () => {
 
   it("can show every scene that was written to somebody who plays again and again", () => {
     let seen: string[] = [];
-    for (let i = 0; i < 2500; i++)
+    const unseen = () => scenes(pack).filter((id) => !seen.includes(id));
+    for (let i = 0; i < 2500 && (i % 50 || unseen().length); i++)
       seen = play(i % 2 ? careless : curious, i + 1, undefined, seen).seen;
-    expect(scenes(pack).filter((id) => !seen.includes(id))).toEqual([]);
-  });
+    expect(unseen()).toEqual([]);
+  }, 20_000);
 
   it("forgives careless players most of the time, but not those who let things wait", () => {
     expect(share(games(careless, 400), (s) => !!s.over)).toBeLessThan(0.35);

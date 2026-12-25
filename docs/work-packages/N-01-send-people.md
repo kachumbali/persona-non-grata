@@ -14,6 +14,8 @@ The live game stays as it is. The new form stands next to it, behind its own ent
 
 One new thing a day: Day 1 is four jobs and three people; on Day 2 the player can go in person, and then Maxim the intern answers the phone; on Day 3 Pavel is back and there are six jobs. On the evening of Day 3 the Minister's adviser lands and tests everything that was arranged or left: plane, road, light, dinner, bed, newspaper.
 
+> Changed by [N-02](N-02-fax-visits-memory.md): the morning also has faxes, the player goes to places in person after sending the team (one on Day 1, two on Day 2 and 3), and people in the city remember. The balance table below is from before that.
+
 ## Rules
 
 - A person does one job a day. Only two numbers exist, Capital and Ombrazia, from 0 to 10. At 0 the posting ends.
