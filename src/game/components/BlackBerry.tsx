@@ -26,6 +26,7 @@ import { badgeLabel, ignoredAtBlockEnd, waitingItems, countNoun, type Device } f
 import { useUi } from "../ui";
 import { WaitingBadge } from "./WaitingBadge";
 import { MusicToggle } from "./MusicToggle";
+import { StaffButton } from "./StaffPoints";
 import { VisitPanel } from "./VisitPanel";
 import { SecretaryNote } from "./team/Secretary";
 import { useSceneOpen } from "./team/use-team";
@@ -456,6 +457,7 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
               <span key={i} className="hud-gem" data-on={i < left} />
             ))}
           </div>
+          <StaffButton />
           <div className="hud-slot">
             <span className="sr-only">Funds</span>
             <span className="font-mono text-lg">{money(availableFunds(g.economy, g.pending))}</span>

@@ -848,18 +848,6 @@
 .cable-topics legend {
   font-weight: 700;
 }
-.cable-topics label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  cursor: pointer;
-}
-.cable-topics input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--primary);
-}
 .cable-ways {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));

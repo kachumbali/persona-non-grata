@@ -7,7 +7,6 @@ import { campaign, type PendingDecision, type StoryChoice } from "../rules";
 import { describeConsequences } from "../aftermath";
 import {
   conversationDp,
-  doneTopics,
   idleLine,
   missionPointer,
   moodOpener,
@@ -18,7 +17,9 @@ import {
 } from "../dialogues";
 import { checkQueue, useGame } from "../store";
 import { characterOf, VISIT_DP, visitable, teamPack } from "../team";
-import { capacityLedger, firstName, staffDuty, STAFF_DP } from "../economy";
+import { capacityLedger, firstName, STAFF_DP } from "../economy";
+import { staffState } from "../staff";
+import { StaffPoints } from "./StaffPoints";
 import { InterpreterSelect } from "./InterpreterSelect";
 import { Answer, TalkSheet } from "./TalkSheet";
 import { REPUTATIONS } from "../personnel";
@@ -40,7 +41,6 @@ export function Conversation() {
   }, [g.selectedNpc, g.block]);
   const npc = campaign().characters.find((c) => c.id === g.selectedNpc);
   if (!npc) return null;
-  const done = doneTopics(g);
   const pendingTopic = g.pending
     .map((p) => p.dialogueTopic)
     .find((key) => key?.startsWith(`${npc.id}:`))
@@ -48,7 +48,7 @@ export function Conversation() {
   // Keep showing the exchange that was just queued instead of switching to the next fresh topic.
   const topic = pendingTopic
     ? topicsFor(npc.id).find((item) => item.id === pendingTopic)
-    : pickTopic(npc.id, g.day, g.block, done);
+    : pickTopic(npc.id, g);
   const trust = g.colleagues[npc.id]?.trust ?? 50;
   // With no new topic there is small talk; the generic opening serves characters without any.
   const idle = topic ? undefined : idleLine(npc.id, trust);
@@ -65,7 +65,7 @@ export function Conversation() {
   const sitDown = !!g.team && !!contact && visitable(teamPack(), g.team, contact);
   const staff = npc.location === "embassy";
   const ledger = capacityLedger(g.pending, g.block).find((row) => row.id === npc.id);
-  const assigned = g.pending.filter((p) => p.worker === npc.id || p.partner === npc.id);
+  const points = staffState(g, npc.id);
   const isStart = !node || node === topic?.start || node === "opening";
   const greeting = g.storyFlags.includes(`refused-favour-${npc.id}`)
     ? npc.refusalGreeting
@@ -361,24 +361,12 @@ export function Conversation() {
                     reply.
                   </p>
                 )}
-              <details>
-                <summary className="cursor-pointer text-muted-foreground">Workload</summary>
-                <p>
-                  {g.block === 3 ? (
-                    "Off duty this evening; casual replies remain free."
-                  ) : (
-                    <>
-                      <strong>Routine work:</strong> {staffDuty(npc.id)} · {ledger?.baseline ?? 0}{" "}
-                      of {STAFF_DP} staff DP. {ledger?.free ?? 0} DP free this block.
-                    </>
-                  )}
-                </p>
-                {assigned.length > 0 && (
-                  <p>
-                    <strong>Already assigned:</strong> {assigned.map((p) => p.source).join(", ")}.
-                  </p>
-                )}
-              </details>
+              {points && (
+                <div className="talk-staff">
+                  <StaffPoints state={points} />
+                  <span>{points.detail}</span>
+                </div>
+              )}
             </div>
           )}
           <Button

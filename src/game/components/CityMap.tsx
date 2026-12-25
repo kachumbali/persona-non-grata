@@ -21,6 +21,7 @@ import { closedText, nowPhrase } from "../presence";
 import { TRAVEL_DP, useGame } from "../store";
 import { peopleHere } from "../team";
 import { useUi } from "../ui";
+import { TickBox } from "./TickBox";
 import { Portrait } from "./Portrait";
 import { Scene, SceneMark } from "./Scene";
 import { WaitingBadge } from "./WaitingBadge";
@@ -183,14 +184,13 @@ export function CityMap({ onEnter, onCall }: { onEnter: () => void; onCall?: () 
               </div>
             )}
           </AlertDialogHeader>
-          <label className="flex items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={taxiLesson}
-              onChange={(event) => setTaxiLesson(event.target.checked)}
-            />{" "}
-            Practise Ombrazian in the fixer’s taxi · no extra DP
-          </label>
+          <TickBox
+            checked={taxiLesson}
+            onChange={setTaxiLesson}
+            note="It costs no extra Diplo-Points."
+          >
+            Practise Ombrazian with the taxi driver
+          </TickBox>
           {error && (
             <p role="alert" className="text-sm text-destructive">
               {error}

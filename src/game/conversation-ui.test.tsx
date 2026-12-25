@@ -32,7 +32,7 @@ describe("the conversation window", () => {
   });
 
   it("asks before displacing routine work", () => {
-    useGame.setState({ selectedNpc: "anselm", day: 1, block: 0 });
+    useGame.setState({ selectedNpc: "anselm", day: 3, block: 0 });
     useGame.setState({ storyFlags: ["dialogue:anselm:networking"] });
     render(<Conversation />);
     fireEvent.click(screen.getByRole("button", { name: /Who is the promising young voice/ }));

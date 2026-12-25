@@ -8,7 +8,7 @@ import { activeCrisis, blockEvent } from "./crisis";
 import type { ChapterPack } from "./chapters";
 import type { MissionStep } from "./chapters/types";
 import { demarches, statusOf, tick } from "./demarche";
-import { doneTopics, pickTopic } from "./dialogues";
+import { pickTopic } from "./dialogues";
 import { money, playerCapacity, playerTime } from "./economy";
 import { firstDayChecklist } from "./first-hour";
 import { arrivalParts, countNoun, waitingItems, type Waiting } from "./inbox";
@@ -268,11 +268,8 @@ function mailActions(
 
 /** One person in the room who still has a topic of their own. */
 function talkAction(g: GameState, chapter: ChapterPack): NextAction[] {
-  const done = doneTopics(g);
   const person = peopleHere(g).find(
-    (c) =>
-      !g.pending.some((p) => p.dialogueTopic?.startsWith(`${c.id}:`)) &&
-      pickTopic(c.id, g.day, g.block, done),
+    (c) => !g.pending.some((p) => p.dialogueTopic?.startsWith(`${c.id}:`)) && pickTopic(c.id, g),
   );
   if (!person) return [];
   const newcomer =

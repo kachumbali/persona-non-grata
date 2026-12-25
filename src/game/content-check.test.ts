@@ -39,6 +39,19 @@ describe("content checker on the real chapter", () => {
 });
 
 describe("content checker catches mistakes", () => {
+  it("rejects a conversation that waits for something that never happens", () => {
+    const pack = fresh();
+    const npc = Object.keys(pack.dialogues)[0]!;
+    firstTopic(pack).when = { after: ["no-such-event", `dialogue:${npc}:no-such-topic`] };
+    const errors = check(pack).filter((f) => f.level === "error" && f.path.includes("when"));
+    expect(errors).toHaveLength(2);
+    expect(errors.some((f) => f.message.includes('"no-such-event"'))).toBe(true);
+  });
+  it("rejects a conversation that opens after the posting has ended", () => {
+    const pack = fresh();
+    firstTopic(pack).when = { after: ["day:99"] };
+    expect(check(pack).some((f) => f.level === "error" && f.path.includes("when"))).toBe(true);
+  });
   it("rejects unknown personnel counters and incomplete debriefs", () => {
     const pack = fresh();
     pack.campaign.events[0]!.choices[0]!.counts = ["misspelt-counter"];

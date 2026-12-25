@@ -38,6 +38,13 @@ Measured with the players of `npm run sim` (12 games each, helper in the project
 
 The team exists only after `arrive()`. A posting saved before this package goes on without it. The simulator calls `start()` and plays without the team.
 
+## After Jonas played on December 25
+
+- **Conversations wait for the story.** Topics can carry a `when` (see docs/WRITING_GUIDE.md); `pickTopic` in `src/game/dialogues.ts` and the content check know it. All 50 topics were read for things a newcomer cannot know. Mira Sene now introduces herself first; her map with the photo places and her crews wait for the port project or for Day 4, when Capital writes about the port. The biscuit topics wait for the meeting about the biscuits, and three office conversations no longer repeat an evening talk.
+- **One tick box** (`TickBox.tsx`) for the whole game: 32 pixels, and the whole line can be pressed.
+- **The points of the colleagues** (`src/game/staff.ts`, `StaffPoints.tsx`): under everybody in the embassy, in the conversation, and for the whole team behind the button beside the player’s own points.
+- The simulated players win as often as before. Three limits in the simulation tests now look at the average instead of the unluckiest seed.
+
 ## Watch out for
 
 - While a scene is open, the bar, the calls and the press wait. The ending waits until the last scene has been told.

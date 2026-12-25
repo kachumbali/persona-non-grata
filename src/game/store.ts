@@ -927,10 +927,17 @@ function teamActions(set: Set, get: () => GameState) {
         teams.startVisit(pack, team, who.who),
       );
     },
-    eveningTalk: (index: number): boolean =>
-      act("evening", "You · An evening talk", teams.TALK_DP, (pack, team) =>
+    eveningTalk: (index: number): boolean => {
+      const at = active();
+      const who = at && teams.talks(at.pack, at.team, at.s.block)[index]?.who;
+      const ok = act("evening", "You · An evening talk", teams.TALK_DP, (pack, team) =>
         teams.startTalk(pack, team, index),
-      ),
+      );
+      // The same matter is not raised again as a conversation in the office.
+      if (ok && at && who)
+        set({ storyFlags: [...get().storyFlags, `evening:${at.s.day}:${teams.characterOf(who)}`] });
+      return ok;
+    },
     openTeamFax: (index: number) => {
       const at = active();
       if (at) set({ team: teams.openFax(at.pack, at.team, index), planError: "" });

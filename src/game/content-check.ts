@@ -97,7 +97,7 @@ export const TEXT_LIMITS = {
  *   `social:` (a social outing with someone), `dialogue:` (a finished dialogue topic),
  *   `reward:` (a one-off score reward for a source), `groundwork:` / `groundwork-by:` (a prepared
  *   mission step), `aftermath:` (a delayed consequence has arrived), `crisis:` (what was saved
- *   and lost in a crisis).
+ *   and lost in a crisis), `evening:` (an evening talk with a colleague, `evening:day:person`).
  */
 export const CODE_SET_FLAGS = {
   exact: [
@@ -118,6 +118,7 @@ export const CODE_SET_FLAGS = {
     "groundwork-by:",
     "aftermath:",
     "crisis:",
+    "evening:",
   ],
 } as const;
 
@@ -310,6 +311,12 @@ function buildSchemas(strict: boolean) {
     z.array(
       obj({
         id: str,
+        when: opt(
+          obj({
+            after: opt(z.array(str).min(1)),
+            until: opt(z.array(str).min(1)),
+          }),
+        ),
         context: opt(str),
         start: str,
         nodes: z.record(str, obj({ text: str, choices: z.array(talkChoice) })),
@@ -1752,6 +1759,19 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
           [...tp, "context"],
           "Dialogue context",
         );
+        for (const side of ["after", "until"] as const)
+          (topic.when?.[side] ?? []).forEach((name, j) => {
+            const at = pathOf([...tp, "when", side, j]);
+            const [kind, who, id] = name.split(":");
+            if (eventById.has(name)) return;
+            if (kind === "day") {
+              if (!(Number(who) >= 1 && Number(who) <= days))
+                error(f, at, `"${name}" is not a day of this posting`);
+            } else if (kind === "dialogue") {
+              if (!dialogues[who ?? ""]?.some((t) => t.id === id && t !== topic))
+                error(f, at, `"${name}" is not another conversation in this chapter`);
+            } else readFlag(name, f, at);
+          });
         const nodeNames = Object.keys(topic.nodes);
         if (!topic.nodes[topic.start])
           error(

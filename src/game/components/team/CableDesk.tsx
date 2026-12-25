@@ -2,6 +2,7 @@ import { useState } from "react";
 import { cableTopics, canWriteCable, useGame } from "../../store";
 import { CABLE_DP } from "../../team";
 import type { Tone } from "../../cables";
+import { TickOne } from "../TickBox";
 import "./dispatch.css";
 
 /** Write to Capital: choose what to report, and how it sounds. Older cables stay below. */
@@ -33,15 +34,14 @@ export function CableDesk() {
           <fieldset className="cable-topics">
             <legend>What do you report?</legend>
             {topics.map((t) => (
-              <label key={t.id}>
-                <input
-                  type="radio"
-                  name="cable-topic"
-                  checked={t.id === chosen.id}
-                  onChange={() => setTopic(t.id)}
-                />
-                <span>{t.title}</span>
-              </label>
+              <TickOne
+                key={t.id}
+                name="cable-topic"
+                checked={t.id === chosen.id}
+                onChange={() => setTopic(t.id)}
+              >
+                {t.title}
+              </TickOne>
             ))}
           </fieldset>
           <div className="cable-ways">

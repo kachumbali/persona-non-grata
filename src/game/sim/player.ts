@@ -571,10 +571,7 @@ export class Player {
   // ---- conversations (Conversation) -------------------------------------------------------
   /** True when this person still has a topic to raise (otherwise there is only small talk). */
   hasTopic(npcId: string): boolean {
-    const done = this.s.storyFlags
-      .filter((flag) => flag.startsWith("dialogue:"))
-      .map((flag) => flag.slice("dialogue:".length));
-    return !!pickTopic(npcId, this.s.day, this.s.block, done);
+    return !!pickTopic(npcId, { ...this.s, pending: [] });
   }
   /** Talk to someone at the current location. Walks the dialogue nodes like a person would. */
   converse(npcId: string, style: Style): boolean {
@@ -582,13 +579,7 @@ export class Player {
     const npc = campaign().characters.find((c) => c.id === npcId);
     if (!npc || npc.location !== s.location || !isPresent(npcId, s.block)) return false;
     this.s.selectNpc(npcId);
-    const done = [
-      ...s.storyFlags
-        .filter((flag) => flag.startsWith("dialogue:"))
-        .map((flag) => flag.slice("dialogue:".length)),
-      ...s.pending.flatMap((p) => (p.dialogueTopic ? [p.dialogueTopic] : [])),
-    ];
-    const topic: Topic | undefined = pickTopic(npc.id, s.day, s.block, done);
+    const topic: Topic | undefined = pickTopic(npc.id, s);
     const generic = campaign().dialogue as Record<string, { text: string; choices: TalkChoice[] }>;
     const topicKey = topic ? `${npc.id}:${topic.id}` : "generic";
     if (topic) this.see(`topic:${topicKey}`);

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { TickBox } from "./TickBox";
 import { InterpreterSelect } from "./InterpreterSelect";
 import { Button } from "@/components/ui/button";
 import { activeChapter } from "../chapters";
@@ -160,14 +161,9 @@ export function DemarcheBoard() {
                   </select>
                 </label>
               )}
-              <label className="flex gap-2">
-                <input
-                  type="checkbox"
-                  checked={overload}
-                  onChange={(e) => setOverload(e.target.checked)}
-                />
+              <TickBox checked={overload} onChange={setOverload}>
                 Allow displaced routine work
-              </label>
+              </TickBox>
               {chosen.routes.some((route) => route.requiresLanguage) && (
                 <InterpreterSelect value={interpreter} onChange={setInterpreter} />
               )}

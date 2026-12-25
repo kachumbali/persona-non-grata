@@ -1,4 +1,5 @@
 import { eligible, gateLabel, withInterpreter } from "../character";
+import { TickBox } from "./TickBox";
 import { InterpreterSelect } from "./InterpreterSelect";
 import { computeStats } from "../rules";
 import { useState } from "react";
@@ -161,14 +162,9 @@ export function LocationLead() {
                   );
                 })}
               </details>
-              <label className="mt-1 flex gap-2">
-                <input
-                  type="checkbox"
-                  checked={overload}
-                  onChange={(e) => setOverload(e.target.checked)}
-                />
+              <TickBox checked={overload} onChange={setOverload}>
                 Allow displaced routine work (fatigue and backlog)
-              </label>
+              </TickBox>
             </div>
           )}
           {queued ? (

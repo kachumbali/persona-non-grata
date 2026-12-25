@@ -260,6 +260,7 @@ Traits are listed by name from `npc-traits.json`. Locations are given as id and 
 - **Age:** 49 (`char:port-officer`)
 - **Voice:** Blunt and practical about the port. She cares about crews more than photographs.
   - "The port needs a working waste collection, not another photograph of an empty bin." (`char:port-officer`, `line`)
+  - "Mira Sene. I am responsible for the rubbish in the port, and for the inspections." (`dialogue:port-officer/hello/a`)
   - "Mira says port crews have practical ideas but rarely appear in project announcements." (`dialogue:port-officer/crews/a`)
 - **Established facts:**
   - Ombrazian Port Environment Officer (`char:port-officer`). She controls the inspection timetable (`press:4`, and `event:fuel-quay`).

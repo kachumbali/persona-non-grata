@@ -10,6 +10,7 @@ import { blockEvent } from "../crisis";
 import { capacityLedger, money, playerCapacity, staffDuty } from "../economy";
 import { blocks, campaign, locationStories, type StoryEvent } from "../rules";
 import { useGame } from "../store";
+import { TickBox } from "./TickBox";
 
 export function DiplomaticCalendar() {
   const g = useGame();
@@ -159,14 +160,9 @@ export function DiplomaticCalendar() {
                   </p>
                 )}
                 {worker && (
-                  <label className="my-1 flex gap-2 text-xs">
-                    <input
-                      type="checkbox"
-                      checked={overload}
-                      onChange={(e) => setOverload(e.target.checked)}
-                    />
+                  <TickBox checked={overload} onChange={setOverload}>
                     Allow routine duties to be displaced (fatigue and backlog)
-                  </label>
+                  </TickBox>
                 )}
                 <div className="mt-2 flex flex-col gap-1">
                   {(["attend", "delegate", "decline"] as InvitationResponse[]).map((response) => {

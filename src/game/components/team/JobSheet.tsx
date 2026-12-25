@@ -23,7 +23,7 @@ import { BY_WHEN, nameOf } from "./words";
 /** One job in full: what it is about, by when, what if nobody goes, and who could go. */
 export function JobCard({ job, heading = true }: { job: TeamJob; heading?: boolean }) {
   const { pack, team, game } = useTeam()!;
-  const { block, sendTeam, planError } = useGame();
+  const { block, sendTeam, planError, pending } = useGame();
   const place = pack.places[job.place]!;
   const canGo = available(pack, team);
   const open = canDo(pack, team, job.id, block);
@@ -54,7 +54,9 @@ export function JobCard({ job, heading = true }: { job: TeamJob; heading?: boole
       {open ? (
         <ul className="dp-rows" aria-label="Who goes?">
           {job.people.map((p) => {
-            const busy = !canGo.includes(p.id);
+            const had = !canGo.includes(p.id);
+            const task = pending.find((plan) => !plan.job && plan.worker === p.id);
+            const busy = had || !!task;
             return (
               <li key={p.id}>
                 <button
@@ -70,7 +72,9 @@ export function JobCard({ job, heading = true }: { job: TeamJob; heading?: boole
                       <strong>{nameOf(pack, p.id)}</strong>
                       <FitSign fit={p.fit} />
                       {job.who === p.id && <span className="dp-now">goes</span>}
-                      {busy && <span className="dp-now">had a job today</span>}
+                      {had && <span className="dp-now">had a job today</span>}
+                      {!had && task && <span className="dp-now">busy: {task.source}</span>}
+                      {!busy && !p.at && job.who !== p.id && <span className="dp-now">free</span>}
                       {p.at && !busy && (
                         <span className="dp-now">now on: {titleOf(pack, p.at)}</span>
                       )}

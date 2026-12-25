@@ -21,12 +21,14 @@ import { PeopleHere } from "./PeopleHere";
 import { PlanningDesk } from "./PlanningDesk";
 import { Agenda } from "./Agenda";
 import { DemarcheBoard } from "./DemarcheBoard";
+import { StaffPoints } from "./StaffPoints";
 import { Portrait } from "./Portrait";
 import { Scene, SceneMark } from "./Scene";
 import { activeChapter } from "../chapters";
-import { doneTopics, pickTopic } from "../dialogues";
+import { pickTopic } from "../dialogues";
 import { firstName } from "../economy";
 import { nowPhrase } from "../presence";
+import { staffState } from "../staff";
 import { faxes, openJobs, peopleHere, teamPack } from "../team";
 import { badgeLabel, waitingItems } from "../inbox";
 import { useUi } from "../ui";
@@ -136,12 +138,11 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
       lead.location === g.location &&
       (lead.id !== "fuel-quay" || g.storyFlags.includes("fuel-lead")),
   );
-  const done = doneTopics(g);
   const markFor = (id: string): "new" | "talk" | undefined => {
     if (g.pending.some((p) => p.dialogueTopic?.startsWith(`${id}:`))) return undefined;
     if (placeLeads.some((lead) => lead.npc === id && !g.pending.some((p) => p.eventId === lead.id)))
       return "new";
-    return pickTopic(id, g.day, g.block, done) ? "talk" : undefined;
+    return pickTopic(id, g) ? "talk" : undefined;
   };
   // In the room stand those with something to say first; everybody else is behind the head count.
   const RANK = { new: 0, talk: 1, none: 2 };
@@ -241,20 +242,25 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
             <DoorOpen className="inline size-4" /> Town
           </span>
         </button>
-        {standing.map(({ person, mark }, i) => (
-          <button
-            key={person.id}
-            type="button"
-            className="scene-person"
-            style={{ left: `${PLACES[standing.length - 1]![i]}%`, bottom: i % 2 ? "3%" : "7%" }}
-            onClick={() => g.selectNpc(person.id)}
-            aria-label={`Talk to ${person.name}`}
-          >
-            {mark && <SceneMark kind={mark} />}
-            <Portrait portrait={person.portrait} size={84} />
-            <span className="map-label">{firstName(person.id)}</span>
-          </button>
-        ))}
+        {standing.map(({ person, mark }, i) => {
+          const staff = staffState(g, person.id);
+          return (
+            <button
+              key={person.id}
+              type="button"
+              className="scene-person"
+              style={{ left: `${PLACES[standing.length - 1]![i]}%`, bottom: i % 2 ? "3%" : "7%" }}
+              onClick={() => g.selectNpc(person.id)}
+              aria-label={`Talk to ${person.name}`}
+              aria-describedby={staff ? `points-${person.id}` : undefined}
+            >
+              {mark && <SceneMark kind={mark} />}
+              <Portrait portrait={person.portrait} size={84} />
+              <span className="map-label">{firstName(person.id)}</span>
+              {staff && <StaffPoints state={staff} id={`points-${person.id}`} />}
+            </button>
+          );
+        })}
         <RoomNotes />
         {!people.length && <p className="scene-empty">Nobody is here {nowPhrase(g.block)}.</p>}
       </Scene>

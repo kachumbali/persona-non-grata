@@ -2,6 +2,7 @@
   "anselm": [
     {
       "id": "ghostwriter",
+      "when": { "after": ["day:3"], "until": ["evening:2:anselm"] },
       "context": "Anselm has been waiting by your desk with a speech folder held against his chest. The Minister’s name is on the cover; his own appears twice in the footnotes.",
       "start": "a",
       "nodes": {
@@ -434,6 +435,7 @@
   "sola": [
     {
       "id": "translator",
+      "when": { "after": ["day:2"], "until": ["evening:1:sola"] },
       "context": "Three folders have appeared on Sola’s desk, none addressed to her. She has opened the love letter only far enough to establish that it is not a trade agreement.",
       "start": "a",
       "nodes": {
@@ -1464,14 +1466,14 @@
     },
     {
       "id": "port-background",
-      "context": "Lucien has arranged the latest port clippings beside the visit programme. The announcements agree; the inspection dates do not.",
+      "context": "Lucien has pinned newspaper photos of the port to your wall. In every photo somebody is standing next to a new bin. All the bins are empty.",
       "start": "a",
       "nodes": {
         "a": {
-          "text": "I’ve clipped the port coverage. The ministry signs the papers, but Mira’s office decides when anyone actually looks in a crate.",
+          "text": "This is the port in the news. The minister signs the papers. But Mira Sene at the Foreign Ministry decides when somebody really looks into a crate.",
           "choices": [
             {
-              "label": "Ask what Bako wants from the programme",
+              "label": "Ask what Deputy Minister Bako wants",
               "result": "Lucien says Bako wants a constituency visit before the port announcement.",
               "teaches": "bako-objection",
               "dp": 0
@@ -1656,6 +1658,7 @@
   "ketu": [
     {
       "id": "menu",
+      "when": { "after": ["day:3"], "until": ["evening:2:ketu"] },
       "context": "Ketu has brought the Minister’s menu to your desk. The dietary note is longer than the menu and underlined in two colours.",
       "start": "a",
       "nodes": {
@@ -1754,11 +1757,12 @@
     },
     {
       "id": "cookies",
+      "when": { "after": ["eu-budget-share-meeting"] },
       "context": "Ketu sets down a tray arranged with unusual geometric precision. Celeste’s latest minutes are tucked beneath the napkins.",
       "start": "a",
       "nodes": {
         "a": {
-          "text": "At the EU coffee morning you ate exactly 17.6% of the cookies again. Celeste has asked for the minutes to say so.",
+          "text": "At the EU meeting our embassy ate exactly 17.6% of the cookies. Celeste has asked for the minutes to say so.",
           "choices": [
             {
               "label": "It's not shameless, it's budget proportional.",
@@ -1828,7 +1832,7 @@
       "start": "a",
       "nodes": {
         "a": {
-          "text": "Your landing permit has two stamps and a coffee ring. The coffee ring is not an official stamp. Yet.",
+          "text": "The landing permit for your Minister has two stamps and a coffee ring. The coffee ring is not an official stamp. Yet.",
           "choices": [
             {
               "label": "What would make it official?",
@@ -2017,6 +2021,7 @@
   "eu": [
     {
       "id": "cookies",
+      "when": { "after": ["cookies", "eu-budget-share-meeting"] },
       "context": "Celeste slides the biscuit plate just beyond comfortable reach. Around the table, the other ambassadors have stopped taking notes to watch.",
       "start": "a",
       "nodes": {
@@ -2054,7 +2059,7 @@
           ]
         },
         "b": {
-          "text": "You brought an abacus. That is worse.",
+          "text": "Your embassy brought an abacus last year. That is worse.",
           "choices": [
             {
               "label": "It's a vintage abacus. Cultural heritage.",
@@ -2130,6 +2135,7 @@
     },
     {
       "id": "team-europe",
+      "when": { "until": ["eu-clean-port"] },
       "context": "Celeste unveils a port-project slide with a large logo and a small budget line. The member-state folders remain conspicuously closed.",
       "start": "a",
       "nodes": {
@@ -2689,7 +2695,7 @@
       "start": "a",
       "nodes": {
         "a": {
-          "text": "Our national anthem has seven verses. Your reception begins when the choir finds the last one. We lost it in rehearsal.",
+          "text": "Our national anthem has seven verses. The reception begins when the choir finds the last one. We lost it in rehearsal.",
           "choices": [
             {
               "label": "Offer the choir a discreet glass of water.",
@@ -3134,12 +3140,69 @@
   ],
   "port-officer": [
     {
-      "id": "routes",
-      "context": "Mira Sene unfolds a port map across the protocol correspondence. Collection routes are marked in ink; photograph positions are marked in hopeful pencil.",
+      "id": "hello",
+      "context": "A woman in rubber boots is waiting at the counter. Her badge says: Port Environment Office. Everybody else in the ministry is looking at the boots.",
       "start": "a",
       "nodes": {
         "a": {
-          "text": "These are collection routes. The pencil crosses are where donors wish to be photographed. None of the crosses is near any rubbish.",
+          "text": "Mira Sene. I am responsible for the rubbish in the port, and for the inspections. You are the new one from Bellaluxe. Do you have any rubbish?",
+          "choices": [
+            {
+              "label": "Ask what her office decides.",
+              "teaches": "port-control",
+              "result": "“The minister signs that a crate was opened,” says Mira. “I decide when somebody opens it.” She knows the timetable by heart.",
+              "trust": 1,
+              "effects": {},
+              "dp": 0
+            },
+            {
+              "label": "Ask what she needs from an embassy.",
+              "flag": "mira-truck",
+              "result": "“A truck,” says Mira. “So far every embassy has given me a bin.” She writes your name on her glove, so that she does not lose it.",
+              "trust": 2,
+              "effects": {},
+              "dp": 0
+            },
+            {
+              "label": "Say that Bellaluxe knows a lot about ports.",
+              "flag": "mira-lighthouse",
+              "result": "“Do you have a port?” asks Mira. “We have a lighthouse,” you say. She waits for the rest of the sentence.",
+              "trust": -1,
+              "effects": {},
+              "dp": 0
+            },
+            {
+              "label": "Say good morning in Ombrazian.",
+              "flag": "mira-frankness",
+              "requiresLanguage": {
+                "language": "ombrazian",
+                "min": 2
+              },
+              "result": "Mira corrects one word and nods once. In the port, that counts as a speech.",
+              "trust": 1,
+              "effects": {},
+              "formal": true,
+              "dp": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "routes",
+      "when": {
+        "after": [
+          "eu-clean-port",
+          "dialogue:eu:team-europe",
+          "dialogue:press:port-background",
+          "day:4"
+        ]
+      },
+      "context": "Mira Sene unfolds a map of the port on the counter. The routes of the rubbish trucks are marked in ink. A second hand has added crosses in pencil.",
+      "start": "a",
+      "nodes": {
+        "a": {
+          "text": "These are our routes for the rubbish. The crosses are where donors would like to be photographed. None of the crosses is near any rubbish.",
           "choices": [
             {
               "label": "Ask which route needs attention.",
@@ -3160,7 +3223,7 @@
               "dp": 0
             },
             {
-              "label": "Ask when the quay inspection is due to finish.",
+              "label": "Ask when the next inspection in the port is.",
               "teaches": "port-control",
               "requiresLanguage": {
                 "language": "ombrazian",
@@ -3173,7 +3236,7 @@
               "dp": 0
             },
             {
-              "label": "Confirm where the fuel permit should be collected.",
+              "label": "Ask where an embassy gets a permit for fuel.",
               "flag": "mira-right-office",
               "requiresLanguage": {
                 "language": "ombrazian",
@@ -3191,6 +3254,7 @@
     },
     {
       "id": "crews",
+      "when": { "after": ["eu-clean-port", "dialogue:eu:team-europe", "day:4"] },
       "context": "Mira has brought a port crew’s maintenance notes to the ministry. The project announcement on top does not mention them.",
       "start": "a",
       "nodes": {
@@ -3200,7 +3264,7 @@
             {
               "label": "Ask to hear the crews' suggestions.",
               "flag": "mira-crews",
-              "result": "Mira arranges a briefing at six, in the depot. The welder brings a drawing of a drain on the back of your announcement.",
+              "result": "Mira arranges a briefing at six, in the depot. The welder brings a drawing of a drain on the back of the announcement.",
               "trust": 2,
               "effects": {
                 "goodwill": 1
@@ -3216,7 +3280,7 @@
               "dp": 0
             },
             {
-              "label": "Offer to submit the delivery list again.",
+              "label": "Offer to write the delivery list for her.",
               "favour": { "character": "port-officer", "delta": 1 },
               "requiresLanguage": {
                 "language": "ombrazian",
@@ -3253,7 +3317,7 @@
       "start": "a",
       "nodes": {
         "a": {
-          "text": "I know who will insure your cargo. They want records of what actually left the port. “Several crates” has been tried.",
+          "text": "I insure cargo. One day your embassy will wait for some. Then I need a list of what really left the port. “Several crates” has been tried.",
           "choices": [
             {
               "label": "Ask what records would help.",

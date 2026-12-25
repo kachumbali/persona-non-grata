@@ -88,6 +88,13 @@ Every final reply without a trait or reputation gate leaves something behind, or
 
 `aftermaths.json` entries are `{ flag, days, source, text, effects?, trust?, favour?, teaches?, groundwork? }`. They arrive once, at the start of a day, at least `days` (1 to 3) after the choice. The text recalls what the player said, in one or two sentences, and places nobody where they are not: use notes, calls and reports. Keep effects within -4 to 4 and trust within -6 to 6, roughly zero across the options of a topic, and no option strictly better than the others. If a result says something happened, one of these makes it true.
 
+A topic may only talk about what the player can know. If it leans on a story event, a project, a person or an earlier conversation, give it a `when`:
+
+- `after`: a list; one of these must have happened. Names are finished story events (`eu-clean-port`), flags, finished conversations (`dialogue:eu:team-europe`), evening talks (`evening:1:sola`) or a day (`day:4`, for what Capital or the press tells everybody by then).
+- `until`: a list; once one of these has happened, the topic is out of date.
+
+A topic without `when` can come up on the first morning. Read it as somebody who has just got off the plane: people introduce themselves, and nothing is “again”.
+
 Finished topics never repeat. `idle.json` gives each character a `warm` and a `cool` line (trust 50 and above, or below) for when nothing new is left.
 
 ## Escalating running gags
