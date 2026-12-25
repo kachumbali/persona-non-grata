@@ -1242,8 +1242,9 @@ button.map-label::after {
   font-size: 15px;
   line-height: 1.4;
 }
-/* "What now?" already names the call and leads to it. */
-.game-shell:has(.what-now-first[data-target="event"]) .interrupt-badge {
+/* "What now?" already names the call and leads to it. In the morning the meeting comes first. */
+.game-shell:has(.what-now-first:is([data-target="event"], [data-target="meeting"]))
+  .interrupt-badge {
   display: none;
 }
 .interrupt-badge {
