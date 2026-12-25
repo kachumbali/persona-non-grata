@@ -1,18 +1,19 @@
-import { useState, type CSSProperties } from "react";
-import town from "@/assets/port-hesperia.jpg";
-import { dayOf, free, jobView, onDuty, YOU, type JobView } from "../../dispatch/rules";
+import { useState } from "react";
+import { dayOf, free, jobView, onDuty, type JobView } from "../../dispatch/rules";
 import { useDispatch } from "../../dispatch/store";
 import { Frame, type View } from "./Frame";
 import { JobSheet } from "./JobSheet";
 import { Face } from "./people";
 import { PersonSheet } from "./PersonSheet";
 import { TipBubble } from "./Tip";
+import { TownMap } from "./TownMap";
 import { goes, listed, nameOf } from "./words";
 import { useTip } from "./tips";
 
-/** The morning: the town with a number for every job, and the people who can go. */
+/** The morning: the town with a number for every job, and the colleagues who can go. */
 export function Town({ pack, game, onMenu }: View) {
   const send = useDispatch((s) => s.send);
+  const toYou = useDispatch((s) => s.toYou);
   const startDay = useDispatch((s) => s.startDay);
   const [job, setJob] = useState<string | null>(null);
   const [person, setPerson] = useState<string | null>(null);
@@ -23,7 +24,7 @@ export function Town({ pack, game, onMenu }: View) {
   const sent = jobs.filter((j) => j.who).length;
   const nobody = jobs.filter((j) => !j.who);
 
-  const { tip, done } = useTip(pack, tipFor(game.day, sent, idle.length, day.you));
+  const { tip, done } = useTip(pack, tipFor(game.day, sent, idle.length));
   const open = jobs.findIndex((j) => j.id === job);
 
   let line = day.note;
@@ -45,22 +46,28 @@ export function Town({ pack, game, onMenu }: View) {
       part="Morning"
       line={line}
       action={{
-        label: sent && idle.length ? "Start anyway" : "Start the day",
+        label: sent && idle.length ? "Go on anyway" : day.you ? "Next: your turn" : "Start the day",
         quiet: idle.length > 0,
         disabled: !sent,
         onClick: () => {
           done();
-          startDay();
+          if (day.you) toYou();
+          else startDay();
         },
       }}
     >
       <div className="dp-town">
-        <div className="dp-map-side">
-          <div className="dp-map">
-            <img src={town} alt="" />
-            <Pins pack={pack} game={game} jobs={jobs} onOpen={setJob} />
-          </div>
-        </div>
+        <TownMap
+          pack={pack}
+          game={game}
+          spots={jobs.map(({ id, place, who }, i) => ({
+            id,
+            place,
+            number: i + 1,
+            walker: who ? { who, number: i + 1 } : undefined,
+          }))}
+          onOpen={setJob}
+        />
         <TipBubble pack={pack} game={game} tip={tip} onDone={done} />
         <section className="dp-jobs" aria-labelledby="dp-jobs-title">
           <h2 id="dp-jobs-title" className="dp-list-title">
@@ -123,9 +130,7 @@ export function Town({ pack, game, onMenu }: View) {
                     <Face pack={pack} game={game} id={id} size={48} />
                     <span className="dp-team-text">
                       <strong>{nameOf(pack, id)}</strong>
-                      <span className="dp-role">
-                        {id === YOU ? "Head of the embassy for now" : pack.people[id]?.role}
-                      </span>
+                      <span className="dp-role">{pack.people[id]?.role}</span>
                       <span className="dp-state">{at ? "has a job" : "free"}</span>
                     </span>
                   </button>
@@ -167,67 +172,15 @@ export function Town({ pack, game, onMenu }: View) {
 
 const consequence = (skip: string): string => skip.replace(/^If nobody goes: /, "");
 
-function tipFor(day: number, sent: number, idle: number, you: boolean): string | null {
-  if (day > 1) return you ? "you" : null;
+function tipFor(day: number, sent: number, idle: number): string | null {
+  if (day > 1) return null;
   return sent === 0 ? "town" : idle > 0 ? "sent" : "left";
 }
 
 /** Who could still go somewhere. */
 function waitingFor(names: string[], ids: string[], jobs: JobView[]): string {
   const more = ids.every((id) => jobs.some((j) => j.who === id));
-  const one = names.length === 1 && ids[0] !== YOU;
+  const one = names.length === 1;
   if (more) return `${listed(names)} ${one ? "has" : "have"} time for one more job.`;
   return `${listed(names)} ${one ? "has" : "have"} nothing to do yet.`;
 }
-
-/**
- * The numbers on the map. The list beside it holds the same jobs as real buttons, so the pins
- * stay out of the way of the keyboard and of screen readers.
- */
-function Pins({
-  pack,
-  game,
-  jobs,
-  onOpen,
-}: Omit<View, "onMenu"> & { jobs: JobView[]; onOpen: (job: string) => void }) {
-  const home = pack.places["embassy"]!;
-  return (
-    <div aria-hidden>
-      {jobs.map((j, i) => {
-        const place = pack.places[j.place]!;
-        // Two jobs at one place stand side by side.
-        const here = jobs.filter((other) => sameSpot(pack.places[other.place]!, place));
-        const at = {
-          "--x": `${place.x}%`,
-          "--y": `${place.y}%`,
-          "--shift": here.indexOf(j) - (here.length - 1) / 2,
-          "--home-x": `${home.x}%`,
-          "--home-y": `${home.y}%`,
-        } as CSSProperties;
-        return (
-          <div key={j.id} style={at}>
-            <button
-              type="button"
-              tabIndex={-1}
-              className="dp-pin"
-              data-sent={j.who !== null}
-              onClick={() => onOpen(j.id)}
-            >
-              <span className="dp-number">{i + 1}</span>
-              {here[0] === j && <span className="dp-place">{place.name}</span>}
-            </button>
-            {j.who && (
-              <span key={j.who} className="dp-walker">
-                <Face pack={pack} game={game} id={j.who} size={42} />
-                <span className="dp-number">{i + 1}</span>
-              </span>
-            )}
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-const sameSpot = (a: { x: number; y: number }, b: { x: number; y: number }) =>
-  a.x === b.x && a.y === b.y;

@@ -19,8 +19,9 @@ export function DaysPanel({ onPlay }: { onPlay: () => void }) {
         New: Send people to jobs
       </h2>
       <p>
-        Days 1 to {days} in a new form. Every morning there are more jobs than people, and you
-        decide who goes where. It takes about fifteen minutes. Your careers below stay as they are.
+        Days 1 to {days} in a new form. In the morning you answer the faxes. Then you send your team
+        to jobs, and you go into town yourself. People remember what you say to them. It takes about
+        twenty minutes. Your careers below stay as they are.
       </p>
       <div className="dp-days-buttons">
         <button

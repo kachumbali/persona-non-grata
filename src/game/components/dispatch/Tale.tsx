@@ -22,6 +22,7 @@ export function Tale({
   title,
   picked,
   lines,
+  voices,
   shown,
   children,
 }: {
@@ -40,6 +41,8 @@ export function Tale({
   /** What the player just said. */
   picked?: string | undefined;
   lines: string[];
+  /** Who says each line, where several people speak. An empty string: nobody. */
+  voices?: string[] | undefined;
   shown: number;
   children?: ReactNode;
 }) {
@@ -84,9 +87,17 @@ export function Tale({
               <p
                 key={i}
                 data-told={i < shown}
+                data-voice={voices?.[i] ? true : undefined}
                 style={i < shown ? undefined : { visibility: "hidden" }}
               >
-                {text}
+                {voices?.[i] ? (
+                  <>
+                    <Face pack={pack} game={game} id={voices[i]} size={42} />
+                    <span>{text}</span>
+                  </>
+                ) : (
+                  text
+                )}
               </p>
             ))}
           </div>

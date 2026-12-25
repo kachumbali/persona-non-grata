@@ -1,4 +1,4 @@
-import { dayOf, YOU } from "../../dispatch/rules";
+import { mood, YOU, type DispatchState } from "../../dispatch/rules";
 import type { DispatchPack } from "../../dispatch/types";
 
 export const nameOf = (pack: DispatchPack, id: string): string =>
@@ -18,9 +18,8 @@ export const listed = (names: string[]): string =>
 
 export const signed = (change: number): string => `${change > 0 ? "+" : "−"}${Math.abs(change)}`;
 
-/** What a player who goes in person should know: there is no fit, but the phone is not answered. */
-export function youGo(pack: DispatchPack, day: number): string {
-  const answers = dayOf(pack, day)?.call.away?.who;
-  const phone = answers ? ` ${nameOf(pack, answers)} answers the phone while you are out.` : "";
-  return `You decide there what to say.${phone}`;
+/** How somebody in the city feels about the player, if they feel anything special. */
+export function feels(game: DispatchState, who: string) {
+  const now = mood(game, who);
+  return now ? { mood: now, text: now === "good" ? "likes you" : "is annoyed with you" } : null;
 }

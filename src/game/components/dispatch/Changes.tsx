@@ -1,6 +1,8 @@
 import type { DispatchPack, Mark } from "../../dispatch/types";
+import type { Moment } from "../../dispatch/rules";
+import { Portrait } from "../Portrait";
 import { MarkSign } from "./MarkSign";
-import { signed } from "./words";
+import { nameOf, signed } from "./words";
 
 /** What a result brought: in words, on the adviser's list and for the two numbers. */
 export function Changes({
@@ -9,6 +11,7 @@ export function Changes({
   c = 0,
   o = 0,
   checks = [],
+  memory,
   hidden = false,
 }: {
   pack: DispatchPack;
@@ -17,6 +20,8 @@ export function Changes({
   o?: number | undefined;
   /** Lines of the adviser's list that look different now. */
   checks?: { id: string; label: string; mark: Mark }[];
+  /** Who does not forget this. */
+  memory?: Moment["memory"] | undefined;
   /** Keeps its space, but does not show the result yet. */
   hidden?: boolean;
 }) {
@@ -42,6 +47,18 @@ export function Changes({
           </li>
         ) : null;
       })}
+      {memory && (
+        <li className="dp-memory-chip" data-likes={Math.sign(memory.likes)}>
+          <span aria-hidden>
+            <Portrait portrait={pack.people[memory.who]!.portrait} size={24} />
+          </span>
+          <span>
+            {nameOf(pack, memory.who)} will remember this
+            {memory.likes > 0 && " and likes you more"}
+            {memory.likes < 0 && " and likes you less"}
+          </span>
+        </li>
+      )}
     </ul>
   );
 }

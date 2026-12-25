@@ -29,12 +29,12 @@ describe("the new days on the title screen", () => {
 
   it("goes on with a game that has started, or starts again", () => {
     const onDays = vi.fn();
-    const town = rules.begin(pack, rules.choose(pack, rules.newGame(pack), pack.faces[0]!));
-    useDispatch.setState({ game: { ...town, seen: ["permit/sola/0"] } });
+    const morning = rules.begin(pack, rules.choose(pack, rules.newGame(pack), pack.faces[0]!));
+    useDispatch.setState({ game: { ...morning, seen: ["permit/sola/0"] } });
     show(onDays);
     fireEvent.click(panel().getByRole("button", { name: "Continue on Day 1" }));
     expect(onDays).toHaveBeenCalledTimes(1);
-    expect(useDispatch.getState().game.phase).toBe("town");
+    expect(useDispatch.getState().game.phase).toBe("fax");
     fireEvent.click(panel().getByRole("button", { name: "Start again" }));
     expect(onDays).toHaveBeenCalledTimes(2);
     expect(useDispatch.getState().game).toMatchObject({ phase: "who", seen: ["permit/sola/0"] });

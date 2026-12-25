@@ -1,10 +1,10 @@
-import { marks, NUMBER_MAX, pick, scenes, verdict } from "../../dispatch/rules";
+import { marks, memoriesOf, NUMBER_MAX, pick, scenes, verdict } from "../../dispatch/rules";
 import { useDispatch } from "../../dispatch/store";
 import { Frame, type View } from "./Frame";
 import { MarkSign } from "./MarkSign";
 import { Face } from "./people";
 import { Tale } from "./Tale";
-import { nameOf } from "./words";
+import { feels, nameOf } from "./words";
 import { PlacePicture } from "./PlacePicture";
 
 /** Her notebook and her verdict, or the reason why the player has to go. */
@@ -49,6 +49,10 @@ export function End({ pack, game, onMenu }: View) {
   }
 
   const { stamp, say, good } = verdict(pack, game);
+  const city = pack.contacts.flatMap(({ who }) => {
+    const memory = memoriesOf(game, who).at(-1);
+    return memory ? [{ who, memory, feeling: feels(game, who) }] : [];
+  });
   return (
     <Frame {...frame} part="The verdict">
       <div className="dp-tale" data-kind="end">
@@ -81,6 +85,31 @@ export function End({ pack, game, onMenu }: View) {
               </li>
             ))}
           </ul>
+          {city.length > 0 && (
+            <>
+              <h3 id="dp-city" className="dp-list-title">
+                What the city remembers
+              </h3>
+              <ul className="dp-checks" aria-labelledby="dp-city">
+                {city.map(({ who, memory, feeling }) => (
+                  <li key={who}>
+                    <Face pack={pack} game={game} id={who} size={36} />
+                    <span className="dp-check-text">
+                      <span className="dp-feeling-top">
+                        <strong>{nameOf(pack, who)}</strong>
+                        {feeling && (
+                          <span className="dp-mood" data-mood={feeling.mood}>
+                            {feeling.text}
+                          </span>
+                        )}
+                      </span>
+                      <span>{memory.what}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           <dl className="dp-finals">
             {(["c", "o"] as const).map((id) => (
               <div key={id}>

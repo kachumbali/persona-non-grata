@@ -25,12 +25,10 @@ export function Face({
 const FIT: Record<Fit, string> = { good: "Good", maybe: "Maybe", risky: "Risky" };
 
 /** How well a person fits a job, in a word and a colour. */
-export function FitSign({ fit }: { fit: Fit | null }) {
+export function FitSign({ fit }: { fit: Fit }) {
   return (
-    fit && (
-      <span className="dp-fit" data-fit={fit}>
-        {FIT[fit]}
-      </span>
-    )
+    <span className="dp-fit" data-fit={fit}>
+      {FIT[fit]}
+    </span>
   );
 }

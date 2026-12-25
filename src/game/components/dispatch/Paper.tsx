@@ -6,7 +6,7 @@ import { PlacePicture } from "./PlacePicture";
 
 /** The newspaper of the morning tells what the city made of yesterday. */
 export function Paper({ pack, game, onMenu }: View) {
-  const openTown = useDispatch((s) => s.openTown);
+  const next = useDispatch((s) => s.next);
   const [main, ...small] = game.paper ?? [];
   const sum = (key: "c" | "o") =>
     (game.paper ?? []).reduce((total, story) => total + (story[key] ?? 0), 0);
@@ -16,7 +16,7 @@ export function Paper({ pack, game, onMenu }: View) {
       game={game}
       onMenu={onMenu}
       part="Morning"
-      action={{ label: "On to the jobs", onClick: openTown }}
+      action={{ label: "To the faxes", onClick: next }}
       change={{ id: `paper/${game.day}`, c: sum("c"), o: sum("o"), told: true }}
     >
       <div className="dp-tale" data-kind="paper">

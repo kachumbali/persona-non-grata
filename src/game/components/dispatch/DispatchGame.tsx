@@ -6,18 +6,22 @@ import type { DispatchPack } from "../../dispatch/types";
 import { Portrait } from "../Portrait";
 import { End } from "./End";
 import { Evening } from "./Evening";
+import { Fax } from "./Fax";
 import type { View } from "./Frame";
 import { Paper } from "./Paper";
 import { pictureOf } from "./pictures";
 import { SceneView } from "./SceneView";
 import { Hello, Who } from "./Start";
 import { Town } from "./Town";
+import { You } from "./You";
 
 const SCREENS: Record<Phase, (view: View) => React.ReactNode> = {
   who: Who,
   hello: Hello,
   paper: Paper,
+  fax: Fax,
   town: Town,
+  you: You,
   steps: SceneView,
   evening: Evening,
   talk: SceneView,
@@ -29,7 +33,9 @@ const MUSIC: Record<Phase, TrackId> = {
   who: "title",
   hello: "office",
   paper: "office",
+  fax: "office",
   town: "city",
+  you: "city",
   steps: "outside",
   evening: "evening",
   talk: "evening",

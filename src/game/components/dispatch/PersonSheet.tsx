@@ -1,9 +1,9 @@
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { personView, YOU } from "../../dispatch/rules";
+import { personView } from "../../dispatch/rules";
 import type { View } from "./Frame";
 import { Face, FitSign } from "./people";
 import { Sheet } from "./Sheet";
-import { goes, nameOf, youGo } from "./words";
+import { goes, nameOf } from "./words";
 
 /** One colleague, and how well every job of the day fits. */
 export function PersonSheet({
@@ -25,9 +25,7 @@ export function PersonSheet({
         <div>
           <DialogTitle className="dp-title">{nameOf(pack, who)}</DialogTitle>
           {person && <p className="dp-where">{person.role}</p>}
-          <DialogDescription className="dp-text">
-            {who === YOU ? youGo(pack, game.day) : person?.note}
-          </DialogDescription>
+          <DialogDescription className="dp-text">{person?.note}</DialogDescription>
         </div>
       </div>
       <ul className="dp-rows" aria-label="Which job?">

@@ -19,7 +19,7 @@ const reducedMotion = (matches: boolean) =>
   });
 const press = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
 const game = () => useDispatch.getState().game;
-const town = () => rules.begin(pack, rules.choose(pack, rules.newGame(pack), pack.faces[0]!));
+const morning = () => rules.begin(pack, rules.choose(pack, rules.newGame(pack), pack.faces[0]!));
 const sending = (s: DispatchState, sent: Record<string, string>) =>
   Object.entries(sent).reduce((now, [job, who]) => rules.send(pack, now, job, who), s);
 /** Open the game at this point. */
@@ -31,8 +31,7 @@ const everybody = { permit: "anselm", diesel: "sola", plaque: "bianca" };
 /** Play on with first answers until the test is true. */
 const until = (s: DispatchState, stop: (s: DispatchState) => boolean): DispatchState => {
   for (let i = 0; i < 200 && !stop(s); i++) {
-    if (s.phase === "paper") s = rules.openTown(s);
-    else if (s.phase === "town")
+    if (s.phase === "town")
       s = rules.startDay(
         pack,
         sending(s, Object.fromEntries(rules.onDuty(pack, s).map((who, n) => [s.jobs[n]!, who]))),
@@ -43,6 +42,7 @@ const until = (s: DispatchState, stop: (s: DispatchState) => boolean): DispatchS
   }
   return s;
 };
+const town = () => until(morning(), (s) => s.phase === "town");
 
 beforeEach(() => {
   localStorage.clear();
@@ -62,6 +62,11 @@ describe("starting", () => {
     expect(screen.getByText(/Good morning. I am Sola/)).toBeVisible();
     press("Let’s start");
     expect(screen.getByRole("heading", { name: /Day 1 of 3/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Good news" })).toBeInTheDocument();
+    press("Next");
+    press("Turn the key");
+    press("“We tell nobody.”");
+    press("Next");
     const jobs = within(screen.getByRole("list", { name: "Jobs today" }));
     expect(jobs.getAllByRole("button")).toHaveLength(4);
   });
@@ -71,6 +76,90 @@ describe("starting", () => {
     open(town(), onMenu);
     press("Main menu");
     expect(onMenu).toHaveBeenCalled();
+  });
+});
+
+describe("the fax machine", () => {
+  const secret = () => until(morning(), (s) => !!s.now?.fax?.secret);
+
+  it("shows who writes, and what the answer leads to", () => {
+    open(until(town(), (s) => s.phase === "fax" && s.day === 2));
+    expect(screen.getByText("Foreign Ministry of Ombrazia")).toBeInTheDocument();
+    expect(screen.getByText(/This form does not exist yet/)).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Next" })).toBeNull();
+    press("“Here it is. We have made one.”");
+    expect(screen.getByText(/Sola draws the form in ten minutes/)).toBeVisible();
+    expect(screen.getByText(/Director Ndao will remember this/)).toBeInTheDocument();
+    press("Next");
+    expect(screen.getByRole("heading", { name: "Cheese" })).toBeInTheDocument();
+  });
+
+  it("brings secret faxes in code, until you turn the key", () => {
+    open(secret());
+    expect(screen.queryByText(/Do not tell anybody about it/)).toBeNull();
+    expect(screen.queryByRole("button", { name: "“We tell nobody.”" })).toBeNull();
+    press("Turn the key");
+    expect(screen.getByText(/Do not tell anybody about it/)).toBeVisible();
+    press("“We tell nobody.”");
+    expect(screen.getByText(/You lock the fax in the safe/)).toBeVisible();
+  });
+
+  it("decodes letter by letter, and the answers wait for the end", () => {
+    reducedMotion(false);
+    vi.useFakeTimers();
+    open(secret());
+    press("Turn the key");
+    expect(screen.queryByRole("button", { name: "“We tell nobody.”" })).toBeNull();
+    act(() => vi.advanceTimersByTime(3000));
+    expect(screen.getByRole("button", { name: "“We tell nobody.”" })).toBeVisible();
+  });
+});
+
+describe("where you go yourself", () => {
+  const you = () => rules.toYou(pack, sending(town(), everybody));
+
+  it("comes after the team, with the job that nobody does and the people in the city", () => {
+    open(sending(town(), everybody));
+    press("Next: your turn");
+    expect(game().phase).toBe("you");
+    const jobs = within(screen.getByRole("list", { name: "Jobs that nobody does" }));
+    expect(jobs.getAllByRole("button")).toHaveLength(1);
+    expect(jobs.getByRole("button", { name: /Talk to the journalist/ })).toBeInTheDocument();
+    const people = within(screen.getByRole("list", { name: "People in the city" }));
+    const marcel = people.getByRole("button", { name: /Marcel Deux/ });
+    expect(marcel).toHaveTextContent("You have not met");
+    expect(marcel).toHaveTextContent("Her bed");
+    expect(screen.getByText(/Not today:.*Director Ndao/)).toHaveTextContent("Bako");
+    fireEvent.click(marcel);
+    expect(game().trips).toEqual([{ kind: "person", id: "marcel" }]);
+    expect(marcel).toHaveAttribute("aria-pressed", "true");
+    press("Start the day");
+    expect(game().phase).toBe("steps");
+  });
+
+  it("lets you go back to the team, or start without going anywhere", () => {
+    open(you());
+    press("Back to the team");
+    expect(game().phase).toBe("town");
+    press("Next: your turn");
+    press("Stay here");
+    expect(game().phase).toBe("steps");
+  });
+
+  it("shows how somebody feels about you and what they remember", () => {
+    const memory = { day: 1, who: "marcel", what: "You made him a consul.", likes: 1 };
+    open({ ...you(), memories: [memory] });
+    const marcel = screen.getByRole("button", { name: /Marcel Deux/ });
+    expect(marcel).toHaveTextContent("likes you");
+    expect(marcel).toHaveTextContent("You made him a consul.");
+  });
+
+  it("tells you when somebody will remember what you said", () => {
+    const visit = rules.go(pack, you(), { kind: "person", id: "marcel" });
+    open(until(rules.startDay(pack, visit), (s) => s.steps[s.step]?.kind === "meet"));
+    expect(screen.getByRole("heading", { name: "Marcel Deux" })).toBeInTheDocument();
+    press("“From today you are our consul.”");
+    expect(screen.getByText(/Marcel Deux will remember this/)).toBeInTheDocument();
   });
 });
 
@@ -117,15 +206,15 @@ describe("the morning", () => {
 
   it("starts the day only when somebody has a job, and names what is still open", () => {
     open(town());
-    expect(screen.getByRole("button", { name: "Start the day" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Next: your turn" })).toBeDisabled();
     act(() => useDispatch.getState().send("permit", "sola"));
-    expect(screen.getByRole("button", { name: "Start anyway" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Go on anyway" })).toBeEnabled();
     expect(screen.getByText(/Anselm and Bianca have nothing to do yet/)).toBeInTheDocument();
     act(() => useDispatch.getState().send("diesel", "bianca"));
     act(() => useDispatch.getState().send("plaque", "anselm"));
     expect(screen.getByText(/Nobody goes to “Talk to the journalist”/)).toBeInTheDocument();
-    press("Start the day");
-    expect(game().phase).toBe("steps");
+    press("Next: your turn");
+    expect(game().phase).toBe("you");
   });
 });
 
@@ -189,7 +278,7 @@ describe("a scene", () => {
       return count;
     };
     expect(things(rules.startDay(pack, sending(town(), { diesel: "sola" })))).toBe(1);
-    expect(things(until(town(), (s) => s.phase === "visit"))).toBe(2);
+    expect(things(until(town(), (s) => s.stop === "drive"))).toBe(2);
     open(town());
     press(/Buy diesel for the embassy/);
     expect(document.querySelectorAll(".dp-strip .dp-things img")).toHaveLength(1);
@@ -219,7 +308,7 @@ describe("the evening and the next morning", () => {
     press("Next");
     expect(screen.getByRole("heading", { name: "The Hesperian Herald" })).toBeInTheDocument();
     expect(screen.getByText(/Embassy not ready, and not answering/)).toBeInTheDocument();
-    press("On to the jobs");
+    press("To the faxes");
     expect(screen.getByRole("heading", { name: /Day 2 of 3/ })).toBeInTheDocument();
   });
 });
@@ -242,15 +331,27 @@ describe("the adviser's list", () => {
   });
 });
 
+describe("the dinner", () => {
+  it("lets the guests tell the adviser what they remember, each with their face", () => {
+    const s = until(town(), (x) => x.stop === "guests");
+    const { container } = open(s);
+    const told = s.now!.voices!.filter((who) => who);
+    expect(told.length).toBeGreaterThan(0);
+    expect(container.querySelectorAll(".dp-lines [data-voice='true']")).toHaveLength(told.length);
+  });
+});
+
 describe("the end", () => {
   it("shows her notebook, the verdict and what is left to see, and starts again", () => {
-    const s = until(town(), (x) => x.phase === "end");
+    const s = until({ ...town(), c: 8 }, (x) => x.phase === "end");
     expect(s.over).toBeNull();
     open(s);
     expect(screen.getByText(rules.verdict(pack, s).stamp)).toBeInTheDocument();
     expect(
       within(screen.getByRole("list", { name: "Her notebook" })).getAllByRole("listitem"),
     ).toHaveLength(6);
+    const city = within(screen.getByRole("list", { name: "What the city remembers" }));
+    expect(city.getAllByRole("listitem").length).toBeGreaterThan(1);
     expect(screen.getByText(/You have seen \d+ of \d+ scenes/)).toBeInTheDocument();
     expect(screen.getByText(/Those days are not built yet/)).toBeInTheDocument();
     press("Play again");
@@ -290,9 +391,9 @@ describe("help", () => {
 
   it("explains the two numbers when they are tapped", () => {
     open(town());
-    press(/^Capital: 5 of 10/);
+    press(/^Capital: 4 of 10/);
     const sheet = screen.getByRole("dialog", { name: "Capital" });
     expect(sheet).toHaveTextContent(pack.numbers.c.what);
-    expect(sheet).toHaveTextContent("They read your reports. Not all of them.");
+    expect(sheet).toHaveTextContent("They want a second report about everything.");
   });
 });

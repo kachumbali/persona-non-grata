@@ -1,10 +1,10 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { dayOf, YOU, type JobView } from "../../dispatch/rules";
+import type { JobView } from "../../dispatch/rules";
 import type { View } from "./Frame";
 import { Face, FitSign } from "./people";
 import { Sheet } from "./Sheet";
-import { goes, nameOf, youGo } from "./words";
+import { nameOf } from "./words";
 import { PlacePicture } from "./PlacePicture";
 import { Things } from "./Things";
 
@@ -54,7 +54,7 @@ export function JobSheet({
                   {job.who === p.id && <span className="dp-now">goes</span>}
                   {p.at && <span className="dp-now">now on: {title(p.at)}</span>}
                 </span>
-                <span>{p.id === YOU ? youGo(pack, game.day) : p.why}</span>
+                <span>{p.why}</span>
               </span>
             </button>
           </li>

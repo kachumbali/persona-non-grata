@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
 import { marks, ready, YOU, type Moment } from "../../dispatch/rules";
 import { useDispatch } from "../../dispatch/store";
 import type { DispatchPack } from "../../dispatch/types";
+import { Answers } from "./Answers";
 import { Changes } from "./Changes";
 import { Frame, type View } from "./Frame";
 import { MarkSign } from "./MarkSign";
@@ -14,17 +14,11 @@ import { useTip } from "./tips";
 export function SceneView({ pack, game, onMenu }: View) {
   const now = game.now!;
   const next = useDispatch((s) => s.next);
-  const answer = useDispatch((s) => s.answer);
   const { shown, done, more } = useReveal(now.id, now.lines);
   const asked = done && now.waiting !== undefined;
   const moved = now.c !== 0 || now.o !== 0;
   const help = moved ? "numbers" : ready(pack, game) > 0 ? "list" : null;
   const { tip, done: read } = useTip(pack, done && !now.waiting ? help : null);
-
-  const first = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (asked) first.current?.focus({ preventScroll: true });
-  }, [asked, now.id]);
 
   const check = pack.visit.find((stop) => game.phase === "visit" && stop.id === game.stop)?.check;
   const mark = marks(pack, game).find((m) => m.id === check);
@@ -57,23 +51,10 @@ export function SceneView({ pack, game, onMenu }: View) {
         title={now.title}
         picked={now.picked}
         lines={now.lines}
+        voices={now.voices}
         shown={shown}
       >
-        {now.waiting && (
-          <div className="dp-answers" style={asked ? undefined : { visibility: "hidden" }}>
-            {now.waiting.map((a, i) => (
-              <button
-                key={a.index}
-                ref={i === 0 ? first : undefined}
-                type="button"
-                className="retro-button dp-answer"
-                onClick={() => answer(a.index)}
-              >
-                {a.say}
-              </button>
-            ))}
-          </div>
-        )}
+        <Answers now={now} asked={asked} />
         {!now.waiting && (now.got || moved) && (
           <Changes
             pack={pack}
@@ -81,6 +62,7 @@ export function SceneView({ pack, game, onMenu }: View) {
             c={now.c}
             o={now.o}
             checks={marks(pack, game).filter((m) => now.checks?.some((c) => c.id === m.id))}
+            memory={now.memory}
             hidden={!done}
           />
         )}
