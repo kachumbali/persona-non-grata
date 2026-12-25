@@ -33,6 +33,7 @@ import aftermaths from "./port-hesperia-2006/aftermaths.json";
 import idle from "./port-hesperia-2006/idle.json";
 import crises from "./port-hesperia-2006/crises.json";
 import dispatchCast from "./port-hesperia-2006/dispatch-cast.json";
+import dispatchContacts from "./port-hesperia-2006/dispatch-contacts.json";
 import dispatchDays from "./port-hesperia-2006/dispatch-days.json";
 import dispatchJobs from "./port-hesperia-2006/dispatch-jobs.json";
 import dispatchVisit from "./port-hesperia-2006/dispatch-visit.json";
@@ -64,6 +65,7 @@ export const portHesperia2006: ChapterPack = {
     ...dispatchVisit,
     jobs: dispatchJobs,
     days: dispatchDays,
+    contacts: dispatchContacts,
   } as unknown as DispatchPack,
 };
 

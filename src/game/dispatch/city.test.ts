@@ -268,7 +268,13 @@ describe("what people remember", () => {
     const strict = fixture();
     const road = strict.jobs.find((j) => j.id === "road")!;
     road.who["ann"] = [
-      { fit: "good", why: "He likes you.", say: ["Fine."], got: "Fine", when: { "mood.dan": "good" } },
+      {
+        fit: "good",
+        why: "He likes you.",
+        say: ["Fine."],
+        got: "Fine",
+        when: { "mood.dan": "good" },
+      },
       {
         fit: "risky",
         why: "He does not.",

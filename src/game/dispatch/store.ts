@@ -30,9 +30,7 @@ const moment = z.object({
   faces: texts,
   things: texts.optional(),
   dark: z.boolean().optional(),
-  fax: z
-    .object({ from: z.string(), text: z.string(), secret: z.boolean().optional() })
-    .optional(),
+  fax: z.object({ from: z.string(), text: z.string(), secret: z.boolean().optional() }).optional(),
   lines: texts,
   voices: texts.optional(),
   waiting: z.array(z.object({ index: z.number(), say: z.string() })).optional(),
@@ -128,9 +126,7 @@ export function readGame(pack: DispatchPack, value: unknown): DispatchState | nu
     game.memories.every(({ who }) => contact(who)) &&
     game.steps.every((step) => {
       if (step.kind === "job") return job(step.job);
-      return (
-        step.kind === "call" || contact(step.who)?.meetings.some((m) => m.id === step.meeting)
-      );
+      return step.kind === "call" || contact(step.who)?.meetings.some((m) => m.id === step.meeting);
     }) &&
     (game.phase !== "fax" || day.faxes[game.fax ?? -1] !== undefined) &&
     (game.phase !== "visit" || pack.visit.some((stop) => stop.id === game.stop)) &&

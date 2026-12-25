@@ -5,18 +5,19 @@ import {
   begin,
   choose,
   dayOf,
+  destinations,
   free,
+  go,
   jobView,
   newGame,
   next,
   onDuty,
-  openTown,
   scenes,
   send,
   startDay,
   talkTo,
+  toYou,
   verdict,
-  YOU,
   type DispatchState,
 } from "./rules";
 
@@ -33,29 +34,50 @@ type Random = () => number;
 type Send = (s: DispatchState, r: Random) => DispatchState;
 const one = <T>(list: T[], r: Random): T => list[Math.floor(r() * list.length)]!;
 
+/** Goes somewhere in person, until there is no time left: to a place from `list`, if it has any. */
+const walk = (
+  start: DispatchState,
+  places: number,
+  choose: (list: ReturnType<typeof destinations>) => ReturnType<typeof destinations>[number],
+) => {
+  let s = toYou(pack, start);
+  for (let i = 0; i < places; i++) {
+    const open = destinations(pack, s).filter((d) => !d.turn && !d.taken && !d.closed);
+    if (open.length) s = go(pack, s, choose(open));
+  }
+  return s;
+};
+const places = (s: DispatchState) => dayOf(pack, s.day)!.you;
+
 /** Sends everybody somewhere without looking. Now and then the player stays at the phone. */
 const careless: Send = (start, r) => {
   let s = start;
-  const stays = r() < 0.2;
-  const people = () => free(pack, s).filter((who) => who !== YOU || !stays);
   const jobs = () => s.jobs.filter((id) => !s.sent[id]);
-  while (people().length && jobs().length) s = send(pack, s, one(jobs(), r), one(people(), r));
-  return s;
+  while (free(pack, s).length && jobs().length)
+    s = send(pack, s, one(jobs(), r), one(free(pack, s), r));
+  const stays = places(s) > 1 && r() < 0.25;
+  return walk(s, places(s) - (stays ? 1 : 0), (list) => one(list, r));
+};
+/** The same, but in person only to people in the city, as long as somebody has time. */
+const curious: Send = (start, r) => {
+  const s = careless(start, r);
+  return walk({ ...s, trips: [] }, places(s), (list) => {
+    const people = list.filter((d) => d.kind === "person");
+    return one(people.length ? people : list, r);
+  });
 };
 /** Goes through the list from the top and sends the person who fits best. */
-const sensible: Send = (start) => {
+const sensible: Send = (start, r) => {
   const rank = { good: 0, maybe: 1, risky: 3 };
   let s = start;
   for (const job of s.jobs) {
     const people = jobView(pack, s, job).people.filter((p) => free(pack, s).includes(p.id));
-    const best = people.sort(
-      (a, b) => (a.fit ? rank[a.fit] : 1.5) - (b.fit ? rank[b.fit] : 1.5),
-    )[0];
-    if (best) s = send(pack, s, job, best.id);
+    const best = people.sort((a, b) => rank[a.fit] - rank[b.fit])[0];
+    if (best && best.fit !== "risky") s = send(pack, s, job, best.id);
   }
-  return s;
+  return walk(s, places(s), (list) => one(list, r));
 };
-/** Sends one person a day and lets the rest wait. */
+/** Sends one person a day, visits nobody and lets the rest wait. */
 const lazy: Send = (s, r) => send(pack, s, one(s.jobs, r), one(onDuty(pack, s), r));
 
 function play(
@@ -68,12 +90,14 @@ function play(
   let s = begin(pack, choose(pack, newGame(pack, seen), pack.faces[0]!));
   for (let i = 0; i < 300 && s.phase !== "end"; i++) {
     look?.(s);
-    if (s.phase === "paper") s = openTown(s);
-    else if (s.phase === "town") s = startDay(pack, how(s, r));
+    if (s.phase === "town") s = startDay(pack, how(s, r));
     else if (s.phase === "evening")
       s = talkTo(pack, s, Math.floor(r() * dayOf(pack, s.day)!.evening.length));
-    else if (s.now?.waiting) s = answer(pack, s, one(s.now.waiting, r).index);
-    else s = next(pack, s);
+    else if (s.now?.waiting) {
+      const { id, waiting } = s.now;
+      const fresh = waiting.filter(({ index }) => !s.seen.includes(`${id}/${index}`));
+      s = answer(pack, s, one(fresh.length ? fresh : waiting, r).index);
+    } else s = next(pack, s);
   }
   return s;
 }
@@ -83,17 +107,20 @@ const share = (all: DispatchState[], test: (s: DispatchState) => boolean) =>
   all.filter(test).length / all.length;
 
 describe("playing the three days", () => {
-  it("always reaches an ending, with one job too many every day", () => {
+  it("always reaches an ending, with as many jobs as the team and the player can do", () => {
     const lists = new Set<string>();
     const all = games(careless, 300, (s) => {
       if (s.phase !== "town") return;
-      lists.add(`Day ${s.day}: ${s.jobs.length} jobs, ${onDuty(pack, s).length} people`);
+      lists.add(
+        `Day ${s.day}: ${s.jobs.length} jobs, ${onDuty(pack, s).length} + ${places(s)} people`,
+      );
     });
     expect(all.every((s) => s.phase === "end")).toBe(true);
     expect([...lists].sort()).toEqual([
-      "Day 1: 4 jobs, 3 people",
-      "Day 2: 5 jobs, 4 people",
-      "Day 3: 6 jobs, 5 people",
+      "Day 1: 4 jobs, 3 + 1 people",
+      "Day 2: 5 jobs, 3 + 2 people",
+      "Day 3: 5 jobs, 4 + 2 people",
+      "Day 3: 6 jobs, 4 + 2 people",
     ]);
   });
 
@@ -107,7 +134,8 @@ describe("playing the three days", () => {
 
   it("can show every scene that was written to somebody who plays again and again", () => {
     let seen: string[] = [];
-    for (let i = 0; i < 1500; i++) seen = play(careless, i + 1, undefined, seen).seen;
+    for (let i = 0; i < 2500; i++)
+      seen = play(i % 2 ? careless : curious, i + 1, undefined, seen).seen;
     expect(scenes(pack).filter((id) => !seen.includes(id))).toEqual([]);
   });
 

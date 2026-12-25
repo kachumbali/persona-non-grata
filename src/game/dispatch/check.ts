@@ -301,9 +301,13 @@ export function checkDispatch(pack: DispatchPack, portraits: Set<string>): Dispa
     known("place", places, contact.place, "contacts", i, "place");
     known("check", checks, contact.check, "contacts", i, "check");
     if (contact.meetings.every((meeting) => meeting.when))
-      error(["contacts", i, "meetings"], "Nothing for a first visit: every meeting has a condition");
+      error(
+        ["contacts", i, "meetings"],
+        "Nothing for a first visit: every meeting has a condition",
+      );
     contact.meetings.forEach(({ id }, m) => {
-      if (meetings.has(id)) error(["contacts", i, "meetings", m, "id"], `Duplicate meeting "${id}"`);
+      if (meetings.has(id))
+        error(["contacts", i, "meetings", m, "id"], `Duplicate meeting "${id}"`);
       meetings.add(id);
     });
   });

@@ -19,6 +19,15 @@
         "got": "A permit, but for a ship",
         "set": {
           "permit": "ship"
+        },
+        "memory": {
+          "who": "ndao",
+          "what": "Your Anselm praised every one of his stamps.",
+          "likes": 1,
+          "tells": {
+            "text": "“Your Anselm has praised every one of my stamps,” Director Ndao tells the adviser. “I have eleven. He remembers them all.”",
+            "c": 1
+          }
         }
       },
       "bianca": {
@@ -32,6 +41,14 @@
         "o": -1,
         "set": {
           "permit": "ok"
+        },
+        "memory": {
+          "who": "ndao",
+          "what": "Your colonel stood in front of him until he signed.",
+          "likes": -1,
+          "tells": {
+            "text": "“Your colonel stood in front of my desk until I signed,” Director Ndao tells the adviser. “I have ordered a bigger desk.”"
+          }
         }
       },
       "sola": {
@@ -46,6 +63,67 @@
           "permit": "ok"
         }
       }
+    },
+    "you": {
+      "ask": {
+        "text": "“Why does your plane want to land in our country?” asks Director Ndao. He holds the stamp in the air and waits for your answer."
+      },
+      "answers": [
+        {
+          "say": "“Because it cannot stay in the air.”",
+          "then": "Director Ndao looks out of the window and thinks about this for a while. “That is logical,” he says, and stamps the permit.",
+          "got": "Landing permit",
+          "set": {
+            "permit": "ok"
+          },
+          "memory": {
+            "who": "ndao",
+            "what": "You gave him a logical answer.",
+            "likes": 1,
+            "tells": {
+              "text": "“I asked why the plane wants to land here,” Director Ndao tells the adviser. “I got a logical answer. I wrote down the date.”",
+              "c": 1
+            }
+          }
+        },
+        {
+          "say": "“Because your country is so beautiful.”",
+          "things": ["permit-ship"],
+          "then": "Director Ndao goes red and stamps at once. Only outside you see that he was too happy to look at the form. It is a permit for a ship.",
+          "got": "A permit, but for a ship",
+          "o": 1,
+          "set": {
+            "permit": "ship"
+          },
+          "memory": {
+            "who": "ndao",
+            "what": "You said that his country is beautiful.",
+            "likes": 1,
+            "tells": {
+              "text": "“This person finds our country beautiful,” Director Ndao tells the adviser. “And you?” The adviser says something nice, too.",
+              "c": 1
+            }
+          }
+        },
+        {
+          "say": "“That is a secret.”",
+          "then": "“Then the stamp is a secret, too,” says Director Ndao and puts it back into the drawer. Capital is proud of you.",
+          "got": "No landing permit",
+          "c": 1,
+          "set": {
+            "permit": "none"
+          },
+          "memory": {
+            "who": "ndao",
+            "what": "You did not tell him why the plane wants to land.",
+            "likes": -1,
+            "tells": {
+              "text": "“I asked this person a simple question,” Director Ndao tells the adviser. “I am still waiting for the answer.”",
+              "c": -1
+            }
+          }
+        }
+      ]
     },
     "left": {
       "say": [
@@ -109,6 +187,43 @@
         }
       }
     },
+    "you": {
+      "ask": {
+        "text": "“The diesel costs three hundred,” says Ketu, our cook. “Only Pavel has the embassy’s bank card, and he is on holiday at the beach. How do we pay?”"
+      },
+      "answers": [
+        {
+          "say": "“Call Pavel at the beach.”",
+          "things": ["phone"],
+          "then": "Pavel first reads you the rule that he may not work at the beach. Then he reads you the number of the card. The diesel comes at three.",
+          "got": "Power",
+          "set": {
+            "power": "ok"
+          }
+        },
+        {
+          "say": "“With the Ambassador’s wine.”",
+          "things": ["wine", "barrels"],
+          "then": "Twelve bottles for six barrels. The man from the petrol station sings all the way home. The Ambassador will count the bottles one day.",
+          "got": "Power, for twelve bottles",
+          "c": -1,
+          "o": 1,
+          "set": {
+            "power": "ok"
+          }
+        },
+        {
+          "say": "“We do not pay. We switch everything off.”",
+          "things": ["lamp"],
+          "then": "You switch off the fridge, the radio and all the lamps except one. Now the diesel is enough until the adviser has gone home.",
+          "got": "One lamp for the whole embassy",
+          "c": 1,
+          "set": {
+            "power": "saved"
+          }
+        }
+      ]
+    },
     "left": {
       "say": [
         "Nobody buys diesel. At eight the lights go out.",
@@ -143,6 +258,15 @@
         "o": 1,
         "set": {
           "police": "ok"
+        },
+        "memory": {
+          "who": "bako",
+          "what": "Your Anselm gave a speech about his plaque.",
+          "likes": 1,
+          "tells": {
+            "text": "“The speech about my plaque hangs in my office, in gold,” Bako tells the adviser. “Your Anselm understands me.”",
+            "c": 1
+          }
         }
       },
       "bianca": {
@@ -155,6 +279,15 @@
         "got": "Police escort",
         "set": {
           "police": "ok"
+        },
+        "memory": {
+          "who": "bako",
+          "what": "Your colonel searched his flowers for bombs.",
+          "likes": 1,
+          "tells": {
+            "text": "“Your colonel searched my flowers for bombs,” Bako tells the adviser. “No other country takes me so seriously.”",
+            "c": 1
+          }
         }
       },
       "sola": {
@@ -169,8 +302,65 @@
         "o": -1,
         "set": {
           "plaque": "wrong"
+        },
+        "memory": {
+          "who": "bako",
+          "what": "Sola told him that his name was spelled wrong.",
+          "likes": -1
         }
       }
+    },
+    "you": {
+      "ask": {
+        "text": "Deputy Foreign Minister Bako pulls a cloth away. There is the plaque with his own name on it. Everybody claps and then looks at you. “You are a diplomat,” says Bako. “Say something about it.”"
+      },
+      "answers": [
+        {
+          "say": "“It is the most beautiful plaque in the city.”",
+          "things": ["plaque", "police"],
+          "then": "“Only in the city?” asks Bako. He is a little hurt. But he promises a police escort for the adviser’s car.",
+          "got": "Police escort",
+          "set": {
+            "police": "ok"
+          },
+          "memory": {
+            "who": "bako",
+            "what": "You called his plaque the most beautiful in the city.",
+            "likes": 1,
+            "tells": {
+              "text": "“They say that my plaque is the most beautiful in the city,” Bako tells the adviser. “I am working on the rest of the country.”",
+              "c": 1
+            }
+          }
+        },
+        {
+          "say": "“I have no words.”",
+          "things": ["plaque", "police"],
+          "then": "Bako waits for more. Nothing comes. Slowly his eyes fill with tears. “Nobody has ever said it like this,” he says. You get a police escort.",
+          "got": "Police escort",
+          "o": 1,
+          "set": {
+            "police": "ok"
+          }
+        },
+        {
+          "say": "“Who has paid for it?”",
+          "things": ["bicycle"],
+          "then": "“The police,” says Bako before he can stop himself. Now the police have no money for petrol. You get your escort, but on bicycles.",
+          "got": "Police escort, on bicycles",
+          "set": {
+            "police": "bikes"
+          },
+          "memory": {
+            "who": "bako",
+            "what": "You asked who had paid for his plaque.",
+            "likes": -1,
+            "tells": {
+              "text": "“This person asks who pays for things,” Bako tells the adviser. “In front of people. I say this as a friend: be careful.”"
+            }
+          }
+        }
+      ]
     },
     "left": {
       "say": [
@@ -181,6 +371,15 @@
       "o": -2,
       "set": {
         "police": "none"
+      },
+      "memory": {
+        "who": "bako",
+        "what": "Nobody from your embassy came to his ceremony.",
+        "likes": -1,
+        "tells": {
+          "text": "“I unveiled a plaque this week,” Bako tells the adviser. “Ask your embassy how it was. They do not know.”",
+          "c": -1
+        }
       }
     }
   },
@@ -218,6 +417,14 @@
         "got": "No article",
         "set": {
           "press": "quiet"
+        },
+        "memory": {
+          "who": "ruth",
+          "what": "Your colonel took her notebook.",
+          "likes": -1,
+          "tells": {
+            "text": "“I could tell you a lot about this embassy,” Ruth tells the adviser. “It is all in my notebook. Your colonel has it.”"
+          }
         }
       },
       "sola": {
@@ -231,8 +438,71 @@
         "c": 2,
         "set": {
           "press": "ok"
+        },
+        "memory": {
+          "who": "ruth",
+          "what": "Sola told her the truth.",
+          "likes": 1,
+          "tells": {
+            "text": "“This embassy told me that it was not ready,” Ruth tells the adviser. “Since then I believe everything it says.”",
+            "c": 1
+          }
         }
       }
+    },
+    "you": {
+      "ask": {
+        "text": "“People tell me that your embassy is not ready for the Minister,” says the journalist Ruth Vale. Her pen is already on the paper. “Is that true?”"
+      },
+      "answers": [
+        {
+          "say": "“Yes. But we are working on it.”",
+          "then": "Ruth crosses out her headline. “Now I have nothing left to discover,” she says. She writes a small, friendly article.",
+          "got": "An honest article",
+          "c": 1,
+          "set": {
+            "press": "ok"
+          },
+          "memory": {
+            "who": "ruth",
+            "what": "You told her the truth at once.",
+            "likes": 1,
+            "tells": {
+              "text": "“I asked a question, and the answer was yes,” Ruth tells the adviser. “I had prepared for three hours. It took one minute.”",
+              "c": 1
+            }
+          }
+        },
+        {
+          "say": "“We are more ready than Valdoria.”",
+          "then": "Now it is an article about the embassy of Valdoria. Their Ambassador calls you at seven in the morning. It is not a nice call.",
+          "got": "An article about somebody else",
+          "o": -1,
+          "c": 1,
+          "set": {
+            "press": "valdoria"
+          }
+        },
+        {
+          "say": "“Who says that?”",
+          "things": ["phone", "newspaper"],
+          "then": "“Your own intern,” says Ruth. “He is very friendly on the phone. He told me everything, and then he asked me how I am.”",
+          "got": "A bad headline",
+          "c": -1,
+          "set": {
+            "press": "bad"
+          },
+          "memory": {
+            "who": "ruth",
+            "what": "You wanted to know who talks to her.",
+            "likes": -1,
+            "tells": {
+              "text": "“This person wanted to know who talks to me,” Ruth tells the adviser. “Everybody does. You are talking to me, too.”",
+              "c": -1
+            }
+          }
+        }
+      ]
     },
     "left": {
       "say": [
@@ -243,6 +513,15 @@
       "c": -2,
       "set": {
         "press": "bad"
+      },
+      "memory": {
+        "who": "ruth",
+        "what": "She called you for six hours, and nobody answered.",
+        "likes": -1,
+        "tells": {
+          "text": "“I called this embassy for six hours,” Ruth tells the adviser. “I now know the music by heart.” She sings it.",
+          "c": -1
+        }
       }
     }
   },
@@ -251,26 +530,52 @@
     "place": "ministry",
     "host": "ndao",
     "things": ["permit"],
-    "title": "Get the landing permit after all",
-    "text": "The adviser’s plane still may not land here, because we have no landing permit. Director Ndao signs until noon, and the queue at his door is now very long.",
-    "skip": "If nobody goes: the plane has to land somewhere else.",
     "when": {
       "permit": "none"
     },
+    "title": "Get the landing permit after all",
+    "text": "The adviser’s plane still may not land here, because we have no landing permit. Director Ndao signs until noon, and the queue at his door is now very long.",
+    "skip": "If nobody goes: the plane has to land somewhere else.",
     "who": {
-      "anselm": {
-        "fit": "maybe",
-        "why": "He is very polite. So is Ndao. It could take all day.",
-        "say": [
-          "Anselm and Director Ndao pay each other compliments for two hours.",
-          "At one minute to noon Ndao signs a permit without reading it. It is a permit for a ship."
-        ],
-        "things": ["permit-ship"],
-        "got": "A permit, but for a ship",
-        "set": {
-          "permit": "ship"
+      "anselm": [
+        {
+          "when": {
+            "mood.ndao": "good"
+          },
+          "fit": "good",
+          "why": "Ndao likes you. That helps Anselm, too.",
+          "say": [
+            "“Are you from the same embassy?” Director Ndao asks Anselm. He is in a good mood, because he likes you.",
+            "He signs the landing permit. This time he even reads it first."
+          ],
+          "got": "Landing permit",
+          "set": {
+            "permit": "ok"
+          }
+        },
+        {
+          "fit": "maybe",
+          "why": "He is very polite. So is Ndao. It could take all day.",
+          "say": [
+            "Anselm and Director Ndao pay each other compliments for two hours.",
+            "At one minute to noon Ndao signs a permit without reading it. It is a permit for a ship."
+          ],
+          "things": ["permit-ship"],
+          "got": "A permit, but for a ship",
+          "set": {
+            "permit": "ship"
+          },
+          "memory": {
+            "who": "ndao",
+            "what": "Your Anselm praised every one of his stamps.",
+            "likes": 1,
+            "tells": {
+              "text": "“Your Anselm has praised every one of my stamps,” Director Ndao tells the adviser. “I have eleven. He remembers them all.”",
+              "c": 1
+            }
+          }
         }
-      },
+      ],
       "bianca": {
         "fit": "maybe",
         "why": "She will get it. She will not wait in line for it.",
@@ -282,6 +587,14 @@
         "o": -1,
         "set": {
           "permit": "ok"
+        },
+        "memory": {
+          "who": "ndao",
+          "what": "Your colonel stood in front of him until he signed.",
+          "likes": -1,
+          "tells": {
+            "text": "“Your colonel stood in front of my desk until I signed,” Director Ndao tells the adviser. “I have ordered a bigger desk.”"
+          }
         }
       },
       "sola": {
@@ -307,6 +620,15 @@
         "o": 1,
         "set": {
           "permit": "ok"
+        },
+        "memory": {
+          "who": "ndao",
+          "what": "Your Pavel brought his own chair, and he stamped it.",
+          "likes": 1,
+          "tells": {
+            "text": "“Pavel owns the only chair in this country with my stamp on it,” Director Ndao tells the adviser. “It is a very correct chair.”",
+            "c": 1
+          }
         }
       }
     },
@@ -322,6 +644,15 @@
           "o": 1,
           "set": {
             "permit": "ok"
+          },
+          "memory": {
+            "who": "ndao",
+            "what": "You waited four hours and did not complain.",
+            "likes": 1,
+            "tells": {
+              "text": "“This person waited four hours for me,” Director Ndao tells the adviser. “After ten minutes I was free. But I wanted to see it.”",
+              "c": 1
+            }
           }
         },
         {
@@ -332,6 +663,15 @@
           "o": -1,
           "set": {
             "permit": "none"
+          },
+          "memory": {
+            "who": "ndao",
+            "what": "You asked him whether he knows who you are.",
+            "likes": -1,
+            "tells": {
+              "text": "“This person asked me: ‘Do you know who I am?’” Director Ndao tells the adviser. “Now I ask you. Do you know?”",
+              "c": -1
+            }
           }
         },
         {
@@ -362,12 +702,12 @@
     "place": "harbour",
     "host": "harbour",
     "things": ["ship"],
-    "title": "Explain the ship to the harbour",
-    "text": "Our landing permit is for a ship, not for a plane. So the harbour master has kept the best place in the harbour free for us. He asks when our ship comes.",
-    "skip": "If nobody goes: he waits for a ship, and the plane has the wrong permit.",
     "when": {
       "permit": "ship"
     },
+    "title": "Explain the ship to the harbour",
+    "text": "Our landing permit is for a ship, not for a plane. So the harbour master has kept the best place in the harbour free for us. He asks when our ship comes.",
+    "skip": "If nobody goes: he waits for a ship, and the plane has the wrong permit.",
     "who": {
       "anselm": {
         "fit": "risky",
@@ -474,12 +814,12 @@
     "host": "ketu",
     "things": ["candle"],
     "dark": true,
-    "title": "Get the lights back on",
-    "text": "The embassy has no power, because we have no diesel. The fax is dead, and Ketu, our cook, works by candlelight. The adviser must not see this.",
-    "skip": "If nobody goes: she visits a dark embassy.",
     "when": {
       "power": "off"
     },
+    "title": "Get the lights back on",
+    "text": "The embassy has no power, because we have no diesel. The fax is dead, and Ketu, our cook, works by candlelight. The adviser must not see this.",
+    "skip": "If nobody goes: she visits a dark embassy.",
     "who": {
       "anselm": {
         "fit": "risky",
@@ -592,12 +932,12 @@
     "id": "army",
     "place": "embassy",
     "things": ["barrels-army"],
-    "title": "Talk to the army about its diesel",
-    "text": "Bianca took six barrels of diesel from the army without asking. The army has noticed. A sergeant stands at our gate and wants them back today.",
-    "skip": "If nobody goes: he takes them, and the lights go out.",
     "when": {
       "power": "army"
     },
+    "title": "Talk to the army about its diesel",
+    "text": "Bianca took six barrels of diesel from the army without asking. The army has noticed. A sergeant stands at our gate and wants them back today.",
+    "skip": "If nobody goes: he takes them, and the lights go out.",
     "who": {
       "anselm": {
         "fit": "good",
@@ -706,13 +1046,13 @@
     "place": "harbour",
     "host": "shop",
     "things": ["rocket"],
-    "title": "Find some fireworks",
-    "text": "Anselm told the newspaper that there will be fireworks when the adviser arrives. Now the whole city wants to come and watch. We have no fireworks, and the only shop is at the harbour.",
-    "skip": "If nobody goes: the whole city waits for nothing.",
     "when": {
       "press": "fireworks",
       "fire": ["", "none"]
     },
+    "title": "Find some fireworks",
+    "text": "Anselm told the newspaper that there will be fireworks when the adviser arrives. Now the whole city wants to come and watch. We have no fireworks, and the only shop is at the harbour.",
+    "skip": "If nobody goes: the whole city waits for nothing.",
     "who": {
       "anselm": {
         "fit": "risky",
@@ -816,12 +1156,12 @@
     "place": "press",
     "host": "ruth",
     "things": ["newspaper"],
-    "title": "Get a better article",
-    "text": "The newspaper wrote that we are not ready and that we do not answer the phone. Capital has read it. Ruth Vale still waits in the press club for somebody from the embassy.",
-    "skip": "If nobody goes: she writes part two.",
     "when": {
       "press": "bad"
     },
+    "title": "Get a better article",
+    "text": "The newspaper wrote that we are not ready and that we do not answer the phone. Capital has read it. Ruth Vale still waits in the press club for somebody from the embassy.",
+    "skip": "If nobody goes: she writes part two.",
     "who": {
       "anselm": {
         "fit": "risky",
@@ -848,6 +1188,14 @@
         "got": "No second article",
         "set": {
           "press": "quiet"
+        },
+        "memory": {
+          "who": "ruth",
+          "what": "Your colonel took her notebook.",
+          "likes": -1,
+          "tells": {
+            "text": "“I could tell you a lot about this embassy,” Ruth tells the adviser. “It is all in my notebook. Your colonel has it.”"
+          }
         }
       },
       "sola": {
@@ -861,6 +1209,15 @@
         "c": 2,
         "set": {
           "press": "ok"
+        },
+        "memory": {
+          "who": "ruth",
+          "what": "Sola told her why nobody had come.",
+          "likes": 2,
+          "tells": {
+            "text": "“This embassy has more jobs than people,” Ruth tells the adviser. “So does my newspaper. We understand each other.”",
+            "c": 1
+          }
         }
       },
       "pavel": {
@@ -875,6 +1232,15 @@
         "c": 2,
         "set": {
           "press": "ok"
+        },
+        "memory": {
+          "who": "ruth",
+          "what": "Your Pavel read her a list with 212 points.",
+          "likes": 1,
+          "tells": {
+            "text": "“Do not ask Pavel for the list,” Ruth tells the adviser. “I got to point ninety. I still dream of point ninety.”",
+            "c": 1
+          }
         }
       }
     },
@@ -890,6 +1256,15 @@
           "c": 2,
           "set": {
             "press": "ok"
+          },
+          "memory": {
+            "who": "ruth",
+            "what": "You were the first who said no to her.",
+            "likes": 2,
+            "tells": {
+              "text": "“For eleven years I waited for an embassy to say no,” Ruth tells the adviser. “Then this person came. It was a beautiful no.”",
+              "c": 1
+            }
           }
         },
         {
@@ -907,6 +1282,15 @@
           "c": -1,
           "set": {
             "press": "bad"
+          },
+          "memory": {
+            "who": "ruth",
+            "what": "You said “No comment” and looked good.",
+            "likes": -1,
+            "tells": {
+              "text": "“I asked this person a question and got a very good photo,” Ruth tells the adviser. “But I had wanted an answer.”",
+              "c": -1
+            }
           }
         }
       ]
@@ -926,12 +1310,12 @@
     "place": "golf",
     "host": "bako",
     "things": ["plaque"],
-    "title": "Say sorry to Bako",
-    "text": "Nobody from the embassy came to the ceremony of Deputy Foreign Minister Bako. He is offended, and he has cancelled the police escort for the adviser’s car.",
-    "skip": "If nobody goes: there is no police escort.",
     "when": {
       "police": "none"
     },
+    "title": "Say sorry to Bako",
+    "text": "Nobody from the embassy came to the ceremony of Deputy Foreign Minister Bako. He is offended, and he has cancelled the police escort for the adviser’s car.",
+    "skip": "If nobody goes: there is no police escort.",
     "who": {
       "anselm": {
         "fit": "good",
@@ -945,6 +1329,15 @@
         "o": 1,
         "set": {
           "police": "ok"
+        },
+        "memory": {
+          "who": "bako",
+          "what": "Your Anselm said sorry for forty minutes.",
+          "likes": 2,
+          "tells": {
+            "text": "“Nobody says sorry like your Anselm,” Bako tells the adviser. “I am thinking about being offended again.”",
+            "c": 1
+          }
         }
       },
       "bianca": {
@@ -971,6 +1364,15 @@
         "o": -1,
         "set": {
           "police": "none"
+        },
+        "memory": {
+          "who": "bako",
+          "what": "Sola did not want to talk to his plaque.",
+          "likes": -1,
+          "tells": {
+            "text": "“Your Sola does not talk to my plaque,” Bako tells the adviser. “I have told the plaque not to worry.”",
+            "c": -1
+          }
         }
       },
       "pavel": {
@@ -1000,6 +1402,11 @@
           "got": "Police escort",
           "set": {
             "police": "ok"
+          },
+          "memory": {
+            "who": "bako",
+            "what": "You said sorry, and he enjoyed it.",
+            "likes": 1
           }
         },
         {
@@ -1010,6 +1417,15 @@
           "o": 1,
           "set": {
             "police": "ok"
+          },
+          "memory": {
+            "who": "bako",
+            "what": "You looked at his plaque for an hour.",
+            "likes": 2,
+            "tells": {
+              "text": "“This person knows every screw of my plaque,” Bako tells the adviser. “Ask about the third one. It is a wonderful story.”",
+              "c": 1
+            }
           }
         },
         {
@@ -1019,6 +1435,15 @@
           "o": -1,
           "set": {
             "police": "none"
+          },
+          "memory": {
+            "who": "bako",
+            "what": "You called his plaque small.",
+            "likes": -1,
+            "tells": {
+              "text": "“This person thinks that my plaque is small,” Bako tells the adviser. “From tomorrow you can see it from your plane.”",
+              "c": -1
+            }
           }
         }
       ]
@@ -1040,15 +1465,15 @@
     "place": "road",
     "host": "driver",
     "things": ["car"],
+    "when": {
+      "road": ""
+    },
     "title": "Test the road from the airport",
     "text": "The adviser wants to be at the embassy twenty minutes after she lands. Nobody has ever tried this. She lands at six in the evening, when the whole city drives home.",
     "skip": "If nobody goes: we have to do it tomorrow.",
     "again": {
       "text": "Nobody has tested the road from the airport yet. The adviser lands today at six, when the whole city drives home, and she wants to be here twenty minutes later.",
       "skip": "If nobody goes: we find out together with her."
-    },
-    "when": {
-      "road": ""
     },
     "who": {
       "anselm": {
@@ -1151,15 +1576,15 @@
     "place": "ministry",
     "host": "ndao",
     "things": ["chair"],
+    "when": {
+      "seating": ""
+    },
     "title": "Decide who sits where at dinner",
     "text": "We give a dinner for the adviser tomorrow evening. Eleven guests are invited, but our table has nine chairs. Director Ndao at the Foreign Ministry has to agree to the seating plan.",
     "skip": "If nobody goes: we have to do it tomorrow.",
     "again": {
       "text": "We give a dinner for the adviser tonight. Eleven guests are invited, but our table has nine chairs. Director Ndao at the Foreign Ministry still has no seating plan from us.",
       "skip": "If nobody goes: Director Ndao decides alone."
-    },
-    "when": {
-      "seating": ""
     },
     "who": {
       "anselm": {
@@ -1211,6 +1636,11 @@
         "o": 1,
         "set": {
           "seating": "perfect"
+        },
+        "memory": {
+          "who": "ndao",
+          "what": "Your Pavel gave him a seating plan without mistakes.",
+          "likes": 1
         }
       }
     },
@@ -1226,6 +1656,15 @@
           "o": 1,
           "set": {
             "seating": "perfect"
+          },
+          "memory": {
+            "who": "ndao",
+            "what": "You wanted to stand at dinner, together with him.",
+            "likes": 1,
+            "tells": {
+              "text": "“This person wanted to stand all evening, so that others can sit,” Director Ndao tells the adviser. “I have told my daughter about it.”",
+              "c": 1
+            }
           }
         },
         {
@@ -1235,6 +1674,14 @@
           "o": -1,
           "set": {
             "seating": "ndao"
+          },
+          "memory": {
+            "who": "ndao",
+            "what": "You wanted his daughter to stand at dinner.",
+            "likes": -1,
+            "tells": {
+              "text": "“My daughter is sitting very well,” Director Ndao tells the adviser, and he looks at you. The adviser writes down that chairs are important."
+            }
           }
         },
         {
@@ -1288,7 +1735,15 @@
           "The others accept everything he wants and go to lunch. Our name comes first."
         ],
         "got": "Our name, in first place",
-        "c": 2
+        "c": 2,
+        "memory": {
+          "who": "celeste",
+          "what": "Your Anselm talked about a comma until lunch.",
+          "likes": -1,
+          "tells": {
+            "text": "“Your Anselm won a comma from us,” Celeste tells the adviser. “We all miss it.”"
+          }
+        }
       },
       "bianca": {
         "fit": "maybe",
@@ -1298,16 +1753,58 @@
           "Nobody objects. It is the shortest meeting the EU has ever had here."
         ],
         "got": "Our name",
-        "c": 1
+        "c": 1,
+        "memory": {
+          "who": "celeste",
+          "what": "Your colonel ended her meeting after nine minutes.",
+          "likes": 1,
+          "tells": {
+            "text": "“May we keep your colonel?” Celeste asks the adviser. “With her our meeting took nine minutes. Some of us saw our children.”",
+            "c": 1
+          }
+        }
       },
-      "sola": {
-        "fit": "risky",
-        "why": "She will ask what the statement is good for.",
+      "sola": [
+        {
+          "when": {
+            "mood.celeste": "good"
+          },
+          "fit": "good",
+          "why": "Celeste likes you, so Sola may ask anything.",
+          "say": [
+            "“What is this statement good for?” asks Sola. Celeste Norren laughs, because she likes your embassy.",
+            "She lets Sola write it again. Now it is half as long, and our name is in it twice."
+          ],
+          "got": "Our name, twice",
+          "c": 2
+        },
+        {
+          "fit": "risky",
+          "why": "She will ask what the statement is good for.",
+          "say": [
+            "Sola asks what the statement is good for. Nobody knows.",
+            "They decide not to publish it. No country is named, so no country is missing."
+          ],
+          "got": "No statement at all",
+          "memory": {
+            "who": "celeste",
+            "what": "Sola asked what her statement is good for.",
+            "likes": -1,
+            "tells": {
+              "text": "“Somebody from your embassy asked what our statements are good for,” Celeste tells the adviser. “We now have a meeting about it, every Monday.”"
+            }
+          }
+        }
+      ],
+      "pavel": {
+        "fit": "good",
+        "why": "He has his own sign with our name.",
         "say": [
-          "Sola asks what the statement is good for. Nobody knows.",
-          "They decide not to publish it. No country is named, so no country is missing."
+          "Pavel has brought a sign with our name and four screws. He screws it to the table.",
+          "Now our name is in the statement. It is also on the table, for the next twenty years."
         ],
-        "got": "No statement at all"
+        "got": "Our name, with four screws",
+        "c": 1
       }
     },
     "you": {
@@ -1325,13 +1822,30 @@
           "say": "“We have a comment.”",
           "then": "You talk about paragraph four until they give you paragraph five as well. Nobody thanks you, and lunch is cold.",
           "got": "Our name, and paragraph five",
-          "c": 2
+          "c": 2,
+          "memory": {
+            "who": "celeste",
+            "what": "You talked about paragraph four until lunch was cold.",
+            "likes": -1,
+            "tells": {
+              "text": "“Your embassy has a lot of comments,” Celeste tells the adviser. “We have given it a paragraph of its own.”"
+            }
+          }
         },
         {
           "say": "“What does it say?”",
           "then": "It turns out that nobody has read it. The meeting starts again from the beginning, and in the end our name is forgotten.",
           "got": "Our name is missing",
-          "c": -1
+          "c": -1,
+          "memory": {
+            "who": "celeste",
+            "what": "You asked what the statement says. Nobody knew.",
+            "likes": 1,
+            "tells": {
+              "text": "“This person asked what our statement says,” Celeste tells the adviser. “It was the most dangerous question of the year.”",
+              "c": 1
+            }
+          }
         }
       ]
     },
@@ -1349,12 +1863,12 @@
     "place": "hotel",
     "host": "manager",
     "things": ["bed", "wedding"],
-    "title": "Save the adviser’s hotel room",
-    "text": "The best hotel in the city has given the adviser’s room to a wedding that lasts three days. Somebody has to talk to the hotel today, or she has no bed.",
-    "skip": "If nobody goes: she sleeps at the embassy, with the cat.",
     "when": {
       "bed": ""
     },
+    "title": "Save the adviser’s hotel room",
+    "text": "The best hotel in the city has given the adviser’s room to a wedding that lasts three days. Somebody has to talk to the hotel today, or she has no bed.",
+    "skip": "If nobody goes: she sleeps at the embassy, with the cat.",
     "who": {
       "anselm": {
         "fit": "maybe",
@@ -1577,20 +2091,63 @@
     "text": "Our wine for tonight’s dinner is still on a ship. Marcel Deux, who can get anything, has forty bottles in his bar. He wants an answer by noon, and no questions.",
     "skip": "If nobody goes: there is only water tonight.",
     "who": {
-      "anselm": {
-        "fit": "risky",
-        "why": "He buys whatever somebody shows him.",
-        "say": [
-          "Anselm comes back with the wine, a carpet and a small boat.",
-          "Marcel made him a very good price for the boat. Capital will see the bill."
-        ],
-        "things": ["wine", "boat"],
-        "got": "Wine, a carpet and a boat",
-        "c": -1,
-        "set": {
-          "wine": "boat"
+      "anselm": [
+        {
+          "when": {
+            "mood.marcel": "good"
+          },
+          "fit": "good",
+          "why": "Marcel likes you. Friends of friends pay nothing.",
+          "say": [
+            "“For friends I have my own wine,” Marcel tells Anselm and opens a small door behind the bar.",
+            "It really is his own. There are fifteen bottles, and he does not want any money."
+          ],
+          "got": "Fifteen bottles, as a present",
+          "c": 1,
+          "set": {
+            "wine": "gift"
+          }
+        },
+        {
+          "when": {
+            "mood.marcel": "bad"
+          },
+          "fit": "risky",
+          "why": "Marcel is annoyed with you.",
+          "say": [
+            "Behind Marcel stand forty bottles. “I have no wine,” he tells Anselm, because he is annoyed with you.",
+            "Anselm believes him and thanks him for his honesty."
+          ],
+          "things": ["water"],
+          "got": "No wine",
+          "set": {
+            "wine": "water"
+          }
+        },
+        {
+          "fit": "risky",
+          "why": "He buys whatever somebody shows him.",
+          "say": [
+            "Anselm comes back with the wine, a carpet and a small boat.",
+            "Marcel made him a very good price for the boat. Capital will see the bill."
+          ],
+          "things": ["wine", "boat"],
+          "got": "Wine, a carpet and a boat",
+          "c": -1,
+          "set": {
+            "wine": "boat"
+          },
+          "memory": {
+            "who": "marcel",
+            "what": "Your Anselm bought his boat.",
+            "likes": 1,
+            "tells": {
+              "text": "“Your embassy bought a boat from me,” Marcel tells the adviser. “It has a small hole. I said that it is a window.”",
+              "c": -1
+            }
+          }
         }
-      },
+      ],
       "bianca": {
         "fit": "good",
         "why": "She will ask where the bottles come from.",
@@ -1602,6 +2159,14 @@
         "c": 1,
         "set": {
           "wine": "present"
+        },
+        "memory": {
+          "who": "marcel",
+          "what": "Your colonel gave his wine to its owner.",
+          "likes": -1,
+          "tells": {
+            "text": "“I had forty bottles, and then your colonel came,” Marcel tells the adviser. “She asked a question. I still feel cold.”"
+          }
         }
       },
       "sola": {
@@ -1615,6 +2180,14 @@
         "o": 1,
         "set": {
           "wine": "farmer"
+        },
+        "memory": {
+          "who": "marcel",
+          "what": "Sola asked him whose wine it is.",
+          "likes": -1,
+          "tells": {
+            "text": "“Your Sola asked me where my wine comes from,” Marcel tells the adviser. “I do not ask her where her questions come from.”"
+          }
         }
       },
       "pavel": {
@@ -1628,6 +2201,15 @@
         "c": 1,
         "set": {
           "wine": "receipt"
+        },
+        "memory": {
+          "who": "marcel",
+          "what": "Your Pavel asked him for his first receipt.",
+          "likes": 1,
+          "tells": {
+            "text": "“Would you like to see my receipt?” Marcel asks the adviser. It is in a frame. He carries it with him all evening.",
+            "c": 1
+          }
         }
       }
     },
@@ -1642,6 +2224,15 @@
           "got": "Forty bottles, and a debt",
           "set": {
             "wine": "debt"
+          },
+          "memory": {
+            "who": "marcel",
+            "what": "You owe him something. He has not decided what.",
+            "likes": 1,
+            "tells": {
+              "text": "“Your embassy owes me something,” Marcel tells the adviser. “I am not in a hurry. It will be something beautiful.”",
+              "c": -1
+            }
           }
         },
         {
@@ -1651,6 +2242,14 @@
           "got": "No wine",
           "set": {
             "wine": "water"
+          },
+          "memory": {
+            "who": "marcel",
+            "what": "You asked him where his wine comes from.",
+            "likes": -1,
+            "tells": {
+              "text": "“Some people ask where the wine comes from,” Marcel tells the adviser. “Those people drink water.”"
+            }
           }
         },
         {
@@ -1659,6 +2258,15 @@
           "got": "Ten bottles",
           "set": {
             "wine": "ten"
+          },
+          "memory": {
+            "who": "marcel",
+            "what": "You told him that he owes you something.",
+            "likes": 1,
+            "tells": {
+              "text": "“I owe this person something,” Marcel tells the adviser. “I do not know what it is. I have not slept since then.”",
+              "c": 1
+            }
           }
         }
       ]
@@ -1791,6 +2399,9 @@
     "place": "ministry",
     "host": "ndao",
     "things": ["cheese"],
+    "when": {
+      "cheese": "today"
+    },
     "title": "Deliver a protest",
     "text": "Capital protests against Ombrazia’s new tax on cheese. Somebody has to read the protest to Director Ndao today, with a serious face. Capital will ask how he looked.",
     "skip": "If nobody goes: Capital is angry.",
@@ -1803,7 +2414,19 @@
           "He would like to have a copy for his wall. The tax stays."
         ],
         "got": "A very friendly protest",
-        "o": 1
+        "o": 1,
+        "memory": {
+          "who": "ndao",
+          "what": "Your Anselm gave him a very polite protest.",
+          "likes": 1,
+          "tells": {
+            "text": "“Your protest hangs next to my daughter’s wedding photo,” Director Ndao tells the adviser. “Which protest?” she asks. She does not like this question.",
+            "c": -1
+          }
+        },
+        "set": {
+          "cheese": "done"
+        }
       },
       "bianca": {
         "fit": "maybe",
@@ -1814,7 +2437,19 @@
         ],
         "got": "A protest he will not forget",
         "c": 2,
-        "o": -2
+        "o": -2,
+        "memory": {
+          "who": "ndao",
+          "what": "Your colonel protested in front of his desk.",
+          "likes": -1,
+          "tells": {
+            "text": "“Was your protest about cheese or about war?” Director Ndao asks the adviser. She looks at you. Officially there was no protest.",
+            "c": -1
+          }
+        },
+        "set": {
+          "cheese": "done"
+        }
       },
       "sola": {
         "fit": "risky",
@@ -1825,17 +2460,19 @@
         ],
         "got": "A protest that nobody believes",
         "c": -1,
-        "o": 2
-      },
-      "pavel": {
-        "fit": "good",
-        "why": "He reads every word, also the small ones.",
-        "say": [
-          "Pavel reads all nineteen pages and both annexes. At annex one Director Ndao falls asleep.",
-          "Pavel reads to the end, notes the time and closes the door quietly. The protest is delivered."
-        ],
-        "got": "Protest delivered",
-        "c": 1
+        "o": 2,
+        "memory": {
+          "who": "ndao",
+          "what": "Sola told him that his cheese tax is right.",
+          "likes": 1,
+          "tells": {
+            "text": "“Your Sola likes our tax on cheese,” Director Ndao tells the adviser. “She said so when she brought the protest.” The adviser puts down her fork.",
+            "c": -1
+          }
+        },
+        "set": {
+          "cheese": "done"
+        }
       }
     },
     "you": {
@@ -1848,21 +2485,57 @@
           "then": "“Good,” he says. “I was afraid that nobody at your ministry reads our laws.” You report to Capital that he looked worried.",
           "got": "Protest delivered",
           "c": 2,
-          "o": -1
+          "o": -1,
+          "memory": {
+            "who": "ndao",
+            "what": "You protested against his tax on cheese.",
+            "likes": -1,
+            "tells": {
+              "text": "“This person protested in my office,” Director Ndao tells the adviser. “It was about cheese.” Officially there was no protest. The adviser looks at you.",
+              "c": -1
+            }
+          },
+          "set": {
+            "cheese": "done"
+          }
         },
         {
           "say": "“Officially, yes.”",
           "then": "“Then I am officially shocked,” says Director Ndao. You both look out of the window for a minute, shocked.",
           "got": "A protest between friends",
           "c": 1,
-          "o": 1
+          "o": 1,
+          "memory": {
+            "who": "ndao",
+            "what": "You were both officially shocked for a minute.",
+            "likes": 1,
+            "tells": {
+              "text": "“We were shocked together, for one minute,” Director Ndao tells the adviser about you. “It was a good minute.”",
+              "c": 1
+            }
+          },
+          "set": {
+            "cheese": "done"
+          }
         },
         {
           "say": "“I have to read it to you.”",
           "then": "At page six he offers you a chair. At page twelve he offers you cheese. It is very good cheese, and very expensive.",
           "got": "Protest delivered, slowly",
           "c": 2,
-          "o": -1
+          "o": -1,
+          "memory": {
+            "who": "ndao",
+            "what": "You read him nineteen pages about cheese.",
+            "likes": -1,
+            "tells": {
+              "text": "“This person read me nineteen pages about cheese,” Director Ndao tells the adviser. “Then I was hungry.” Officially there was no protest.",
+              "c": -1
+            }
+          },
+          "set": {
+            "cheese": "done"
+          }
         }
       ]
     },
@@ -1872,7 +2545,10 @@
         "At four Capital calls and asks how he looked. “Tall,” you say."
       ],
       "got": "No protest",
-      "c": -2
+      "c": -2,
+      "set": {
+        "cheese": "none"
+      }
     }
   },
   {
@@ -2071,17 +2747,40 @@
     "text": "Six UN agencies have built one water pump together. Now each of them wants the biggest logo on the sign. Dr Chen from the UN needs somebody neutral who decides before four.",
     "skip": "If nobody goes: the pump opens without a sign.",
     "who": {
-      "anselm": {
-        "fit": "risky",
-        "why": "He will want to add a logo.",
-        "say": [
-          "Anselm listens to all six agencies and finds a solution: a seventh logo. It is ours, and it is the biggest.",
-          "For the first time all six agree about something. They are angry with us."
-        ],
-        "got": "The biggest logo",
-        "c": 1,
-        "o": -1
-      },
+      "anselm": [
+        {
+          "when": {
+            "mood.chen": "good"
+          },
+          "fit": "good",
+          "why": "Dr Chen likes you. She will stop him in time.",
+          "say": [
+            "Anselm wants to put a seventh logo on the sign: ours. Dr Chen takes the pen out of his hand, because she likes you.",
+            "So he writes a sentence instead: “Here is water.” All six agencies agree with it."
+          ],
+          "got": "A sign with one good sentence",
+          "o": 2
+        },
+        {
+          "fit": "risky",
+          "why": "He will want to add a logo.",
+          "say": [
+            "Anselm listens to all six agencies and finds a solution: a seventh logo. It is ours, and it is the biggest.",
+            "For the first time all six agree about something. They are angry with us."
+          ],
+          "got": "The biggest logo",
+          "c": 1,
+          "o": -1,
+          "memory": {
+            "who": "chen",
+            "what": "Your Anselm put your logo on her pump.",
+            "likes": -1,
+            "tells": {
+              "text": "“Your logo is on our water pump,” Dr Chen tells the adviser. “You can see it very well. You cannot see the pump.”"
+            }
+          }
+        }
+      ],
       "bianca": {
         "fit": "maybe",
         "why": "She decides fast.",
@@ -2090,7 +2789,16 @@
           "Dr Chen says that it is the first UN sign that is easy to read."
         ],
         "got": "A sign without logos",
-        "o": 1
+        "o": 1,
+        "memory": {
+          "who": "chen",
+          "what": "Your colonel painted over six logos.",
+          "likes": 1,
+          "tells": {
+            "text": "“Six agencies had a fight, and your colonel solved it with a brush,” Dr Chen tells the adviser. “I have kept the brush.”",
+            "c": 1
+          }
+        }
       },
       "sola": {
         "fit": "good",
@@ -2100,7 +2808,16 @@
           "Now the sign has one big arrow."
         ],
         "got": "A sign that helps",
-        "o": 2
+        "o": 2,
+        "memory": {
+          "who": "chen",
+          "what": "Sola asked the people who need the water.",
+          "likes": 1,
+          "tells": {
+            "text": "“Sola asked the people what they need,” Dr Chen tells the adviser. “In six years nobody at the UN had thought of that.”",
+            "c": 1
+          }
+        }
       },
       "pavel": {
         "fit": "maybe",
@@ -2122,13 +2839,30 @@
           "say": "“The pump.”",
           "then": "Dr Chen looks at you for a long time. Then she has a big pump painted on the sign, and six very small logos.",
           "got": "A picture of a pump",
-          "o": 1
+          "o": 1,
+          "memory": {
+            "who": "chen",
+            "what": "You gave the biggest logo to the pump.",
+            "likes": 1,
+            "tells": {
+              "text": "“Six agencies wanted the biggest logo, and this person gave it to the pump,” Dr Chen tells the adviser. “The pump said nothing.”",
+              "c": 1
+            }
+          }
         },
         {
           "say": "“Whoever paid for it.”",
           "then": "It turns out that nobody has paid for it yet. Dr Chen sits down.",
           "got": "A bigger problem",
-          "o": -1
+          "o": -1,
+          "memory": {
+            "who": "chen",
+            "what": "You asked who had paid for the pump.",
+            "likes": -1,
+            "tells": {
+              "text": "“This person asked who had paid for our pump,” Dr Chen tells the adviser. “We are still looking.”"
+            }
+          }
         },
         {
           "say": "“We go by the alphabet.”",
@@ -2144,6 +2878,215 @@
       ],
       "got": "A pump without a sign",
       "o": -1
+    }
+  },
+  {
+    "id": "photo",
+    "place": "embassy",
+    "things": ["frame"],
+    "title": "Hang up the right Minister",
+    "text": "A photo of our Minister should hang in every embassy. On our wall there is still the Minister before her. The adviser arrives at six and will see it. The right photo must be somewhere in the house.",
+    "skip": "If nobody goes: the adviser sees the wrong Minister.",
+    "who": {
+      "anselm": {
+        "fit": "maybe",
+        "why": "He will find a photo that he likes better.",
+        "say": [
+          "Anselm finds the right photo, but he likes another one better. It shows the Minister with a young diplomat.",
+          "The young diplomat is Anselm. You can see all of him and half of the Minister."
+        ],
+        "got": "Half a Minister",
+        "set": {
+          "photo": "half"
+        }
+      },
+      "bianca": {
+        "fit": "good",
+        "why": "She has searched this house before.",
+        "say": [
+          "Bianca finds the photo in four minutes. It was behind the fridge.",
+          "There she also finds two microphones, and she leaves them there. “They are ours,” she says. “I think.”"
+        ],
+        "got": "The right Minister",
+        "c": 1,
+        "set": {
+          "photo": "ok"
+        }
+      },
+      "sola": {
+        "fit": "maybe",
+        "why": "She liked the old Minister better.",
+        "say": [
+          "Sola hangs the new Minister next to the old one. “He always said good morning to me,” she says.",
+          "Now two Ministers hang there, and they look at each other."
+        ],
+        "got": "Two Ministers",
+        "o": 1,
+        "set": {
+          "photo": "two"
+        }
+      },
+      "pavel": {
+        "fit": "good",
+        "why": "He knows what is in every box.",
+        "say": [
+          "The photo is in the cellar, in a box with the word “Later” on it. Pavel wrote that himself.",
+          "He hangs it exactly as high as the rule says. You need a ladder to see the face."
+        ],
+        "got": "The right Minister",
+        "c": 1,
+        "set": {
+          "photo": "ok"
+        }
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "You find the right photo in a drawer. But there is only one frame, and the old Minister is in it. Ketu, our cook, holds the hammer. “What do we do?” she asks."
+      },
+      "answers": [
+        {
+          "say": "“Put her photo on top of his.”",
+          "then": "It works. Only his ears are still there, one on the left and one on the right.",
+          "got": "A Minister with four ears",
+          "o": 1,
+          "set": {
+            "photo": "ears"
+          }
+        },
+        {
+          "say": "“Buy a new frame.”",
+          "then": "The shop has only one frame left. It has golden angels on it. Now our Minister looks like a saint, and Capital asks for a copy.",
+          "got": "The Minister, with angels",
+          "c": 1,
+          "set": {
+            "photo": "ok"
+          }
+        },
+        {
+          "say": "“Leave him there. Nobody looks at it.”",
+          "then": "Ketu puts a tall plant in front of the old Minister. Now it looks as if he were hiding.",
+          "got": "The wrong Minister, behind a plant",
+          "set": {
+            "photo": "wrong"
+          }
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody looks for the photo.",
+        "The old Minister still smiles from our wall. He has not heard the news."
+      ],
+      "got": "The wrong Minister",
+      "set": {
+        "photo": "wrong"
+      }
+    }
+  },
+  {
+    "id": "present",
+    "place": "harbour",
+    "host": "shop",
+    "things": ["present"],
+    "title": "Buy a present for the adviser",
+    "text": "Every guest of the embassy gets a present before the flight home. Capital has a rule for it: it has to be typical of the country, and it may not cost more than twenty. The harbour shop closes at noon.",
+    "skip": "If nobody goes: the adviser goes home without a present.",
+    "who": {
+      "anselm": {
+        "fit": "risky",
+        "why": "He thinks that twenty is not enough.",
+        "say": [
+          "Anselm buys an elephant made of wood. It is as big as our car, and it cost four hundred.",
+          "There are no elephants in this country. “That is why it is so special,” says Anselm."
+        ],
+        "got": "A very big elephant",
+        "c": -1,
+        "o": 1,
+        "set": {
+          "present": "elephant"
+        }
+      },
+      "bianca": {
+        "fit": "maybe",
+        "why": "She likes presents that are useful.",
+        "say": [
+          "Bianca buys a torch and twenty metres of rope.",
+          "On the card she writes: “You never know.”"
+        ],
+        "got": "A torch and a rope",
+        "set": {
+          "present": "rope"
+        }
+      },
+      "sola": {
+        "fit": "good",
+        "why": "Her aunt makes beautiful things.",
+        "say": [
+          "Sola does not need the shop. Her aunt paints a small boat on a plate, for nineteen.",
+          "With the last coin Sola buys the paper for it."
+        ],
+        "got": "A beautiful plate",
+        "o": 1,
+        "set": {
+          "present": "plate"
+        }
+      },
+      "pavel": {
+        "fit": "maybe",
+        "why": "He will follow the rule exactly.",
+        "say": [
+          "Pavel buys a pen for exactly twenty. The shop owner had wanted eighteen.",
+          "Pavel puts the receipt into the box, so that everybody can see the rule."
+        ],
+        "got": "A pen, with its receipt",
+        "c": 1,
+        "set": {
+          "present": "pen"
+        }
+      }
+    },
+    "you": {
+      "ask": {
+        "text": "“Something typical?” asks the shop owner. He puts a shell, a hat and a small bottle on the table. “The sea, the sun, and my mother’s hot sauce. Each of them costs twenty.”"
+      },
+      "answers": [
+        {
+          "say": "“The shell.”",
+          "then": "You hold it to your ear. You hear the sea, and very quietly the shop owner’s radio.",
+          "got": "A shell with the sea in it",
+          "set": {
+            "present": "shell"
+          }
+        },
+        {
+          "say": "“The hat.”",
+          "then": "It has a big fish on top. The shop owner wears the same one, and so does his whole family. They all shake your hand.",
+          "got": "A hat with a fish",
+          "o": 1,
+          "set": {
+            "present": "hat"
+          }
+        },
+        {
+          "say": "“The hot sauce.”",
+          "then": "He puts on gloves to wrap it. “One drop,” he says. “Tell her: one drop.” You write it on the card, very small.",
+          "got": "A dangerous present",
+          "set": {
+            "present": "sauce"
+          }
+        }
+      ]
+    },
+    "left": {
+      "say": [
+        "Nobody goes to the shop, and at noon it closes.",
+        "There is still a pen on your desk. But it has your name on it, and it does not write."
+      ],
+      "got": "No present",
+      "set": {
+        "present": "none"
+      }
     }
   }
 ]

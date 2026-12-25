@@ -152,7 +152,9 @@ describe("the saved game of the new form", () => {
     expect(store.getState().game.path).toEqual([1]);
     await same();
     store.getState().answer(0);
-    expect(saved().state.game.memories).toMatchObject([{ who: "bea", what: "You took her chair." }]);
+    expect(saved().state.game.memories).toMatchObject([
+      { who: "bea", what: "You took her chair." },
+    ]);
     await same();
   });
 

@@ -76,6 +76,11 @@
           "text": "Tested, but only at night",
           "mark": "odd",
           "note": "One hour. At night it is faster, they say."
+        },
+        "closed": {
+          "text": "Closed for everybody except us",
+          "mark": "ok",
+          "note": "The road was empty. I felt like a President."
         }
       }
     },
@@ -103,6 +108,16 @@
           "text": "No diesel, no light",
           "mark": "bad",
           "note": "The coat stand has a firm handshake."
+        },
+        "un": {
+          "text": "A blue generator from the UN",
+          "mark": "ok",
+          "note": "The light works. It is a little blue."
+        },
+        "saved": {
+          "text": "One lamp for the whole embassy",
+          "mark": "odd",
+          "note": "The embassy has one lamp. It follows people."
         }
       }
     },
@@ -145,6 +160,16 @@
           "text": "Director Ndao made the plan",
           "mark": "bad",
           "note": "The head of the embassy was in the kitchen. Why?"
+        },
+        "eu": {
+          "text": "Two extra chairs from the EU",
+          "mark": "ok",
+          "note": "My chair had a number. It was a good number."
+        },
+        "reports": {
+          "text": "Two guests sit on UN reports",
+          "mark": "odd",
+          "note": "Page 212 of the UN report is comfortable."
         }
       }
     },
@@ -177,6 +202,11 @@
           "text": "The Ambassador’s bed, with the cat",
           "mark": "bad",
           "note": "The cat won."
+        },
+        "key": {
+          "text": "The best room, but with two keys",
+          "mark": "odd",
+          "note": "I shared my room with an opera singer."
         }
       }
     },
@@ -214,6 +244,16 @@
           "text": "A bad headline",
           "mark": "bad",
           "note": "The newspaper does not like us. It is well written."
+        },
+        "parrot": {
+          "text": "An interview with our parrot",
+          "mark": "odd",
+          "note": "The parrot is honest. Give it a better job."
+        },
+        "valdoria": {
+          "text": "An article about Valdoria",
+          "mark": "odd",
+          "note": "The newspaper compares us with Valdoria. We win."
         }
       }
     }
@@ -347,6 +387,53 @@
       ]
     },
     {
+      "id": "exit",
+      "title": "The arrivals hall",
+      "place": "airport",
+      "face": "adviser",
+      "lines": [
+        [
+          {
+            "when": {
+              "visit": "public"
+            },
+            "text": "In the arrivals hall stand a thousand people. “Welcome, Minister!” they shout. “I am only the adviser,” says the adviser. They shout it again, but not so loud.",
+            "things": ["queue"],
+            "c": -1
+          },
+          {
+            "when": {
+              "visit": "whisper"
+            },
+            "text": "In the arrivals hall stand a thousand people and whisper: “Welcome.” They know that the visit is a secret. The adviser says nothing for a while. She likes it.",
+            "things": ["queue"],
+            "c": 1
+          },
+          {
+            "text": "The arrivals hall is empty, because the visit is a secret. “Why are you here?” asks the passport officer. “That is a secret,” says the adviser. This takes a while."
+          }
+        ],
+        [
+          {
+            "when": {
+              "sash": "airport"
+            },
+            "text": "Eleven steps away from you stands Marcel in his sash. It is four metres long. The adviser reads all of it. At the end it says: “Open until three.”",
+            "things": ["sash"],
+            "face": "marcel",
+            "c": -1
+          },
+          {
+            "when": {
+              "sash": "harbour"
+            },
+            "text": "“From the plane I saw a man at the harbour,” says the adviser. “He had a very long sash, and he waved at every ship. Is he one of us?”",
+            "things": ["sash", "ship"]
+          }
+        ]
+      ]
+    },
+    {
       "id": "drive",
       "title": "The drive to the embassy",
       "place": "road",
@@ -370,6 +457,13 @@
           },
           {
             "when": {
+              "police": "bikes"
+            },
+            "text": "The police escort comes on bicycles, because the police have paid for Bako’s plaque. Our car drives very slowly, so that nobody has to hurry.",
+            "things": ["bicycle"]
+          },
+          {
+            "when": {
               "police": "five"
             },
             "text": "There is no police escort. The police went home at five, as Pavel wrote in annex two."
@@ -381,72 +475,81 @@
         [
           {
             "when": {
+              "road": "closed"
+            },
+            "text": "Bako has closed the airport road for everybody except us. The whole city stands behind the barriers and watches our car. Nobody waves.",
+            "things": ["barrier", "car"],
+            "face": "driver",
+            "o": -1
+          },
+          {
+            "when": {
               "road": "fast"
             },
             "text": "The drive takes eleven minutes, as Bianca promised. The adviser looks at her watch, and then at you.",
-            "face": "driver",
-            "things": ["car"]
+            "things": ["car"],
+            "face": "driver"
           },
           {
             "when": {
               "road": "friendly"
             },
             "text": "Sola’s shortcut goes through the old town. At every corner somebody stops the car and asks the adviser how Sola is.",
-            "face": "driver",
-            "things": ["car"]
+            "things": ["car"],
+            "face": "driver"
           },
           {
             "when": {
               "road": "sea"
             },
             "text": "The road along the sea takes half an hour. The adviser looks out of the window and writes nothing down.",
-            "face": "driver",
-            "things": ["car"]
+            "things": ["car"],
+            "face": "driver"
           },
           {
             "when": {
               "road": "goat"
             },
             "text": "Our driver follows the goat, and it takes six minutes. The adviser asks who planned this road.",
-            "face": "driver",
-            "things": ["goat-badge", "car"]
+            "things": ["goat-badge", "car"],
+            "face": "driver"
           },
           {
             "when": {
               "road": "slow"
             },
             "text": "Our driver keeps to every speed limit, as Pavel showed him. After fifty minutes the adviser has read every traffic sign in the city.",
-            "face": "driver",
-            "things": ["car"]
+            "things": ["car"],
+            "face": "driver"
           },
           {
             "when": {
               "road": "taxi"
             },
             "text": "Anselm’s taxi driver drives the adviser himself. He stops twice, so that she can meet his family.",
-            "face": "taxi",
-            "things": ["taxi"]
+            "things": ["taxi"],
+            "face": "taxi"
           },
           {
             "when": {
               "road": "market"
             },
             "text": "The short way goes through the market, and in the evening the market is full. The car stands still, and the adviser buys a chicken through the window.",
-            "face": "driver",
-            "things": ["car", "chicken"]
+            "things": ["car", "chicken"],
+            "face": "driver"
           },
           {
             "when": {
               "road": "night"
             },
             "text": "Bianca tested this road at three in the morning. It took nine minutes. In the evening it takes an hour.",
-            "face": "driver",
-            "things": ["car"]
+            "things": ["car"],
+            "face": "driver"
           },
           {
             "text": "Nobody has tested the road. The whole city is on its way home, and our car stands still for an hour.",
-            "face": "driver",
             "things": ["car"],
+            "face": "driver",
             "c": -1
           }
         ]
@@ -458,10 +561,18 @@
       "place": "road",
       "face": "adviser",
       "when": {
-        "road": ["", "fast", "friendly", "sea", "slow", "taxi", "market", "night"]
+        "road": ["", "fast", "friendly", "sea", "slow", "taxi", "market", "night", "closed"]
       },
       "lines": [
         [
+          {
+            "when": {
+              "goat": "hired",
+              "road": "closed"
+            },
+            "text": "At the last corner stands our goat. The road is closed, so there are no other cars that it can stop. So it stops ours.",
+            "things": ["goat-badge"]
+          },
           {
             "when": {
               "goat": "hired"
@@ -576,9 +687,25 @@
             "c": -1
           },
           {
+            "when": {
+              "marcel": "consul"
+            },
+            "text": "The visa queue is very short today. Half of the people have gone to Marcel’s bar, because our new consul there is open until three.",
+            "things": ["queue"]
+          },
+          {
             "text": "The visa queue still goes around the whole embassy. The adviser waits in it for twenty minutes before somebody finds her.",
             "things": ["queue"],
             "c": -1
+          }
+        ],
+        [
+          {
+            "when": {
+              "form": "horses"
+            },
+            "text": "Next to the door lies hay for eleven horses, because we used the wrong form for this dinner. The adviser steps over it.",
+            "things": ["hay"]
           }
         ]
       ]
@@ -606,6 +733,22 @@
             "things": ["barrels-army"]
           },
           {
+            "when": {
+              "power": "un"
+            },
+            "text": "Inside, all the lights are on, thanks to a generator from the UN. There is a blue sticker on every lamp, and one on the cat.",
+            "things": ["generator", "lamp"]
+          },
+          {
+            "when": {
+              "power": "saved"
+            },
+            "text": "We save diesel, so there is only one lamp. Maxim carries it from room to room in front of the adviser. She says that it is like a museum.",
+            "things": ["lamp"],
+            "dark": true,
+            "face": "maxim"
+          },
+          {
             "text": "Inside there is no light. You show her the embassy with a candle. In the dark she shakes hands with a coat stand.",
             "things": ["candle"],
             "dark": true,
@@ -619,6 +762,35 @@
             },
             "text": "On the stairs sit two cats. The Ambassador’s cat has come home by itself, and it does not like the one that Anselm found.",
             "things": ["cats"]
+          },
+          {
+            "when": {
+              "photo": "wrong"
+            },
+            "text": "On the wall hangs the Minister before our Minister. The adviser says good evening to him. Then she writes for a long time.",
+            "things": ["frame"],
+            "c": -1
+          },
+          {
+            "when": {
+              "photo": "half"
+            },
+            "text": "On the wall hangs a photo of Anselm. The adviser looks closer and finds half of the Minister behind him.",
+            "things": ["frame"]
+          },
+          {
+            "when": {
+              "photo": "two"
+            },
+            "text": "On the wall hang two Ministers, the new one and the old one. “How nice,” says the adviser. “At home they do not talk to each other.”",
+            "things": ["frame"]
+          },
+          {
+            "when": {
+              "photo": "ears"
+            },
+            "text": "On the wall hangs our Minister. She has four ears, because there is an older photo behind hers. The adviser counts them twice.",
+            "things": ["frame"]
           }
         ]
       ]
@@ -637,6 +809,20 @@
             },
             "text": "Every guest has a chair. Director Ndao looks for a mistake in the seating plan until dessert. There is none.",
             "things": ["chair"]
+          },
+          {
+            "when": {
+              "seating": "eu"
+            },
+            "text": "Every guest has a chair. Two of the chairs belong to the EU. A man from the EU comes twice and counts them.",
+            "things": ["chair"]
+          },
+          {
+            "when": {
+              "seating": "reports"
+            },
+            "text": "Nine guests sit on chairs, and two sit on twenty copies of a UN report. One of them starts to read and does not hear the speeches.",
+            "things": ["chair", "reports"]
           },
           {
             "when": {
@@ -671,6 +857,14 @@
           }
         ],
         [
+          {
+            "when": {
+              "wine": "gift"
+            },
+            "text": "The wine comes from Marcel’s own cellar. “Where can one buy it?” asks the French ambassador. “One cannot,” says Marcel, very happy.",
+            "things": ["wine"],
+            "face": "marcel"
+          },
           {
             "when": {
               "wine": "present"
@@ -749,12 +943,53 @@
       ]
     },
     {
+      "id": "guests",
+      "title": "What the guests say about you",
+      "place": "dining",
+      "face": "adviser",
+      "lines": [
+        [
+          {
+            "when": {
+              "cheese": "won"
+            },
+            "text": "The adviser thanks Director Ndao, because the protest against his cheese tax is over. “Which protest?” he asks. Then she asks the guests about you.",
+            "c": -2
+          },
+          {
+            "text": "After the soup the adviser asks the guests: “What is the new head of our embassy like?”"
+          }
+        ]
+      ],
+      "tales": {
+        "max": 3,
+        "nobody": {
+          "text": "“Who?” ask the guests. They look at each other. Nobody has ever talked to you.",
+          "c": -1
+        }
+      }
+    },
+    {
       "id": "dessert",
       "title": "The dessert",
       "place": "dining",
       "face": "adviser",
       "lines": [
         [
+          {
+            "when": {
+              "biscuit": "round"
+            },
+            "text": "For dessert the EU has sent the second biscuit. It is round, as you decided. The adviser eats it, opens her notebook and looks at you.",
+            "things": ["biscuit", "notebook"]
+          },
+          {
+            "when": {
+              "biscuit": "square"
+            },
+            "text": "For dessert the EU has sent the second biscuit. It is square, as you decided. The adviser eats it, opens her notebook and looks at you.",
+            "things": ["biscuit", "notebook"]
+          },
           {
             "text": "The adviser has finished her dessert. She opens her notebook and looks at you.",
             "things": ["cake", "notebook"]
@@ -867,10 +1102,18 @@
       "face": "adviser",
       "check": "bed",
       "when": {
-        "bed": ["", "room", "wedding", "loud"]
+        "bed": ["", "room", "wedding", "loud", "key"]
       },
       "lines": [
         [
+          {
+            "when": {
+              "bed": "key"
+            },
+            "text": "The adviser has the best room in the Grand Hotel. At midnight an opera singer comes in. He has a key, too. He may sleep on the sofa if he does not sing.",
+            "things": ["bed", "key"],
+            "dark": true
+          },
           {
             "when": {
               "bed": "wedding"
@@ -956,6 +1199,20 @@
           },
           {
             "when": {
+              "press": "parrot"
+            },
+            "text": "Ruth Vale has asked our parrot about the visit. “Ready!” it says. Somebody has taught it a new word last night. The newspaper prints it on page one.",
+            "things": ["parrot", "newspaper"]
+          },
+          {
+            "when": {
+              "press": "valdoria"
+            },
+            "text": "Ruth Vale compares our visit with the last visit at the embassy of Valdoria. We win by one goat.",
+            "things": ["newspaper"]
+          },
+          {
+            "when": {
               "press": "fireworks",
               "fire": ["big", "names", "pretty", "loud"]
             },
@@ -1022,6 +1279,68 @@
             "text": "“On the phone I asked whether everything was ready, and I heard ‘no’,” says the adviser. “It was the first honest answer I have had this year.”",
             "things": ["notebook"],
             "c": 1
+          }
+        ],
+        [
+          {
+            "when": {
+              "present": "elephant"
+            },
+            "text": "Our present is an elephant made of wood. It does not fit into the plane, so she takes the ears.",
+            "things": ["present"],
+            "c": -1
+          },
+          {
+            "when": {
+              "present": "rope"
+            },
+            "text": "Our present is a torch and twenty metres of rope. “At last something useful,” she says. She puts it into her handbag.",
+            "things": ["present"],
+            "c": 1
+          },
+          {
+            "when": {
+              "present": "plate"
+            },
+            "text": "Our present is a plate with a small boat on it. She packs it herself, between two pullovers.",
+            "things": ["present"],
+            "c": 1
+          },
+          {
+            "when": {
+              "present": "pen"
+            },
+            "text": "Our present is a pen. She reads the receipt first, and she nods.",
+            "things": ["present"]
+          },
+          {
+            "when": {
+              "present": "shell"
+            },
+            "text": "Our present is a shell. She holds it to her ear for so long that the plane has to wait.",
+            "things": ["present"],
+            "o": 1
+          },
+          {
+            "when": {
+              "present": "hat"
+            },
+            "text": "She is already wearing our present, a hat with a fish on top. Nobody says a word. It suits her.",
+            "things": ["present"]
+          },
+          {
+            "when": {
+              "present": "sauce"
+            },
+            "text": "She has already tried our present, a hot sauce. She says goodbye with both hands, because she cannot speak.",
+            "things": ["present"]
+          },
+          {
+            "when": {
+              "present": "none"
+            },
+            "text": "She waits at the door for a moment. Other embassies give their guests a present. We say goodbye.",
+            "c": -1
           }
         ]
       ]

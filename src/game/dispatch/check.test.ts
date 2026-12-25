@@ -5,7 +5,7 @@ import portraits from "../data/portraits.json";
 import traits from "../data/traits.json";
 import { checkDispatch } from "./check";
 import { fixture } from "./fixture";
-import type { DispatchPack } from "./types";
+import type { Answer, DispatchPack } from "./types";
 
 const ids = new Set(portraits.map((p) => p.id));
 const check = (pack: DispatchPack) => checkDispatch(pack, ids);
@@ -155,7 +155,9 @@ describe("checking facts", () => {
 
   it("warns about a choice that nothing remembers", () => {
     expect(
-      warnings((p) => (p.days[0]!.call.answers[0]!.set = { goat: "hired", moon: "full" })),
+      warnings(
+        (p) => ((p.days[0]!.call.answers[0] as Answer).set = { goat: "hired", moon: "full" }),
+      ),
     ).toContain("days[0].call.answers[0].set.moon: Nothing asks for this");
   });
 
@@ -179,7 +181,9 @@ describe("checking the fax and the people in the city", () => {
   it("knows the people, their places and the lines of the list they can help with", () => {
     expect(errors((p) => (bea(p).who = "eve"))).toContain('contacts[0].who: Unknown person "eve"');
     expect(errors((p) => (bea(p).place = "moon"))).toContain("contacts[0].place");
-    expect(errors((p) => (bea(p).check = "boat"))).toContain('contacts[0].check: Unknown check "boat"');
+    expect(errors((p) => (bea(p).check = "boat"))).toContain(
+      'contacts[0].check: Unknown check "boat"',
+    );
     expect(errors((p) => p.contacts.push(bea(p)))).toContain('Duplicate meeting "bea-angry"');
   });
 
@@ -200,7 +204,9 @@ describe("checking the fax and the people in the city", () => {
     expect(errors((p) => (p.jobs[3]!.when = { "mood.dan": "bad" }))).toContain(
       'jobs[3].when["mood.dan"]: Nothing sets this to "bad"',
     );
-    expect(errors((p) => (p.jobs[3]!.when = { "mood.ann": "good" }))).toContain("Nothing sets this");
+    expect(errors((p) => (p.jobs[3]!.when = { "mood.ann": "good" }))).toContain(
+      "Nothing sets this",
+    );
   });
 
   it("wants two answers also where a fact is not set yet, and after a talk has gone on", () => {

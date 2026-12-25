@@ -5,6 +5,7 @@ import type {
   DispatchPack,
   Effect,
   Facts,
+  Fax,
   Fit,
   Headline,
   Job,
@@ -357,7 +358,11 @@ function jobsFor(day: Day, pack: DispatchPack, s: DispatchState): string[] {
     .slice(0, day.backMax);
   const unused = (id: string) => there(id) && !s.shown.includes(id);
   // The pool turns over: jobs of which the player has seen least, also in earlier games, first.
-  const times = (id: string) => s.seen.filter((scene) => scene.startsWith(`${id}/`)).length;
+  const all = scenes(pack);
+  const times = (id: string) => {
+    const own = all.filter((scene) => scene.startsWith(`${id}/`));
+    return own.filter((scene) => s.seen.includes(scene)).length / own.length;
+  };
   const pool = day.pool.filter(unused).sort((a, b) => times(a) - times(b));
   return [...back, ...day.fresh.filter(unused), ...pool].slice(0, day.slots);
 }
@@ -462,11 +467,10 @@ export function go(pack: DispatchPack, s: DispatchState, trip: Trip): DispatchSt
 export function startDay(pack: DispatchPack, s: DispatchState): DispatchState {
   const going = s.jobs.filter((id) => s.sent[id]);
   if (!["town", "you"].includes(s.phase) || !(going.length + s.trips.length)) return s;
-  const own = s.trips.map(
-    ({ kind, id }): Step =>
-      kind === "job"
-        ? { kind, job: id, who: YOU }
-        : { kind: "meet", who: id, meeting: meetingWith(pack, s, id)!.id },
+  const own = s.trips.map(({ kind, id }): Step =>
+    kind === "job"
+      ? { kind, job: id, who: YOU }
+      : { kind: "meet", who: id, meeting: meetingWith(pack, s, id)!.id },
   );
   // What the player does takes turns with the results of the team.
   const steps = going.flatMap((job): Step[] => [
@@ -576,7 +580,8 @@ function withExtras(
 const options = (question: Pick<Question, "answers">, facts: Facts) =>
   question.answers.flatMap((a, index) => (holds(a.when, facts) ? [{ index, say: a.say }] : []));
 
-const asked = (question: Question, facts: Facts): string[] => [pick(question.ask, facts)!.text].flat();
+const asked = (question: Question, facts: Facts): string[] =>
+  [pick(question.ask, facts)!.text].flat();
 
 function enter(pack: DispatchPack, before: DispatchState, index: number): DispatchState {
   const s = { ...before, step: index, path: [] };
@@ -667,15 +672,15 @@ function logged(s: DispatchState, title: string, who: string | null): DispatchSt
 const meetingOf = (pack: DispatchPack, step: Extract<Step, { kind: "meet" }>) =>
   contactOf(pack, step.who)?.meetings.find((meeting) => meeting.id === step.meeting);
 
+const withAnswers = (fax: Fax | undefined): Pick<Question, "answers"> | undefined =>
+  fax?.answers && { answers: fax.answers };
+
 /** The question the player has to answer now. */
-function openQuestion(
-  pack: DispatchPack,
-  s: DispatchState,
-): Pick<Question, "answers"> | undefined {
+function openQuestion(pack: DispatchPack, s: DispatchState): Pick<Question, "answers"> | undefined {
   const day = dayOf(pack, s.day);
   const step = s.steps[s.step];
   const first = () => {
-    if (s.phase === "fax") return pick(day!.faxes[s.fax!]!, known(pack, s)) as Question;
+    if (s.phase === "fax") return withAnswers(pick(day!.faxes[s.fax!]!, known(pack, s)));
     if (s.phase === "talk") return day?.evening[s.talk ?? -1];
     if (s.phase === "visit") return pack.visit.find((stop) => stop.id === s.stop)?.question;
     if (s.phase !== "steps" || !step) return undefined;
@@ -747,12 +752,20 @@ function visit(pack: DispatchPack, before: DispatchState, from: number): Dispatc
 }
 
 /** What people from the city tell about the player: those with the strongest feelings first. */
-function tales(pack: DispatchPack, s: DispatchState, { max, nobody }: NonNullable<Stop["tales"]>) {
+function tales(
+  pack: DispatchPack,
+  s: DispatchState,
+  { max, nobody }: NonNullable<Stop["tales"]>,
+): Stop["lines"][number] {
   const told = pack.contacts
-    .flatMap(({ who }) => memoriesOf(s, who).filter((memory) => memory.tells).slice(-1))
+    .flatMap(({ who }) =>
+      memoriesOf(s, who)
+        .filter((memory) => memory.tells)
+        .slice(-1),
+    )
     .sort((a, b) => Math.abs(likes(s, b.who)) - Math.abs(likes(s, a.who)) || b.day - a.day)
     .slice(0, max)
-    .map(({ who, tells }): Stop["lines"][number][number] => ({ ...tells!, face: who }));
+    .map(({ who, tells }) => ({ ...tells!, face: who }));
   return told.length ? told : [nobody];
 }
 
