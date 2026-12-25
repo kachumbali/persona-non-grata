@@ -10,10 +10,11 @@ import {
 import { activeChapter } from "../chapters";
 import { PLACE_BLOCKS, type CampaignCharacter } from "../chapters/types";
 import { firstName } from "../economy";
-import { absentFrom, awayText, nowPhrase, peopleAt } from "../presence";
+import { absentFrom, awayText, nowPhrase } from "../presence";
 import { relationshipState } from "../relationships";
 import { campaign, pairKey, type StoryEvent } from "../rules";
 import { useGame } from "../store";
+import { characterOf, outside, peopleHere, teamPack } from "../team";
 import { Portrait } from "./Portrait";
 
 /** Everybody in the building, who is out until when, and what the place is for. */
@@ -21,7 +22,11 @@ export function PeopleHere({ business }: { business: StoryEvent[] }) {
   const g = useGame();
   const [open, setOpen] = useState(false);
   const place = campaign().locations.find((l) => l.id === g.location);
-  const people = peopleAt(g.location, g.block);
+  const people = peopleHere(g);
+  const onJobs = g.team ? outside(teamPack(), g.team).map(characterOf) : [];
+  const working = campaign().characters.filter(
+    (c) => c.location === g.location && onJobs.includes(c.id),
+  );
   const absent = absentFrom(g.location, g.block);
   const atEu = g.location === "eu";
   const representation = activeChapter().euRepresentation;
@@ -103,6 +108,12 @@ export function PeopleHere({ business }: { business: StoryEvent[] }) {
             <p className="text-sm text-muted-foreground">
               <strong className="text-foreground">Not here now:</strong>{" "}
               {absent.map((c) => `${c.name} (${awayText(c.id, g.block)})`).join("; ")}.
+            </p>
+          )}
+          {working.length > 0 && (
+            <p className="text-sm text-muted-foreground">
+              <strong className="text-foreground">Out on a job:</strong>{" "}
+              {working.map((c) => c.name).join(", ")}.
             </p>
           )}
           {atEu && (

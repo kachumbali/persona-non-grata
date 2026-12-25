@@ -77,8 +77,15 @@ import {
   taskQuality,
   type MissionProgress,
 } from "./mission";
-import { absenceReason, isPresent, peopleAt } from "./presence";
+import { absenceReason, isPresent } from "./presence";
 import { createJSONStorage, persist } from "zustand/middleware";
+import * as teams from "./team";
+import type { Team } from "./team";
+import { foundOut, FOUND_OUT, topicsOf, writeCable, type Cable, type Tone } from "./cables";
+import { blockTexts, fill, pickSecretary, type PhoneText } from "./secretary";
+import type { DispatchPack } from "./dispatch/types";
+import type { PrologueEffect } from "./chapters/types";
+import type { Moment } from "./dispatch/rules";
 import {
   absTime,
   applyEffects,
@@ -238,6 +245,33 @@ export interface GameState {
   readPress: () => void;
   clipPress: (id: string) => void;
   storyOutcomes: Record<string, StoryOutcome>;
+  /** The flight to the posting is over (old saves: true). */
+  arrived: boolean;
+  /** Which secretary the player has, by id. */
+  secretary: string;
+  /** The team's jobs, the faxes and the people who remember; null in saves from before them. */
+  team: Team | null;
+  cables: Cable[];
+  /** The secretary's texts, and how many of them were read. */
+  texts: PhoneText[];
+  textsRead: number;
+  /** The part of the day, "day:block", in which the secretary last called. */
+  called: string;
+  arrive: (effects: PrologueEffect[]) => void;
+  holdMeeting: () => void;
+  sendTeam: (job: string, who: string | null) => boolean;
+  /** `trip`: the job is somewhere the player has to drive to and back. */
+  doTeamJob: (job: string, trip: boolean) => boolean;
+  /** Sit down with somebody in the city, by their id in the campaign. */
+  visitPerson: (character: string) => boolean;
+  eveningTalk: (index: number) => boolean;
+  openTeamFax: (index: number) => void;
+  answerScene: (index: number) => void;
+  closeScene: () => void;
+  writeCable: (topic: string, tone: Tone) => boolean;
+  /** The first so many texts have been read. */
+  readTexts: (count: number) => void;
+  callDone: () => void;
   start: (c: Character) => void;
   reset: () => void;
   move: (location: string, learnInTaxi?: boolean) => boolean;
@@ -277,6 +311,18 @@ export type SavedGame = Omit<
   | "repeatYesterday"
   | "requestSupplement"
   | "raidReserve"
+  | "arrive"
+  | "holdMeeting"
+  | "sendTeam"
+  | "doTeamJob"
+  | "visitPerson"
+  | "eveningTalk"
+  | "openTeamFax"
+  | "answerScene"
+  | "closeScene"
+  | "writeCable"
+  | "readTexts"
+  | "callDone"
 >;
 const initialState = () => {
   const m = activeChapter().manifest;
@@ -351,8 +397,37 @@ const initialState = () => {
     firstHour: { opened: [], dismissed: false } as FirstHour,
     pressClippedDay: 0,
     storyOutcomes: {},
+    arrived: false,
+    secretary: "",
+    team: null as Team | null,
+    cables: [] as Cable[],
+    texts: [] as PhoneText[],
+    textsRead: 0,
+    called: "",
   };
 };
+
+/** What a result of the team does to the two meters. */
+const pull = ({ c, o }: Pick<Moment, "c" | "o">): Effects => ({
+  ...(c ? { confidence: c * teams.PULL } : {}),
+  ...(o ? { goodwill: o * teams.PULL } : {}),
+});
+/** The plan with the team's jobs as they are now; they take a colleague's time, not the player's. */
+const withTeam = (plan: PendingDecision[], team: Team): PendingDecision[] => [
+  ...plan.filter((p) => !p.job),
+  ...teams.underWay(team).map(({ job, who }): PendingDecision => ({
+    id: `job-${job}`,
+    kind: "work",
+    source: teams.jobs(teams.teamPack(), team).find((j) => j.id === job)!.title,
+    text: "",
+    effects: {},
+    worker: who,
+    timeCost: 0,
+    job,
+  })),
+];
+/** How much one step of liking is worth in trust. */
+const LIKING = 4;
 /** Diplo-Points spent on every trip across town. */
 export const TRAVEL_DP = 1;
 
@@ -634,7 +709,7 @@ export function checkQueue(
   const old = s.pending.filter(
     (p) =>
       !(decision.kind === "social" && p.kind === "social") &&
-      !(replacePlayer && playerTime(p) > 0 && !p.id.startsWith("travel-") && !p.crisis),
+      !(replacePlayer && playerTime(p) > 0 && !p.id.startsWith("travel-") && !p.crisis && !p.done),
   );
   const prepared = planDemarche({ ...s, pending: old }, decision);
   if (typeof prepared === "string") {
@@ -703,6 +778,253 @@ export function checkQueue(
   }
   return { plan };
 }
+
+/** “Get the landing permit: A permit.” */
+const resultLine = (now: Moment): string => (now.got ? `${now.title}: ${now.got}.` : now.title);
+
+type Set = (change: Partial<GameState> | ((s: GameState) => Partial<GameState>)) => void;
+
+/** Everything the player does with the team, in person, on paper and on the phone. */
+function teamActions(set: Set, get: () => GameState) {
+  /** A plan with something the player does right now in it, or why there is no time for it. */
+  const spend = (s: GameState, id: string, source: string, dp: number): QueueResult => {
+    const plan: PendingDecision[] = [
+      ...s.pending,
+      {
+        id: `own-${s.pending.length}-${id}`,
+        kind: "work",
+        source,
+        text: "",
+        effects: {},
+        timeCost: dp,
+        done: true,
+      },
+    ];
+    const total = playerCapacity(s.character, s.energy, s.composure, s.alcohol, s.hangover).total;
+    const left = total - s.pending.reduce((n, p) => n + playerTime(p), 0);
+    if (dp > left) return { error: `That needs ${dp} DP, and you have ${Math.max(0, left)} left.` };
+    const error = validatePlan(plan, s.block, s.economy, total);
+    return error ? { error } : { plan };
+  };
+  /** Takes over a new state of the team. A result that has just been told counts now. */
+  const take = (team: Team, pending = get().pending) => {
+    const s = get();
+    const { now } = team.play;
+    const change: Partial<GameState> = { team, pending, planError: "" };
+    if (now && now !== s.team?.play.now && !now.waiting && (now.got || now.c || now.o)) {
+      const meters = applyEffects(s.meters, pull(now), ceilings(s.storyFlags));
+      const entry = { day: s.day, time: s.minute, text: resultLine(now) };
+      change.meters = meters;
+      change.goodwillHistory = [
+        ...s.goodwillHistory,
+        recordGoodwillChange(s.meters, meters, { ...entry, source: now.title, kind: "Outcome" }),
+      ];
+      change.log = [...s.log, entry];
+      change.report = [...s.report, entry];
+      const who = now.memory && teams.characterOf(now.memory.who);
+      const person = who ? s.colleagues[who] : undefined;
+      if (who && person)
+        change.colleagues = {
+          ...s.colleagues,
+          [who]: { ...person, trust: clamp(person.trust + LIKING * now.memory!.likes) },
+        };
+    }
+    // The end waits until the last scene has been told.
+    if (!now) change.ending = s.ending ?? pickEnding(change.meters ?? s.meters, false, s.visit);
+    set(change);
+  };
+  const active = () => {
+    const s = get();
+    return s.character && !s.ending && s.team ? { s, team: s.team, pack: teams.teamPack() } : null;
+  };
+  /** Pay for something the player does in person, then do it. */
+  const act = (
+    id: string,
+    source: string,
+    dp: number,
+    change: (pack: DispatchPack, team: Team) => Team,
+  ): boolean => {
+    const at = active();
+    if (!at || at.team.play.now) return false;
+    const team = change(at.pack, at.team);
+    if (team === at.team) return false;
+    const { plan, error } = spend(at.s, id, source, dp);
+    if (!plan) {
+      set({ planError: error });
+      return false;
+    }
+    take(team, plan);
+    return true;
+  };
+  return {
+    arrive: (effects: PrologueEffect[]) => {
+      const s = get();
+      if (!s.character || s.arrived) return;
+      const sum = (key: "funds" | "confidence" | "goodwill" | "energy") =>
+        effects.reduce((n, e) => n + (e[key] ?? 0), 0);
+      const colleagues = { ...s.colleagues };
+      for (const [id, change] of effects.flatMap((e) => Object.entries(e.trust ?? {}))) {
+        const person = colleagues[id];
+        if (person) colleagues[id] = { ...person, trust: clamp(person.trust + change) };
+      }
+      const { dispatch, secretary } = activeChapter();
+      const pack = dispatch ? teams.teamPack() : null;
+      const team = pack && teams.newTeam(pack, s.character.portrait);
+      const texts =
+        pack && team && secretary
+          ? blockTexts(secretary, pack, team, s.block, { lapsed: [], found: [], cableToday: false })
+          : [];
+      set({
+        arrived: true,
+        team,
+        colleagues,
+        energy: clamp(s.energy + sum("energy")),
+        economy: { ...s.economy, funds: s.economy.funds + sum("funds") },
+        meters: applyEffects(s.meters, {
+          confidence: sum("confidence"),
+          goodwill: sum("goodwill"),
+        }),
+        texts: texts.map((text) => ({ day: s.day, block: s.block, text })),
+      });
+    },
+    holdMeeting: () => set((s) => (s.team ? { team: teams.holdMeeting(s.team) } : {})),
+    sendTeam: (job: string, who: string | null): boolean => {
+      const at = active();
+      if (!at) return false;
+      const { s, pack } = at;
+      const team = teams.assign(pack, at.team, job, who, s.block);
+      if (team === at.team) return false;
+      const plan = withTeam(s.pending, team);
+      const total = playerCapacity(s.character, s.energy, s.composure, s.alcohol, s.hangover).total;
+      if (validatePlan(plan, s.block, s.economy, total)) {
+        set({
+          planError: `${who ? firstName(who) : "Somebody"} already has other work in this part of the day.`,
+        });
+        return false;
+      }
+      take(team, plan);
+      return true;
+    },
+    doTeamJob: (job: string, trip: boolean): boolean => {
+      const at = active();
+      if (!at || !teams.canDo(at.pack, at.team, job, at.s.block)) return false;
+      const title = teams.jobs(at.pack, at.team).find((j) => j.id === job)!.title;
+      // Whoever was on the way there stays at the embassy instead.
+      const pending = at.s.pending.filter((p) => p.job !== job);
+      if (pending.length !== at.s.pending.length) set({ pending });
+      const dp = teams.JOB_DP + (trip ? TRAVEL_DP : 0);
+      const ok = act(job, `You · ${title}`, dp, (pack, team) => teams.doJob(pack, team, job));
+      if (!ok) set({ pending: at.s.pending });
+      return ok;
+    },
+    visitPerson: (character: string): boolean => {
+      const who = activeChapter().dispatch?.contacts.find(
+        (c) => teams.characterOf(c.who) === character,
+      );
+      if (!who) return false;
+      const name = campaign().characters.find((c) => c.id === character)?.name ?? character;
+      return act(who.who, `You · A talk with ${name}`, teams.VISIT_DP, (pack, team) =>
+        teams.startVisit(pack, team, who.who),
+      );
+    },
+    eveningTalk: (index: number): boolean =>
+      act("evening", "You · An evening talk", teams.TALK_DP, (pack, team) =>
+        teams.startTalk(pack, team, index),
+      ),
+    openTeamFax: (index: number) => {
+      const at = active();
+      if (at) set({ team: teams.openFax(at.pack, at.team, index), planError: "" });
+    },
+    answerScene: (index: number) => {
+      const at = active();
+      if (!at) return;
+      const fax = at.team.play.phase === "fax";
+      const team = teams.answerNow(at.pack, at.team, index);
+      if (team === at.team) return;
+      let pending = at.s.pending;
+      if (fax && !team.play.now?.waiting) {
+        const title = team.play.now?.title ?? "Fax";
+        const { plan, error } = spend(at.s, "fax", `You · Fax: ${title}`, teams.FAX_DP);
+        if (!plan) {
+          set({ planError: error });
+          return;
+        }
+        pending = plan;
+      }
+      take(team, pending);
+      const more = team.play.jobs.filter((id) => !at.team.play.jobs.includes(id));
+      const { secretary } = activeChapter();
+      if (secretary && more.length)
+        set((s) => ({
+          texts: [
+            ...s.texts,
+            ...more.map((id) => ({
+              day: s.day,
+              block: s.block,
+              text: fill(secretary.texts.newJob, {
+                job: teams.jobs(at.pack, team).find((j) => j.id === id)!.title,
+              }),
+            })),
+          ],
+        }));
+    },
+    closeScene: () => {
+      const at = active();
+      if (at) take(teams.closeNow(at.pack, at.team));
+    },
+    writeCable: (id: string, tone: Tone): boolean => {
+      const at = active();
+      const data = activeChapter().cables;
+      if (!at || !data || !canWriteCable(at.s)) return false;
+      const { s } = at;
+      const topic = cableTopics(s).find((item) => item.id === id);
+      if (!topic) return false;
+      const cable = writeCable(data, topic, tone, s.day, s.seed);
+      const { plan, error } = spend(s, "cable", `You · Cable: ${topic.title}`, teams.CABLE_DP);
+      if (!plan) {
+        set({ planError: error });
+        return false;
+      }
+      const meters = applyEffects(s.meters, { confidence: cable.hq }, ceilings(s.storyFlags));
+      const entry = { day: s.day, time: s.minute, text: `Cable to Capital: ${cable.text}` };
+      set({
+        cables: [...s.cables, cable],
+        pending: plan,
+        planError: "",
+        meters,
+        goodwillHistory: [
+          ...s.goodwillHistory,
+          recordGoodwillChange(s.meters, meters, {
+            ...entry,
+            source: "Cable to Capital",
+            kind: "Outcome",
+          }),
+        ],
+        log: [...s.log, entry],
+      });
+      return true;
+    },
+    readTexts: (count: number) => set((s) => ({ textsRead: Math.max(s.textsRead, count) })),
+    callDone: () => set((s) => ({ called: `${s.day}:${s.block}` })),
+  };
+}
+
+/** What the player can report today. */
+export const cableTopics = (s: Pick<GameState, "team" | "day">) => {
+  const data = activeChapter().cables;
+  const pack = activeChapter().dispatch;
+  return data && pack && s.team
+    ? topicsOf(
+        data,
+        s.team.play.log,
+        s.day,
+        (title) => pack.jobs.find((job) => job.title === title)?.id,
+      )
+    : [];
+};
+/** One cable a day, once there is something to report. */
+export const canWriteCable = (s: Pick<GameState, "cables" | "day" | "block">): boolean =>
+  s.block >= 2 && !s.cables.some((cable) => cable.day === s.day);
 
 export const useGame = create<GameState>()(
   persist<GameState, [], [], SavedGame>(
@@ -808,6 +1130,9 @@ export const useGame = create<GameState>()(
         set({
           ...initialState(),
           character,
+          secretary: activeChapter().secretary
+            ? pickSecretary(activeChapter().secretary!, Math.random())
+            : "",
           firstHour: { opened: [], dismissed: !!character.firstHourDone },
           personnel: createPersonnel(
             character.traits,
@@ -826,6 +1151,7 @@ export const useGame = create<GameState>()(
           ],
         }),
       reset: () => set({ ...initialState() }),
+      ...teamActions(set, get),
       move: (location, learnInTaxi = false) => {
         const s = get();
         const place = campaign().locations.find((l) => l.id === location);
@@ -854,7 +1180,7 @@ export const useGame = create<GameState>()(
           languageLesson: learnInTaxi ? "fixer" : undefined,
         });
         if (ok) {
-          const people = peopleAt(location, s.block).map((c) => c.id);
+          const people = teams.peopleHere({ ...s, location }).map((c) => c.id);
           const overheard = (campaign().gossip ?? []).filter(
             (g) =>
               g.source === "overheard" &&
@@ -899,6 +1225,8 @@ export const useGame = create<GameState>()(
           const person = campaign().characters.find((c) => c.id === selectedNpc);
           if (!person || !s.character) return { selectedNpc };
           if (!isPresent(person.id, s.block)) return { selectedNpc: null };
+          const out = s.team ? teams.outside(teams.teamPack(), s.team) : [];
+          if (out.some((who) => teams.characterOf(who) === person.id)) return { selectedNpc: null };
           const rumours = traitsOf(person).some((t) => t.gossips)
             ? (campaign().gossip ?? [])
                 .filter((g) => g.day <= s.day && g.knowers.includes(person.id))
@@ -965,6 +1293,8 @@ export const useGame = create<GameState>()(
                   p.special ||
                   p.socialScene ||
                   p.crisis ||
+                  p.job ||
+                  p.done ||
                   (p.task &&
                     (p.step ? stepDone(s.missionSteps, p.task, p.step) : s.visit[p.task])) ||
                   p.remainingBlocks,
@@ -1017,14 +1347,22 @@ export const useGame = create<GameState>()(
           log: [...s.log, { day: s.day, time: s.minute, text }],
         });
       },
-      removeDecision: (id) =>
+      removeDecision: (id) => {
+        const job = get().pending.find((p) => p.id === id)?.job;
+        if (job) {
+          get().sendTeam(job, null);
+          return;
+        }
         set((s) =>
           id.startsWith("travel-")
             ? { planError: "The journey has already been made." }
-            : s.pending.some((p) => p.id === id && p.remainingBlocks === 1)
-              ? { planError: "This commitment is already in progress." }
-              : { pending: s.pending.filter((p) => p.id !== id), planError: "" },
-        ),
+            : s.pending.some((p) => p.id === id && p.done)
+              ? { planError: "This has already happened." }
+              : s.pending.some((p) => p.id === id && p.remainingBlocks === 1)
+                ? { planError: "This commitment is already in progress." }
+                : { pending: s.pending.filter((p) => p.id !== id), planError: "" },
+        );
+      },
       answer: (id, action, interpreter) => {
         const s = get();
         const e = [...emails(), ...s.tutorHomework].find((x) => x.id === id);
@@ -1134,6 +1472,8 @@ export const useGame = create<GameState>()(
       advance: () => {
         const s = get();
         if (!s.character || s.ending) return;
+        // What the team brought back is looked at before the day goes on.
+        if (s.team?.play.now) return;
         // A crisis answer is checked again, and costs what the store says it costs.
         if (s.pending.some((p) => p.crisis)) {
           const item = s.pending.find((p) => p.crisis)!;
@@ -1283,7 +1623,8 @@ export const useGame = create<GameState>()(
           favours.owedToYou[who] = Math.max(0, (favours.owedToYou[who] ?? 0) - 1);
         }
         for (const p of s.pending) {
-          if (p.crisis) {
+          // The team's jobs have their own results, and what the player did in person had its own.
+          if (p.crisis || p.job || p.done) {
             energy = clamp(energy - 5 * playerTime(p));
             continue;
           }
@@ -2423,7 +2764,55 @@ export const useGame = create<GameState>()(
             );
           }
         }
+        const teamPack = s.team && !finishing ? teams.teamPack() : null;
+        let team = s.team;
+        const news = { lapsed: [] as string[], found: [] as Cable[] };
+        const begins = { day, time: minute };
+        if (team && teamPack && !ending) {
+          const { lapsed, ...after } = teams.endBlock(teamPack, team, {
+            day: s.day,
+            block: s.block,
+            home: s.location === activeChapter().manifest.officeLocation,
+          });
+          team = after;
+          news.lapsed = lapsed;
+          for (const subject of lapsed)
+            record("Unanswered fax", `Nobody answered the fax “${subject}”.`, {
+              confidence: teams.LAPSED_FAX,
+            });
+          if (day !== s.day) {
+            for (const story of after.play.paper ?? [])
+              if (story.c || story.o)
+                record(
+                  "The newspaper",
+                  story.head,
+                  pull({ c: story.c ?? 0, o: story.o ?? 0 }),
+                  "Outcome",
+                  begins,
+                );
+            news.found = foundOut(s.cables, day);
+            for (const cable of news.found)
+              record(
+                "Your cable",
+                `Capital has found out how it really went: “${cable.title}”.`,
+                { confidence: FOUND_OUT },
+                "Outcome",
+                begins,
+              );
+          }
+        }
         ending = ending ?? pickEnding(meters, finishing, visit);
+        // The first result of the team is on the screen now; it counts, but it is told first.
+        const shown = !ending && team?.play.now;
+        if (shown && !shown.waiting)
+          record(shown.title, resultLine(shown), pull(shown), "Outcome", begins);
+        const texts =
+          team && teamPack && !ending && activeChapter().secretary
+            ? blockTexts(activeChapter().secretary!, teamPack, team, block, {
+                ...news,
+                cableToday: s.cables.some((cable) => cable.day === day),
+              }).map((text) => ({ day, block, text }))
+            : [];
         const todayPlans = { ...s.todayPlans, [s.block]: s.pending };
         if (day !== s.day) {
           for (const call of favourCalls.filter((item) => item.dueDay <= day)) {
@@ -2548,6 +2937,8 @@ export const useGame = create<GameState>()(
           storyFlags,
           storyFlagDays,
           storyOutcomes,
+          team: ending && team ? { ...team, play: { ...team.play, now: null }, queue: [] } : team,
+          texts: [...s.texts, ...texts],
           ending,
           events:
             s.block === 3
@@ -2750,6 +3141,8 @@ export const useGame = create<GameState>()(
           colleagues: { ...initialColleagues(), ...(old.colleagues ?? {}) },
           relationships: { ...initialState().relationships, ...(old.relationships ?? {}) },
           storyFlagDays: old.storyFlagDays ?? {},
+          arrived: old.arrived ?? !!old.character,
+          team: activeChapter().dispatch ? teams.inPack(teams.teamPack(), old.team) : null,
         };
       },
       partialize: (s) =>

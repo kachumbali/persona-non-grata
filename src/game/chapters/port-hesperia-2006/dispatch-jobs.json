@@ -1,6 +1,7 @@
 [
   {
     "id": "permit",
+    "until": 0,
     "place": "ministry",
     "host": "ndao",
     "things": ["permit"],
@@ -142,7 +143,7 @@
     "host": "ketu",
     "things": ["barrels"],
     "title": "Buy diesel for the embassy",
-    "text": "The embassy makes its own electricity, and the diesel runs out tonight. Pavel normally buys it, but he is on holiday until Day 3. Without diesel there is no light, no fax and no kitchen.",
+    "text": "The embassy makes its own electricity, and the diesel runs out tonight. Pavel normally buys it, but he counts all our chairs until Day 3 and may not leave the house. Without diesel there is no light, no fax and no kitchen.",
     "skip": "If nobody goes: the lights go out tonight.",
     "who": {
       "anselm": {
@@ -189,13 +190,13 @@
     },
     "you": {
       "ask": {
-        "text": "“The diesel costs three hundred,” says Ketu, our cook. “Only Pavel has the embassy’s bank card, and he is on holiday at the beach. How do we pay?”"
+        "text": "“The diesel costs three hundred,” says Ketu, our cook. “Only Pavel has the embassy’s bank card, and he does not open the door while he counts. How do we pay?”"
       },
       "answers": [
         {
-          "say": "“Call Pavel at the beach.”",
+          "say": "“Ask Pavel through the door.”",
           "things": ["phone"],
-          "then": "Pavel first reads you the rule that he may not work at the beach. Then he reads you the number of the card. The diesel comes at three.",
+          "then": "Pavel first reads you the rule that nobody may speak to him while he counts. Then he pushes the card under the door. The diesel comes at three.",
           "got": "Power",
           "set": {
             "power": "ok"
@@ -527,6 +528,7 @@
   },
   {
     "id": "permit-again",
+    "until": 0,
     "place": "ministry",
     "host": "ndao",
     "things": ["permit"],
@@ -1720,6 +1722,7 @@
   },
   {
     "id": "eu",
+    "until": 0,
     "place": "eu",
     "host": "celeste",
     "things": ["statement"],
@@ -2084,6 +2087,7 @@
   },
   {
     "id": "wine",
+    "until": 0,
     "place": "bar",
     "host": "marcel",
     "things": ["wine"],
@@ -2740,6 +2744,7 @@
   },
   {
     "id": "logos",
+    "until": 1,
     "place": "un",
     "host": "chen",
     "things": ["pump"],
@@ -2986,6 +2991,7 @@
   },
   {
     "id": "present",
+    "until": 0,
     "place": "harbour",
     "host": "shop",
     "things": ["present"],

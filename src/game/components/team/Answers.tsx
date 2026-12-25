@@ -1,10 +1,19 @@
 import { useEffect, useRef } from "react";
 import type { Moment } from "../../dispatch/rules";
-import { useDispatch } from "../../dispatch/store";
 
 /** What the player can say. The buttons keep their space until the question has been told. */
-export function Answers({ now, asked }: { now: Moment; asked: boolean }) {
-  const answer = useDispatch((s) => s.answer);
+export function Answers({
+  now,
+  asked,
+  onAnswer,
+  dp = 0,
+}: {
+  now: Pick<Moment, "id" | "waiting">;
+  asked: boolean;
+  onAnswer: (index: number) => void;
+  /** What an answer costs, in Diplo-Points. */
+  dp?: number;
+}) {
   const first = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (asked) first.current?.focus({ preventScroll: true });
@@ -18,9 +27,10 @@ export function Answers({ now, asked }: { now: Moment; asked: boolean }) {
           ref={i === 0 ? first : undefined}
           type="button"
           className="retro-button dp-answer"
-          onClick={() => answer(a.index)}
+          onClick={() => onAnswer(a.index)}
         >
           {a.say}
+          {dp > 0 && ` · ${dp} DP`}
         </button>
       ))}
     </div>

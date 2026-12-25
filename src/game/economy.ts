@@ -123,7 +123,9 @@ export function baselineTime(id: string, block: number): number {
 export function capacityLedger(plan: PendingDecision[], block: number, playerDP = PLAYER_DP) {
   return ["self", ...campaign().characters.map((c) => c.id)].map((id) => {
     const used = plan.reduce((n, p) => n + participantTime(p, id, block), 0);
-    const baseline = baselineTime(id, block);
+    // Whoever is sent to a job of the team leaves the routine work to the others.
+    const out = plan.some((p) => p.job && p.worker === id);
+    const baseline = out ? 0 : baselineTime(id, block);
     const capacity = id === "self" ? playerDP : STAFF_DP;
     const displaced = Math.max(0, baseline + used - capacity);
     return { id, used, baseline, free: Math.max(0, capacity - baseline - used), displaced };

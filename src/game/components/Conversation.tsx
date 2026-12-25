@@ -17,6 +17,7 @@ import {
   type TalkChoice,
 } from "../dialogues";
 import { checkQueue, useGame } from "../store";
+import { characterOf, VISIT_DP, visitable, teamPack } from "../team";
 import { capacityLedger, firstName, staffDuty, STAFF_DP } from "../economy";
 import { InterpreterSelect } from "./InterpreterSelect";
 import { Answer, TalkSheet } from "./TalkSheet";
@@ -60,6 +61,8 @@ export function Conversation() {
   if (!current) return null;
   const choices = current.choices as TalkChoice[];
   const pointer = idle ? missionPointer(npc.id, g) : undefined;
+  const contact = g.team && Object.keys(teamPack().people).find((id) => characterOf(id) === npc.id);
+  const sitDown = !!g.team && !!contact && visitable(teamPack(), g.team, contact);
   const staff = npc.location === "embassy";
   const ledger = capacityLedger(g.pending, g.block).find((row) => row.id === npc.id);
   const assigned = g.pending.filter((p) => p.worker === npc.id || p.partner === npc.id);
@@ -220,6 +223,17 @@ export function Conversation() {
                 </p>
               )}
               <div className="flex flex-col gap-1">
+                {sitDown && isStart && (
+                  <Answer
+                    dp={VISIT_DP}
+                    onClick={() => {
+                      if (g.visitPerson(npc.id)) g.selectNpc(null);
+                      else setNotice(useGame.getState().planError);
+                    }}
+                  >
+                    Sit down for a real talk
+                  </Answer>
+                )}
                 {choices.some(
                   (choice) =>
                     choice.requiresLanguage &&

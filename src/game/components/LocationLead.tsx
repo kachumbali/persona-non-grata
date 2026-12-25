@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogDescription } from "@/components/ui/dialog";
 import { capacityLedger, decisionCash, firstName, money, staffDuty } from "../economy";
 import { campaign, locationStories, type StoryChoice } from "../rules";
-import { isPresent } from "../presence";
+import { peopleHere } from "../team";
 import { useGame } from "../store";
 import { SceneMark } from "./Scene";
 import { Answer, TalkSheet } from "./TalkSheet";
@@ -29,7 +29,7 @@ export function LocationLead() {
   ).filter(
     (lead) =>
       lead.location === g.location &&
-      isPresent(lead.npc, g.block) &&
+      peopleHere(g).some((person) => person.id === lead.npc) &&
       (lead.id !== "fuel-quay" || g.storyFlags.includes("fuel-lead")),
   );
   const event = leads.find((lead) => lead.id === selectedId) ?? leads[0];

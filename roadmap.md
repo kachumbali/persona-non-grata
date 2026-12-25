@@ -66,4 +66,5 @@
 - [ ] U-05, step 2: staff diary and planning desk.
 - [x] N-01: “send people to jobs”, a new form of the game: Days 1 to 3, next to the old form, with their own entry on the title screen.
 - [x] N-02: faxes and the crypto fax, places to go to in person, and people who remember, inside the new days.
-- [ ] N-01 and N-02, next: the owner plays the three days and decides whether Days 4 to 15 follow. Nothing further is built before that.
+- [x] N-03: the jobs of N-01 and N-02 move into the full game; the separate form is gone. New: the flight, a secretary, the morning meeting, cables to Capital.
+- [ ] N-03, next: the owner plays; then more team jobs for Days 4 to 15, and a humor pass at the very end.

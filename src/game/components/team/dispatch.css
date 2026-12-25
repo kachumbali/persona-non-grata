@@ -1,0 +1,1344 @@
+/*
+ * The team in the full game: scenes, sheets, faxes, the secretary and the flight.
+ */
+.dp-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.dp-list-title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 1.1;
+}
+.dp-text {
+  color: var(--foreground);
+  font-size: 17px;
+  line-height: 1.45;
+}
+.dp-where {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  line-height: 1.1;
+}
+
+.dp-primary {
+  min-width: min(260px, 100%);
+  min-height: 46px;
+  padding: 4px 20px;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-family: var(--font-serif);
+  font-size: 22px;
+  cursor: pointer;
+}
+.dp-primary[data-quiet="true"] {
+  background: var(--card);
+}
+.dp-primary:disabled {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  cursor: default;
+}
+.dp-sheet button:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+.dp-sheet :is(button):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--foreground);
+}
+
+/* --- Pieces --- */
+
+.dp-face {
+  display: block;
+  flex: none;
+}
+.dp-face .pixel-portrait {
+  border: 2px solid var(--foreground);
+}
+.dp-place {
+  padding: 0 7px;
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 2px solid var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.dp-fit {
+  padding: 1px 7px;
+  background: var(--popover);
+  color: var(--foreground);
+  border: 2px solid var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.dp-fit[data-fit="good"] {
+  background: oklch(0.86 0.11 150);
+}
+.dp-fit[data-fit="maybe"] {
+  background: oklch(0.91 0.11 95);
+}
+.dp-fit[data-fit="risky"] {
+  background: oklch(0.83 0.09 28);
+}
+.dp-small-button {
+  min-height: 40px;
+  padding: 4px 14px;
+  background: var(--popover);
+  font-weight: 700;
+  cursor: pointer;
+}
+.dp-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--popover);
+  border: 2px solid var(--foreground);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+}
+.dp-mark[data-mark="ok"] {
+  background: oklch(0.86 0.11 150);
+}
+.dp-mark[data-mark="odd"] {
+  background: oklch(0.91 0.11 95);
+}
+.dp-mark[data-mark="bad"] {
+  background: oklch(0.83 0.09 28);
+}
+.dp-changes li {
+  font-size: 19px;
+}
+.dp-changes li[data-good="true"] {
+  background: oklch(0.86 0.11 150);
+}
+.dp-changes li[data-good="false"] {
+  background: oklch(0.83 0.09 28);
+  color: var(--foreground);
+}
+.dp-check-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 3px !important;
+}
+.dp-check-chip .dp-mark {
+  width: 22px;
+  height: 22px;
+  font-size: 15px;
+}
+
+/* --- Sheets: a job, a person, a number, the list --- */
+
+.dp-sheet {
+  width: min(620px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  gap: 10px;
+  overflow: hidden auto;
+  padding: 16px;
+  border: 3px solid var(--bevel-dark);
+  border-top: 7px solid var(--primary);
+  border-radius: 0;
+  box-shadow: var(--shadow-window);
+}
+.dp-sheet .dp-title {
+  padding-right: 44px;
+}
+.dp-sheet .dp-strip + .dp-title {
+  padding-right: 0;
+}
+.dp-sheet > button:last-child {
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--popover);
+  color: var(--foreground);
+  border: 2px solid var(--foreground);
+  opacity: 1;
+}
+.dp-strip {
+  position: relative;
+  height: 96px;
+  margin: -16px -16px 2px;
+  overflow: hidden;
+  border-bottom: 3px solid var(--bevel-dark);
+}
+.dp-strip .dp-picture {
+  animation: none;
+}
+.dp-strip .dp-things {
+  position: absolute;
+  right: 62px;
+  bottom: 2px;
+  height: 80px;
+}
+.dp-strip .dp-place {
+  position: absolute;
+  bottom: 8px;
+  left: 56px;
+  font-size: 20px;
+}
+.dp-skip {
+  color: oklch(0.42 0.15 28);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.dp-rows {
+  display: grid;
+  gap: 7px;
+}
+.dp-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 60px;
+  padding: 6px 10px 6px 7px;
+  background: var(--popover);
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+.dp-row[aria-pressed="true"] {
+  background: var(--screen);
+  outline: 3px solid var(--primary);
+}
+.dp-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.dp-row-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 9px;
+}
+.dp-row strong {
+  font-size: 18px;
+}
+.dp-now {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1.1;
+}
+.dp-checks {
+  display: grid;
+}
+.dp-checks li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 56px;
+  padding: 6px 2px;
+  border-top: 2px solid var(--border);
+}
+.dp-check-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.3;
+}
+@media (max-width: 639px) {
+  .dp-sheet {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-height: calc(100dvh - 28px);
+    padding: 14px 12px;
+    border-width: 7px 0 0;
+    translate: none;
+  }
+  .dp-strip {
+    height: 74px;
+    margin: -14px -12px 0;
+  }
+  .dp-strip .dp-things {
+    height: 64px;
+  }
+  .dp-strip .dp-place {
+    left: 52px;
+  }
+}
+
+/* --- A story --- */
+
+.dp-tale {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  animation: dp-open 0.25s steps(5) backwards;
+}
+@keyframes dp-open {
+  from {
+    opacity: 0;
+  }
+}
+.dp-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--at);
+  --zoom: var(--zoom-in);
+  transform: scale(var(--zoom));
+  transform-origin: var(--at);
+  animation: dp-drift 16s linear both;
+}
+@keyframes dp-drift {
+  to {
+    transform: scale(calc(var(--zoom) * 1.07));
+  }
+}
+.dp-tale[data-kind="nobody"] .dp-picture {
+  filter: grayscale(0.75) brightness(0.85);
+}
+.dp-tale[data-dark="true"] .dp-picture {
+  filter: brightness(0.45) saturate(0.8);
+}
+.dp-tale[data-dark="true"][data-kind="nobody"] .dp-picture {
+  filter: grayscale(0.75) brightness(0.45);
+}
+.dp-tale[data-kind="paper"] .dp-picture,
+.dp-tale[data-kind="end"] .dp-picture {
+  filter: brightness(0.6) saturate(0.8);
+}
+.dp-tale-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 12px;
+}
+/* The people make room first when there is much to read. */
+.dp-people {
+  display: flex;
+  flex: 0 1000 clamp(110px, 30cqh, 192px);
+  justify-content: space-between;
+  width: min(780px, 100%);
+  min-height: 84px;
+  padding: 0 16px;
+}
+.dp-person,
+.dp-person .dp-face {
+  position: relative;
+  height: 100%;
+}
+.dp-person {
+  animation: dp-enter 0.35s steps(7, end) backwards;
+}
+.dp-person[data-side="right"] {
+  --from: 60px;
+}
+@keyframes dp-enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, -60px));
+  }
+}
+.dp-person .pixel-portrait {
+  width: auto;
+  height: 100%;
+  border: 3px solid var(--foreground);
+  border-bottom: 0;
+}
+.dp-person[data-side="right"] .pixel-portrait {
+  transform: scaleX(-1);
+}
+.dp-person figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 0 8px;
+  background: var(--foreground);
+  color: var(--primary-foreground);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.dp-person[data-side="right"] figcaption {
+  right: 0;
+  left: auto;
+}
+.dp-person[data-empty="true"] .dp-face {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  background: oklch(0.22 0.025 230 / 0.55);
+  color: var(--primary-foreground);
+  border: 3px dashed var(--primary-foreground);
+  border-bottom: 0;
+  font-family: var(--font-serif);
+  font-size: 54px;
+}
+/* The things a scene is about. All pictures are 64 pixels high and stand on their lower edge. */
+.dp-things {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+.dp-things img {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  image-rendering: pixelated;
+}
+.dp-people .dp-things {
+  flex: 1 1 0;
+  height: 100%;
+  padding: 0 6px;
+}
+.dp-people .dp-things img {
+  animation: dp-stand 0.3s steps(5) 0.3s backwards;
+}
+.dp-people .dp-things [data-thing="fireworks"] {
+  height: 150%;
+  animation: dp-burst 1.6s steps(6) infinite;
+}
+@keyframes dp-burst {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  50%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes dp-stand {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+/*
+ * A card or sheet that is too long for the screen can be scrolled. The dark edge shows it: the
+ * light layers move with the text and cover the dark ones at the beginning and at the end.
+ */
+.dp-card,
+.dp-sheet {
+  --edge: oklch(0.22 0.025 230 / 0.5);
+
+  background:
+    linear-gradient(var(--card) 40%, transparent) top / 100% 28px no-repeat local,
+    linear-gradient(transparent, var(--card) 60%) bottom / 100% 28px no-repeat local,
+    linear-gradient(var(--edge), transparent) top / 100% 12px no-repeat scroll,
+    linear-gradient(transparent, var(--edge)) bottom / 100% 12px no-repeat scroll,
+    var(--card);
+}
+.dp-card {
+  flex: 0 1 auto;
+  width: min(780px, 100%);
+  min-height: 0;
+  overflow: hidden auto;
+  padding: 11px 16px 14px;
+  border: 3px solid var(--bevel-dark);
+  border-top: 7px solid var(--primary);
+  box-shadow: var(--shadow-window);
+}
+.dp-card .dp-title {
+  margin-top: 2px;
+}
+/*
+ * An upright screen: the card is the lower part of the screen, and the painting only fills the
+ * part above it, so that more of its width can be seen.
+ */
+@container (max-aspect-ratio: 1 / 1) {
+  .dp-tale:has(.dp-card) .dp-picture {
+    --zoom: calc(1 + (var(--zoom-in) - 1) * 0.5);
+
+    height: 57%;
+  }
+  .dp-tale .dp-tale-front {
+    padding: 0;
+  }
+  .dp-tale-front .dp-people {
+    width: 100%;
+    padding: 0 12px;
+  }
+  .dp-tale-front .dp-card {
+    width: 100%;
+    min-height: 44%;
+    border-width: 7px 0 0;
+    box-shadow: none;
+  }
+}
+.dp-lines {
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 1.45;
+}
+.dp-lines p + p {
+  margin-top: 8px;
+}
+.dp-lines p[data-told="true"] {
+  animation: dp-appear 0.2s steps(3) both;
+}
+@keyframes dp-appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.dp-picked {
+  margin-top: 8px;
+  padding-left: 10px;
+  border-left: 4px solid var(--primary);
+  font-size: 18px;
+  font-weight: 700;
+}
+.dp-picked span {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 400;
+}
+.dp-answers {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+}
+.dp-answer {
+  min-height: 46px;
+  padding: 7px 14px;
+  background: var(--popover);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+.dp-slip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: var(--embassy-paper);
+  border: 2px solid var(--foreground);
+  font-size: 17px;
+  line-height: 1.35;
+  transform: rotate(-0.6deg);
+}
+.dp-tale[data-kind="phone"] .dp-person[data-side="right"] {
+  animation: dp-ring 0.5s steps(2) 3;
+}
+@keyframes dp-ring {
+  25% {
+    transform: rotate(-2.5deg);
+  }
+  75% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.dp-lines p[data-voice="true"] {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.dp-lines .pixel-portrait {
+  width: 33px;
+  height: 44px;
+}
+.dp-changes .dp-memory-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--screen);
+}
+.dp-memory-chip .pixel-portrait {
+  display: block;
+  border: 1px solid var(--foreground);
+}
+
+/* --- The fax machine --- */
+/* The paper has the holes of the machine on both sides, and it comes out line by line. */
+.dp-fax {
+  flex: 0 1 auto;
+  width: min(640px, 100%);
+  min-height: 0;
+  overflow: hidden auto;
+  padding: 12px 34px 16px;
+  background:
+    radial-gradient(circle, oklch(0.22 0.025 230 / 0.55) 4px, transparent 4.5px) 0 0 / 24px 24px
+      repeat-y,
+    radial-gradient(circle, oklch(0.22 0.025 230 / 0.55) 4px, transparent 4.5px) 100% 0 / 24px 24px
+      repeat-y,
+    var(--popover);
+  color: var(--foreground);
+  border: 2px solid var(--foreground);
+  box-shadow: var(--shadow-window);
+  animation: dp-print 0.7s steps(12) backwards;
+}
+@keyframes dp-print {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(40px);
+  }
+}
+.dp-fax header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 2px dashed var(--foreground);
+}
+.dp-fax-from {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  line-height: 1.1;
+}
+.dp-secret {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 9px;
+  color: var(--stamp);
+  border: 3px double currentColor;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+.dp-fax-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 6px;
+}
+.dp-fax-body .dp-things {
+  flex: none;
+  height: 52px;
+}
+.dp-fax-text {
+  font-size: 18px;
+  line-height: 1.45;
+}
+.dp-fax-text[data-code] {
+  overflow-wrap: anywhere;
+}
+.dp-code {
+  color: var(--stamp);
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 639px) {
+  .dp-tale-front {
+    padding: 8px;
+  }
+  .dp-people {
+    padding: 0 10px;
+  }
+  /* Several things between two people: the people make room. */
+  .dp-people:has(.dp-things :nth-child(2)):has([data-side="right"]) {
+    align-items: flex-end;
+  }
+  .dp-people:has(.dp-things :nth-child(2)) > .dp-person:not(:only-of-type) {
+    height: max(62%, 84px);
+  }
+  .dp-card {
+    padding: 9px 12px 12px;
+  }
+  .dp-card .dp-title {
+    font-size: 23px;
+  }
+  .dp-lines,
+  .dp-fax-text,
+  .dp-answer,
+  .dp-picked {
+    font-size: 17px;
+  }
+  .dp-lines,
+  .dp-lines p + p {
+    margin-top: 6px;
+  }
+  .dp-answers {
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .dp-answer {
+    min-height: 44px;
+    padding: 6px 12px;
+  }
+  .dp-fax {
+    padding: 9px 26px 12px;
+    background-size:
+      20px 22px,
+      20px 22px,
+      auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dp-sheet,
+  .dp-sheet * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* --- A scene over the picture; the bar with the two meters stays in sight. --- */
+
+.team-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  background: var(--background);
+  container-type: size;
+}
+.team-next {
+  display: block;
+  margin: 14px 0 0 auto;
+}
+
+/* --- A job, the meeting, the list on the computer --- */
+
+.job-facts {
+  display: grid;
+  gap: 3px;
+  padding-left: 12px;
+  border-left: 4px solid var(--primary);
+  font-size: 16px;
+  line-height: 1.35;
+}
+.dp-sheet .dp-where ~ .dp-strip {
+  margin-top: 0;
+}
+.job-buttons {
+  position: sticky;
+  z-index: 1;
+  bottom: -16px;
+  margin: 0 -16px -16px;
+  padding: 10px 16px 14px;
+  background: var(--card);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.job-buttons .dp-primary {
+  flex: 1;
+  min-width: min(230px, 100%);
+}
+.dp-row:disabled {
+  color: var(--muted-foreground);
+  cursor: default;
+}
+.meeting-says {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.meeting-says .pixel-portrait {
+  flex: none;
+  border: 3px solid var(--foreground);
+}
+.meeting-says p {
+  flex: 1;
+  padding: 10px 12px;
+  background: var(--embassy-paper);
+  border: 2px solid var(--foreground);
+  font-size: 17px;
+  line-height: 1.45;
+}
+.meeting-says strong {
+  display: block;
+}
+.meeting-team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.meeting-team li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 9px;
+  align-content: start;
+  padding: 6px;
+  background: var(--popover);
+  font-size: 14px;
+  line-height: 1.3;
+}
+.meeting-team .dp-face {
+  grid-row: span 2;
+}
+.meeting-team .pixel-portrait {
+  width: 42px;
+  height: 56px;
+}
+.meeting-team strong {
+  font-size: 17px;
+}
+.team-jobs,
+.cable-desk {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+.team-faxes {
+  padding: 14px;
+}
+.team-faxes ul {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+.adviser-list summary {
+  min-height: 32px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dp-fax {
+  margin: 14px auto;
+}
+.dp-fax > button {
+  margin-top: 12px;
+}
+
+/* --- The cable to Capital --- */
+
+.cable-topics {
+  display: grid;
+  gap: 4px;
+}
+.cable-topics legend {
+  font-weight: 700;
+}
+.cable-topics label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.cable-topics input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+}
+.cable-ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 14px;
+}
+.cable-ways section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+.cable-ways h4 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.cable-paper {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--popover);
+  border: 2px solid var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+/* --- Signs on the map and in the rooms --- */
+
+.scene-mark[data-kind="job"] {
+  background: var(--embassy-paper);
+  color: var(--foreground);
+}
+.job-face .pixel-portrait {
+  width: 30px;
+  height: 40px;
+  border: 2px solid var(--accent);
+  outline: 2px solid var(--foreground);
+}
+.map-jobs {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transform: translate(-50%, -100%);
+}
+/* Under the name of a place that can be visited. */
+.map-jobs[data-under="true"] {
+  transform: translate(-50%, 6px);
+}
+.map-jobs-row {
+  display: flex;
+  gap: 8px;
+}
+.room-notes {
+  position: absolute;
+  top: 19%;
+  left: 41%;
+  z-index: 2;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  max-width: 27%;
+}
+.room-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 10px 4px 5px;
+  background: var(--embassy-paper);
+  color: var(--foreground);
+  border: 2px solid var(--foreground);
+  box-shadow: 2px 2px 0 oklch(0.18 0.035 185 / 0.6);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+.room-note:hover {
+  background: var(--accent);
+}
+.room-note .scene-mark {
+  animation: none;
+}
+
+/* --- The secretary --- */
+
+.secretary {
+  z-index: 8;
+}
+.secretary-name {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1;
+}
+.secretary[data-kind="call"] > .pixel-portrait {
+  animation: dp-ring 0.5s steps(2) 3;
+}
+.secretary-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.secretary-button {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 6;
+  background: var(--embassy-paper);
+  color: var(--foreground);
+  border: 3px solid var(--foreground);
+  cursor: pointer;
+}
+.secretary-button[data-view="place"] {
+  top: 78px;
+  bottom: auto;
+}
+.secretary-button svg {
+  position: absolute;
+  right: -10px;
+  bottom: -8px;
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  background: var(--accent);
+  border: 2px solid var(--foreground);
+}
+.secretary-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: var(--embassy-paper);
+  color: var(--foreground);
+  border-bottom: 2px solid var(--foreground);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.secretary-note p {
+  flex: 1;
+}
+.secretary-note button {
+  flex: none;
+}
+.phone-texts header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+.phone-texts header span {
+  display: block;
+  font-size: 13px;
+}
+.phone-texts ul {
+  display: grid;
+  gap: 8px;
+}
+.phone-texts li {
+  padding: 8px 10px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.phone-texts li span {
+  display: block;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+}
+.press-main {
+  margin-top: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--foreground);
+}
+.press-main h3 {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 1.12;
+}
+.press-main p {
+  margin-top: 5px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* --- The flight --- */
+
+.prologue {
+  container-type: size;
+}
+.prologue-skip {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+}
+.flight-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+@container (max-aspect-ratio: 1 / 1) {
+  .flight-picture {
+    height: 58%;
+  }
+}
+.flight-painting {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.flight-picture > svg {
+  width: 100%;
+  height: 100%;
+}
+.dawn-sky {
+  fill: oklch(0.36 0.07 280);
+}
+.dawn-light {
+  fill: oklch(0.67 0.12 50 / 0.45);
+}
+.dawn-hills {
+  fill: oklch(0.27 0.04 265);
+}
+.dawn-house {
+  fill: oklch(0.2 0.03 265);
+}
+.dawn-field {
+  fill: oklch(0.33 0.02 250);
+}
+.dawn-lamp,
+.dawn-line {
+  stroke: var(--accent);
+  stroke-width: 12;
+}
+.dawn-line {
+  stroke: oklch(0.85 0.01 220);
+  stroke-dasharray: 90 60;
+}
+.flight-plane {
+  position: absolute;
+  top: 30%;
+  left: 62%;
+  height: 38%;
+  translate: -50% 0;
+  image-rendering: pixelated;
+}
+.flight-picture[data-picture="golf"] .flight-plane {
+  top: 14%;
+  left: 74%;
+  height: 40%;
+  rotate: 14deg;
+}
+.flight-goats {
+  position: absolute;
+  bottom: 38%;
+  left: 4%;
+  display: flex;
+  align-items: flex-end;
+  gap: 5%;
+  width: 92%;
+  height: 16%;
+}
+.flight-goats img {
+  height: 100%;
+  image-rendering: pixelated;
+  animation: goat-hop 1.6s steps(2) infinite;
+}
+@keyframes goat-hop {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.cabin,
+.cabin > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cabin {
+  animation: cabin-hum 0.5s steps(2) infinite;
+}
+@keyframes cabin-hum {
+  50% {
+    transform: translateY(1px);
+  }
+}
+[data-picture="storm"] .cabin {
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  animation: cabin-shake 0.9s linear infinite;
+}
+@keyframes cabin-shake {
+  0%,
+  100% {
+    transform: rotate(-1.6deg) translateY(6px);
+  }
+  22% {
+    transform: rotate(1.2deg) translateY(-12px);
+  }
+  45% {
+    transform: rotate(-0.6deg) translateY(10px);
+  }
+  70% {
+    transform: rotate(2deg) translateY(-5px);
+  }
+}
+.cabin-wall {
+  fill: oklch(0.55 0.035 190);
+}
+.cabin-rib {
+  fill: none;
+  stroke: oklch(0.43 0.035 190);
+  stroke-width: 14;
+}
+.cabin-ring {
+  fill: oklch(0.72 0.025 200);
+  stroke: var(--bevel-dark);
+  stroke-width: 6;
+}
+.cabin-sky {
+  fill: oklch(0.72 0.09 235);
+}
+[data-picture="storm"] .cabin-sky {
+  fill: oklch(0.34 0.04 265);
+  animation: storm-flash 2.6s steps(1) infinite;
+}
+@keyframes storm-flash {
+  0%,
+  62%,
+  70% {
+    fill: oklch(0.34 0.04 265);
+  }
+  60%,
+  67% {
+    fill: oklch(0.9 0.06 95);
+  }
+}
+.cabin-cloud {
+  fill: oklch(0.96 0.01 220);
+}
+[data-picture="storm"] .cabin-cloud {
+  fill: oklch(0.47 0.03 265);
+}
+.cabin-clouds {
+  animation: clouds-by 7s linear infinite;
+}
+[data-picture="storm"] .cabin-clouds {
+  animation-duration: 1.4s;
+}
+@keyframes clouds-by {
+  to {
+    transform: translateX(-240px);
+  }
+}
+.cabin-bolt {
+  display: none;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 9;
+}
+[data-picture="storm"] .cabin-bolt {
+  display: block;
+  animation: bolt 2.6s steps(1) infinite;
+}
+@keyframes bolt {
+  0%,
+  71% {
+    opacity: 0;
+  }
+  60%,
+  67% {
+    opacity: 1;
+  }
+}
+.cabin-shine,
+.cabin-label {
+  fill: none;
+  stroke: oklch(0.95 0.01 220 / 0.7);
+  stroke-width: 7;
+}
+.cabin-floor {
+  fill: oklch(0.46 0.05 65);
+}
+.cabin-plank {
+  fill: none;
+  stroke: oklch(0.34 0.045 60);
+  stroke-width: 5;
+}
+.cabin-sacks path {
+  fill: oklch(0.72 0.06 85);
+  stroke: oklch(0.42 0.05 70);
+  stroke-width: 6;
+}
+.cabin .flight-goats {
+  bottom: 36%;
+  left: 16%;
+  width: 66%;
+  height: 19%;
+}
+.cabin-hay,
+.cabin-case {
+  position: absolute;
+  bottom: 34%;
+  height: 13%;
+  image-rendering: pixelated;
+}
+.cabin-hay {
+  left: 6%;
+}
+.cabin-case {
+  right: 5%;
+}
+.night-wall {
+  fill: oklch(0.24 0.035 265);
+}
+.night-window rect {
+  fill: oklch(0.36 0.07 265);
+  stroke: oklch(0.17 0.025 265);
+  stroke-width: 14;
+}
+.night-moon {
+  fill: oklch(0.95 0.04 95);
+}
+.night-city {
+  fill: oklch(0.2 0.03 265);
+}
+.night-frame {
+  stroke: oklch(0.17 0.025 265);
+  stroke-width: 9;
+}
+.night-bed {
+  fill: oklch(0.42 0.03 250);
+}
+.night-blanket {
+  fill: oklch(0.34 0.08 280);
+}
+.night-table {
+  fill: oklch(0.3 0.04 55);
+}
+.night-phone {
+  fill: var(--accent);
+}
+.night-glow {
+  fill: oklch(0.84 0.16 95 / 0.24);
+  animation: phone-glow 0.8s steps(2) infinite;
+}
+@keyframes phone-glow {
+  50% {
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prologue *,
+  .team-scene *,
+  .dp-fax,
+  .secretary * {
+    animation: none !important;
+  }
+  /* Without the lightning the storm is a dark sky. */
+  .cabin-bolt {
+    display: none !important;
+  }
+}
+/* On a phone the BlockBerry covers the picture: one voice after the other. */
+@media (max-width: 639px) {
+  .game-shell:has(.bb-popup) :is(.secretary, .secretary-button) {
+    display: none;
+  }
+}
+/* The open phone lies over the bell; the call is still in "What now?" and on the map. */
+.game-shell:has(.bb-popup) .interrupt-badge {
+  display: none;
+}

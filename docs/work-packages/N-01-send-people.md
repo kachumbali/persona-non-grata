@@ -1,5 +1,7 @@
 # N-01 Send people to jobs: Days 1 to 3
 
+> The separate form described here is gone. Its content and rules live on inside the full game: [N-03](N-03-jobs-in-the-full-game.md).
+
 Jonas, 24 December 2026: some very short texts are hard to understand, humor comes last, and "think hardest on user experience and the game and if the form we have is the best for this type of game". Six forms were compared and one was built as a sample. On the same day Jonas chose **Build Days 1 to 3** of the form "send people to jobs".
 
 The live game stays as it is. The new form stands next to it, behind its own entry on the title screen, until Jonas has played it. Nothing of the old form is removed in this package.

@@ -9,11 +9,13 @@ Every posting carries two kinds of story at the same time:
 
 Both arcs should remain present as the game grows. Daily stories should offer room for humour and meaningful choices without replacing the chapter mission; mission pressure should give those choices context without crowding out the daily stories. Decisions should produce consequences wherever practical, including later payoffs when appropriate.
 
-## On trial: send people to jobs
+## The first morning and the team's jobs
 
-A second form of the game stands next to the first one, for Days 1 to 3 only, behind its own entry on the title screen (N-01). The player runs the embassy for the absent Ambassador. Each morning the fax machine wants answers, one of them to a paper in code. Then the town shows more jobs than there are people; the player decides who goes where and what stays undone, and then goes into town in person: to a job that nobody does, or to one of six people (N-02). They remember what was said, help those they like, and tell the adviser about it. Every job and every visit plays as a short scene, the phone rings once, and in the evening there is time for one conversation. What was left or half done comes back as a job, a headline or a scene. On the evening of Day 3 the Minister’s adviser lands and tests six things: plane, road, light, dinner, bed and newspaper.
+A posting begins with a flight: the Ambassador is gone, Capital puts the player on the post plane, and two decisions on the way give a small head start. At the embassy waits a secretary, a man or a woman by chance, who explains every screen once, calls when a job runs out, and sends texts to the BlockBerry.
 
-There are only two numbers, Capital and Ombrazia, no planning windows, no money and no randomness: the same choice always has the same result. The fit of a colleague is shown before the choice, the result only in the scene. The rest of this document describes the first form, which stays as it is until the owner has played the new days and decided. Rules, content and balance: docs/work-packages/N-01-send-people.md and N-02-fax-visits-memory.md.
+Every morning there are more jobs than colleagues. In the morning meeting the player hears what each job is about, by when, what happens if nobody goes, and who fits; later the same jobs can be given out on the computer, on the map or on the phone. Results come back as short scenes when the part of the day ends. The player spends Diplo-Points as before, now also on doing a job in person, on a real talk with one of six people who remember what was said, on answering faxes (one of them in code), and on a cable to Capital in the evening, which may sound better than the truth. On the evening of Day 3 the Minister’s adviser tests six things: plane, road, light, dinner, bed and newspaper.
+
+The jobs, visits and scenes have no randomness: the same choice has the same result. The fit of a colleague is shown before the choice, the result only in the scene. One step of a result moves HQ or Host by three points. Rules, content and balance: docs/work-packages/N-03-jobs-in-the-full-game.md.
 
 ## Mission steps, setbacks and the arrival
 

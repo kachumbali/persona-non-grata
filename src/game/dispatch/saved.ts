@@ -1,24 +1,7 @@
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
 import { z } from "zod";
-import { activeChapter } from "../chapters";
 import * as rules from "./rules";
-import type { DispatchState, Trip } from "./rules";
+import type { DispatchState } from "./rules";
 import type { DispatchPack } from "./types";
-
-/**
- * The saved game of "send people to jobs". It has its own key in the browser storage, apart from
- * the save slots of the old form, which it never touches.
- */
-export const DISPATCH_KEY = "persona-non-grata-dispatch";
-export const DISPATCH_VERSION = 1;
-
-/** The content of the active chapter. The title screen only offers the new form where it exists. */
-export function dispatchPack(): DispatchPack {
-  const pack = activeChapter().dispatch;
-  if (!pack) throw new Error(`Chapter ${activeChapter().manifest.id} has no jobs`);
-  return pack;
-}
 
 const texts = z.array(z.string());
 const facts = z.record(z.string());
@@ -134,65 +117,3 @@ export function readGame(pack: DispatchPack, value: unknown): DispatchState | nu
     (!game.now || pack.places[game.now.place] !== undefined);
   return usable ? game : null;
 }
-
-interface DispatchStore {
-  game: DispatchState;
-  /** Tips the player has read, also in earlier games. */
-  tips: string[];
-  /** There is a game to go on with. */
-  started: () => boolean;
-  restart: () => void;
-  choose: (face: string) => void;
-  begin: () => void;
-  send: (job: string, who: string) => void;
-  toYou: () => void;
-  toTeam: () => void;
-  go: (trip: Trip) => void;
-  startDay: () => void;
-  answer: (index: number) => void;
-  talkTo: (index: number) => void;
-  next: () => void;
-  dismissTip: (id: string) => void;
-}
-
-export const useDispatch = create<DispatchStore>()(
-  persist(
-    (set, get) => {
-      const play = (change: (pack: DispatchPack, game: DispatchState) => DispatchState) =>
-        set({ game: change(dispatchPack(), get().game) });
-      return {
-        game: rules.newGame(dispatchPack()),
-        tips: [],
-        started: () => !["who", "hello"].includes(get().game.phase),
-        restart: () => play((pack, game) => rules.newGame(pack, game.seen)),
-        choose: (face) => play((pack, game) => rules.choose(pack, game, face)),
-        begin: () => play(rules.begin),
-        send: (job, who) => play((pack, game) => rules.send(pack, game, job, who)),
-        toYou: () => play(rules.toYou),
-        toTeam: () => play((_, game) => rules.toTeam(game)),
-        go: (trip) => play((pack, game) => rules.go(pack, game, trip)),
-        startDay: () => play(rules.startDay),
-        answer: (index) => play((pack, game) => rules.answer(pack, game, index)),
-        talkTo: (index) => play((pack, game) => rules.talkTo(pack, game, index)),
-        next: () => play(rules.next),
-        dismissTip: (id) => {
-          if (!get().tips.includes(id)) set({ tips: [...get().tips, id] });
-        },
-      };
-    },
-    {
-      name: DISPATCH_KEY,
-      version: DISPATCH_VERSION,
-      partialize: ({ game, tips }) => ({ game, tips }),
-      merge: (stored, current) => {
-        const file = (stored ?? {}) as { game?: unknown; tips?: unknown };
-        const tips = texts.safeParse(file.tips);
-        return {
-          ...current,
-          game: readGame(dispatchPack(), file.game) ?? current.game,
-          tips: tips.success ? tips.data : [],
-        };
-      },
-    },
-  ),
-);

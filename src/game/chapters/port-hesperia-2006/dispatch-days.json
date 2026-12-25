@@ -500,7 +500,7 @@
   },
   {
     "day": 3,
-    "note": "Pavel is back from his holiday. The adviser lands tonight at six, so this is the last chance.",
+    "note": "Pavel has counted all the chairs. The adviser lands tonight at six, so this is the last chance.",
     "team": ["anselm", "bianca", "sola", "pavel"],
     "you": 2,
     "faxes": [

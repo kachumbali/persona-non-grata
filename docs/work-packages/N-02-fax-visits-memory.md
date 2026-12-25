@@ -1,5 +1,7 @@
 # N-02 The fax, your own visits, and people who remember
 
+> The separate form described here is gone. Its content and rules live on inside the full game: [N-03](N-03-jobs-in-the-full-game.md).
+
 Jonas, 24 December 2026, after the first look at N-01: sending people to jobs is “a good addition”, but the old elements should stay: answering the faxes and the crypto fax, choosing something to do yourself, going to the places in the city, and “meaningful interactions with the people that they remember”.
 
 N-01 replaced these with jobs. This package brings them back **into** the new days, so that a day is again the day of somebody who runs an embassy. The live game stays as it is, and nothing is merged before Jonas has played.

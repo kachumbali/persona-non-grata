@@ -23,3 +23,6 @@ export function feels(game: DispatchState, who: string) {
   const now = mood(game, who);
   return now ? { mood: now, text: now === "good" ? "likes you" : "is annoyed with you" } : null;
 }
+
+/** Until when somebody can go, by the last part of the day. */
+export const BY_WHEN = ["until noon", "until the afternoon", "until this evening"];

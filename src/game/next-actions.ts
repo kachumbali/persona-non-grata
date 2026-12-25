@@ -22,8 +22,21 @@ import {
   type PendingDecision,
   type StoryEvent,
 } from "./rules";
-import { isPresent, peopleAt } from "./presence";
-import { checkQueue, TRAVEL_DP, type GameState } from "./store";
+import { isPresent } from "./presence";
+import { canWriteCable, checkQueue, TRAVEL_DP, type GameState } from "./store";
+import {
+  CABLE_DP,
+  FAX_DP,
+  faxes,
+  free,
+  JOB_DP,
+  meetingOpen,
+  openJobs,
+  peopleHere,
+  TALK_DP,
+  talks,
+  teamPack,
+} from "./team";
 
 export type ActionTarget =
   | { kind: "event" }
@@ -37,6 +50,10 @@ export type ActionTarget =
   | { kind: "travel"; location: string }
   | { kind: "place" }
   | { kind: "talk"; npc: string }
+  | { kind: "meeting" }
+  | { kind: "job"; job: string }
+  | { kind: "cable" }
+  | { kind: "evening"; index: number }
   | { kind: "end-block" };
 
 export interface NextAction {
@@ -252,7 +269,7 @@ function mailActions(
 /** One person in the room who still has a topic of their own. */
 function talkAction(g: GameState, chapter: ChapterPack): NextAction[] {
   const done = doneTopics(g);
-  const person = peopleAt(g.location, g.block).find(
+  const person = peopleHere(g).find(
     (c) =>
       !g.pending.some((p) => p.dialogueTopic?.startsWith(`${c.id}:`)) &&
       pickTopic(c.id, g.day, g.block, done),
@@ -272,6 +289,70 @@ function talkAction(g: GameState, chapter: ChapterPack): NextAction[] {
       target: { kind: "talk", npc: person.id },
     },
   ];
+}
+
+/** What the team and the player's own desk still wait for today, most pressing first. */
+function teamActions(g: GameState, left: number, atOffice: boolean) {
+  const meeting: NextAction[] = [];
+  const now: NextAction[] = [];
+  const soon: NextAction[] = [];
+  const later: NextAction[] = [];
+  if (!g.team) return { meeting, now, soon, later };
+  const pack = teamPack();
+  const waiting = openJobs(pack, g.team, g.block).filter((job) => !job.who);
+  const idle = free(pack, g.team).length;
+  const part = (block: number) => ["the morning", "midday", "the afternoon"][block] ?? "today";
+  if (atOffice && meetingOpen(g.team, g.block))
+    meeting.push({
+      id: "team-meeting",
+      title: "Hold the morning meeting",
+      why: `Your team is waiting for you. There are ${inWords(waiting.length)} jobs to give out today.`,
+      cost: "0 DP",
+      target: { kind: "meeting" },
+    });
+  else
+    for (const job of waiting) {
+      const last = job.until === g.block;
+      if (!idle && left < JOB_DP) continue;
+      (last ? now : soon).push({
+        id: `job-${job.id}`,
+        title: `${idle ? "Send somebody" : "Do it yourself"}: ${job.title}`,
+        why: last
+          ? `After ${part(job.until)} it is too late.`
+          : `There is time until the end of ${part(job.until)}.`,
+        cost: idle ? "0 DP, or go yourself" : `from ${JOB_DP} DP`,
+        target: { kind: "job", job: job.id },
+      });
+    }
+  if (atOffice && left >= FAX_DP) {
+    const open = faxes(pack, g.team).filter((fax) => fax.open);
+    if (open[0])
+      (g.block === 3 ? now : soon).push({
+        id: `team-fax-${open[0].index}`,
+        title: `Answer the fax: ${open[0].subject}`,
+        why: "Capital wants an answer today.",
+        cost: `${FAX_DP} DP`,
+        target: { kind: "fax" },
+      });
+  }
+  if (atOffice && left >= TALK_DP)
+    for (const talk of talks(pack, g.team, g.block))
+      later.push({
+        id: `evening-${talk.who}`,
+        title: `Sit down with ${pack.people[talk.who]!.name}`,
+        why: `${talk.wants} There is time for one talk tonight.`,
+        cost: `${TALK_DP} DP`,
+        target: { kind: "evening", index: talk.index },
+      });
+  if (atOffice && left >= CABLE_DP && canWriteCable(g))
+    later.push({
+      id: "cable",
+      title: "Write a cable to Capital",
+      why: "Tell them how today went. Capital likes to be told.",
+      cost: `${CABLE_DP} DP`,
+      target: { kind: "cable" },
+    });
+  return { meeting, now, soon, later };
 }
 
 const DINNER_DP = 2;
@@ -528,12 +609,15 @@ export function nextActions(g: GameState, chapter: ChapterPack): NextAction[] {
   const company: NextAction[] =
     g.day < manifest.days ? [...talkAction(g, chapter), ...dinnerAction(g, chapter, left)] : [];
 
-  const urgent = [...popups, ...due];
+  const team = teamActions(g, left, atOffice);
+  const urgent = [...team.meeting, ...popups, ...team.now, ...due];
   const rest: NextAction[] = [
     ...unread,
+    ...team.soon,
     ...steps.map(({ since: _since, ...action }) => action),
     ...instructions,
     ...leads,
+    ...team.later,
     ...company,
   ];
 

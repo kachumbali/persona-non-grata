@@ -105,6 +105,7 @@ export function dispatchSchema(obj: Build): z.ZodTypeAny {
         title: str,
         text: str,
         skip: str,
+        until: opt(int.min(0).max(2)),
         again: opt(obj({ text: str, skip: str })),
         when,
         who: z.record(variants({ fit: z.enum(["good", "maybe", "risky"]), why: str, ...outcome })),
@@ -133,15 +134,17 @@ export function dispatchSchema(obj: Build): z.ZodTypeAny {
         backMax: int.min(0),
         fresh: z.array(str),
         pool: z.array(str),
-        call: obj({
-          from: str,
-          ...seen,
-          after: int.min(0),
-          ...question,
-          away: opt(
-            obj({ who: str, late: str, outcomes: z.array(obj({ ...outcome, when })).min(1) }),
-          ),
-        }),
+        call: opt(
+          obj({
+            from: str,
+            ...seen,
+            after: int.min(0),
+            ...question,
+            away: opt(
+              obj({ who: str, late: str, outcomes: z.array(obj({ ...outcome, when })).min(1) }),
+            ),
+          }),
+        ),
         evening: z.array(
           obj({
             who: str,
@@ -330,8 +333,8 @@ export function checkDispatch(pack: DispatchPack, portraits: Set<string>): Dispa
   pack.days.forEach((day, d) => {
     if (day.day !== d + 1) error(["days", d, "day"], `This is Day ${d + 1}`);
     for (const who of day.team) known("person", people, who, "days", d, "team");
-    known("person", people, day.call.from, "days", d, "call", "from");
-    known("person", people, day.call.away?.who, "days", d, "call", "away", "who");
+    known("person", people, day.call?.from, "days", d, "call", "from");
+    known("person", people, day.call?.away?.who, "days", d, "call", "away", "who");
     day.evening.forEach((talk, t) => known("person", people, talk.who, "days", d, "evening", t));
     for (const key of ["back", "fresh", "pool"] as const)
       for (const id of day[key]) {

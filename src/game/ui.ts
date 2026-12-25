@@ -10,7 +10,12 @@ export type OpenTarget =
   | "demarches"
   /** Ask for the travel confirmation to the location named in `id`. */
   | "travel"
-  | "end-block";
+  | "end-block"
+  /** The morning meeting, one job (its name is in `id`), the list of jobs, the cable to Capital. */
+  | "meeting"
+  | "job"
+  | "team"
+  | "cable";
 /** The mission task, and who should do it, that Staff & diary opens with. */
 export interface TaskFocus {
   task: string;

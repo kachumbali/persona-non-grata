@@ -165,6 +165,8 @@ export interface Job extends Seen {
   text: string;
   /** What happens if nobody goes. */
   skip: string;
+  /** The last part of the day in which somebody can go: 0 is the morning. Without it, 2. */
+  until?: number;
   /** Used instead when the job was left the day before. */
   again?: { text: string; skip: string };
   /** The job exists only while this holds. */
@@ -243,7 +245,7 @@ export interface Day {
   fresh: string[];
   /** Jobs that fill up the list, those the player has seen least first. */
   pool: string[];
-  call: Call;
+  call?: Call;
   /** Empty on the last day: the visit takes its place. */
   evening: Talk[];
   /** The morning newspaper: a main story and small ones. */

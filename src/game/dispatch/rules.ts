@@ -158,7 +158,7 @@ export function pick<T>(variants: Variants<T>, facts: Facts): T | undefined {
  * `mood.<person>` how somebody in the city feels about the player. During the visit `ready` says
  * how much of the adviser's list was arranged: all, most or few.
  */
-function known(pack: DispatchPack, s: DispatchState): Facts {
+export function known(pack: DispatchPack, s: DispatchState): Facts {
   const facts: Facts = { ...s.facts, ...s.today, day: String(s.day) };
   for (const { who } of pack.contacts) facts[`mood.${who}`] = mood(s, who);
   if (s.phase === "visit") {
@@ -183,7 +183,7 @@ const lastDay = (pack: DispatchPack) => Math.max(...pack.days.map((d) => d.day))
 export const onDuty = (pack: DispatchPack, s: DispatchState): string[] =>
   dayOf(pack, s.day)?.team ?? [];
 
-function capacity(pack: DispatchPack, s: DispatchState, who: string): number {
+export function capacity(pack: DispatchPack, s: DispatchState, who: string): number {
   const more = pack.capacities.find((c) => c.who === who && holds(c.when, known(pack, s)));
   return more?.jobs ?? 1;
 }
@@ -209,7 +209,11 @@ export function mood(s: DispatchState, who: string): "good" | "bad" | "" {
 }
 
 /** What a visit to this person would bring today. */
-const meetingWith = (pack: DispatchPack, s: DispatchState, who: string): Meeting | undefined =>
+export const meetingWith = (
+  pack: DispatchPack,
+  s: DispatchState,
+  who: string,
+): Meeting | undefined =>
   contactOf(pack, who)?.meetings.find(
     (meeting) => !s.met.includes(meeting.id) && holds(meeting.when, known(pack, s)),
   );
@@ -349,7 +353,7 @@ export const begin = (pack: DispatchPack, s: DispatchState): DispatchState =>
   s.phase === "hello" ? morning(pack, s, s.day) : s;
 
 /** The jobs of a day: what comes back, what belongs to the day, and the pool to fill it up. */
-function jobsFor(day: Day, pack: DispatchPack, s: DispatchState): string[] {
+export function jobsFor(day: Day, pack: DispatchPack, s: DispatchState): string[] {
   const facts = known(pack, s);
   const there = (id: string) => holds(jobOf(pack, id)?.when, facts);
   // A job with a condition comes back until it is solved, others only if nobody went yesterday.
@@ -367,8 +371,9 @@ function jobsFor(day: Day, pack: DispatchPack, s: DispatchState): string[] {
   return [...back, ...day.fresh.filter(unused), ...pool].slice(0, day.slots);
 }
 
-function morning(pack: DispatchPack, before: DispatchState, number: number): DispatchState {
-  const day = dayOf(pack, number)!;
+/** A new day begins: yesterday's plans are gone, and the newspaper has its effect. */
+export function wake(pack: DispatchPack, before: DispatchState, number: number): DispatchState {
+  const { paper } = dayOf(pack, number)!;
   let s: DispatchState = {
     ...before,
     day: number,
@@ -383,35 +388,46 @@ function morning(pack: DispatchPack, before: DispatchState, number: number): Dis
     now: null,
     paper: null,
   };
-  if (!day.paper) return desk(pack, s, 0);
+  if (!paper) return s;
   const facts = known(pack, s);
-  const stories = [day.paper.main, ...day.paper.small].flatMap((v) => pick(v, facts) ?? []);
+  const stories = [paper.main, ...paper.small].flatMap((v) => pick(v, facts) ?? []);
   for (const story of stories) s = apply(s, story, null).state;
-  return { ...s, phase: "paper", paper: stories };
+  return { ...s, paper: stories };
+}
+
+function morning(pack: DispatchPack, before: DispatchState, number: number): DispatchState {
+  const s = wake(pack, before, number);
+  return s.paper ? { ...s, phase: "paper" } : desk(pack, s, 0);
+}
+
+/** One paper of the fax machine on the desk, or null when none of its variants holds. */
+export function layFax(pack: DispatchPack, s: DispatchState, index: number): DispatchState | null {
+  const variants = dayOf(pack, s.day)?.faxes[index];
+  if (!variants) return null;
+  const facts = known(pack, s);
+  const fax = pick(variants, facts);
+  if (!fax) return null;
+  const { from: sender, subject, text, secret, answers } = fax;
+  const now: Moment = {
+    id: `fax/${s.day}/${index}/${indexOfVariant(variants, facts)}`,
+    title: subject,
+    place: "embassy",
+    faces: [],
+    ...seenIn(fax),
+    fax: { from: sender, text, ...(secret ? { secret } : {}) },
+    lines: [],
+    ...(answers ? { waiting: options({ answers }, facts) } : {}),
+    c: 0,
+    o: 0,
+  };
+  return { ...s, phase: "fax", fax: index, path: [], now };
 }
 
 /** The next paper of the fax machine, from `from` on. After the last one the town opens. */
 function desk(pack: DispatchPack, before: DispatchState, from: number): DispatchState {
-  const { faxes } = dayOf(pack, before.day)!;
-  const facts = known(pack, before);
-  for (let i = from; i < faxes.length; i++) {
-    const variant = indexOfVariant(faxes[i]!, facts);
-    const fax = pick(faxes[i]!, facts);
-    if (!fax) continue;
-    const { from: sender, subject, text, secret, answers } = fax;
-    const now: Moment = {
-      id: `fax/${before.day}/${i}/${variant}`,
-      title: subject,
-      place: "embassy",
-      faces: [],
-      ...seenIn(fax),
-      fax: { from: sender, text, ...(secret ? { secret } : {}) },
-      lines: [],
-      ...(answers ? { waiting: options({ answers }, facts) } : {}),
-      c: 0,
-      o: 0,
-    };
-    return { ...before, phase: "fax", fax: i, path: [], now };
+  for (let i = from; i < dayOf(pack, before.day)!.faxes.length; i++) {
+    const laid = layFax(pack, before, i);
+    if (laid) return laid;
   }
   const s: DispatchState = { ...before, phase: "town", fax: null, now: null };
   const jobs = jobsFor(dayOf(pack, s.day)!, pack, s);
@@ -480,7 +496,7 @@ export function startDay(pack: DispatchPack, s: DispatchState): DispatchState {
   steps.push(...own);
   const { call, you } = dayOf(pack, s.day)!;
   const away = you > 0 && s.trips.length >= you;
-  steps.splice(Math.min(call.after, steps.length), 0, { kind: "call", away });
+  if (call) steps.splice(Math.min(call.after, steps.length), 0, { kind: "call", away });
   for (const job of s.jobs)
     if (!s.sent[job] && tripTo(s, "job", job) < 0) steps.push({ kind: "job", job, who: null });
   return enter(pack, { ...s, phase: "steps", steps, left: [] }, 0);
@@ -583,6 +599,10 @@ const options = (question: Pick<Question, "answers">, facts: Facts) =>
 const asked = (question: Question, facts: Facts): string[] =>
   [pick(question.ask, facts)!.text].flat();
 
+/** Play a single step by itself, as the full game does: src/game/team.ts. */
+export const playStep = (pack: DispatchPack, s: DispatchState, step: Step): DispatchState =>
+  enter(pack, { ...s, phase: "steps", steps: [step] }, 0);
+
 function enter(pack: DispatchPack, before: DispatchState, index: number): DispatchState {
   const s = { ...before, step: index, path: [] };
   const step = s.steps[index]!;
@@ -603,7 +623,7 @@ function enter(pack: DispatchPack, before: DispatchState, index: number): Dispat
     return { ...s, met: [...s.met, meeting.id], now };
   }
   if (step.kind === "call") {
-    const call = dayOf(pack, s.day)!.call;
+    const call = dayOf(pack, s.day)!.call!;
     const base = {
       id: `call/${s.day}`,
       title: "The phone rings",
@@ -737,7 +757,7 @@ export function talkTo(pack: DispatchPack, s: DispatchState, index: number): Dis
 }
 
 /** The first stop of the visit, from `from` on, that has something to show. */
-function visit(pack: DispatchPack, before: DispatchState, from: number): DispatchState {
+export function visit(pack: DispatchPack, before: DispatchState, from: number): DispatchState {
   const s = { ...before, phase: "visit" as const };
   const facts = known(pack, s);
   for (let i = from; i < pack.visit.length; i++) {
@@ -858,8 +878,8 @@ export function scenes(pack: DispatchPack): string[] {
       ...faxes.flatMap((slot, i) =>
         [slot].flat().flatMap((fax, v) => ends(fax.answers ?? [], `fax/${day}/${i}/${v}`)),
       ),
-      ...ends(call.answers, `call/${day}`),
-      ...(call.away ? each(call.away.outcomes, `call/${day}/away`) : []),
+      ...ends(call?.answers ?? [], `call/${day}`),
+      ...(call?.away ? each(call.away.outcomes, `call/${day}/away`) : []),
       ...evening.flatMap((talk, i) => ends(talk.answers, `talk/${day}/${i}`)),
     ]),
     ...pack.visit.flatMap((stop) =>

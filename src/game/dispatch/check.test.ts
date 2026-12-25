@@ -55,7 +55,7 @@ describe("checking names", () => {
     expect(errors((p) => p.days[0]!.team.push("eve"))).toContain(
       'days[0].team: Unknown person "eve"',
     );
-    expect(errors((p) => (p.days[0]!.call.from = "eve"))).toContain("days[0].call.from");
+    expect(errors((p) => (p.days[0]!.call!.from = "eve"))).toContain("days[0].call.from");
     expect(errors((p) => (p.visit[0]!.lines[0]![1]!.face = "eve"))).toContain(
       "visit[0].lines[0][1].face",
     );
@@ -81,7 +81,7 @@ describe("checking names", () => {
     expect(errors((p) => (p.jobs[1]!.things = ["crown"]))).toBe(
       'jobs[1].things: Unknown thing "crown"',
     );
-    expect(errors((p) => (p.days[0]!.call.things = ["crown"]))).toContain("days[0].call.things");
+    expect(errors((p) => (p.days[0]!.call!.things = ["crown"]))).toContain("days[0].call.things");
     expect(errors((p) => (p.days[0]!.evening[1]!.things = ["crown"]))).toContain(
       "days[0].evening[1].things",
     );
@@ -156,7 +156,7 @@ describe("checking facts", () => {
   it("warns about a choice that nothing remembers", () => {
     expect(
       warnings(
-        (p) => ((p.days[0]!.call.answers[0] as Answer).set = { goat: "hired", moon: "full" }),
+        (p) => ((p.days[0]!.call!.answers[0] as Answer).set = { goat: "hired", moon: "full" }),
       ),
     ).toContain("days[0].call.answers[0].set.moon: Nothing asks for this");
   });
