@@ -1,3 +1,4 @@
+import { Refusal } from "../Refusal";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { TRAVEL_DP, useGame } from "../../store";
@@ -91,11 +92,7 @@ export function JobCard({ job, heading = true }: { job: TeamJob; heading?: boole
           {job.state === "done" ? "This job is over." : "It is too late for this job."}
         </p>
       )}
-      {planError && (
-        <p role="alert" className="text-sm text-destructive">
-          {planError}
-        </p>
-      )}
+      {planError && <Refusal>{planError}</Refusal>}
     </>
   );
 }

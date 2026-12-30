@@ -1,3 +1,4 @@
+import { Refusal } from "./Refusal";
 import { useEffect, useState } from "react";
 import { MapPin } from "lucide-react";
 import city from "@/assets/port-hesperia.jpg";
@@ -191,11 +192,7 @@ export function CityMap({ onEnter, onCall }: { onEnter: () => void; onCall?: () 
           >
             Practise Ombrazian with the taxi driver
           </TickBox>
-          {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {error}
-            </p>
-          )}
+          {error && <Refusal>{error}</Refusal>}
           <AlertDialogFooter>
             <AlertDialogCancel>Stay here</AlertDialogCancel>
             <AlertDialogAction

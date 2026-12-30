@@ -10,6 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { STAFF_DP } from "../economy";
 import { campaign } from "../rules";
+import { peopleHere } from "../team";
 import { staffStates, type StaffState } from "../staff";
 import { useGame } from "../store";
 import { useUi } from "../ui";
@@ -38,6 +39,11 @@ export function StaffButton() {
   const states = staffStates(g);
   const left = states.reduce((n, s) => n + s.free, 0);
   const atOffice = g.location === "embassy";
+  const here = atOffice ? peopleHere(g).map((c) => c.id) : [];
+  const talk = (id: string) => {
+    setOpen(false);
+    useUi.getState().open("talk", id);
+  };
   const go = (target: "team" | "tasks") => {
     setOpen(false);
     useUi.getState().open(target);
@@ -65,11 +71,12 @@ export function StaffButton() {
                 : `Every colleague has ${STAFF_DP} points in each part of the day. Routine work takes one or two of them. You can use the rest for your tasks.${g.team ? " Whoever goes on a team job leaves the routine work to the others." : ""}`}
             </DialogDescription>
           </DialogHeader>
+          {here.length > 0 && <p className="text-sm">Tap a colleague to talk to them.</p>}
           <ul className="staff-list" aria-label="Your team">
             {states.map((state) => {
               const person = campaign().characters.find((c) => c.id === state.id)!;
-              return (
-                <li key={state.id}>
+              const row = (
+                <>
                   <Portrait portrait={person.portrait} size={44} />
                   <span className="min-w-0 flex-1">
                     <strong className="block">{person.name}</strong>
@@ -80,7 +87,24 @@ export function StaffButton() {
                       </span>
                     )}
                   </span>
-                  <StaffPoints state={state} />
+                  <StaffPoints state={state} id={`points-${state.id}`} />
+                </>
+              );
+              return (
+                <li key={state.id}>
+                  {here.includes(state.id) ? (
+                    <button
+                      type="button"
+                      className="staff-row"
+                      aria-label={`Talk to ${person.name}`}
+                      aria-describedby={`points-${state.id}`}
+                      onClick={() => talk(state.id)}
+                    >
+                      {row}
+                    </button>
+                  ) : (
+                    <div className="staff-row">{row}</div>
+                  )}
                 </li>
               );
             })}
@@ -97,7 +121,9 @@ export function StaffButton() {
               </Button>
             </div>
           ) : (
-            <p className="text-sm">You give out tasks on your computer at the embassy.</p>
+            <p className="text-sm">
+              You are not at the embassy. You talk to your colleagues and give out tasks there.
+            </p>
           )}
         </DialogContent>
       </Dialog>

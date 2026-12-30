@@ -292,6 +292,7 @@ function buildSchemas(strict: boolean) {
   const talkChoice = obj({
     label: str,
     dp: opt(z.union([z.literal(0), z.literal(1)])),
+    by: opt(str),
     next: opt(str),
     result: opt(str),
     trust: opt(num),
@@ -1742,6 +1743,11 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
 
   // Dialogues.
   if (dialogues) {
+    const staffIds = new Set(
+      (campaign?.characters ?? [])
+        .filter((c) => c.location === manifest?.officeLocation)
+        .map((c) => c.id),
+    );
     const f = F.dialogues;
     for (const [npc, topics] of Object.entries(dialogues)) {
       refCheck(characterIds, "character id", npc, f, npc);
@@ -1802,8 +1808,13 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
               !c.teaches
             )
               flagOnly.push({ flag: c.flag, file: f, path: pathOf(cp), label: c.label });
-            if ((c.favour || (c.effects?.["money"] ?? 0) < 0) && c.dp !== 1)
-              error(f, pathOf([...cp, "dp"]), "Practical dialogue commitments must cost 1 DP");
+            if (c.dp && !staffIds.has(c.by ?? npc))
+              error(
+                f,
+                pathOf([...cp, "dp"]),
+                "Only somebody at the embassy can have work (dp) from an answer",
+              );
+            if (c.by && !c.dp) error(f, pathOf([...cp, "by"]), "`by` needs `dp`: 1");
             setFlag(c.flag, f, pathOf([...cp, "flag"]));
             refCheck(characterIds, "character id", c.pairTarget, f, pathOf([...cp, "pairTarget"]));
             refCheck(

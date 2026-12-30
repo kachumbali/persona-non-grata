@@ -11,7 +11,7 @@ import { dueInvitations, type Invitation, type InvitationResponse } from "../cal
 import { activeChapter } from "../chapters";
 import { demarches, statusOf, tick } from "../demarche";
 import {
-  conversationDp,
+  busyAfter,
   idleLine,
   pickTopic,
   splitEffects,
@@ -109,13 +109,7 @@ export function optionValue(c: Valued): number {
 
 /** Same time costs as the interruption screen. */
 export const eventDP = (eventId: string, c: StoryChoice): number =>
-  c.replace || eventId === "rivalry"
-    ? 2
-    : c.worker
-      ? 0
-      : eventId === "invitation" && c.id === "decline"
-        ? 0
-        : 1;
+  c.replace || eventId === "rivalry" ? 2 : 0;
 
 export class Player {
   /** Set when answering mail stopped for lack of DP in this block (diagnostics for ignored mail). */
@@ -609,17 +603,18 @@ export class Player {
           break;
         }
         const { meters, energy, cash } = splitEffects(choice.effects);
-        const dp = conversationDp(choice);
+        const helper = busyAfter(choice, npc.id);
         const queued = this.queueWithOverload((overload) => ({
           id: pendingId,
           kind: "dialogue",
-          timeCost: dp,
+          timeCost: 0,
+          helper,
           cashCost: cash || undefined,
           source: `Conversation with ${npc.name}${topic ? ` · ${topic.id}` : ""}`,
           text: choice.result ?? "Conversation completed.",
           effects: meters,
           worker: npc.id,
-          overload: dp > 0 && overload,
+          overload: !!helper && overload,
           dialogueTopic: topic ? topicKey : undefined,
           flag: choice.flag,
           favour: choice.favour,
@@ -670,7 +665,7 @@ export class Player {
             source: "Gossip",
             text: item.text,
             effects: {},
-            timeCost: 1,
+            timeCost: 0,
             worker: listener,
             overload,
             gossipId: item.id,
@@ -819,7 +814,7 @@ export class Player {
         overload,
         trust: choice.trust,
         pair: choice.pair,
-        timeCost: 1,
+        timeCost: 0,
         location: event.location,
       }));
       if (ok) {

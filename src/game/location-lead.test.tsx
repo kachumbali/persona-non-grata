@@ -57,7 +57,7 @@ describe("supplier location lead", () => {
     const pending = useGame.getState().pending[0];
     expect(pending?.eventChoice).toBe("transparent");
     expect(pending?.location).toBe("bar");
-    expect(pending?.timeCost).toBe(1);
+    expect(pending?.timeCost).toBe(0);
     expect(useGame.getState().storyOutcomes["supplier-followup"]).toBeUndefined();
     expect(screen.getByRole("status")).toHaveTextContent("end of this block");
   });

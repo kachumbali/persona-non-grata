@@ -7,6 +7,7 @@ import { PlaceScene } from "./components/PlaceScene";
 import { StaffButton } from "./components/StaffPoints";
 import { TickBox } from "./components/TickBox";
 import { useGame } from "./store";
+import { useUi } from "./ui";
 
 beforeEach(() => {
   useGame
@@ -68,5 +69,23 @@ describe("the points of the colleagues", () => {
       .getAllByRole("listitem")
       .find((row) => row.textContent?.includes("Sola"))!;
     expect(sola).toHaveTextContent("On a job");
+  });
+  it("lead to a talk with whoever is tapped", () => {
+    render(<StaffButton />);
+    fireEvent.click(screen.getByRole("button", { name: /^Your team/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Talk to Ines Thibault-Lund" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(useUi.getState().request).toMatchObject({ target: "talk", id: "ines" });
+  });
+  it("do not offer a talk with somebody who is not there", () => {
+    useGame.getState().sendTeam("permit", "sola");
+    const { unmount } = render(<StaffButton />);
+    fireEvent.click(screen.getByRole("button", { name: /^Your team/ }));
+    expect(screen.queryByRole("button", { name: /Talk to Sola/ })).not.toBeInTheDocument();
+    unmount();
+    useGame.setState({ location: "ministry" });
+    render(<StaffButton />);
+    fireEvent.click(screen.getByRole("button", { name: /^Your team/ }));
+    expect(screen.queryByRole("button", { name: /^Talk to/ })).not.toBeInTheDocument();
   });
 });

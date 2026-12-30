@@ -1,7 +1,7 @@
 import { ClipboardList } from "lucide-react";
 import { activeChapter } from "../../chapters";
 import { useGame } from "../../store";
-import { locationOf, openJobs, TALK_DP, talks, type TeamJob } from "../../team";
+import { locationOf, openJobs, talks, type TeamJob } from "../../team";
 import { useUi } from "../../ui";
 import { Portrait } from "../Portrait";
 import { useTeam } from "./use-team";
@@ -121,7 +121,7 @@ export function RoomNotes() {
           <span className="job-face" aria-hidden>
             <Portrait portrait={at.pack.people[talk.who]!.portrait} size={36} />
           </span>
-          Talk to {nameOf(at.pack, talk.who)} tonight · {TALK_DP} DP
+          Talk to {nameOf(at.pack, talk.who)} tonight
         </button>
       ))}
     </div>

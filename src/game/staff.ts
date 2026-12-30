@@ -1,6 +1,6 @@
 /** What every colleague at the embassy is doing in this part of the day, and what is left of it. */
 import { activeChapter } from "./chapters";
-import { capacityLedger, STAFF_DP, staffDuty } from "./economy";
+import { capacityLedger, participantTime, STAFF_DP, staffDuty } from "./economy";
 import { campaign } from "./rules";
 import type { GameState } from "./store";
 import { available, teamPack } from "./team";
@@ -33,7 +33,7 @@ export function staffState(g: State, id: string): StaffState | null {
   if (g.block === EVENING)
     return { ...base, kind: "off", word: "Off duty", detail: "The working day is over." };
   const plans = g.pending.filter(
-    (p) => p.worker === id || p.partner === id || p.interpreter === id,
+    (p) => (p.job && p.worker === id) || participantTime(p, id, g.block) > 0,
   );
   const job = plans.find((p) => p.job);
   if (job) return { ...base, kind: "job", word: "On a job", detail: job.source };

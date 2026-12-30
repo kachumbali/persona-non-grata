@@ -82,7 +82,8 @@ If the second test is doubtful, change more. If it still reads as a specific rea
 Every final reply without a trait or reputation gate leaves something behind, or `npm run content:check` fails. In `dialogues.json` a choice may carry:
 
 - `groundwork`: `{ "task": "clearance", "step": "landing-form" }`. The step costs the player 1 DP less in person (never below 1). Spent when the step is done.
-- `favour`: `{ "character": "golf", "delta": 1 }`. Only for people whose favour a mission route uses; costs 1 DP.
+- `favour`: `{ "character": "golf", "delta": 1 }`. Only for people whose favour a mission route uses.
+- `dp: 1`: somebody at the embassy has work to do because of this answer. Talking itself is always free for the player; the work takes one point of the colleague spoken to, or of the colleague named in `by`. Only set it when the result shows that person working (“Brush the cat first” does, “No comment” does not). Nobody outside the embassy can have it.
 - `teaches`: a fact id that opens a route (`bako-objection`, `port-control`, `collection-point`).
 - `flag`: read by an entry in `aftermaths.json`, a follow-up event or a payoff.
 

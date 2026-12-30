@@ -33,7 +33,6 @@ import {
   meetingOpen,
   openJobs,
   peopleHere,
-  TALK_DP,
   talks,
   teamPack,
 } from "./team";
@@ -332,13 +331,13 @@ function teamActions(g: GameState, left: number, atOffice: boolean) {
         target: { kind: "fax" },
       });
   }
-  if (atOffice && left >= TALK_DP)
+  if (atOffice)
     for (const talk of talks(pack, g.team, g.block))
       later.push({
         id: `evening-${talk.who}`,
         title: `Sit down with ${pack.people[talk.who]!.name}`,
         why: `${talk.wants} There is time for one talk tonight.`,
-        cost: `${TALK_DP} DP`,
+        cost: "Free",
         target: { kind: "evening", index: talk.index },
       });
   if (atOffice && left >= CABLE_DP && canWriteCable(g))

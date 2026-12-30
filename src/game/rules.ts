@@ -285,6 +285,8 @@ export interface PendingDecision {
   timeCost?: number | undefined;
   cashCost?: number | undefined;
   guestTime?: number | undefined;
+  /** The colleague who has work to do after a conversation; it takes one of their points. */
+  helper?: string | undefined;
   overload?: boolean | undefined;
   /** A conversation reply that prepares a mission step. */
   groundwork?: { task: string; step: string } | undefined;

@@ -6,9 +6,10 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogDescription } from "@/components/ui/dialog";
 import { capacityLedger, decisionCash, firstName, money, staffDuty } from "../economy";
-import { campaign, locationStories, type StoryChoice } from "../rules";
+import { campaign, locationStories, type PendingDecision, type StoryChoice } from "../rules";
 import { peopleHere } from "../team";
-import { useGame } from "../store";
+import { foresee, useGame } from "../store";
+import { Refusal } from "./Refusal";
 import { SceneMark } from "./Scene";
 import { Answer, TalkSheet } from "./TalkSheet";
 
@@ -47,41 +48,42 @@ export function LocationLead() {
   ];
   const npc = campaign().characters.find((c) => c.id === event.npc);
   const queued = g.pending.some((p) => p.eventId === event.id);
+  const decisionFor = (choice: StoryChoice): PendingDecision => ({
+    id: `event-${event.id}`,
+    kind: "event",
+    source: event.title,
+    text: choice.result ?? "The matter is settled.",
+    effects: choice.effects ?? {},
+    eventId: event.id,
+    eventChoice: choice.id,
+    flag: choice.flag,
+    favour: choice.favour,
+    teaches: choice.teaches,
+    score: choice.score,
+    contact: choice.contact,
+    contactTrust: choice.contactTrust,
+    worker: event.npc,
+    partner: choice.staff,
+    pairTarget: choice.pairTarget,
+    formal: choice.formal,
+    traitChoice: choice.requiresTrait,
+    languageGate: choice.requiresLanguage,
+    interpreter:
+      choice.requiresLanguage &&
+      (g.character?.languages?.[choice.requiresLanguage.language] ?? 0) === 0
+        ? interpreter || undefined
+        : undefined,
+    counts: choice.counts,
+    statDrift: choice.statDrift,
+    cashCost: choice.cashCost,
+    overload,
+    trust: choice.trust,
+    pair: choice.pair,
+    timeCost: 0,
+    location: event.location,
+  });
   const choose = (choice: StoryChoice) => {
-    const ok = g.queue({
-      id: `event-${event.id}`,
-      kind: "event",
-      source: event.title,
-      text: choice.result ?? "The matter is settled.",
-      effects: choice.effects ?? {},
-      eventId: event.id,
-      eventChoice: choice.id,
-      flag: choice.flag,
-      favour: choice.favour,
-      teaches: choice.teaches,
-      score: choice.score,
-      contact: choice.contact,
-      contactTrust: choice.contactTrust,
-      worker: event.npc,
-      partner: choice.staff,
-      pairTarget: choice.pairTarget,
-      formal: choice.formal,
-      traitChoice: choice.requiresTrait,
-      languageGate: choice.requiresLanguage,
-      interpreter:
-        choice.requiresLanguage &&
-        (g.character?.languages?.[choice.requiresLanguage.language] ?? 0) === 0
-          ? interpreter || undefined
-          : undefined,
-      counts: choice.counts,
-      statDrift: choice.statDrift,
-      cashCost: choice.cashCost,
-      overload,
-      trust: choice.trust,
-      pair: choice.pair,
-      timeCost: 1,
-      location: event.location,
-    });
+    const ok = g.queue(decisionFor(choice));
     setNotice(
       ok
         ? "Decision scheduled. It takes effect at the end of this block."
@@ -193,34 +195,37 @@ export function LocationLead() {
                     effects: choice.effects ?? {},
                     cashCost: choice.cashCost,
                   });
+                  const { ask, error } = foresee(g, decisionFor(choice));
+                  const reason = ask
+                    ? "Somebody you need has routine work now. Tick the box above to take them off it."
+                    : error;
                   return (
-                    <Answer
-                      key={choice.id}
-                      dp={1}
-                      extra={
-                        [
-                          ...new Set([
-                            ...(staffIds.includes(event.npc) ? [event.npc] : []),
-                            ...(choice.staff ? [choice.staff] : []),
-                          ]),
-                        ]
-                          .map((id) => ` · ${firstName(id)}: 2 staff DP`)
-                          .join("") + (cost > 0 ? ` · ${money(cost)}` : "")
-                      }
-                      onClick={() => choose(choice)}
-                    >
-                      {gateLabel(choice)}
-                      {choice.label}
-                    </Answer>
+                    <div key={choice.id} className="flex flex-col gap-1">
+                      <Answer
+                        disabled={!!reason}
+                        dp={0}
+                        extra={
+                          [
+                            ...new Set([
+                              ...(staffIds.includes(event.npc) ? [event.npc] : []),
+                              ...(choice.staff ? [choice.staff] : []),
+                            ]),
+                          ]
+                            .map((id) => ` · ${firstName(id)}: 2 staff DP`)
+                            .join("") + (cost > 0 ? ` · ${money(cost)}` : "")
+                        }
+                        onClick={() => choose(choice)}
+                      >
+                        {gateLabel(choice)}
+                        {choice.label}
+                      </Answer>
+                      {reason && <p className="px-1 text-sm text-destructive">{reason}</p>}
+                    </div>
                   );
                 })}
             </div>
           )}
-          {notice && !queued && (
-            <p role="status" className="mt-2 text-sm">
-              {notice}
-            </p>
-          )}
+          {notice && !queued && <Refusal>{notice}</Refusal>}
         </TalkSheet>
       </Dialog>
     </>

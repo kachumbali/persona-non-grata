@@ -6,7 +6,7 @@ import { Dialog, DialogDescription } from "@/components/ui/dialog";
 import { campaign, type PendingDecision, type StoryChoice } from "../rules";
 import { describeConsequences } from "../aftermath";
 import {
-  conversationDp,
+  busyAfter,
   idleLine,
   missionPointer,
   moodOpener,
@@ -15,12 +15,13 @@ import {
   topicsFor,
   type TalkChoice,
 } from "../dialogues";
-import { checkQueue, useGame } from "../store";
-import { characterOf, VISIT_DP, visitable, teamPack } from "../team";
+import { foresee, useGame } from "../store";
+import { characterOf, visitable, teamPack } from "../team";
 import { capacityLedger, firstName, STAFF_DP } from "../economy";
 import { staffState } from "../staff";
 import { StaffPoints } from "./StaffPoints";
 import { InterpreterSelect } from "./InterpreterSelect";
+import { Refusal } from "./Refusal";
 import { Answer, TalkSheet } from "./TalkSheet";
 import { REPUTATIONS } from "../personnel";
 import { relationshipState } from "../relationships";
@@ -30,7 +31,11 @@ export function Conversation() {
   const g = useGame();
   const [node, setNode] = useState("");
   const [notice, setNotice] = useState("");
-  const [result, setResult] = useState<{ text: string; dp: number; lines: string[] } | null>(null);
+  const [result, setResult] = useState<{
+    text: string;
+    helper: string | undefined;
+    lines: string[];
+  } | null>(null);
   const [confirm, setConfirm] = useState<string | null>(null);
   const [interpreter, setInterpreter] = useState("");
   useEffect(() => {
@@ -80,13 +85,14 @@ export function Conversation() {
   const mood = isStart ? (greeting ?? reputationGreeting ?? moodOpener(trust, npc.traits)) : "";
   const spoken = current.text.replace("{line}", npc.line);
   const decisionId = `conversation-${npc.id}-${topic?.id ?? "general"}`;
-  const queued = g.pending.some((p) => p.id === decisionId);
+  const earlier = g.pending.find((p) => p.id === decisionId);
   const decisionFor = (choice: TalkChoice): PendingDecision => {
     const { meters, energy, cash } = splitEffects(choice.effects);
     return {
       id: decisionId,
       kind: "dialogue",
-      timeCost: conversationDp(choice),
+      timeCost: 0,
+      helper: busyAfter(choice, npc.id),
       cashCost: cash || undefined,
       source: `Conversation with ${npc.name}`,
       text: choice.result ?? "Conversation completed.",
@@ -120,16 +126,13 @@ export function Conversation() {
    * queue it on the second click.
    */
   const commit = (key: string, decision: PendingDecision, done: () => void) => {
-    const needsDp = (decision.timeCost ?? 0) > 0;
-    const error = checkQueue(g, decision).error;
-    const routine = needsDp && /has routine duties this block\./.test(error ?? "");
-    const allowed = routine && !checkQueue(g, { ...decision, overload: true }).error;
-    if (allowed && confirm !== key) {
+    const { ask } = foresee(g, decision);
+    if (ask && confirm !== key) {
       setConfirm(key);
       setNotice("");
       return;
     }
-    const ok = g.queue(allowed ? { ...decision, overload: true } : decision);
+    const ok = g.queue(ask ? { ...decision, overload: true } : decision);
     setConfirm(null);
     setNotice(ok ? "" : useGame.getState().planError);
     if (ok) done();
@@ -143,7 +146,7 @@ export function Conversation() {
     commit(key, decisionFor(choice), () =>
       setResult({
         text: choice.result ?? "The exchange is noted.",
-        dp: conversationDp(choice),
+        helper: busyAfter(choice, npc.id),
         lines: describeConsequences(choice, npc.id, {
           traits: g.character?.traits ?? [],
           progress: g.missionSteps,
@@ -151,6 +154,21 @@ export function Conversation() {
       }),
     );
   };
+  const nameOf = (id: string | undefined) => (id ? firstName(id) : undefined);
+  /** What the store would say to this answer, known before the click. */
+  const refusal = (choice: TalkChoice) =>
+    choice.next ? undefined : foresee(g, decisionFor(choice)).error;
+  const offered = choices
+    .filter((c) =>
+      eligible(
+        c,
+        g.character?.traits ?? [],
+        computeStats(g.character?.traits ?? [], g.character?.statDrift),
+        g.personnel.reputations,
+        withInterpreter(c, g.character?.languages, interpreter),
+      ),
+    )
+    .map((choice) => ({ choice, reason: refusal(choice) }));
   const confirmation = (key: string, yes: () => void) =>
     confirm === key && (
       <div className="px-1 text-sm">
@@ -179,7 +197,7 @@ export function Conversation() {
           ? (item.garbled ?? item.text)
           : item.text,
         effects: {},
-        timeCost: 1,
+        timeCost: 0,
         worker: npc.id,
         gossipId: item.id,
         gossipAction: item.subject === npc.id ? "deny" : "pass",
@@ -208,8 +226,15 @@ export function Conversation() {
                 {!result.lines.length && <li>Nothing beyond the minutes.</li>}
               </ul>
               <p className="mt-2 text-xs text-muted-foreground">
-                {result.dp ? "1 DP committed." : "No DP spent."} It takes effect at the end of this
-                block.
+                {result.helper ? `${nameOf(result.helper)} is busy with it now. ` : ""}
+                It takes effect at the end of this part of the day.
+              </p>
+            </div>
+          ) : earlier ? (
+            <div role="status">
+              <p className="talk-result">{earlier.text}</p>
+              <p className="mt-2 text-sm">
+                You have given your answer. It takes effect at the end of this part of the day.
               </p>
             </div>
           ) : (
@@ -217,15 +242,10 @@ export function Conversation() {
               {needsInterpreter(choices, g.character?.languages) && (
                 <InterpreterSelect value={interpreter} onChange={setInterpreter} />
               )}
-              {queued && (
-                <p className="mb-2 text-sm text-muted-foreground">
-                  You have answered. It takes effect at the end of this block.
-                </p>
-              )}
               <div className="flex flex-col gap-1">
                 {sitDown && isStart && (
                   <Answer
-                    dp={VISIT_DP}
+                    dp={0}
                     onClick={() => {
                       if (g.visitPerson(npc.id)) g.selectNpc(null);
                       else setNotice(useGame.getState().planError);
@@ -241,7 +261,6 @@ export function Conversation() {
                 ) && (
                   <Answer
                     dp={0}
-                    disabled={queued}
                     onClick={() =>
                       choose("smile", {
                         label: "Smile and nod",
@@ -255,44 +274,32 @@ export function Conversation() {
                     Smile and nod
                   </Answer>
                 )}
-                {choices
-                  .filter((c) =>
-                    eligible(
-                      c,
-                      g.character?.traits ?? [],
-                      computeStats(g.character?.traits ?? [], g.character?.statDrift),
-                      g.personnel.reputations,
-                      withInterpreter(c, g.character?.languages, interpreter),
-                    ),
-                  )
-                  .map((c) => (
-                    <div key={c.label} className="flex flex-col gap-1">
-                      <Answer
-                        dp={conversationDp(c)}
-                        extra={!c.next && c.effects?.["money"] ? ` · ƒ${-c.effects["money"]}` : ""}
-                        disabled={queued}
-                        onClick={() => choose(c.label, c)}
-                      >
-                        {gateLabel(c)}
-                        {c.label}
-                        {c.requiresLanguage &&
-                        !interpreter &&
-                        (g.character?.languages?.[c.requiresLanguage.language] ?? 0) <
-                          c.requiresLanguage.min
-                          ? " · risky attempt"
-                          : ""}
-                      </Answer>
-                      {confirmation(c.label, () => choose(c.label, c))}
-                    </div>
-                  ))}
+                {offered.map(({ choice: c, reason }) => (
+                  <div key={c.label} className="flex flex-col gap-1">
+                    <Answer
+                      dp={0}
+                      helper={nameOf(busyAfter(c, npc.id))}
+                      extra={!c.next && c.effects?.["money"] ? ` · ƒ${-c.effects["money"]}` : ""}
+                      disabled={!!reason}
+                      onClick={() => choose(c.label, c)}
+                    >
+                      {gateLabel(c)}
+                      {c.label}
+                      {c.requiresLanguage &&
+                      !interpreter &&
+                      (g.character?.languages?.[c.requiresLanguage.language] ?? 0) <
+                        c.requiresLanguage.min
+                        ? " · risky attempt"
+                        : ""}
+                    </Answer>
+                    {reason && <p className="px-1 text-sm text-destructive">{reason}</p>}
+                    {confirmation(c.label, () => choose(c.label, c))}
+                  </div>
+                ))}
               </div>
             </>
           )}
-          {notice && (
-            <p role="alert" className="mt-2 text-sm">
-              {notice}
-            </p>
-          )}
+          {notice && <Refusal>{notice}</Refusal>}
           <div className="mt-3">
             {(campaign().gossip ?? [])
               .filter(
@@ -311,7 +318,7 @@ export function Conversation() {
                     Keep this to yourself, or discuss it with {npc.name}.
                   </p>
                   <Button size="sm" variant="outline" onClick={() => sendGossip(item)}>
-                    {item.subject === npc.id ? "Deny hearing it" : "Pass it on"} · 1 DP
+                    {item.subject === npc.id ? "Deny hearing it" : "Pass it on"}
                   </Button>
                   {confirmation(`gossip-${item.id}`, () => sendGossip(item))}
                 </div>
@@ -330,7 +337,7 @@ export function Conversation() {
                     source: `Reputation · ${rep.name}`,
                     text: rep.description,
                     effects: {},
-                    timeCost: 1,
+                    timeCost: 0,
                     worker: npc.id,
                     trust: 1,
                     flag: `reputation-used:${id}:${npc.id}`,
@@ -344,7 +351,7 @@ export function Conversation() {
                     className="h-auto w-full whitespace-normal text-left"
                     onClick={refer}
                   >
-                    [{rep.name}] Refer to your reputation · 1 DP
+                    [{rep.name}] Refer to your reputation
                   </Button>
                   {confirmation(key, refer)}
                 </div>
@@ -355,7 +362,7 @@ export function Conversation() {
             <div className="mt-2 text-xs" aria-label={`${npc.name} workload`}>
               {g.block !== 3 &&
                 (ledger?.used ?? 0) >= STAFF_DP &&
-                choices.some((choice) => conversationDp(choice) > 0) && (
+                choices.some((choice) => busyAfter(choice, npc.id) === npc.id) && (
                   <p className="text-destructive">
                     Fully booked for practical work: remove an existing assignment, or choose a free
                     reply.

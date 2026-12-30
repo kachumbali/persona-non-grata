@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { conversationDp, isOpen, pickTopic, splitEffects, topicsFor } from "./dialogues";
+import { busyAfter, isOpen, pickTopic, splitEffects, topicsFor } from "./dialogues";
 import { campaign } from "./rules";
 
 const at = (state: Partial<Parameters<typeof pickTopic>[1]> = {}) => ({
@@ -82,17 +82,21 @@ describe("character dialogues", () => {
   });
   it("follow-up questions are free", () => {
     const followUp = topicsFor("anselm")[0]!.nodes["a"]!.choices.find((choice) => choice.next)!;
-    expect(conversationDp(followUp)).toBe(0);
+    expect(busyAfter(followUp, "anselm")).toBeUndefined();
   });
   it("routine replies are free", () => {
     const routine = topicsFor("anselm")[0]!.nodes["a"]!.choices.find(
       (choice) => choice.label === "Suggest the speech needs a stronger plot",
     )!;
-    expect(conversationDp(routine)).toBe(0);
+    expect(busyAfter(routine, "anselm")).toBeUndefined();
   });
-  it("practical dialogue commitments cost one DP", () => {
+  it("work that follows from an answer takes the time of whoever does it", () => {
     const action = topicsFor("anselm")[0]!.nodes["a"]!.choices.find((choice) => choice.dp === 1)!;
-    expect(conversationDp(action)).toBe(1);
+    expect(busyAfter(action, "anselm")).toBe("anselm");
+    const wave = topicsFor("ines")
+      .flatMap((topic) => Object.values(topic.nodes).flatMap((node) => node.choices))
+      .find((choice) => choice.label.startsWith("Send Maxim to wave"))!;
+    expect(busyAfter(wave, "ines")).toBe("maxim");
   });
   it("money in a dialogue becomes a cash cost", () => {
     expect(splitEffects({ money: -400, goodwill: 2 })).toEqual({

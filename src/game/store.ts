@@ -782,6 +782,17 @@ export function checkQueue(
 /** “Get the landing permit: A permit.” */
 const resultLine = (now: Moment): string => (now.got ? `${now.title}: ${now.got}.` : now.title);
 
+/** What a click would do with this decision: go through, need a yes first, or be refused. */
+export function foresee(s: GameState, decision: PendingDecision): { ask: boolean; error?: string } {
+  const error = checkQueue(s, decision).error;
+  if (error === undefined) return { ask: false };
+  // A colleague with routine work can still be asked, at a price.
+  const ask =
+    / has routine duties this block\./.test(error) &&
+    checkQueue(s, { ...decision, overload: true }).error === undefined;
+  return ask ? { ask } : { ask, error };
+}
+
 type Set = (change: Partial<GameState> | ((s: GameState) => Partial<GameState>)) => void;
 
 /** Everything the player does with the team, in person, on paper and on the phone. */
@@ -923,14 +934,14 @@ function teamActions(set: Set, get: () => GameState) {
       );
       if (!who) return false;
       const name = campaign().characters.find((c) => c.id === character)?.name ?? character;
-      return act(who.who, `You · A talk with ${name}`, teams.VISIT_DP, (pack, team) =>
+      return act(who.who, `You · A talk with ${name}`, 0, (pack, team) =>
         teams.startVisit(pack, team, who.who),
       );
     },
     eveningTalk: (index: number): boolean => {
       const at = active();
       const who = at && teams.talks(at.pack, at.team, at.s.block)[index]?.who;
-      const ok = act("evening", "You · An evening talk", teams.TALK_DP, (pack, team) =>
+      const ok = act("evening", "You · An evening talk", 0, (pack, team) =>
         teams.startTalk(pack, team, index),
       );
       // The same matter is not raised again as a conversation in the office.

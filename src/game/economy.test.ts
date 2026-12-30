@@ -100,7 +100,13 @@ describe("Chapter 1 time and money", () => {
   });
   it("allows a later explicitly authorised conversation to displace routine work", () => {
     const first = action("first", { kind: "dialogue", worker: "pavel" });
-    const second = action("second", { kind: "dialogue", worker: "pavel", overload: true });
+    const second = action("second", {
+      kind: "dialogue",
+      worker: "pavel",
+      timeCost: 0,
+      helper: "pavel",
+      overload: true,
+    });
     expect(validatePlan([first, second], 0, initialEconomy())).toBeNull();
     expect(validatePlan([first, { ...second, overload: false }], 0, initialEconomy())).toContain(
       "has routine duties this block",
@@ -116,7 +122,7 @@ describe("Chapter 1 time and money", () => {
         0,
         initialEconomy(),
       ),
-    ).toContain("only 2 DP");
+    ).toContain("Pavel has no time left");
   });
   it("keeps an already completed journey when a replacement activity is proposed", () => {
     expect(useGame.getState().move("ministry")).toBe(true);

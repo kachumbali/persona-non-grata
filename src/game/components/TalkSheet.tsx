@@ -32,11 +32,14 @@ export function TalkSheet({
 /** One answer. What it costs in time is drawn as diamonds; the words stay for screen readers. */
 export function Answer({
   dp,
+  helper,
   extra,
   children,
   ...button
 }: {
   dp: number;
+  /** The colleague who has work to do after this answer, by first name. It takes one of their points. */
+  helper?: string | undefined;
   /** Any other cost, in words: money, or a colleague's time. */
   extra?: string | undefined;
   children: ReactNode;
@@ -50,8 +53,14 @@ export function Answer({
         <span className="sr-only">▸ </span>
         {children}
         {extra}
-        <span className="sr-only">{` · ${dp ? `${dp} DP` : "Free"}`}</span>
+        <span className="sr-only">{` · ${dp ? `${dp} DP` : helper ? `Free for you, 1 point of ${helper}` : "Free"}`}</span>
       </span>
+      {helper && (
+        <span className="talk-cost" aria-hidden title={`Takes one of ${helper}’s points`}>
+          <span className="talk-helper">{helper}</span>
+          <span className="hud-gem" data-on />
+        </span>
+      )}
       {dp > 0 && (
         <span className="talk-cost" aria-hidden title={`${dp} DP`}>
           {Array.from({ length: dp }, (_, i) => (

@@ -1,3 +1,4 @@
+import { Refusal } from "./Refusal";
 import { Button } from "@/components/ui/button";
 import { Clock3, Repeat2, Banknote } from "lucide-react";
 import {
@@ -128,11 +129,7 @@ export function ResourceDesk() {
               : "One supplement per campaign; payment arrives two blocks after paperwork resolves."}
         </p>
       </details>
-      {g.planError && (
-        <p role="alert" className="mt-2 text-sm text-destructive">
-          {g.planError}
-        </p>
-      )}
+      {g.planError && <Refusal>{g.planError}</Refusal>}
     </div>
   );
 }

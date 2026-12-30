@@ -1,3 +1,4 @@
+import { Refusal } from "../Refusal";
 import { useEffect, useState } from "react";
 import { KeyRound, Printer } from "lucide-react";
 import { useGame } from "../../store";
@@ -119,11 +120,7 @@ function Paper() {
         </button>
       )}
       {turned && <Answers now={now} asked={plain} onAnswer={answerScene} dp={FAX_DP} />}
-      {planError && (
-        <p role="alert" className="text-sm text-destructive">
-          {planError}
-        </p>
-      )}
+      {planError && <Refusal>{planError}</Refusal>}
       <button type="button" className="retro-button dp-small-button" onClick={closeScene}>
         {now.waiting ? "Answer later" : "Put it away"}
       </button>

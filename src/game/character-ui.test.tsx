@@ -37,7 +37,7 @@ it("keeps the current topic and its result visible after a reply is queued", () 
   fireEvent.click(screen.getByRole("button", { name: /I'll quote you at the reception/ }));
   const confirm = screen.queryByRole("button", { name: "Yes, assign" });
   if (confirm) fireEvent.click(confirm);
-  expect(screen.getByRole("status")).toHaveTextContent("1 DP committed");
+  expect(screen.getByRole("status")).toHaveTextContent("end of this part of the day");
   expect(screen.getByRole("status")).toHaveTextContent("Anselm glows");
   expect(screen.getByRole("dialog", { name: /Anselm/ })).toBeInTheDocument();
 });

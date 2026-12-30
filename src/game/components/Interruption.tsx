@@ -1,3 +1,4 @@
+import { Refusal } from "./Refusal";
 import { eligible, gateLabel, withInterpreter } from "../character";
 import { InterpreterSelect } from "./InterpreterSelect";
 import { computeStats } from "../rules";
@@ -21,14 +22,8 @@ const ICONS: Record<InterruptionKind, typeof Phone> = {
   fax: Printer,
 };
 
-const dpFor = (eventId: string, c: StoryChoice) =>
-  c.replace || eventId === "rivalry"
-    ? 2
-    : c.worker
-      ? 0
-      : eventId === "invitation" && c.id === "decline"
-        ? 0
-        : 1;
+/** Answering is free. Only what you do yourself takes your time. */
+const dpFor = (eventId: string, c: StoryChoice) => (c.replace || eventId === "rivalry" ? 2 : 0);
 
 /**
  * The store's refusal, with a colleague named by first name instead of by id:
@@ -216,11 +211,7 @@ export function Interruption() {
               </div>
             ))}
           </div>
-          {notice && (
-            <p role="alert" className="mt-2 text-sm text-destructive">
-              {notice}
-            </p>
-          )}
+          {notice && <Refusal>{notice}</Refusal>}
           {participants.length > 0 && (
             <details className="mt-2 text-xs">
               <summary className="cursor-pointer text-muted-foreground">Workload</summary>

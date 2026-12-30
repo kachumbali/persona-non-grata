@@ -55,7 +55,10 @@ export function GameScreen({ onMenu }: { onMenu?: () => void }) {
   useEffect(() => {
     if (request?.target === "meeting") setMeeting(true);
     else if (request?.target === "job" && request.id) setJob(request.id);
-    else return;
+    else if (request?.target === "talk" && request.id) {
+      setView("place");
+      useGame.getState().selectNpc(request.id);
+    } else return;
     useUi.getState().clear();
   }, [request]);
   useEffect(() => {

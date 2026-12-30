@@ -2,7 +2,10 @@
   "anselm": [
     {
       "id": "ghostwriter",
-      "when": { "after": ["day:3"], "until": ["evening:2:anselm"] },
+      "when": {
+        "after": ["day:3"],
+        "until": ["evening:2:anselm"]
+      },
       "context": "Anselm has been waiting by your desk with a speech folder held against his chest. The Minister’s name is on the cover; his own appears twice in the footnotes.",
       "start": "a",
       "nodes": {
@@ -122,7 +125,10 @@
           "choices": [
             {
               "label": "Keep one quote. Delete your name. Growth.",
-              "groundwork": { "task": "programme", "step": "first-draft" },
+              "groundwork": {
+                "task": "programme",
+                "step": "first-draft"
+              },
               "result": "Anselm accepts the edit like a man surrendering a kidney. What survives is the skeleton of a very good programme draft.",
               "trust": 2,
               "pair": 0,
@@ -142,7 +148,7 @@
                 "morale": 1
               },
               "counts": ["formal"],
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -183,7 +189,10 @@
             {
               "label": "Bring me a cocktail umbrella.",
               "flag": "anselm-yacht-umbrella",
-              "groundwork": { "task": "lounge", "step": "reservation" },
+              "groundwork": {
+                "task": "lounge",
+                "step": "reservation"
+              },
               "result": "You approved a yacht party. The importer has a friend at the airport, and the friend has a lounge.",
               "trust": 5,
               "pair": 0,
@@ -204,7 +213,7 @@
                 "sanity": -1
               },
               "counts": ["formal"],
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Send the yacht owner a note verbale",
@@ -216,7 +225,7 @@
                 "sanity": -1
               },
               "counts": ["formal"],
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -280,7 +289,7 @@
                 "confidence": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Say the Commissioner once lost a stapler too",
@@ -364,7 +373,10 @@
           "choices": [
             {
               "label": "What did ambassador three do wrong?",
-              "groundwork": { "task": "lounge", "step": "reservation" },
+              "groundwork": {
+                "task": "lounge",
+                "step": "reservation"
+              },
               "result": "He believed the travel agent. Pavel lends you the binder: whom to ring at the airport, and what never to believe.",
               "trust": 5,
               "pair": 0,
@@ -414,7 +426,7 @@
                 "morale": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Hear out the histories of all ambassadors",
@@ -435,7 +447,10 @@
   "sola": [
     {
       "id": "translator",
-      "when": { "after": ["day:2"], "until": ["evening:1:sola"] },
+      "when": {
+        "after": ["day:2"],
+        "until": ["evening:1:sola"]
+      },
       "context": "Three folders have appeared on Sola’s desk, none addressed to her. She has opened the love letter only far enough to establish that it is not a trade agreement.",
       "start": "a",
       "nodes": {
@@ -456,7 +471,7 @@
               "effects": {
                 "morale": 2
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "You're local staff. It's in your job description.",
@@ -479,7 +494,7 @@
                 "morale": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Copy everyone for transparency",
@@ -490,7 +505,7 @@
                 "confidence": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Offer to translate at the next reception too",
@@ -501,7 +516,7 @@
                 "morale": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Read all three documents without visible reaction",
@@ -523,7 +538,7 @@
                 "goodwill": 1,
                 "morale": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Translate the menu using your favourite Ombrazian word",
@@ -533,7 +548,7 @@
                 "sanity": -1
               },
               "trust": 1,
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Translate the love letter in textbook formal register",
@@ -543,7 +558,7 @@
                 "sanity": -1
               },
               "trust": 1,
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Ask Sola how each of the three would phrase it",
@@ -622,7 +637,10 @@
             {
               "label": "Done. Give him two visas.",
               "flag": "sola-two-visas",
-              "groundwork": { "task": "clearance", "step": "landing-form" },
+              "groundwork": {
+                "task": "clearance",
+                "step": "landing-form"
+              },
               "result": "The landing form jumps the queue overnight. So does an audit question from Capital.",
               "trust": 6,
               "pair": 0,
@@ -630,7 +648,8 @@
               "effects": {
                 "confidence": -6
               },
-              "dp": 1
+              "dp": 1,
+              "by": "ines"
             },
             {
               "label": "Record the cousin's offer in a formal note",
@@ -641,7 +660,7 @@
                 "confidence": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Say a former minister knows the cousin's band",
@@ -680,7 +699,8 @@
               "pair": 0,
               "score": 2,
               "effects": {},
-              "dp": 1
+              "dp": 1,
+              "by": "press"
             },
             {
               "label": "The Minister is allergic to dust and nuance.",
@@ -703,7 +723,7 @@
                 "confidence": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Recall a well you once visited with an official",
@@ -725,7 +745,7 @@
                 "goodwill": 1,
                 "morale": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Say 'well' in your favourite Ombrazian word",
@@ -755,7 +775,7 @@
                 "sanity": -1
               },
               "trust": 1,
-              "dp": 1
+              "dp": 0
             }
           ]
         },
@@ -838,7 +858,7 @@
                 "morale": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Send the apology to the whole distribution list",
@@ -849,7 +869,7 @@
                 "confidence": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Hear Sola's side without moving or blinking",
@@ -871,7 +891,7 @@
                 "goodwill": 1,
                 "morale": -1
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -904,7 +924,10 @@
             {
               "label": "Approved. All of it.",
               "flag": "bianca-seven-cars",
-              "favour": { "character": "bianca", "delta": 1 },
+              "favour": {
+                "character": "bianca",
+                "delta": 1
+              },
               "result": "Seven cars are ordered. The goat is negotiating its own fee. Bianca, for once given everything, owes you one.",
               "trust": 6,
               "pair": 0,
@@ -934,7 +957,7 @@
                 "confidence": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Walk the convoy route before anyone arrives",
@@ -956,7 +979,7 @@
                 "confidence": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Source the goat through your spouse's NGO, disclosed",
@@ -967,7 +990,7 @@
                 "goodwill": 1,
                 "morale": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Name the goat in your favourite Ombrazian word",
@@ -987,7 +1010,7 @@
                 "sanity": -1
               },
               "trust": 1,
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Pick up the drivers' radio phrases",
@@ -1047,7 +1070,7 @@
               "pair": 2,
               "score": 0,
               "effects": {},
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Work together. Bring the gradient AND the logistics.",
@@ -1072,7 +1095,7 @@
               "pair": -4,
               "score": 0,
               "effects": {},
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Mention a senior official who admires gradients",
@@ -1156,7 +1179,7 @@
                 "goodwill": 1,
                 "morale": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Treat the painting as evidence in a short story",
@@ -1194,7 +1217,7 @@
               "pair": 0,
               "score": 1,
               "effects": {},
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -1218,7 +1241,7 @@
               "effects": {
                 "morale": 1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Waving is diplomacy, Ines.",
@@ -1240,7 +1263,8 @@
               "effects": {
                 "goodwill": 1
               },
-              "dp": 1
+              "dp": 1,
+              "by": "maxim"
             },
             {
               "label": "Copy the whole mission on the waving rota",
@@ -1251,7 +1275,7 @@
                 "confidence": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Draft a waving schedule, starting at dawn",
@@ -1262,7 +1286,7 @@
                 "morale": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Offer your spouse's NGO volunteers for the queue",
@@ -1273,7 +1297,7 @@
                 "goodwill": 1,
                 "morale": -1
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -1303,7 +1327,7 @@
               "effects": {
                 "confidence": 2
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "#MinisterialVibes. Go.",
@@ -1327,7 +1351,7 @@
                 "confidence": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Hold a five-minute hashtag meeting, timed",
@@ -1338,7 +1362,7 @@
                 "morale": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Propose a hashtag architecture with annexes",
@@ -1349,7 +1373,7 @@
                 "confidence": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Declare your spouse's NGO and ask its advice",
@@ -1360,7 +1384,7 @@
                 "goodwill": 1,
                 "morale": -1
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         },
@@ -1411,12 +1435,15 @@
               "pair": 0,
               "score": 0,
               "effects": {},
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Approved. Brush the cat first.",
               "flag": "lucien-cat-selfie",
-              "groundwork": { "task": "programme", "step": "host-agreement" },
+              "groundwork": {
+                "task": "programme",
+                "step": "host-agreement"
+              },
               "result": "The selfie goes viral. Minister Bako is delighted and will be easier to agree things with. The cat is unimpressed.",
               "trust": 5,
               "pair": 0,
@@ -1436,7 +1463,7 @@
               "effects": {
                 "morale": 3
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Bring emergency biscuits for the cat",
@@ -1447,7 +1474,7 @@
                 "goodwill": 1,
                 "morale": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Give the cat a plausible diplomatic biography",
@@ -1458,7 +1485,7 @@
                 "morale": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -1533,7 +1560,7 @@
                 "goodwill": 1,
                 "morale": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Rewrite the master checklist as a gripping narrative",
@@ -1544,7 +1571,7 @@
                 "morale": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Join the checklist review committee as well",
@@ -1555,7 +1582,7 @@
                 "morale": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         },
@@ -1564,7 +1591,10 @@
           "choices": [
             {
               "label": "Add: 5. Book the VIP lounge.",
-              "groundwork": { "task": "lounge", "step": "reservation" },
+              "groundwork": {
+                "task": "lounge",
+                "step": "reservation"
+              },
               "result": "Maxim calls the airport immediately. Inexplicably, it works: a booking clerk now expects your paperwork.",
               "trust": 4,
               "pair": 0,
@@ -1637,7 +1667,7 @@
                 "morale": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Describe Maxim's career as a strategic deliverable",
@@ -1658,7 +1688,10 @@
   "ketu": [
     {
       "id": "menu",
-      "when": { "after": ["day:3"], "until": ["evening:2:ketu"] },
+      "when": {
+        "after": ["day:3"],
+        "until": ["evening:2:ketu"]
+      },
       "context": "Ketu has brought the Minister’s menu to your desk. The dietary note is longer than the menu and underlined in two colours.",
       "start": "a",
       "nodes": {
@@ -1700,7 +1733,7 @@
                 "morale": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Form a dietary task force with three subgroups",
@@ -1711,7 +1744,7 @@
                 "confidence": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Send the Minister's office a note verbale on garlic",
@@ -1722,7 +1755,7 @@
                 "confidence": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         },
@@ -1757,7 +1790,9 @@
     },
     {
       "id": "cookies",
-      "when": { "after": ["eu-budget-share-meeting"] },
+      "when": {
+        "after": ["eu-budget-share-meeting"]
+      },
       "context": "Ketu sets down a tray arranged with unusual geometric precision. Celeste’s latest minutes are tucked beneath the napkins.",
       "start": "a",
       "nodes": {
@@ -1818,7 +1853,7 @@
                 "morale": 1,
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -1840,7 +1875,10 @@
             },
             {
               "label": "I'll redo the form tonight. Personally.",
-              "groundwork": { "task": "clearance", "step": "landing-form" },
+              "groundwork": {
+                "task": "clearance",
+                "step": "landing-form"
+              },
               "result": "Ndao inclines his head by exactly two degrees and marks up what the form really wants. A historic thaw.",
               "trust": 6,
               "pair": 0,
@@ -1849,7 +1887,7 @@
                 "goodwill": 3,
                 "energy": -5
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Surely the Minister's plane can land anyway?",
@@ -1915,7 +1953,7 @@
               "effects": {
                 "goodwill": 4
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Could a gift basket speed things up?",
@@ -1927,7 +1965,7 @@
               "effects": {
                 "goodwill": -4
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -1961,12 +1999,15 @@
               "effects": {
                 "goodwill": -2
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Perfectly acceptable. Delightful even.",
               "flag": "protocol-delightful",
-              "favour": { "character": "protocol", "delta": 1 },
+              "favour": {
+                "character": "protocol",
+                "delta": 1
+              },
               "result": "Ndao records your flexibility and owes you one. It is entered in pencil.",
               "trust": 5,
               "pair": 0,
@@ -1974,7 +2015,7 @@
               "effects": {
                 "goodwill": 3
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Offer to bring the revised programme in person.",
@@ -1987,7 +2028,7 @@
               "trust": 1,
               "effects": {},
               "formal": true,
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Thank the ministry for making time.",
@@ -2021,7 +2062,9 @@
   "eu": [
     {
       "id": "cookies",
-      "when": { "after": ["cookies", "eu-budget-share-meeting"] },
+      "when": {
+        "after": ["cookies", "eu-budget-share-meeting"]
+      },
       "context": "Celeste slides the biscuit plate just beyond comfortable reach. Around the table, the other ambassadors have stopped taking notes to watch.",
       "start": "a",
       "nodes": {
@@ -2103,7 +2146,7 @@
               "pair": 0,
               "score": 2,
               "effects": {},
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Let Bellaluxe draft. We have a lighthouse.",
@@ -2115,7 +2158,7 @@
               "effects": {
                 "confidence": 2
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Skip it. The volcano won't read it.",
@@ -2127,7 +2170,7 @@
               "effects": {
                 "goodwill": -2
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -2135,7 +2178,9 @@
     },
     {
       "id": "team-europe",
-      "when": { "until": ["eu-clean-port"] },
+      "when": {
+        "until": ["eu-clean-port"]
+      },
       "context": "Celeste unveils a port-project slide with a large logo and a small budget line. The member-state folders remain conspicuously closed.",
       "start": "a",
       "nodes": {
@@ -2150,7 +2195,7 @@
               "effects": {
                 "confidence": 1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Ask how the host wants the project to work.",
@@ -2160,7 +2205,7 @@
               "effects": {
                 "goodwill": 1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Demand 17.6% of the press release for Bellaluxe.",
@@ -2170,7 +2215,7 @@
               "effects": {
                 "confidence": 1
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -2205,7 +2250,10 @@
             {
               "label": "Make it happen.",
               "flag": "fixer-made-it-happen",
-              "groundwork": { "task": "lounge", "step": "reservation" },
+              "groundwork": {
+                "task": "lounge",
+                "step": "reservation"
+              },
               "result": "A cancellation happens and the airport expects your form. A sports team is stranded in Lounge B.",
               "trust": 6,
               "pair": 0,
@@ -2214,7 +2262,7 @@
                 "confidence": -4,
                 "goodwill": -2
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         },
@@ -2231,7 +2279,7 @@
               "effects": {
                 "confidence": -2
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "No photos. I'll pay the dinner.",
@@ -2243,7 +2291,7 @@
               "effects": {
                 "money": -400
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -2287,7 +2335,7 @@
               "effects": {
                 "goodwill": -4
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -2379,7 +2427,7 @@
               "effects": {
                 "money": -60
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Let's split. Like an EU budget.",
@@ -2401,7 +2449,7 @@
               "effects": {
                 "confidence": -2
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -2435,7 +2483,7 @@
                 "goodwill": 3,
                 "energy": -8
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Thirty minutes, Minister. Tuesday?",
@@ -2445,7 +2493,7 @@
               "pair": 0,
               "score": 2,
               "effects": {},
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Ask whether the meeting starts before the first tee.",
@@ -2515,7 +2563,10 @@
             {
               "label": "Deal.",
               "flag": "bako-fish-market",
-              "groundwork": { "task": "programme", "step": "host-agreement" },
+              "groundwork": {
+                "task": "programme",
+                "step": "host-agreement"
+              },
               "result": "He sinks it. The programme gains a fish market, and the Ministry gains a reason to sign the programme.",
               "trust": 5,
               "pair": 0,
@@ -2523,7 +2574,7 @@
               "effects": {
                 "goodwill": 4
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "I'd rather lose on purpose.",
@@ -2536,7 +2587,7 @@
                 "goodwill": 2,
                 "money": -150
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "I don't gamble with programmes.",
@@ -2600,7 +2651,7 @@
               "pair": 0,
               "score": 2,
               "effects": {},
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Bellaluxe's logo goes in the middle. We pay.",
@@ -2612,7 +2663,7 @@
               "effects": {
                 "confidence": 2
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         },
@@ -2627,7 +2678,7 @@
               "pair": 0,
               "score": 3,
               "effects": {},
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Make the logos fridge magnets.",
@@ -2639,7 +2690,7 @@
               "effects": {
                 "morale": 1
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -2705,7 +2756,7 @@
               "effects": {
                 "goodwill": 1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Suggest starting the reception at verse four.",
@@ -2713,7 +2764,7 @@
               "result": "“Start at four?” says Mara. “The last government to shorten the anthem was itself shortened.”",
               "trust": -2,
               "effects": {},
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -2735,7 +2786,7 @@
               "effects": {
                 "morale": 1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Ask for the chair closest to the camera.",
@@ -2743,7 +2794,7 @@
               "result": "“The chair by the camera is for the flowers,” says Mara, and hands you the camera’s carrying case.",
               "trust": -1,
               "effects": {},
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -2767,7 +2818,7 @@
               "effects": {
                 "confidence": 1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Propose a second consensus, shorter.",
@@ -2777,7 +2828,7 @@
               "effects": {
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -2799,7 +2850,7 @@
               "effects": {
                 "morale": 1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Demand an audit of the teaspoons.",
@@ -2809,7 +2860,7 @@
               "effects": {
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -2833,7 +2884,7 @@
               "effects": {
                 "confidence": 1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Request an annex about the annex.",
@@ -2843,7 +2894,7 @@
               "effects": {
                 "sanity": -1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Ask whether the deadline is confirmed.",
@@ -2867,7 +2918,7 @@
               "result": "Klaus lays both versions side by side and finds one comma that differs.",
               "trust": 1,
               "effects": {},
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -2889,7 +2940,7 @@
               "effects": {
                 "morale": 1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Request a synopsis for Capital.",
@@ -2897,7 +2948,7 @@
               "result": "“A duke, a lighthouse and a budget dispute,” says Klaus. “The duke is not authorised to be quoted on the budget.”",
               "trust": -1,
               "effects": {},
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Explain that the programme still needs one signature.",
@@ -2933,7 +2984,7 @@
               "effects": {
                 "goodwill": 1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Keep affectionate. It might improve the atmosphere.",
@@ -2941,7 +2992,7 @@
               "result": "“As you wish,” says Henri. By Friday the other delegation has sent flowers, and he holds you personally responsible.",
               "trust": -2,
               "effects": {},
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Describe the meeting as cordial.",
@@ -2965,7 +3016,7 @@
               "result": "Henri accepts the offer, then sends back the draft with three accents corrected.",
               "trust": 1,
               "effects": {},
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -2987,7 +3038,7 @@
               "effects": {
                 "morale": 1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Issue the printer a formal protest.",
@@ -2995,7 +3046,7 @@
               "result": "Henri files your protest under “mechanical correspondence”. The printer acknowledges receipt by eating it.",
               "trust": 1,
               "effects": {},
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Ask whether constructive means an agreement was reached.",
@@ -3039,7 +3090,7 @@
               "result": "Tanya hands you a fourth folder, labelled “permission to combine”. It is empty, and she would like it back.",
               "trust": -2,
               "effects": {},
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -3093,7 +3144,7 @@
               "effects": {
                 "goodwill": 1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Declare everyone present by consensus.",
@@ -3101,7 +3152,7 @@
               "result": "“Did the chairs agree to that wording?” asks Lars. He is already pencilling in their reservations.",
               "trust": -2,
               "effects": {},
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -3123,7 +3174,7 @@
               "effects": {
                 "sanity": 1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Ask whether the cards use qualified majority voting.",
@@ -3254,7 +3305,9 @@
     },
     {
       "id": "crews",
-      "when": { "after": ["eu-clean-port", "dialogue:eu:team-europe", "day:4"] },
+      "when": {
+        "after": ["eu-clean-port", "dialogue:eu:team-europe", "day:4"]
+      },
       "context": "Mira has brought a port crew’s maintenance notes to the ministry. The project announcement on top does not mention them.",
       "start": "a",
       "nodes": {
@@ -3281,7 +3334,10 @@
             },
             {
               "label": "Offer to write the delivery list for her.",
-              "favour": { "character": "port-officer", "delta": 1 },
+              "favour": {
+                "character": "port-officer",
+                "delta": 1
+              },
               "requiresLanguage": {
                 "language": "ombrazian",
                 "min": 2
@@ -3290,7 +3346,7 @@
               "trust": 1,
               "effects": {},
               "formal": true,
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Thank the officer for her frankness.",
@@ -3357,7 +3413,7 @@
               "effects": {
                 "goodwill": 1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Reserve the seat for your own delegation.",
@@ -3365,7 +3421,7 @@
               "result": "“Your delegation,” says Sofia, “may sit when it produces receipts for the last reception.”",
               "trust": -1,
               "effects": {},
-              "dp": 1
+              "dp": 0
             }
           ]
         }
@@ -3389,7 +3445,7 @@
               "effects": {
                 "goodwill": 1
               },
-              "dp": 1
+              "dp": 0
             },
             {
               "label": "Suggest another inter-agency spreadsheet.",
@@ -3397,7 +3453,7 @@
               "result": "Idra creates the spreadsheet of spreadsheets. It reports the bins in seven places, one of them your desk.",
               "trust": -1,
               "effects": {},
-              "dp": 1
+              "dp": 0
             }
           ]
         }

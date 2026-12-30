@@ -1,3 +1,4 @@
+import { Refusal } from "./Refusal";
 import { useEffect, useState } from "react";
 import { BellRing, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -210,11 +211,7 @@ export function Crisis() {
             <Button className="mt-2 w-full" disabled={!choice.saved.length} onClick={commit}>
               Commit · {dp} DP
             </Button>
-            {notice && (
-              <p role="alert" className="mt-2 text-sm text-destructive">
-                {notice}
-              </p>
-            )}
+            {notice && <Refusal>{notice}</Refusal>}
             <Button variant="ghost" size="sm" className="mt-2" onClick={() => setOpen(false)}>
               Deal with it later (all lost at block end)
             </Button>

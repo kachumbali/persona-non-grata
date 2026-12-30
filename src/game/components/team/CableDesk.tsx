@@ -1,3 +1,4 @@
+import { Refusal } from "../Refusal";
 import { useState } from "react";
 import { cableTopics, canWriteCable, useGame } from "../../store";
 import { CABLE_DP } from "../../team";
@@ -65,11 +66,7 @@ export function CableDesk() {
               </section>
             ))}
           </div>
-          {g.planError && (
-            <p role="alert" className="text-sm text-destructive">
-              {g.planError}
-            </p>
-          )}
+          {g.planError && <Refusal>{g.planError}</Refusal>}
         </>
       )}
       {g.cables.some((cable) => cable.day !== g.day) && (

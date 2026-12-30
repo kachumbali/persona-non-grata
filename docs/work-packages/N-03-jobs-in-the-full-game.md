@@ -38,6 +38,12 @@ Measured with the players of `npm run sim` (12 games each, helper in the project
 
 The team exists only after `arrive()`. A posting saved before this package goes on without it. The simulator calls `start()` and plays without the team.
 
+## After Jonas played on December 30
+
+- Answers seemed dead: they cost a point the player no longer had, and the refusal was one grey line at the bottom. Now every answer the store would refuse is disabled with the reason under it (`foresee` in the store), refusals elsewhere use the `Refusal` box, and a finished exchange shows its result again instead of dead buttons.
+- Talking is free: conversations, calls, story leads, sitting down and evening talks cost the player nothing. Work that follows from an answer takes a point of the colleague who does it (`busyAfter`, `helper` on the decision). 34 simulated careers per habit before and after: careful play promoted 28 and 29 times, newcomers 26 and 26.
+- “Who has time?” leads to a talk with whoever is tapped.
+
 ## After Jonas played on December 25
 
 - **Conversations wait for the story.** Topics can carry a `when` (see docs/WRITING_GUIDE.md); `pickTopic` in `src/game/dialogues.ts` and the content check know it. All 50 topics were read for things a newcomer cannot know. Mira Sene now introduces herself first; her map with the photo places and her crews wait for the port project or for Day 4, when Capital writes about the port. The biscuit topics wait for the meeting about the biscuits, and three office conversations no longer repeat an evening talk.

@@ -15,6 +15,8 @@ export type OpenTarget =
   | "meeting"
   | "job"
   | "team"
+  /** Talk to the person whose name is in `id`, in the room. */
+  | "talk"
   | "cable";
 /** The mission task, and who should do it, that Staff & diary opens with. */
 export interface TaskFocus {

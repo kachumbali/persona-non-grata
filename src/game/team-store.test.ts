@@ -140,11 +140,11 @@ describe("doing it yourself", () => {
     expect(g().planError).toContain("DP");
   });
 
-  it("a visit costs one, and people who like it trust you more", () => {
+  it("a talk costs nothing, and people who like it trust you more", () => {
     const before = dpLeft(g());
     const trust = g().colleagues["protocol"]!.trust;
     expect(g().visitPerson("protocol")).toBe(true);
-    expect(dpLeft(g())).toBe(before - 1);
+    expect(dpLeft(g())).toBe(before);
     playScenes();
     const { likes } = g().team!.play.memories[0]!;
     expect(g().colleagues["protocol"]!.trust).toBe(trust + 4 * (likes ?? 0));

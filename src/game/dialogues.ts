@@ -14,8 +14,10 @@ import { relationshipState } from "./relationships";
 
 export interface TalkChoice extends ChoiceGate {
   label: string;
-  /** DP for a practical commitment; ordinary conversation defaults to free. */
+  /** 1 when the answer gives a colleague work to do. It takes one of their points, never yours. */
   dp?: 0 | 1;
+  /** Who does that work, when it is not the person spoken to. */
+  by?: string;
   next?: string;
   result?: string;
   trust?: number;
@@ -146,9 +148,12 @@ export function missionPointer(npcId: string, s: PointerState): string | undefin
   return undefined;
 }
 
-/** Follow-up questions and casual replies are free; only authored commitments spend DP. */
-export function conversationDp(choice: TalkChoice): 0 | 1 {
-  return choice.next ? 0 : (choice.dp ?? 0);
+/**
+ * Talking is free. An answer that gives somebody at the embassy work to do (`dp: 1`) takes one of
+ * their points: the person spoken to, or whoever is named in `by`.
+ */
+export function busyAfter(choice: TalkChoice, npcId: string): string | undefined {
+  return choice.next || !choice.dp ? undefined : (choice.by ?? npcId);
 }
 
 /** Trust colours how they greet you. */

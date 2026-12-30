@@ -450,11 +450,37 @@
   display: grid;
 }
 .staff-list li {
+  border-top: 2px solid var(--border);
+}
+.staff-row {
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 7px 2px;
-  border-top: 2px solid var(--border);
+  width: 100%;
+  padding: 7px 6px;
+  text-align: left;
+}
+button.staff-row {
+  cursor: pointer;
+}
+button.staff-row:hover,
+button.staff-row:focus-visible {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+button.staff-row .pixel-portrait {
+  box-shadow: var(--bevel-raised);
+}
+/* Why something cannot be done: never a small line at the end. */
+.refusal {
+  margin: 0 0 8px;
+  padding: 9px 12px;
+  border: 2px solid var(--destructive);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 .hud-staff {
   cursor: pointer;
@@ -1499,7 +1525,12 @@ button.map-label::after {
   font-size: 15px;
   font-weight: 400;
 }
+.talk-helper {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
 .talk-cost {
+  align-items: center;
   display: flex;
   flex: none;
   gap: 8px;

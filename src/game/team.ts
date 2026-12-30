@@ -39,8 +39,6 @@ import { peopleAt } from "./presence";
 export const PULL = 3;
 /** What it costs in Diplo-Points. Reading is free. */
 export const JOB_DP = 2;
-export const VISIT_DP = 1;
-export const TALK_DP = 1;
 export const FAX_DP = 1;
 export const CABLE_DP = 1;
 /** Capital notices an unanswered fax, in points of the HQ meter. */

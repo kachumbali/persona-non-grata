@@ -1,3 +1,4 @@
+import { Refusal } from "./Refusal";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Mail, Smartphone, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -312,11 +313,7 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
                     ))}
                   </ul>
                 </div>
-                {g.planError && (
-                  <p role="alert" className="text-destructive">
-                    {g.planError}
-                  </p>
-                )}
+                {g.planError && <Refusal>{g.planError}</Refusal>}
                 <details>
                   <summary className="cursor-pointer font-bold">Your condition</summary>
                   <p className="font-mono">
