@@ -12,6 +12,7 @@ import { presentAt } from "./presence";
 import type { StepRef } from "./chapters/types";
 import type { Email, StoryChoice, StoryEvent } from "./rules";
 import {
+  type InviteData,
   PLACE_BLOCKS,
   PROLOGUE_PICTURES,
   SCREENS,
@@ -27,7 +28,7 @@ import {
   type PressData,
 } from "./chapters/types";
 import { checkDispatch, dispatchSchema } from "./dispatch/check";
-import { THINGS, type DispatchPack } from "./dispatch/types";
+import { PICTURES, THINGS, type DispatchPack } from "./dispatch/types";
 import { parseStepRef } from "./mission";
 import npcTraits from "./data/npc-traits.json";
 import languages from "./data/languages.json";
@@ -119,6 +120,7 @@ export const CODE_SET_FLAGS = {
     "aftermath:",
     "crisis:",
     "evening:",
+    "table:",
   ],
 } as const;
 
@@ -250,7 +252,25 @@ function buildSchemas(strict: boolean) {
         voice: opt(str),
       }),
     ),
-    venues: z.array(obj({ id: str, name: str, setting: str, cost: num, description: str })),
+    venues: z.array(
+      obj({
+        id: str,
+        name: str,
+        setting: str,
+        cost: num,
+        description: str,
+        guests: opt(z.enum(["staff", "outside"])),
+        notFor: opt(z.array(str)),
+        open: z.array(z.enum(PLACE_BLOCKS)).min(1),
+        location: opt(str),
+        view: obj({
+          x: num,
+          y: num,
+          picture: z.enum(PICTURES),
+          zoom: opt(obj({ x: num, y: num, scale: num })),
+        }),
+      }),
+    ),
     locations: z.array(
       obj({
         id: str,
@@ -613,9 +633,36 @@ function buildSchemas(strict: boolean) {
         .max(4),
     }),
   );
+  const tableChoice = obj({
+    id: str,
+    label: str,
+    result: str,
+    trust: opt(num),
+    effects: opt(effects),
+    composure: opt(num),
+    work: opt(z.boolean()),
+    later: opt(str),
+  });
+  const invites = obj({
+    silent: str,
+    away: str,
+    people: z.record(
+      str,
+      obj({
+        yes: str,
+        busy: str,
+        place: str,
+        no: str,
+        missed: str,
+        table: opt(obj({ text: str, choices: z.array(tableChoice).min(2).max(4) })),
+      }),
+    ),
+    again: obj({ text: str, coffee: str, choices: z.array(tableChoice).min(2).max(4) }),
+  });
   return {
     manifest,
     campaign,
+    invites,
     hospitality,
     dialogues,
     emails,
@@ -835,6 +882,7 @@ const FILE_NAMES: Record<keyof ChapterPack, string> = {
   manifest: "chapter.json",
   campaign: "campaign.json",
   hospitality: "hospitality.json",
+  invites: "invites.json",
   dialogues: "dialogues.json",
   emails: "emails.json",
   invitations: "invitations.json",
@@ -1052,6 +1100,8 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
   // Chapter files.
   const manifest = parseFile("manifest", pack.manifest, add) as ChapterManifest | undefined;
   const campaign = parseFile("campaign", pack.campaign, add) as Campaign | undefined;
+  const invites = (pack.invites && parseFile("invites", pack.invites, add)) as
+    InviteData | undefined;
   const hospitality = parseFile("hospitality", pack.hospitality, add) as
     HospitalityScene[] | undefined;
   const dialogues = parseFile("dialogues", pack.dialogues, add) as
@@ -2402,6 +2452,68 @@ export function checkChapter(pack: RawChapterPack, globals: ContentGlobals): Fin
             "Every follow-up reply must set the scene's completion flag",
           );
       });
+    });
+  }
+
+  // Invitations: everybody can be asked, and there is a place for everybody.
+  if (invites && campaign) {
+    const f = F.invites;
+    const at = (...parts: Part[]) => pathOf(parts);
+    for (const [id, lines] of Object.entries(invites.people)) {
+      refCheck(characterIds, "character id", id, f, at("people", id));
+      for (const key of ["yes", "busy", "place", "no", "missed"] as const) {
+        needText(lines[key], f, ["people", id, key], "answer to an invitation");
+        limit(lines[key], TEXT_LIMITS.dialogueText, f, ["people", id, key], "Answer");
+      }
+      if (!lines.busy.includes("{when}"))
+        error(f, at("people", id, "busy"), "This line has to suggest a time with {when}");
+      if (!lines.place.includes("{place}"))
+        error(f, at("people", id, "place"), "This line has to suggest a place with {place}");
+      if (!lines.table && !(hospitality ?? []).some((scene) => scene.guest === id))
+        error(f, at("people", id, "table"), "There is no first meal with this person");
+      if (lines.table)
+        limit(
+          lines.table.text,
+          TEXT_LIMITS.hospitalityText,
+          f,
+          ["people", id, "table", "text"],
+          "Text at the table",
+        );
+      lines.table?.choices.forEach((choice, j) => {
+        const path = ["people", id, "table", "choices", j];
+        needText(choice.label, f, [...path, "label"], "choice at the table");
+        needText(choice.result, f, [...path, "result"], "result at the table");
+        needText(choice.later ?? "", f, [...path, "later"], "what they remember of it");
+        limit(choice.label, TEXT_LIMITS.choiceLabel, f, [...path, "label"], "Choice label");
+        limit(choice.result, TEXT_LIMITS.choiceResult, f, [...path, "result"], "Choice result");
+      });
+    }
+    const office = manifest?.officeLocation;
+    for (const person of campaign.characters) {
+      if (!invites.people[person.id])
+        error(f, at("people"), `${person.id} has no answer to an invitation`);
+      for (const block of PLACE_BLOCKS)
+        if (
+          !campaign.venues.some(
+            (v) =>
+              v.open.includes(block) &&
+              !v.notFor?.includes(person.id) &&
+              (!v.guests || (v.guests === "staff") === (person.location === office)),
+          )
+        )
+          error(F.campaign, "venues", `There is no place to take ${person.id} in the ${block}`);
+    }
+    campaign.venues.forEach((v, i) => {
+      for (const [j, id] of (v.notFor ?? []).entries())
+        refCheck(characterIds, "character id", id, F.campaign, at("venues", i, "notFor", j));
+      if (v.location)
+        refCheck(
+          new Set(campaign.locations.map((l) => l.id)),
+          "location id",
+          v.location,
+          F.campaign,
+          at("venues", i, "location"),
+        );
     });
   }
 

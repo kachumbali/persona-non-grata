@@ -3,6 +3,7 @@ import { activeChapter } from "../../chapters";
 import { useGame } from "../../store";
 import { teamPack } from "../../team";
 import { secretaryOf } from "../../secretary";
+import { useUi } from "../../ui";
 
 /** The content of the team's jobs with the saved state, or null in games without them. */
 export function useTeam() {
@@ -22,6 +23,12 @@ export function useSecretary() {
   return { data, person, first: person.name.split(" ")[0]! };
 }
 
-/** The open scene of the team is on the screen; faxes are read in their own window. */
-export const useSceneOpen = (): boolean =>
+/** A scene is on the screen, of the team or at a table; faxes are read in their own window. */
+export function useSceneOpen(): boolean {
+  const team = useGame((s) => !!s.team?.play.now && s.team.play.phase !== "fax");
+  const table = useUi((u) => u.table !== null);
+  return team || table;
+}
+/** The open scene is one of the team's. */
+export const useTeamSceneOpen = (): boolean =>
   useGame((s) => !!s.team?.play.now && s.team.play.phase !== "fax");

@@ -117,7 +117,7 @@ export function StaffButton() {
                 </Button>
               )}
               <Button className="retro-button" variant="outline" onClick={() => go("tasks")}>
-                Give somebody a task
+                Prepare the visit
               </Button>
             </div>
           ) : (

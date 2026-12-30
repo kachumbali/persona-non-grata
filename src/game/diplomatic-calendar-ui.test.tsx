@@ -1,9 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { allInvitations } from "./calendar";
-import { DiplomaticCalendar } from "./components/DiplomaticCalendar";
+import { InvitationReply } from "./components/InvitationReply";
 import { blocks, emails } from "./rules";
 import { useGame } from "./store";
+import { useUi } from "./ui";
 
 const meeting = allInvitations().find((item) => item.id === "asteria-coffee")!;
 beforeEach(() => {
@@ -22,9 +23,10 @@ afterEach(cleanup);
 
 describe("diplomatic diary", () => {
   it("requires travel before attending, then records the response at block end", () => {
-    render(<DiplomaticCalendar />);
-    fireEvent.click(screen.getByRole("button", { name: /attend the coffee/i }));
-    expect(screen.getByRole("status")).toHaveTextContent("Travel to the venue");
+    render(<InvitationReply id={meeting.id} />);
+    expect(screen.queryByRole("button", { name: /attend the coffee/i })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /^Go to/ }));
+    expect(useUi.getState().follow).toEqual({ kind: "travel", location: meeting.location });
     expect(useGame.getState().pending).toEqual([]);
     act(() => {
       expect(useGame.getState().move(meeting.location)).toBe(true);

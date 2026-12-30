@@ -27,6 +27,8 @@ import { Portrait } from "./Portrait";
 import { Scene, SceneMark } from "./Scene";
 import { WaitingBadge } from "./WaitingBadge";
 import { JobsOnMap } from "./team/JobSigns";
+import { MealOnMap } from "./Meal";
+import { outingNow, venueOf } from "../invites";
 
 // Hotspot positions (% of the painting) for each campaign location.
 export const SPOTS: Record<string, { x: number; y: number }> = {
@@ -93,15 +95,19 @@ export function CityMap({ onEnter, onCall }: { onEnter: () => void; onCall?: () 
     return [{ l, spot, here, lead, invitation, call, urgent, unread }];
   });
   const marked = spots.filter((s) => s.lead || s.call || s.urgent || s.unread);
+  // A guest who waits at a table is what the player came out for.
+  const table = outingNow(g);
+  const meal = table && venueOf(table.venue)?.view?.x;
   return (
     <section className="contents" aria-label="Town map">
       <h2 className="sr-only">{activeChapter().manifest.city}</h2>
       <Scene
         view="city"
         focus={
+          meal ??
           ((SPOTS[g.location]?.x ?? 50) + (marked[0]?.spot.x ?? SPOTS[g.location]?.x ?? 50)) / 2
         }
-        marks={marked.map((s) => s.spot.x)}
+        marks={[...marked.map((s) => s.spot.x), ...(meal === undefined ? [] : [meal])]}
         picture={
           <img
             src={city}
@@ -150,6 +156,7 @@ export function CityMap({ onEnter, onCall }: { onEnter: () => void; onCall?: () 
           </div>
         ))}
         <JobsOnMap spots={SPOTS} />
+        <MealOnMap />
       </Scene>
       <AlertDialog open={!!target} onOpenChange={(o) => !o && setTarget(null)}>
         <AlertDialogContent className="retro-builder">

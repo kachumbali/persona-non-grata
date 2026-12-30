@@ -125,7 +125,8 @@ describe("a day at the embassy", () => {
   it("keeps the secretary’s texts on the phone and marks them as read", () => {
     expect(g().texts.length - g().textsRead).toBeGreaterThan(0);
     click(/^BlockBerry phone · \d new text/);
-    click(/^Texts/);
+    click(/^Contacts/);
+    fireEvent.click(document.querySelector(".contact-secretary")!);
     expect(screen.getByRole("region", { name: /^Texts from/ })).toHaveTextContent("fax machine");
     expect(g().textsRead).toBe(g().texts.length);
   });

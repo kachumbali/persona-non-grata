@@ -1,11 +1,12 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { Conversation } from "./components/Conversation";
-import { PlanningDesk } from "./components/PlanningDesk";
+import { VisitPlan } from "./components/VisitPlan";
 import { topicsFor } from "./dialogues";
 import { capacityLedger } from "./economy";
 import { campaign } from "./rules";
 import { useGame } from "./store";
+import { useUi } from "./ui";
 
 const character = { title: "Mx", name: "Tester", portrait: "diplomat-1", bio: "", traits: [] };
 
@@ -153,17 +154,15 @@ describe("the conversation window", () => {
   });
 });
 
-describe("the planning desk", () => {
+describe("the visit plan", () => {
   it("shows the reduced cost and who did the groundwork", () => {
     useGame.setState({
       storyFlags: ["groundwork:programme.first-draft", "groundwork-by:programme.first-draft:maxim"],
     });
-    render(<PlanningDesk />);
-    fireEvent.change(screen.getByLabelText("Visit arrangement"), {
-      target: { value: "programme" },
-    });
+    render(<VisitPlan />);
+    act(() => useUi.getState().openTask({ task: "programme", worker: "self" }));
     expect(screen.getByLabelText("Next step")).toHaveTextContent(
-      "2 → 1 DP · groundwork with Maxim",
+      "Half of it is prepared with Maxim: 2 → 1 DP.",
     );
   });
 });

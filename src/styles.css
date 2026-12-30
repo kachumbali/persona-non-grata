@@ -83,6 +83,16 @@
 
 :root {
   --radius: 0rem;
+  /* The calendar's colours, one for each kind of thing. */
+  --cal-visit: oklch(0.8 0.1 250);
+  --cal-team: oklch(0.82 0.1 305);
+  --cal-meal: oklch(0.84 0.13 65);
+  --cal-invitation: oklch(0.8 0.12 15);
+  --cal-mail: oklch(0.92 0.14 100);
+  --cal-talk: oklch(0.87 0.08 200);
+  --cal-travel: oklch(0.82 0.04 75);
+  --cal-own: oklch(0.86 0.12 145);
+  --cal-paper: oklch(0.97 0.045 100);
   --bevel-light: oklch(0.98 0.005 210);
   --bevel-dark: oklch(0.36 0.02 230);
   --window-title: oklch(0.35 0.065 190);
@@ -1068,9 +1078,13 @@ button.staff-row .pixel-portrait {
   overflow-wrap: anywhere;
 }
 /* The close button of a window sits on its dark title bar. */
-[role="dialog"]:has(.retro-titlebar) > button:last-child {
+[role="dialog"]:has(.retro-titlebar) > button:last-child,
+.xp-window[role="dialog"] > button:last-child {
   color: var(--primary-foreground);
   opacity: 1;
+}
+.xp-window[role="dialog"] > button:last-child {
+  top: 9px;
 }
 
 /* Unread counts: strong when answering matters this block, quiet when it is merely unread. */

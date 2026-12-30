@@ -37,7 +37,7 @@ describe("clean-port coordination", () => {
       expect(
         screen.getByText(/Development programme and partner coordination/),
       ).toBeInTheDocument();
-      if (cost) fireEvent.click(screen.getByLabelText(/Allow displaced routine work/));
+      if (cost) fireEvent.click(screen.getByLabelText(/Leave the routine work for this/));
       fireEvent.click(screen.getByRole("button", { name: label }));
       const pending = useGame.getState().pending.find((item) => item.eventId === "eu-clean-port");
       expect(pending).toMatchObject({
@@ -65,7 +65,7 @@ describe("clean-port coordination", () => {
     expect(screen.getByRole("button", { name: /Negotiate shared credit/ })).toBeDisabled();
     expect(screen.getAllByText(/Tick the box above to take them off it/)).not.toHaveLength(0);
     expect(useGame.getState().pending).toHaveLength(0);
-    fireEvent.click(screen.getByLabelText(/Allow displaced routine work/));
+    fireEvent.click(screen.getByLabelText(/Leave the routine work for this/));
     act(() => {
       useGame.getState().queue({
         id: "prior",

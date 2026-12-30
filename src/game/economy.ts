@@ -172,7 +172,7 @@ export function validatePlan(
     for (const p of plan) {
       const time = participantTime(p, row.id, block);
       if (time && row.baseline + scheduled + time > capacity && !p.overload)
-        return `${firstName(row.id)} has routine duties this block. Tick ‘Allow displaced routine work’ to take ${firstName(row.id)} off them.`;
+        return `${firstName(row.id)} has routine duties this block. Tick ‘Leave the routine work for this’ if it can wait.`;
       scheduled += time;
     }
   }

@@ -7,7 +7,7 @@ import { Changes } from "./Changes";
 import { MarkSign } from "./MarkSign";
 import { useReveal } from "./reveal";
 import { Tale } from "./Tale";
-import { useSceneOpen, useTeam } from "./use-team";
+import { useTeamSceneOpen, useTeam } from "./use-team";
 import "./dispatch.css";
 
 /**
@@ -15,7 +15,7 @@ import "./dispatch.css";
  * bar below stays in sight, so that the two meters move with it.
  */
 export function TeamScene() {
-  const open = useSceneOpen();
+  const open = useTeamSceneOpen();
   return open ? <Scene /> : null;
 }
 

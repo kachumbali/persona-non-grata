@@ -18,8 +18,8 @@ import { LocationLead } from "./LocationLead";
 import { GoodwillDashboard } from "./GoodwillDashboard";
 import { Mailbox } from "./Mailbox";
 import { PeopleHere } from "./PeopleHere";
-import { PlanningDesk } from "./PlanningDesk";
-import { Agenda } from "./Agenda";
+import { VisitPlan } from "./VisitPlan";
+import { DayPlanner } from "./DayPlanner";
 import { DemarcheBoard } from "./DemarcheBoard";
 import { StaffPoints } from "./StaffPoints";
 import { Portrait } from "./Portrait";
@@ -79,8 +79,8 @@ const PC_TABS = [
   ["mail", "Courrielleur 98"],
   ["team", "Team jobs"],
   ["cable", "Cable"],
-  ["tasks", "Staff & diary"],
-  ["agenda", "Agenda"],
+  ["tasks", "Visit plan"],
+  ["agenda", "Calendar"],
   ["watch", "Mission Watch"],
   ["demarches", "Démarches"],
 ] as const;
@@ -118,6 +118,10 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
       useUi.getState().clear();
     }
   }, [request]); // eslint-disable-line react-hooks/exhaustive-deps
+  const leaving = useUi((u) => u.follow !== null || u.table !== null);
+  useEffect(() => {
+    if (leaving) setWin(null);
+  }, [leaving]);
   const place = campaign().locations.find((l) => l.id === g.location) ?? campaign().locations[0];
   const atEmbassy = g.location === "embassy";
   const people = peopleHere(g);
@@ -300,8 +304,8 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
           {tab === "mail" && <Mailbox channel="mail" />}
           {tab === "team" && <TeamJobs />}
           {tab === "cable" && <CableDesk />}
-          {tab === "tasks" && <PlanningDesk />}
-          {tab === "agenda" && <Agenda />}
+          {tab === "tasks" && <VisitPlan />}
+          {tab === "agenda" && <DayPlanner />}
           {tab === "watch" && <GoodwillDashboard />}
           {tab === "demarches" && <DemarcheBoard />}
         </DialogContent>
@@ -309,7 +313,7 @@ export function PlaceScene({ onLeave }: { onLeave: () => void }) {
       <Dialog open={win === "appointment"} onOpenChange={(o) => !o && setWin(null)}>
         <DialogContent className="xp-window text-card-foreground max-h-[92vh] max-w-[calc(100vw-1rem)] overflow-y-auto p-0 sm:max-w-6xl">
           <DialogTitle className="xp-titlebar">Appointments · {place?.name}</DialogTitle>
-          <PlanningDesk />
+          <VisitPlan />
           <DemarcheBoard />
         </DialogContent>
       </Dialog>

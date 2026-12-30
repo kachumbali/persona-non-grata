@@ -157,7 +157,7 @@ describe("the language exam", () => {
     const item = find(withLevel(2, exam.day, exam.block));
     expect(item).toMatchObject({ day: exam.day, block: exam.block });
     expect(item?.what).toContain(exam.examiner);
-    expect(item?.where).toContain("Staff & diary");
+    expect(item?.where).toContain("Calendar");
   });
   it("appears in the three days before, stating the requirement when not yet eligible", () => {
     useGame

@@ -12,6 +12,7 @@ import type {
   Crisis,
   EmbassyData,
   HospitalityScene,
+  InviteData,
   PostingBriefingData,
   PressData,
   DemarchePack,
@@ -21,6 +22,7 @@ import chapter from "./port-hesperia-2006/chapter.json";
 import conversationPayoffs from "./port-hesperia-2006/conversation-payoffs.json";
 import dialogues from "./port-hesperia-2006/dialogues.json";
 import embassy from "./port-hesperia-2006/embassy.json";
+import invites from "./port-hesperia-2006/invites.json";
 import hospitality from "./port-hesperia-2006/hospitality.json";
 import emails from "./port-hesperia-2006/emails.json";
 import euRepresentation from "./port-hesperia-2006/eu-representation.json";
@@ -50,6 +52,7 @@ export const portHesperia2006: ChapterPack = {
   manifest: chapter as unknown as ChapterManifest,
   campaign: campaign as unknown as Campaign,
   hospitality: hospitality as HospitalityScene[],
+  invites: invites as InviteData,
   dialogues: dialogues as unknown as Record<string, Topic[]>,
   emails: emails as unknown as Email[],
   invitations: invitations as unknown as Invitation[],

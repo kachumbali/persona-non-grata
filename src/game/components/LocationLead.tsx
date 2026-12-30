@@ -165,7 +165,7 @@ export function LocationLead() {
                 })}
               </details>
               <TickBox checked={overload} onChange={setOverload}>
-                Allow displaced routine work (fatigue and backlog)
+                Leave the routine work for this (fatigue and backlog)
               </TickBox>
             </div>
           )}

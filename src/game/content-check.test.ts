@@ -515,6 +515,48 @@ describe("content checker on hospitality scenes", () => {
   });
 });
 
+describe("invitation content", () => {
+  const bad = (change: (pack: ChapterPack) => void) => {
+    const pack = fresh();
+    change(pack);
+    return check(pack).filter((f) => f.level === "error");
+  };
+  it("needs an answer from everybody, and only from people who exist", () => {
+    const errors = bad((pack) => {
+      const people = pack.invites!.people;
+      people["nobody"] = people["sola"]!;
+      delete people["ines"];
+    });
+    expect(errors.map((f) => f.message).join()).toMatch(/"nobody"/);
+    expect(errors.map((f) => f.message).join()).toMatch(/ines/);
+  });
+  it("needs the time and the place in the lines that suggest one", () => {
+    const errors = bad((pack) => {
+      pack.invites!.people["sola"]!.busy = "Another time.";
+      pack.invites!.people["sola"]!.place = "Another place.";
+    });
+    expect(errors.map((f) => f.path)).toEqual(["people.sola.busy", "people.sola.place"]);
+  });
+  it("needs a first meal with everybody who has no scene of their own", () => {
+    const errors = bad((pack) => {
+      delete pack.invites!.people["sola"]!.table;
+    });
+    expect(errors.map((f) => f.path)).toEqual(["people.sola.table"]);
+  });
+  it("needs a place that suits everybody in every part of the day", () => {
+    const errors = bad((pack) => {
+      for (const venue of pack.campaign.venues)
+        if (venue.guests !== "staff") venue.open = ["evening"];
+    });
+    expect(errors.some((f) => /no place/i.test(f.message))).toBe(true);
+    expect(
+      bad((pack) => {
+        pack.campaign.venues[0]!.notFor = ["nobody"];
+      }).some((f) => f.message.includes('"nobody"')),
+    ).toBe(true);
+  });
+});
+
 describe("crisis content", () => {
   const bad = (change: (pack: ChapterPack) => void) => {
     const pack = fresh();

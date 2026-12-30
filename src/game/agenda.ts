@@ -4,7 +4,8 @@ import type { ChapterPack } from "./chapters";
 import { ACTION_LABELS, type PendingDecision } from "./rules";
 import { nextStep, stepLabel } from "./mission";
 import type { GameState } from "./store";
-import { decisionCash, playerTime } from "./economy";
+import { decisionCash, firstName, playerTime } from "./economy";
+import { mealName, venueOf } from "./invites";
 import { statusOf, tick } from "./demarche";
 import { LANGUAGE_LEVELS } from "./languages";
 
@@ -175,6 +176,17 @@ export function agendaItems(g: GameState, chapter: ChapterPack): AgendaItem[] {
       block: g.block,
       urgent: true,
     });
+  for (const o of g.outings) {
+    if (o.state !== "agreed") continue;
+    result.push({
+      id: `outing-${o.id}`,
+      what: `${mealName(o.block)[0]!.toUpperCase()}${mealName(o.block).slice(1)} with ${firstName(o.guest)}`,
+      where: venueOf(o.venue)?.name ?? "",
+      day: o.day,
+      block: o.block,
+      urgent: true,
+    });
+  }
   const cutoff = chapter.manifest.blocks[g.block + 1]?.time ?? 1440;
   for (const mail of chapter.emails) {
     if (
@@ -205,7 +217,7 @@ export function agendaItems(g: GameState, chapter: ChapterPack): AgendaItem[] {
       result.push({
         id: `step-${task}-${step.id}`,
         what: stepLabel(step, task, g.setbacksApplied, chapter.manifest),
-        where: `${name(location)} · Staff & diary`,
+        where: `${name(location)} · computer, Visit plan`,
         location,
         day,
         block: day === g.day ? g.block : 0,
@@ -232,7 +244,7 @@ export function agendaItems(g: GameState, chapter: ChapterPack): AgendaItem[] {
       result.push({
         id: "language-exam",
         what: `${host.name} examination with ${exam.examiner} (2 DP)${need}`,
-        where: `${name(location)} · Staff & diary`,
+        where: `${name(location)} · computer, Calendar`,
         location,
         day: exam.day,
         block: exam.block,

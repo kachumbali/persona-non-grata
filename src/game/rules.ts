@@ -295,6 +295,8 @@ export interface PendingDecision {
   venue?: string | undefined;
   /** The authored reply included in this social outing, validated against the chapter pack. */
   socialScene?: { scene: string; choice: string } | undefined;
+  /** The arranged meal that this was, by its number. It has happened and cannot be taken back. */
+  outing?: number | undefined;
   remainingBlocks?: number | undefined;
   special?: "supplement" | undefined;
   formal?: boolean | undefined;

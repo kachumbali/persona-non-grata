@@ -43,6 +43,10 @@ The team exists only after `arrive()`. A posting saved before this package goes 
 - Answers seemed dead: they cost a point the player no longer had, and the refusal was one grey line at the bottom. Now every answer the store would refuse is disabled with the reason under it (`foresee` in the store), refusals elsewhere use the `Refusal` box, and a finished exchange shows its result again instead of dead buttons.
 - Talking is free: conversations, calls, story leads, sitting down and evening talks cost the player nothing. Work that follows from an answer takes a point of the colleague who does it (`busyAfter`, `helper` on the decision). 34 simulated careers per habit before and after: careful play promoted 28 and 29 times, newcomers 26 and 26.
 - “Who has time?” leads to a talk with whoever is tapped.
+- **Inviting people** (`invites.ts`, `invites.json`): the contacts on the BlockBerry instead of a list on the computer. The player calls (an answer at once, if somebody picks up) or texts (always read, answered when the next part of the day begins), for today or tomorrow. People can suggest another time. Places say who may come (`guests`, `notFor`, `open` on the venues in `campaign.json`): the kitchen is for the team only, the Gilded Palm for guests only. Nothing happens by itself then: the player goes there (a sign on the town map, `Meal.tsx`; 2 DP, or 1 where they already are) and chooses what to say at the table. Who does not come loses 6 trust, who calls off late 3.
+- **Visit plan** (`visit-plan.ts`, `VisitPlan.tsx`) replaces “Staff & diary”: tasks as tiles, people as faces with their points and the reason why not (`FaceChoice.tsx`), no lists to scroll.
+- **Calendar** (`planner.ts`, `DayPlanner.tsx`), the same on the computer and the phone: parts of the day as hours, one colour for each kind of thing, a column for the team, and all 15 days at once. Invitations are answered in it; breaks, meals alone and lessons are added in it.
+- In an effect, never return what `scrollIntoView` gives back: newer browsers answer with a promise, and React stops.
 
 ## After Jonas played on December 25
 

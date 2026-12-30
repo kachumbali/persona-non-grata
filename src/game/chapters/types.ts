@@ -2,7 +2,7 @@ import type { Aftermath } from "../aftermath";
 import type { Invitation } from "../calendar";
 import type { ChoiceGate } from "../character";
 import type { Topic } from "../dialogues";
-import type { DispatchPack } from "../dispatch/types";
+import type { DispatchPack, Place } from "../dispatch/types";
 import type { Clipping } from "../press";
 import type { Action, Effects, Email, MeterKey, Meters, StoryChoice, StoryEvent } from "../rules";
 
@@ -287,6 +287,48 @@ export interface CampaignVenue {
   setting: string;
   cost: number;
   description: string;
+  /** Who can be taken there: colleagues only, or only people from outside the embassy. */
+  guests?: "staff" | "outside";
+  /** People who must not be seen there, by id. */
+  notFor?: string[];
+  open: PlaceBlock[];
+  /** The place on the town map that it belongs to, if it can be visited anyway. */
+  location?: string;
+  /** Its sign on the town map and its picture. */
+  view: Omit<Place, "name">;
+}
+export interface InviteLines {
+  yes: string;
+  /** No time then: `{when}` is the time they suggest. */
+  busy: string;
+  /** They do not like the place: `{place}` is the one they suggest. */
+  place: string;
+  /** They do not trust the player enough. */
+  no: string;
+  /** The player did not come. */
+  missed: string;
+  /** The first meal together; who has a scene in hospitality.json does not need one. */
+  table?: { text: string; choices: TableChoice[] };
+}
+export interface TableChoice {
+  id: string;
+  label: string;
+  result: string;
+  trust?: number;
+  effects?: Effects;
+  composure?: number;
+  /** It is about work: colleagues do not like that at dinner. */
+  work?: boolean;
+  /** What the guest says about it at the next meal. */
+  later?: string;
+}
+export interface InviteData {
+  /** Nobody answers the call; the guest is out on a job. */
+  silent: string;
+  away: string;
+  people: Record<string, InviteLines>;
+  /** Every other meal, and a coffee. */
+  again: { text: string; coffee: string; choices: TableChoice[] };
 }
 export interface HospitalityChoice {
   id: string;
@@ -439,6 +481,8 @@ export interface ChapterPack {
   manifest: ChapterManifest;
   campaign: Campaign;
   hospitality: HospitalityScene[];
+  /** What people answer when the player invites them, and what happens at the table. */
+  invites?: InviteData;
   dialogues: Record<string, Topic[]>;
   emails: Email[];
   invitations: Invitation[];

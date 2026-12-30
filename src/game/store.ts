@@ -78,6 +78,25 @@ import {
   type MissionProgress,
 } from "./mission";
 import { absenceReason, isPresent } from "./presence";
+import {
+  answered,
+  answerTo,
+  CALLED_OFF,
+  CALLED_OFF_LATE,
+  cannotGo,
+  contacts,
+  isStaff,
+  mealName,
+  NO_SHOW,
+  onJob,
+  outingTime,
+  tableScene,
+  timesFor,
+  unsuitable,
+  venueOf,
+  type Ask,
+  type Outing,
+} from "./invites";
 import { createJSONStorage, persist } from "zustand/middleware";
 import * as teams from "./team";
 import type { Team } from "./team";
@@ -101,6 +120,7 @@ import {
   delegationSucceeds,
   emails,
   expiredStories,
+  hospitalityCost,
   hospitalityScene,
   initialColleagues,
   lastDay,
@@ -108,6 +128,7 @@ import {
   pickEnding,
   recordGoodwillChange,
   relationshipGateMet,
+  socialTrust,
   startMeters,
   visitReady,
   type Effects,
@@ -257,6 +278,16 @@ export interface GameState {
   textsRead: number;
   /** The part of the day, "day:block", in which the secretary last called. */
   called: string;
+  /** Everybody the player has asked out, and what they answered. */
+  outings: Outing[];
+  invite: (ask: Ask) => boolean;
+  /** Take the time and place that they suggested. */
+  acceptOffer: (id: number) => boolean;
+  cancelOuting: (id: number) => void;
+  /** Go to the arranged meal, and say this there. */
+  goOut: (id: number, choice: string, drinks: boolean) => boolean;
+  /** The player has read what this person wrote. */
+  readReplies: (guest: string) => void;
   arrive: (effects: PrologueEffect[]) => void;
   holdMeeting: () => void;
   sendTeam: (job: string, who: string | null) => boolean;
@@ -323,6 +354,11 @@ export type SavedGame = Omit<
   | "writeCable"
   | "readTexts"
   | "callDone"
+  | "invite"
+  | "acceptOffer"
+  | "cancelOuting"
+  | "goOut"
+  | "readReplies"
 >;
 const initialState = () => {
   const m = activeChapter().manifest;
@@ -404,6 +440,7 @@ const initialState = () => {
     texts: [] as PhoneText[],
     textsRead: 0,
     called: "",
+    outings: [] as Outing[],
   };
 };
 
@@ -650,6 +687,14 @@ export function checkQueue(
       return { error: "That language lesson is not available." };
     }
   }
+  if (requested.kind === "social") {
+    if (s.pending.some((p) => p.outing !== undefined))
+      return { error: "You have had your break in this part of the day." };
+    if (requested.worker && requested.venue) {
+      const problem = unsuitable(requested.venue, requested.worker, s.block);
+      if (problem) return { error: problem };
+    }
+  }
   // Nobody can be talked to, or followed up, after they have gone.
   const talkingTo =
     requested.kind === "dialogue" && /^(conversation|gossip|reputation)-/.test(requested.id)
@@ -709,7 +754,14 @@ export function checkQueue(
   const old = s.pending.filter(
     (p) =>
       !(decision.kind === "social" && p.kind === "social") &&
-      !(replacePlayer && playerTime(p) > 0 && !p.id.startsWith("travel-") && !p.crisis && !p.done),
+      !(
+        replacePlayer &&
+        playerTime(p) > 0 &&
+        !p.id.startsWith("travel-") &&
+        !p.crisis &&
+        !p.done &&
+        p.outing === undefined
+      ),
   );
   const prepared = planDemarche({ ...s, pending: old }, decision);
   if (typeof prepared === "string") {
@@ -794,6 +846,134 @@ export function foresee(s: GameState, decision: PendingDecision): { ask: boolean
 }
 
 type Set = (change: Partial<GameState> | ((s: GameState) => Partial<GameState>)) => void;
+
+/** The arranged meal as a decision, with what the player says there, or why it cannot be. */
+function mealDecision(
+  s: GameState,
+  o: Outing,
+  choiceId: string,
+  drinks: boolean,
+): PendingDecision | string {
+  if (o.state !== "agreed" || o.day !== s.day || o.block !== s.block) return "That is not now.";
+  const away = cannotGo(s, o);
+  if (away) return away;
+  const scene = tableScene(s, o.guest, o.venue, o.block);
+  const choice = scene?.choices.find((c) => c.id === choiceId);
+  if (!scene || !choice) return "That is not possible.";
+  const venue = venueOf(o.venue)!;
+  const overtime = !!choice.work && o.block === 3 && isStaff(o.guest);
+  const source = `${blocks()[o.block]?.social} with ${firstName(o.guest)}`;
+  return {
+    id: "social",
+    kind: "social",
+    source,
+    text: `${source} at ${venue.name}: ${choice.result}`,
+    effects: choice.effects ?? {},
+    cashCost: hospitalityCost(o.venue, 1, o.block),
+    timeCost: outingTime(s, o.venue),
+    // A break is not work: it takes nothing from the points of a colleague.
+    guestTime: 0,
+    venue: o.venue,
+    worker: o.guest,
+    outing: o.id,
+    ...(scene.scene ? { socialScene: { scene: scene.scene, choice: choice.id } } : {}),
+    flag: scene.flag?.(choice.id),
+    drinks: drinks && venue.guests !== "staff",
+    trust: socialTrust(o.guest, o.venue, overtime) + (choice.trust ?? 0),
+    energy: o.block === 1 || o.block === 3 ? 12 : 5,
+    composure: 2 + (choice.composure ?? 0),
+  };
+}
+/** Why the player cannot go to this meal now; null if they can. */
+export function mealProblem(s: GameState, o: Outing): string | null {
+  const first = tableScene(s, o.guest, o.venue, o.block)?.choices[0]?.id ?? "";
+  const meal = mealDecision(s, o, first, false);
+  return typeof meal === "string" ? meal : (checkQueue(s, meal).error ?? null);
+}
+
+/** Inviting people by call or text, and going to eat with them. */
+function outingActions(set: Set, get: () => GameState) {
+  const change = (id: number, to: Partial<Outing>) =>
+    set((s) => ({ outings: s.outings.map((o) => (o.id === id ? { ...o, ...to } : o)) }));
+  const refuse = (planError: string) => {
+    set({ planError });
+    return false;
+  };
+  return {
+    invite: (ask: Ask) => {
+      const s = get();
+      if (!s.character || s.ending) return false;
+      if (!contacts(s).some((c) => c.id === ask.guest))
+        return refuse("You do not have a number for them yet.");
+      const time = timesFor(s, ask.guest, ask.by).find(
+        (t) => t.day === ask.day && t.block === ask.block,
+      );
+      const problem = time
+        ? (time.problem ?? unsuitable(ask.venue, ask.guest, ask.block))
+        : "That is too late, or too far away.";
+      if (problem) return refuse(problem);
+      const { guest, venue, day, block, by } = ask;
+      const asked: Outing = {
+        id: s.outings.reduce((n, o) => Math.max(n, o.id), 0) + 1,
+        ...{ guest, venue, day, block, by },
+        state: "asked",
+        reply: "",
+      };
+      set({
+        outings: [...s.outings, by === "call" ? answered(asked, answerTo(s, ask)) : asked],
+        planError: "",
+      });
+      return true;
+    },
+    acceptOffer: (id: number) => {
+      const s = get();
+      const offer = s.outings.find((o) => o.id === id && o.state === "offer");
+      if (!offer || s.ending) return false;
+      const taken = timesFor(
+        { ...s, outings: s.outings.filter((o) => o !== offer) },
+        offer.guest,
+        "call",
+      ).find((t) => t.day === offer.day && t.block === offer.block);
+      if (!taken || taken.problem) return refuse(taken?.problem ?? "It is too late for that now.");
+      change(id, { state: "agreed" });
+      set({ planError: "" });
+      return true;
+    },
+    cancelOuting: (id: number) => {
+      const s = get();
+      const o = s.outings.find((x) => x.id === id);
+      if (!o || !["agreed", "offer", "asked"].includes(o.state)) return;
+      change(id, { state: "off", news: false });
+      const person = s.colleagues[o.guest];
+      if (o.state !== "agreed" || !person) return;
+      const loss = o.day === s.day && o.block === s.block ? CALLED_OFF_LATE : CALLED_OFF;
+      const text = `You called off ${mealName(o.block)} with ${firstName(o.guest)}. Trust −${loss}.`;
+      set({
+        colleagues: {
+          ...s.colleagues,
+          [o.guest]: { ...person, trust: clamp(person.trust - loss) },
+        },
+        log: [...s.log, { day: s.day, time: s.minute, text }],
+      });
+    },
+    goOut: (id: number, choiceId: string, drinks: boolean) => {
+      const s = get();
+      const o = s.outings.find((x) => x.id === id);
+      if (!o) return false;
+      const meal = mealDecision(s, o, choiceId, drinks);
+      if (typeof meal === "string") return refuse(meal);
+      const ok = get().queue(meal);
+      if (ok) change(id, { state: "done" });
+      return ok;
+    },
+    readReplies: (guest: string) => {
+      if (get().outings.some((o) => o.guest === guest && o.news))
+        set((s) => ({
+          outings: s.outings.map((o) => (o.guest === guest && o.news ? { ...o, news: false } : o)),
+        }));
+    },
+  };
+}
 
 /** Everything the player does with the team, in person, on paper and on the phone. */
 function teamActions(set: Set, get: () => GameState) {
@@ -1170,6 +1350,7 @@ export const useGame = create<GameState>()(
         }),
       reset: () => set({ ...initialState() }),
       ...teamActions(set, get),
+      ...outingActions(set, get),
       move: (location, learnInTaxi = false) => {
         const s = get();
         const place = campaign().locations.find((l) => l.id === location);
@@ -1310,6 +1491,7 @@ export const useGame = create<GameState>()(
                   p.eventId ||
                   p.special ||
                   p.socialScene ||
+                  p.outing !== undefined ||
                   p.crisis ||
                   p.job ||
                   p.done ||
@@ -1374,7 +1556,7 @@ export const useGame = create<GameState>()(
         set((s) =>
           id.startsWith("travel-")
             ? { planError: "The journey has already been made." }
-            : s.pending.some((p) => p.id === id && p.done)
+            : s.pending.some((p) => p.id === id && (p.done || p.outing !== undefined))
               ? { planError: "This has already happened." }
               : s.pending.some((p) => p.id === id && p.remainingBlocks === 1)
                 ? { planError: "This commitment is already in progress." }
@@ -2819,6 +3001,45 @@ export const useGame = create<GameState>()(
               );
           }
         }
+        const outings = s.outings.map((o): Outing => {
+          const over = o.day < day || (o.day === day && o.block < block) || finishing;
+          if (!over || !["agreed", "offer", "asked"].includes(o.state)) return o;
+          if (o.state !== "agreed") return { ...o, state: "off", news: false };
+          const person = colleagues[o.guest];
+          const name = firstName(o.guest);
+          if (onJob(s, o.guest))
+            return {
+              ...o,
+              state: "off",
+              reply: "I was still out on the job that you gave me.",
+              news: true,
+            };
+          if (person) person.trust = clamp(person.trust - NO_SHOW);
+          results.push({
+            day: s.day,
+            time: s.minute,
+            text: `You did not come to ${mealName(o.block)}. ${name} waited at ${venueOf(o.venue)?.name}. Trust −${NO_SHOW}.`,
+          });
+          const reply = activeChapter().invites?.people[o.guest]?.missed ?? "";
+          return { ...o, state: "missed", reply, news: true };
+        });
+        // The texts of the last part of the day are answered when the next one begins.
+        for (const [i, o] of outings.entries())
+          if (o.state === "asked")
+            outings[i] = {
+              ...answered(
+                o,
+                answerTo(
+                  {
+                    ...s,
+                    ...{ day, block, colleagues, metPeople, pending: [] },
+                    outings: outings.filter((x) => x !== o),
+                  },
+                  o,
+                ),
+              ),
+              news: true,
+            };
         ending = ending ?? pickEnding(meters, finishing, visit);
         // The first result of the team is on the screen now; it counts, but it is told first.
         const shown = !ending && team?.play.now;
@@ -2957,6 +3178,7 @@ export const useGame = create<GameState>()(
           storyOutcomes,
           team: ending && team ? { ...team, play: { ...team.play, now: null }, queue: [] } : team,
           texts: [...s.texts, ...texts],
+          outings,
           ending,
           events:
             s.block === 3
