@@ -18,7 +18,7 @@ describe("démarche board", () => {
     expect(screen.getByText("Ask for the inspection timetable.")).toBeTruthy();
     expect(screen.getByRole("button", { name: /Deliver personally/ })).toBeDisabled();
     expect(screen.getByRole("combobox", { name: "Démarche approach" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("checkbox", { name: /Allow displaced routine work/ }));
+    fireEvent.click(screen.getByRole("checkbox", { name: /Leave the routine work for this/ }));
     fireEvent.click(screen.getByRole("button", { name: /Send a note verbale/ }));
     expect(useGame.getState().pending[0]).toMatchObject({
       demarcheId: "fuel-quay-note",

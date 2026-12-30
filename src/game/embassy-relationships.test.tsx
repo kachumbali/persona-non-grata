@@ -126,7 +126,7 @@ describe("embassy relationships", () => {
       render(<PlaceScene onLeave={() => {}} />);
       fireEvent.click(screen.getByRole("button", { name: /Follow up: Whose project is it/ }));
       expect(screen.getByText(/Registry, local coordination/)).toBeInTheDocument();
-      fireEvent.click(screen.getByLabelText(/Allow displaced routine work/));
+      fireEvent.click(screen.getByLabelText(/Leave the routine work for this/));
       fireEvent.click(screen.getByRole("button", { name: label }));
       expect(useGame.getState().storyOutcomes["staff-sola-elise"]).toBeUndefined();
       act(() => {
@@ -174,7 +174,7 @@ describe("embassy relationships", () => {
     act(() => reloadSaves());
     render(<PlaceScene onLeave={() => {}} />);
     fireEvent.click(screen.getByRole("button", { name: /Follow up: The translation comes back/ }));
-    fireEvent.click(screen.getByLabelText(/Allow displaced routine work/));
+    fireEvent.click(screen.getByLabelText(/Leave the routine work for this/));
     fireEvent.click(screen.getByRole("button", { name: /Acknowledge the mistake/ }));
     act(() => {
       useGame.getState().advance();

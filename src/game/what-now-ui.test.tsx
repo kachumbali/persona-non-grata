@@ -70,14 +70,18 @@ describe("What now?", () => {
     expect(screen.getByRole("dialog")).toHaveTextContent(event.title);
   });
 
-  it("opens Staff & diary with the task preselected", () => {
+  it("opens the visit plan with the task preselected", () => {
     at(1, 0, {
       missionSteps: { ...emptyProgress(), clearance: ["note-verbale"] },
     });
     render(<GameScreen />);
     go(/Arrange:/);
-    expect(screen.getByLabelText("Visit arrangement")).toHaveValue("programme");
-    expect(screen.getByLabelText("Assignment owner")).toHaveValue("self");
+    const pressed = (group: string) =>
+      within(screen.getByRole("group", { name: group }))
+        .getAllByRole("button")
+        .find((b) => b.getAttribute("aria-pressed") === "true");
+    expect(pressed("What?")).toHaveTextContent(chapter.manifest.missionTasks["programme"]!);
+    expect(pressed("Who?")).toHaveTextContent("You");
   });
 
   it("opens the travel confirmation for another town address", () => {

@@ -44,38 +44,32 @@
     {
       "id": "town",
       "when": "town",
-      "npc": "pavel",
-      "text": "The Ambassador is away, so it is you now. Start with whatever is flashing."
+      "text": "Tap a place to go there. A trip costs one Diplo-Point. A clipboard means that a job waits there."
     },
     {
       "id": "office",
       "when": "office",
-      "npc": "sola",
-      "text": "The diamonds below are your morning. Questions are free. Promises cost."
+      "text": "The diamonds below are your Diplo-Points for this morning. Looking, reading and asking are free. Doing something costs."
     },
     {
       "id": "planned",
       "when": "planned",
-      "npc": "maxim",
-      "text": "Nothing happens until you end the morning. Then everything does."
+      "text": "What you plan happens when you end the morning. Until then you can change your mind."
     },
     {
       "id": "away",
       "when": "away",
-      "npc": "anselm",
-      "text": "The secure fax only works at the embassy. Capital calls this security."
+      "text": "The secure fax only works at the embassy. I will text you when something comes in."
     },
     {
       "id": "meters",
       "when": "midday",
-      "npc": "ines",
-      "text": "HQ on the left, the host country on the right. If either reaches zero, you pack."
+      "text": "HQ on the left is our government. Host on the right is Ombrazia. At zero, you go home."
     },
     {
       "id": "visit",
       "when": "afternoon",
-      "npc": "press",
-      "text": "The Minister lands on Day 15. “Visit” shows what is missing. It is mostly missing."
+      "text": "The Minister lands on Day 15. Tap “Visit” to see what is still missing. It is a long list."
     }
   ]
 }

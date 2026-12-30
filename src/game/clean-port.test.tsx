@@ -37,7 +37,7 @@ describe("clean-port coordination", () => {
       expect(
         screen.getByText(/Development programme and partner coordination/),
       ).toBeInTheDocument();
-      if (cost) fireEvent.click(screen.getByLabelText(/Allow displaced routine work/));
+      if (cost) fireEvent.click(screen.getByLabelText(/Leave the routine work for this/));
       fireEvent.click(screen.getByRole("button", { name: label }));
       const pending = useGame.getState().pending.find((item) => item.eventId === "eu-clean-port");
       expect(pending).toMatchObject({
@@ -62,10 +62,10 @@ describe("clean-port coordination", () => {
   it("requires authorisation for displaced work and keeps an existing plan when funds are insufficient", () => {
     render(<PlaceScene onLeave={() => {}} />);
     openPort();
-    fireEvent.click(screen.getByRole("button", { name: /Negotiate shared credit/ }));
-    expect(screen.getByText(/Allow displaced routine work’ to take/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Negotiate shared credit/ })).toBeDisabled();
+    expect(screen.getAllByText(/Tick the box above to take them off it/)).not.toHaveLength(0);
     expect(useGame.getState().pending).toHaveLength(0);
-    fireEvent.click(screen.getByLabelText(/Allow displaced routine work/));
+    fireEvent.click(screen.getByLabelText(/Leave the routine work for this/));
     act(() => {
       useGame.getState().queue({
         id: "prior",
@@ -79,18 +79,18 @@ describe("clean-port coordination", () => {
         economy: { ...useGame.getState().economy, funds: useGame.getState().economy.ringFence },
       });
     });
-    fireEvent.click(screen.getByRole("button", { name: /Negotiate shared credit/ }));
-    expect(screen.getByText(/Insufficient discretionary funds/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Negotiate shared credit/ })).toBeDisabled();
+    expect(screen.getAllByText(/Insufficient discretionary funds/)).not.toHaveLength(0);
     expect(useGame.getState().pending.map((item) => item.id)).toEqual(["prior"]);
   });
-  it("places the new contacts in the city with two authored conversations each", () => {
+  it("places the new contacts in the city with authored conversations each", () => {
     for (const [id, location] of [
       ["port-officer", "ministry"],
       ["bar-insurer", "bar"],
       ["un-coordinator", "un"],
     ] as const) {
       expect(campaign().characters.find((person) => person.id === id)?.location).toBe(location);
-      expect(topicsFor(id)).toHaveLength(2);
+      expect(topicsFor(id).length).toBeGreaterThanOrEqual(2);
     }
   });
 });

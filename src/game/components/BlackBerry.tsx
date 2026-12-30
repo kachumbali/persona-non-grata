@@ -1,3 +1,4 @@
+import { Refusal } from "./Refusal";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Mail, Smartphone, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,15 +19,20 @@ import { dueInvitations } from "../calendar";
 import { availableFunds, money, playerTime, playerCapacity } from "../economy";
 import { useGame } from "../store";
 import { Mailbox } from "./Mailbox";
-import { DiplomaticCalendar } from "./DiplomaticCalendar";
+import { DayPlanner } from "./DayPlanner";
 import { PostingBriefing } from "./PostingBriefing";
-import { Agenda, CommitmentLine } from "./Agenda";
+import { CommitmentLine } from "./Commitment";
 import { agendaItems } from "../agenda";
 import { badgeLabel, ignoredAtBlockEnd, waitingItems, countNoun, type Device } from "../inbox";
 import { useUi } from "../ui";
 import { WaitingBadge } from "./WaitingBadge";
 import { MusicToggle } from "./MusicToggle";
+import { StaffButton } from "./StaffPoints";
 import { VisitPanel } from "./VisitPanel";
+import { SecretaryNote } from "./team/Secretary";
+import { useSceneOpen } from "./team/use-team";
+import { Contacts } from "./Contacts";
+import { faxes, openJobs, teamPack } from "../team";
 import { activeChapter } from "../chapters";
 
 const DEVICE_NAMES: Record<Device, string> = {
@@ -94,7 +100,8 @@ function Orb({
 export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
   const g = useGame();
   const [up, setUp] = useState(false);
-  const [tab, setTab] = useState<"status" | "mail" | "calendar">("status");
+  const [tab, setTab] = useState<"status" | "mail" | "calendar" | "contacts">("status");
+  const [contact, setContact] = useState<string | null>(null);
   const [briefingOpen, setBriefingOpen] = useState(false);
   const [confirmEnd, setConfirmEnd] = useState(false);
   const urgent = agendaItems(g, activeChapter()).filter(
@@ -114,11 +121,31 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
     setUp(true);
     setTab("status");
   };
+  const scene = useSceneOpen();
+  const newTexts = g.texts.length - g.textsRead;
+  const answers = g.outings.filter((o) => o.news).length;
+  const pack = g.team ? teamPack() : null;
+  // Jobs that nobody can do any more after this part of the day.
+  const lost = pack
+    ? openJobs(pack, g.team!, g.block).filter((job) => !job.who && job.until === g.block)
+    : [];
+  const papers =
+    pack && g.block === blocks().length - 1 ? faxes(pack, g.team!).filter((f) => f.open) : [];
   const requestEnd = () => {
-    if (urgent.length || ignored.length) setConfirmEnd(true);
+    if (urgent.length || ignored.length || lost.length || papers.length) setConfirmEnd(true);
     else endBlock();
   };
+  const leaving = useUi((u) => u.follow !== null || u.table !== null);
   useEffect(() => {
+    if (leaving) setUp(false);
+  }, [leaving]);
+  useEffect(() => {
+    if (request?.target === "invite") {
+      setUp(true);
+      setTab("contacts");
+      setContact(request.id ?? null);
+      useUi.getState().clear();
+    }
     if (request?.target === "end-block") {
       useUi.getState().clear();
       requestEnd();
@@ -141,12 +168,17 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
   );
   return (
     <>
-      {up && (
-        <section className="bb-popup" data-mail={tab === "mail"} aria-label="BlockBerry">
+      {up && !scene && (
+        <section
+          className="bb-popup"
+          data-mail={tab === "mail" || tab === "contacts" || tab === "calendar"}
+          aria-label="BlockBerry"
+        >
           <div className="mb-2 flex flex-wrap items-center gap-1 text-primary-foreground">
-            <strong className="mr-auto font-mono text-accent">BlockBerry</strong>
+            <strong className="mr-auto hidden font-mono text-accent sm:block">BlockBerry</strong>
             <Button
               size="sm"
+              className="px-2 sm:px-3"
               variant={tab === "status" ? "secondary" : "ghost"}
               onClick={() => setTab("status")}
             >
@@ -154,13 +186,15 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
             </Button>
             <Button
               size="sm"
+              className="px-2 sm:px-3"
               variant={tab === "calendar" ? "secondary" : "ghost"}
               onClick={() => setTab("calendar")}
             >
-              Diary
+              Calendar
             </Button>
             <Button
               size="sm"
+              className="px-2 sm:px-3"
               variant={tab === "mail" ? "secondary" : "ghost"}
               onClick={() => {
                 setTab("mail");
@@ -176,9 +210,26 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
               />
             </Button>
             <Button
+              size="sm"
+              className="px-2 sm:px-3"
+              variant={tab === "contacts" ? "secondary" : "ghost"}
+              onClick={() => {
+                setTab("contacts");
+                setContact(null);
+              }}
+            >
+              Contacts
+              <WaitingBadge
+                className="ml-1"
+                urgent={0}
+                unread={newTexts + answers}
+                label={`${newTexts + answers} new`}
+              />
+            </Button>
+            <Button
               size="icon"
               variant="ghost"
-              className="size-7"
+              className="ml-auto size-7"
               aria-label="Put phone away"
               onClick={() => setUp(false)}
             >
@@ -186,7 +237,10 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
             </Button>
           </div>
           <div className="bb-screen">
-            {tab === "status" ? (
+            {tab !== "contacts" && <SecretaryNote screen="phone" />}
+            {tab === "contacts" ? (
+              <Contacts open={contact} onOpen={setContact} />
+            ) : tab === "status" ? (
               <div className="space-y-2 text-sm">
                 {(g.report.length > 0 || (g.block === 0 && g.day > 1)) && (
                   <section aria-label="What happened">
@@ -276,11 +330,7 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
                     ))}
                   </ul>
                 </div>
-                {g.planError && (
-                  <p role="alert" className="text-destructive">
-                    {g.planError}
-                  </p>
-                )}
+                {g.planError && <Refusal>{g.planError}</Refusal>}
                 <details>
                   <summary className="cursor-pointer font-bold">Your condition</summary>
                   <p className="font-mono">
@@ -305,10 +355,7 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
                 </details>
               </div>
             ) : tab === "calendar" ? (
-              <div className="space-y-4">
-                <Agenda />
-                <DiplomaticCalendar />
-              </div>
+              <DayPlanner />
             ) : briefingOpen ? (
               <div className="space-y-3">
                 <Button size="sm" variant="outline" onClick={() => setBriefingOpen(false)}>
@@ -351,6 +398,8 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
             <AlertDialogTitle>Still awaiting a response</AlertDialogTitle>
             <AlertDialogDescription>
               {urgent.length > 0 && "These appointments will go unanswered if you end the block. "}
+              {lost.length > 0 && "Nobody goes to these jobs, and after this it is too late. "}
+              {papers.length > 0 && "Capital wanted an answer to these faxes today. "}
               {ignored.length > 0 &&
                 "Mail still unanswered will be marked ignored at the end of this block."}
             </AlertDialogDescription>
@@ -361,6 +410,22 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
                 <li key={i.id}>
                   {i.what} · {i.where}
                 </li>
+              ))}
+            </ul>
+          )}
+          {lost.length > 0 && (
+            <ul aria-label="Jobs nobody goes to">
+              {lost.map((job) => (
+                <li key={job.id}>
+                  <strong>{job.title}</strong> · {job.skip}
+                </li>
+              ))}
+            </ul>
+          )}
+          {papers.length > 0 && (
+            <ul aria-label="Faxes without an answer">
+              {papers.map((fax) => (
+                <li key={fax.index}>{fax.subject}</li>
               ))}
             </ul>
           )}
@@ -382,7 +447,7 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-      <footer className="hud-bar" aria-label="Resources">
+      <footer className="hud-bar" aria-label="Resources" inert={scene}>
         <Orb
           label="HQ"
           value={g.meters.confidence}
@@ -403,6 +468,7 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
               <span key={i} className="hud-gem" data-on={i < left} />
             ))}
           </div>
+          <StaffButton />
           <div className="hud-slot">
             <span className="sr-only">Funds</span>
             <span className="font-mono text-lg">{money(availableFunds(g.economy, g.pending))}</span>
@@ -422,12 +488,18 @@ export function BlackBerry({ onOpenPress }: { onOpenPress?: () => void }) {
               "BlockBerry phone",
               due ? "invitation awaiting a response" : "",
               phoneLabel,
+              newTexts > 0 ? `${newTexts} new ${newTexts === 1 ? "text" : "texts"}` : "",
+              answers > 0 ? `${answers} new ${answers === 1 ? "answer" : "answers"}` : "",
             ]
               .filter(Boolean)
               .join(" · ")}
           >
             <Smartphone className="size-5" />
-            <WaitingBadge urgent={phoneUrgent} unread={phoneUnread} label={phoneLabel} />
+            <WaitingBadge
+              urgent={phoneUrgent}
+              unread={phoneUnread + newTexts + answers}
+              label={phoneLabel}
+            />
             <span className="bb-led" data-on={g.report.length > 0 || !!g.planError || due} />
           </button>
           <MusicToggle />

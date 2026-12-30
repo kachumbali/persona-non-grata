@@ -14,8 +14,10 @@ import { relationshipState } from "./relationships";
 
 export interface TalkChoice extends ChoiceGate {
   label: string;
-  /** DP for a practical commitment; ordinary conversation defaults to free. */
+  /** 1 when the answer gives a colleague work to do. It takes one of their points, never yours. */
   dp?: 0 | 1;
+  /** Who does that work, when it is not the person spoken to. */
+  by?: string;
   next?: string;
   result?: string;
   trust?: number;
@@ -36,8 +38,21 @@ export interface TalkNode {
   text: string;
   choices: TalkChoice[];
 }
+/**
+ * What must have happened before a topic can come up, so that nobody talks about something the
+ * player has not met yet. Each name is a finished story event or a story flag (`dialogue:npc:topic`
+ * for a finished conversation, `evening:day:person` for an evening talk), or `day:4` for "from Day 4
+ * on", when Capital or the newspapers have told everybody.
+ */
+export interface TopicWhen {
+  /** One of these has happened. */
+  after?: string[];
+  /** Once one of these has happened, the topic is out of date. */
+  until?: string[];
+}
 export interface Topic {
   id: string;
+  when?: TopicWhen;
   /** Display-only narrative framing before the character speaks. */
   context?: string;
   start: string;
@@ -49,32 +64,44 @@ export function topicsFor(npcId: string): Topic[] {
   return activeChapter().dialogues[npcId] ?? [];
 }
 
-/**
- * Each character raises a different topic as blocks pass. A finished topic is never repeated: when
- * none is left, the character has only small talk.
- */
-export function pickTopic(
-  npcId: string,
-  day: number,
-  block: number,
-  done: string[] = [],
-): Topic | undefined {
-  const fresh = topicsFor(npcId).filter((t) => !done.includes(`${npcId}:${t.id}`));
-  if (!fresh.length) return undefined;
-  const seed = [...npcId].reduce((n, c) => n + c.charCodeAt(0), 0) + day * 4 + block;
-  return fresh[seed % fresh.length];
-}
-
 /** Topics already settled, or being settled in this block's plan, as `npc:topic`. */
-export const doneTopics = (s: {
-  storyFlags: string[];
-  pending: { dialogueTopic?: string | undefined }[];
-}): string[] => [
+export const doneTopics = (s: Pick<TopicState, "storyFlags" | "pending">): string[] => [
   ...s.storyFlags
     .filter((flag) => flag.startsWith("dialogue:"))
     .map((flag) => flag.slice("dialogue:".length)),
   ...s.pending.flatMap((p) => (p.dialogueTopic ? [p.dialogueTopic] : [])),
 ];
+
+/** What the player has lived through so far; the game state fits as it is. */
+export interface TopicState {
+  day: number;
+  block: number;
+  storyFlags: string[];
+  completedEvents: string[];
+  pending: { dialogueTopic?: string | undefined }[];
+}
+
+/** True when the player can know what this topic is about, and it is not out of date. */
+export function isOpen(topic: Topic, s: TopicState): boolean {
+  const { after, until } = topic.when ?? {};
+  const happened = (name: string) =>
+    name.startsWith("day:")
+      ? s.day >= Number(name.slice("day:".length))
+      : s.completedEvents.includes(name) || s.storyFlags.includes(name);
+  return (!after || after.some(happened)) && !until?.some(happened);
+}
+
+/**
+ * Each character raises a different topic as blocks pass. A finished topic is never repeated, and
+ * a topic waits until the story has reached it: when none is left, there is only small talk.
+ */
+export function pickTopic(npcId: string, s: TopicState): Topic | undefined {
+  const done = doneTopics(s);
+  const fresh = topicsFor(npcId).filter((t) => !done.includes(`${npcId}:${t.id}`) && isOpen(t, s));
+  if (!fresh.length) return undefined;
+  const seed = [...npcId].reduce((n, c) => n + c.charCodeAt(0), 0) + s.day * 4 + s.block;
+  return fresh[seed % fresh.length];
+}
 
 /** The small talk of a character with no new topic, warm or cool by trust. */
 export function idleLine(npcId: string, trust: number): string | undefined {
@@ -121,9 +148,12 @@ export function missionPointer(npcId: string, s: PointerState): string | undefin
   return undefined;
 }
 
-/** Follow-up questions and casual replies are free; only authored commitments spend DP. */
-export function conversationDp(choice: TalkChoice): 0 | 1 {
-  return choice.next ? 0 : (choice.dp ?? 0);
+/**
+ * Talking is free. An answer that gives somebody at the embassy work to do (`dp: 1`) takes one of
+ * their points: the person spoken to, or whoever is named in `by`.
+ */
+export function busyAfter(choice: TalkChoice, npcId: string): string | undefined {
+  return choice.next || !choice.dp ? undefined : (choice.by ?? npcId);
 }
 
 /** Trust colours how they greet you. */

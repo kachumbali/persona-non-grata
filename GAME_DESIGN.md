@@ -9,6 +9,14 @@ Every posting carries two kinds of story at the same time:
 
 Both arcs should remain present as the game grows. Daily stories should offer room for humour and meaningful choices without replacing the chapter mission; mission pressure should give those choices context without crowding out the daily stories. Decisions should produce consequences wherever practical, including later payoffs when appropriate.
 
+## The first morning and the team's jobs
+
+A posting begins with a flight: the Ambassador is gone, Capital puts the player on the post plane, and two decisions on the way give a small head start. At the embassy waits a secretary, a man or a woman by chance, who explains every screen once, calls when a job runs out, and sends texts to the BlockBerry.
+
+Every morning there are more jobs than colleagues. In the morning meeting the player hears what each job is about, by when, what happens if nobody goes, and who fits; later the same jobs can be given out on the computer, on the map or on the phone. Results come back as short scenes when the part of the day ends. The player spends Diplo-Points as before, now also on doing a job in person, on a real talk with one of six people who remember what was said, on answering faxes (one of them in code), and on a cable to Capital in the evening, which may sound better than the truth. On the evening of Day 3 the Minister’s adviser tests six things: plane, road, light, dinner, bed and newspaper.
+
+The jobs, visits and scenes have no randomness: the same choice has the same result. The fit of a colleague is shown before the choice, the result only in the scene. One step of a result moves HQ or Host by three points. Rules, content and balance: docs/work-packages/N-03-jobs-in-the-full-game.md.
+
 ## Mission steps, setbacks and the arrival
 
 Each mission task is an ordered chain of steps authored in `chapter.json`. Six Port Hesperia steps have a gatekeeper and routes chosen in the diary. Other steps can still be delegated, done in person, or confirmed by mail. Mail for a gated step can be answered, but the player must choose a route to complete the step. The official route needs no favours, facts, money or trust; it costs 3 DP and a delivery delay. Shortcuts may cost money, goodwill, favours or future obligations. A delivery is completed on its due morning; the step remains open until then.

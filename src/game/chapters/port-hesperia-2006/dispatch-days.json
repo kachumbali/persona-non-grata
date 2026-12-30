@@ -1,0 +1,921 @@
+[
+  {
+    "day": 1,
+    "note": "Four jobs and three colleagues. You can go to one place yourself.",
+    "team": ["anselm", "bianca", "sola"],
+    "you": 1,
+    "faxes": [
+      {
+        "from": "Capital, Press Office",
+        "subject": "Good news",
+        "text": "Our Minister visits you in two weeks. This is very good news. Please tell everybody in the city. We would like to see happy faces."
+      },
+      {
+        "from": "Capital, Minister’s office",
+        "subject": "The visit is a secret",
+        "secret": true,
+        "text": "The Minister’s visit is a secret. Do not tell anybody about it. If you have already told somebody, please ask them to forget it again.",
+        "answers": [
+          {
+            "say": "“We tell everybody.”",
+            "things": ["phone"],
+            "then": "Maxim, our intern, takes the phone book and calls everybody from A to Z. By lunch the first people are practising how to wave.",
+            "got": "The whole city knows it",
+            "o": 1,
+            "set": {
+              "visit": "public"
+            }
+          },
+          {
+            "say": "“We tell nobody.”",
+            "things": ["safe"],
+            "then": "You lock the fax in the safe. Then you lock the other fax in, too, the one with the good news.",
+            "got": "A secret in the safe",
+            "c": 1,
+            "set": {
+              "visit": "secret"
+            }
+          },
+          {
+            "say": "“We tell everybody that it is a secret.”",
+            "then": "By lunch the whole city knows it, and everybody whispers. It has never been so quiet in Port Hesperia.",
+            "got": "A secret that everybody knows",
+            "set": {
+              "visit": "whisper"
+            }
+          }
+        ]
+      }
+    ],
+    "slots": 4,
+    "back": [],
+    "backMax": 0,
+    "fresh": ["permit", "diesel", "plaque", "story"],
+    "pool": [],
+    "call": {
+      "from": "bianca",
+      "things": ["goat"],
+      "after": 2,
+      "ask": {
+        "text": "“This is Bianca. There is a goat in the middle of the airport road. It does not move for my horn, and it does not move for me. I respect that. May I hire it, so that it keeps the road free for us?”"
+      },
+      "answers": [
+        {
+          "say": "“Yes. Hire the goat.”",
+          "things": ["goat-badge"],
+          "then": "The goat starts today. It is paid in carrots and has its own badge.",
+          "got": "A goat works for us",
+          "set": {
+            "goat": "hired"
+          }
+        },
+        {
+          "say": "“No. Take it off the road.”",
+          "then": "Four people carry the goat away in a blanket. It looks at each of them for a long time.",
+          "got": "An empty road, for now",
+          "set": {
+            "goat": "moved"
+          }
+        }
+      ]
+    },
+    "evening": [
+      {
+        "who": "sola",
+        "wants": "Everybody asks her to “translate something quickly”. She has had enough.",
+        "things": ["letter"],
+        "say": [
+          "“Three colleagues asked me today to translate something quickly. One was a menu. One was a novel. One was a love letter.”",
+          "“I also have my own work. Can you make them stop?”"
+        ],
+        "answers": [
+          {
+            "say": "“Yes. Tomorrow nobody may ask you.”",
+            "then": "You put a sign on her door. It says “No”. It works.",
+            "got": "Sola can do two jobs tomorrow",
+            "tomorrow": {
+              "sola": "two"
+            }
+          },
+          {
+            "say": "“Who wrote the love letter?”",
+            "then": "“Somebody who cannot spell the word ‘heart’,” says Sola. She laughs for the first time this week. By morning the whole city is laughing with her.",
+            "got": "A good story for the city",
+            "o": 1
+          }
+        ]
+      },
+      {
+        "who": "ketu",
+        "wants": "She has baked one ginger cake and wants to know who gets it.",
+        "things": ["cake"],
+        "say": [
+          "“Director Ndao says no to everybody. He has never said no to my ginger cake.”",
+          "“But I have only one. Who gets it?”"
+        ],
+        "answers": [
+          {
+            "say": "“Director Ndao.”",
+            "then": "Ketu wraps the cake in three layers of paper, because Director Ndao likes to open things officially. Whoever goes to the Foreign Ministry tomorrow takes it along.",
+            "got": "A cake for the Foreign Ministry tomorrow",
+            "tomorrow": {
+              "cake": "ndao"
+            }
+          },
+          {
+            "say": "“The people in the visa queue.”",
+            "then": "Forty people share one cake, and nobody argues. Ines, our consul, takes notes.",
+            "got": "A happy visa queue",
+            "o": 1
+          }
+        ]
+      },
+      {
+        "who": "bianca",
+        "wants": "She would like to test the airport road tonight, while it is empty.",
+        "things": ["car"],
+        "say": [
+          "“The adviser wants to be here twenty minutes after she lands. I can test the road tonight, while it is empty.”",
+          "“Or I sleep. I have heard that people do that.”"
+        ],
+        "answers": [
+          {
+            "say": "“Test the road tonight.”",
+            "then": "At three in the morning she needs nine minutes. Nobody knows how long it takes when there are other cars.",
+            "got": "Road tested, but only at night",
+            "set": {
+              "road": "night"
+            }
+          },
+          {
+            "say": "“Sleep. That is an order.”",
+            "things": ["bed"],
+            "then": "She salutes, lies down in her uniform and is asleep at once.",
+            "got": "Bianca is well rested tomorrow",
+            "tomorrow": {
+              "bianca": "rested"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "note": "Five jobs and three colleagues. The adviser lands tomorrow at six.",
+    "team": ["anselm", "bianca", "sola"],
+    "you": 2,
+    "faxes": [
+      {
+        "from": "Foreign Ministry of Ombrazia",
+        "subject": "Form 7-C",
+        "things": ["form"],
+        "text": "You are giving a dinner for eleven guests. For more than nine guests you need Form 7-C. This form does not exist yet. Please send it to us by noon.",
+        "answers": [
+          {
+            "say": "“Here it is. We have made one.”",
+            "then": "Sola draws the form in ten minutes. It has eleven boxes and a place for a stamp. From today all the embassies in the city have to use it.",
+            "got": "A new form for the whole city",
+            "o": 1,
+            "memory": {
+              "who": "ndao",
+              "what": "You made a form for him that did not exist.",
+              "likes": 1,
+              "tells": {
+                "text": "“Form 7-C comes from this embassy,” Director Ndao tells the adviser. He has to stop for a moment. “I use it every day.”",
+                "c": 1
+              }
+            }
+          },
+          {
+            "when": {
+              "seating": ""
+            },
+            "say": "“Then only nine guests may come.”",
+            "things": ["chair"],
+            "then": "Two guests get a very friendly phone call and no dinner. The other nine get a chair each.",
+            "got": "Nine guests, nine chairs",
+            "o": -1,
+            "set": {
+              "seating": "nine"
+            }
+          },
+          {
+            "say": "“Here is Form 7-B. Read it as a C.”",
+            "things": ["form"],
+            "then": "Form 7-B is for horses. The ministry stamps it at once. Officially, eleven horses are now coming to our dinner.",
+            "got": "A dinner for eleven horses",
+            "set": {
+              "form": "horses"
+            }
+          }
+        ]
+      },
+      {
+        "from": "Capital, Ministry of Trade",
+        "subject": "Cheese",
+        "secret": true,
+        "things": ["cheese"],
+        "text": "Ombrazia has a new tax on cheese. We are angry about this. Protest to Director Ndao at the Foreign Ministry today. Then tell us how he looked.",
+        "answers": [
+          {
+            "say": "“We will protest today.”",
+            "then": "“Good,” writes Capital. “Please use a serious face.” The protest is now one of today’s jobs.",
+            "got": "One more job for today",
+            "set": {
+              "cheese": "today"
+            }
+          },
+          {
+            "say": "“Done yesterday. He looked worried.”",
+            "then": "This is not true. But Capital has never had an embassy that is faster than the fax. Your name is read out in a meeting.",
+            "got": "Praise for a protest that never was",
+            "c": 2,
+            "set": {
+              "cheese": "lie"
+            }
+          },
+          {
+            "say": "“How angry are we exactly?”",
+            "then": "For an hour nothing comes. Then Capital writes: “We are still discussing this. Please wait.” So you wait.",
+            "got": "No protest yet",
+            "set": {
+              "cheese": "wait"
+            }
+          }
+        ]
+      }
+    ],
+    "slots": 5,
+    "back": ["permit-again", "lights", "army", "sorry", "article", "ship", "fireworks"],
+    "backMax": 2,
+    "fresh": ["protest", "road", "seating"],
+    "pool": ["hotel", "eu", "logos", "tourist", "cat"],
+    "paper": {
+      "main": [
+        {
+          "when": {
+            "press": "ok"
+          },
+          "head": "“We are not ready yet,” says embassy",
+          "text": "The embassy of Bellaluxe has told Ruth Vale exactly what is still missing for the Minister’s visit. No embassy has ever done this before."
+        },
+        {
+          "when": {
+            "press": "fireworks"
+          },
+          "head": "Embassy promises fireworks",
+          "text": "“Everything is ready, even the fireworks,” says Anselm from the embassy of Bellaluxe. They start tomorrow, when the Minister’s adviser arrives. The whole city wants to come."
+        },
+        {
+          "when": {
+            "press": "quiet"
+          },
+          "head": "No article by Ruth Vale today",
+          "text": "Ruth Vale cannot write today, because she cannot find her notebook. It was last seen in the hands of a colonel."
+        },
+        {
+          "when": {
+            "press": "valdoria"
+          },
+          "head": "“More ready than Valdoria”",
+          "text": "This is what the embassy of Bellaluxe says about the Minister’s visit. The embassy of Valdoria says that it was not ready for this question."
+        },
+        {
+          "head": "Embassy not ready, and not answering the phone",
+          "text": "Ruth Vale wanted to ask the embassy of Bellaluxe about the Minister’s visit. She called for six hours. Then she wrote this article."
+        }
+      ],
+      "small": [
+        [
+          {
+            "when": {
+              "plaque": "wrong"
+            },
+            "head": "“Boka” unveils plaque",
+            "text": "The Deputy Foreign Minister is called Bako. The plaque with his name says something else."
+          },
+          {
+            "when": {
+              "police": "ok"
+            },
+            "head": "Bako unveils plaque",
+            "text": "The plaque has Bako’s own name on it. “I was surprised,” says the Deputy Foreign Minister."
+          },
+          {
+            "head": "Bako unveils plaque",
+            "text": "The plaque has Bako’s own name on it. Two caddies and a waiter came to the ceremony."
+          }
+        ],
+        [
+          {
+            "when": {
+              "marcel": "consul"
+            },
+            "head": "New consulate opens in a bar",
+            "text": "It belongs to the embassy of Bellaluxe, and it is open until three in the morning. “We are very close to the people,” says the consul."
+          },
+          {
+            "when": {
+              "biscuit": "group"
+            },
+            "head": "EU thinks about a second biscuit",
+            "text": "The first one is still on the table. A working group will now look at the question. The embassy of Bellaluxe leads it."
+          },
+          {
+            "when": {
+              "visit": "whisper"
+            },
+            "head": "We may not write about the visit",
+            "text": "The whole city knows that a Minister is coming. It is a secret, so this newspaper does not say anything about it."
+          },
+          {
+            "when": {
+              "goat": "hired"
+            },
+            "head": "Embassy hires goat",
+            "text": "It keeps the airport road free. “It was the best candidate,” says a colonel."
+          },
+          {
+            "head": "Four people carry goat off airport road",
+            "text": "All the cars stopped to watch. The goat did not want to talk to this newspaper."
+          }
+        ]
+      ]
+    },
+    "call": {
+      "from": "bako",
+      "things": ["flowers", "trumpet"],
+      "after": 2,
+      "ask": [
+        {
+          "when": {
+            "police": "none"
+          },
+          "text": "“This is Bako. I am still offended, but a guest is a guest. I want to surprise your adviser at the airport tomorrow. Does she like flowers or music? I do not do small things.”"
+        },
+        {
+          "text": "“This is Bako. I want to surprise your adviser at the airport tomorrow. Does she like flowers or music? I do not do small things.”"
+        }
+      ],
+      "answers": [
+        {
+          "say": "“Flowers.”",
+          "things": ["flowers"],
+          "then": "In the background you hear him ask how many trucks may drive onto the runway.",
+          "got": "Bako brings flowers",
+          "set": {
+            "gift": "flowers"
+          }
+        },
+        {
+          "say": "“Music.”",
+          "things": ["trumpet"],
+          "then": "In the background you hear him ask whether sixty musicians are enough.",
+          "got": "Bako brings music",
+          "set": {
+            "gift": "music"
+          }
+        },
+        {
+          "say": "“She likes it quiet.”",
+          "things": ["rose"],
+          "then": "He says nothing for a while. “Then I will do something quiet,” says Bako. You cannot imagine what that will be.",
+          "got": "Bako plans something quiet",
+          "set": {
+            "gift": "quiet"
+          }
+        }
+      ],
+      "away": {
+        "who": "maxim",
+        "late": "Maxim runs through the city until he finds you. It is a call for you.",
+        "outcomes": [
+          {
+            "say": [
+              "You are out, so Maxim answers. It is Bako, the Deputy Foreign Minister. He wants to surprise the adviser at the airport tomorrow. “Does she like flowers or music?” he asks.",
+              "“Yes,” says Maxim."
+            ],
+            "got": "Bako brings both",
+            "set": {
+              "gift": "both"
+            }
+          }
+        ]
+      }
+    },
+    "evening": [
+      {
+        "who": "maxim",
+        "wants": "He would like to know what he should say on the phone.",
+        "things": ["phone"],
+        "say": [
+          "“When somebody calls and wants something, I say yes. Then they are happy.”",
+          "“Is that right? Nobody has explained the phone to me.”"
+        ],
+        "answers": [
+          {
+            "say": "“Say that you will ask me first.”",
+            "then": "He writes “I will ask” on a card and glues it to the phone.",
+            "got": "Tomorrow Maxim asks you first",
+            "tomorrow": {
+              "phone": "ask"
+            }
+          },
+          {
+            "say": "“Say no.”",
+            "then": "He practises in front of the mirror. After an hour his no sounds almost friendly.",
+            "got": "Tomorrow Maxim says no",
+            "tomorrow": {
+              "phone": "no"
+            }
+          }
+        ]
+      },
+      {
+        "who": "anselm",
+        "wants": "He has written a speech for the airport. It has eleven pages.",
+        "things": ["pages"],
+        "say": [
+          "“It is a good speech. I quote a promising young man in it, twice.”",
+          "“The young man is me. May I read it when the adviser lands?”"
+        ],
+        "answers": [
+          {
+            "say": "“Yes. All eleven pages.”",
+            "then": "He hugs the speech. Then he practises in the corridor until midnight.",
+            "got": "A long speech at the airport",
+            "set": {
+              "speech": "long"
+            }
+          },
+          {
+            "say": "“Yes, but only one page.”",
+            "things": ["page"],
+            "then": "He cuts all night. In the morning there is one page left, and it is really good.",
+            "got": "A short speech at the airport",
+            "set": {
+              "speech": "short"
+            }
+          },
+          {
+            "say": "“No speech, please.”",
+            "then": "He folds the eleven pages into a very small square and puts it in his pocket.",
+            "got": "No speech, or so he says",
+            "set": {
+              "speech": "pocket"
+            }
+          }
+        ]
+      },
+      {
+        "who": "ketu",
+        "wants": "The adviser’s office has sent her rules for the dinner. She does not like them.",
+        "things": ["soup"],
+        "say": [
+          "“No garlic, no onions and no foreign words on the menu. These are the rules from Capital.”",
+          "“We are in a foreign country. Every word on the menu is foreign. What do I cook?”"
+        ],
+        "answers": [
+          {
+            "say": "“Follow the rules.”",
+            "then": "Ketu plans a soup without garlic, without onions and without a name.",
+            "got": "A soup without a name",
+            "set": {
+              "menu": "plain"
+            }
+          },
+          {
+            "say": "“Cook what you always cook.”",
+            "things": ["soup-garlic"],
+            "then": "“With garlic?” asks Ketu. “With garlic,” you say. She kisses you on the forehead.",
+            "got": "A dinner with garlic",
+            "set": {
+              "menu": "real"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 3,
+    "note": "Pavel has counted all the chairs. The adviser lands tonight at six, so this is the last chance.",
+    "team": ["anselm", "bianca", "sola", "pavel"],
+    "you": 2,
+    "faxes": [
+      [
+        {
+          "when": {
+            "marcel": "consul"
+          },
+          "from": "Marcel Deux, your consul",
+          "subject": "My sash",
+          "things": ["sash"],
+          "text": "My sash as your consul is ready. It is four metres long, and everything is written on it. Your guest lands at the airport tonight. Where do I stand?",
+          "answers": [
+            {
+              "say": "“Next to me.”",
+              "things": ["sash"],
+              "then": "Marcel asks how far away from you he has to stand, so that everybody can read the whole sash. It is eleven steps.",
+              "got": "A consul at the airport",
+              "set": {
+                "sash": "airport"
+              },
+              "memory": {
+                "who": "marcel",
+                "what": "He may stand next to you at the airport.",
+                "likes": 1
+              }
+            },
+            {
+              "say": "“At the harbour. She comes by ship.”",
+              "things": ["sash", "boat"],
+              "then": "This is not true, but Marcel is happy. He wants to be at the harbour two hours early.",
+              "got": "A consul at the harbour",
+              "set": {
+                "sash": "harbour"
+              }
+            },
+            {
+              "say": "“You are not a consul any more, Marcel.”",
+              "then": "He sends the sash back to us, in four pieces. On the door of his bar there is only one word now: “Closed”.",
+              "got": "No consul, and a sad bar",
+              "set": {
+                "marcel": "none"
+              },
+              "memory": {
+                "who": "marcel",
+                "what": "You made him a consul, and then you took it back.",
+                "likes": -4,
+                "tells": {
+                  "text": "“I was a consul for two days,” Marcel tells the adviser. “My mother has told everybody in her village.”",
+                  "c": -1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "when": {
+            "biscuit": "group"
+          },
+          "from": "EU Delegation",
+          "subject": "The second biscuit",
+          "things": ["biscuit"],
+          "text": "You lead our working group on the second biscuit. The group has talked for nine hours, and one question is still open. Should the biscuit be round or square?",
+          "answers": [
+            {
+              "say": "“Round.”",
+              "then": "Half of the countries are happy. The other half asks in writing what you have against corners.",
+              "got": "A round decision",
+              "c": 1,
+              "set": {
+                "biscuit": "round"
+              }
+            },
+            {
+              "say": "“Square.”",
+              "then": "Half of the countries are happy. The other half asks in writing who is responsible if somebody is hurt by a corner.",
+              "got": "A square decision",
+              "c": 1,
+              "set": {
+                "biscuit": "square"
+              }
+            },
+            {
+              "say": "“Please ask me something else.”",
+              "then": "The group is thankful. Nobody had really wanted a decision. It meets again next year.",
+              "got": "No decision, and a happy group",
+              "o": 1,
+              "set": {
+                "biscuit": "later"
+              }
+            }
+          ]
+        },
+        {
+          "from": "The Ambassador",
+          "subject": "My cat",
+          "things": ["cat"],
+          "text": "I am still away. Last night I called my cat at the embassy, as I do every evening at seven. It did not say much. How is it? Please tell me the truth.",
+          "answers": [
+            {
+              "say": "“Very well. It runs the embassy now.”",
+              "then": "“That is good,” writes the Ambassador. “Then I can stay away a little longer.” Capital agrees with both of you.",
+              "got": "A calm Ambassador",
+              "c": 1
+            },
+            {
+              "say": "“It has not noticed that you are away.”",
+              "things": ["cat", "pages"],
+              "then": "For a long time there is no answer. Then a fax arrives for the cat. It has four pages. The cat sits down on it.",
+              "got": "A long letter to a cat"
+            },
+            {
+              "say": "“It sends you its love.”",
+              "then": "The Ambassador does not believe a word. In twelve years this cat has never sent anybody its love. Capital gets a call about you.",
+              "got": "A worried Ambassador",
+              "c": -1
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "when": {
+            "cheese": "lie"
+          },
+          "from": "Capital, Minister’s office",
+          "subject": "A photo, please",
+          "secret": true,
+          "things": ["camera"],
+          "text": "You wrote that Director Ndao looked worried when you protested against the cheese tax. The Minister has told the whole government. Now everybody wants to see it. Please send us a photo.",
+          "answers": [
+            {
+              "say": "“Here is the photo.”",
+              "things": ["camera", "stamp"],
+              "then": "Sola visits Director Ndao and hides his stamp for ten seconds. In the photo he looks more worried than anybody has ever looked about cheese.",
+              "got": "A very worried photo",
+              "c": 1,
+              "set": {
+                "cheese": "photo"
+              },
+              "memory": {
+                "who": "ndao",
+                "what": "Somebody from your embassy hid his stamp.",
+                "likes": -1,
+                "tells": {
+                  "text": "“This week I lost my stamp for ten seconds,” Director Ndao tells the adviser. “A lady from your embassy was there. She took a photo.”",
+                  "c": -1
+                }
+              }
+            },
+            {
+              "say": "“There was no protest. I made it up.”",
+              "then": "“Your fax has not arrived,” answers Capital at once. “Please do not send it again.”",
+              "got": "A truth that nobody wants",
+              "c": -1,
+              "set": {
+                "cheese": "clean"
+              }
+            },
+            {
+              "say": "“He is happy again. We have won.”",
+              "then": "At home there is a small party, with cheese. The adviser wants to thank Director Ndao tonight at dinner. He does not know what for.",
+              "got": "A victory on paper",
+              "c": 1,
+              "set": {
+                "cheese": "won"
+              }
+            }
+          ]
+        },
+        {
+          "from": "Capital, Ministry of Trade",
+          "subject": "There was no protest",
+          "secret": true,
+          "things": ["cheese"],
+          "text": "From today we have a tax on cheese, too. So we are not angry with Ombrazia any more, and there has never been a protest. Please make sure that nobody remembers one.",
+          "answers": [
+            {
+              "say": "“Which protest?”",
+              "then": "“Exactly,” writes Capital. It is the shortest praise that has ever come out of this machine.",
+              "got": "Very short praise",
+              "c": 1
+            },
+            {
+              "when": {
+                "cheese": "done"
+              },
+              "say": "“Director Ndao remembers it very well.”",
+              "things": ["cheese"],
+              "then": "“Then give him something else to remember,” writes Capital. Sola brings Director Ndao two kilos of cheese. He is very happy about it.",
+              "got": "Two kilos of cheese for Ndao",
+              "o": 1,
+              "memory": {
+                "who": "ndao",
+                "what": "You gave him two kilos of cheese.",
+                "likes": 1,
+                "tells": {
+                  "text": "“A protest?” Director Ndao asks the adviser. “No, I do not remember any protest. I remember a cheese.”",
+                  "c": 1
+                }
+              }
+            },
+            {
+              "when": {
+                "cheese": ["", "none", "wait"]
+              },
+              "say": "“We have not done anything yet.”",
+              "then": "“Excellent,” writes Capital. “Please go on like this.” Nobody has ever praised you so much for doing nothing.",
+              "got": "Praise for doing nothing",
+              "c": 2
+            },
+            {
+              "say": "“May we protest against our own tax?”",
+              "then": "Capital thinks about this for two hours. “No,” it writes then. “But it is a good idea. Please do not tell anybody.”",
+              "got": "A good idea, and a no"
+            }
+          ]
+        }
+      ]
+    ],
+    "slots": 6,
+    "back": [
+      "road",
+      "seating",
+      "permit-again",
+      "lights",
+      "ship",
+      "fireworks",
+      "army",
+      "article",
+      "sorry"
+    ],
+    "backMax": 3,
+    "fresh": ["hotel", "queue", "wine", "flag"],
+    "pool": ["photo", "present", "tourist", "cat", "logos", "eu"],
+    "paper": {
+      "main": [
+        {
+          "when": {
+            "gift": "flowers"
+          },
+          "head": "No flowers left in the city",
+          "text": "Deputy Foreign Minister Bako has bought every flower in Port Hesperia. He does not say what for. A bride has complained."
+        },
+        {
+          "when": {
+            "gift": "music"
+          },
+          "head": "Sixty musicians wanted",
+          "text": "Deputy Foreign Minister Bako is looking for sixty musicians for tonight at six. They do not have to be good. They have to be loud."
+        },
+        {
+          "when": {
+            "gift": "both"
+          },
+          "head": "Bako buys all the flowers and hires sixty musicians",
+          "text": "The Deputy Foreign Minister had asked an embassy which of the two a guest likes. “They said yes,” he explains."
+        },
+        {
+          "head": "Bako plans something quiet",
+          "text": "The Deputy Foreign Minister wants to welcome a guest “quietly” tonight. The people who work for him are worried. He has never done this before."
+        }
+      ],
+      "small": [
+        [
+          {
+            "when": {
+              "plaque": "wrong"
+            },
+            "head": "New plaque for Bako",
+            "text": "His name is now spelled right. He thanks Sola from the embassy of Bellaluxe, “the only person who told me”, and promises her a police escort.",
+            "got": "Police escort",
+            "o": 2,
+            "set": {
+              "police": "ok",
+              "plaque": "right"
+            },
+            "memory": {
+              "who": "bako",
+              "what": "Sola was the only one who told him the truth.",
+              "likes": 2,
+              "tells": {
+                "text": "“My name was wrong, and only Sola told me,” Bako tells the adviser. “Everybody else had clapped. I now ask her about everything.”",
+                "c": 1
+              }
+            }
+          }
+        ],
+        [
+          {
+            "when": {
+              "press": "parrot"
+            },
+            "head": "“Not ready!” Our interview with a parrot",
+            "text": "It works for the embassy of Bellaluxe. It answered every question, and it did not ask for a glass of water. Page two has a photo."
+          },
+          {
+            "when": {
+              "form": "horses"
+            },
+            "head": "Embassy gives dinner for eleven horses",
+            "text": "The embassy of Bellaluxe has told the ministry about it with the right form. Eleven horses in the city now hope for a letter."
+          },
+          {
+            "when": {
+              "road": "closed"
+            },
+            "head": "Airport road closed tonight",
+            "text": "The city closes it at six, when everybody drives home. “It is for a friend,” says Deputy Foreign Minister Bako. He says that he is sorry. He is smiling."
+          },
+          {
+            "when": {
+              "seating": "all"
+            },
+            "head": "Eleven people sit next to adviser",
+            "text": "Eleven people have told this newspaper that they will sit next to the adviser tonight."
+          },
+          {
+            "when": {
+              "seating": "standing"
+            },
+            "head": "Embassy gives dinner without chairs",
+            "text": "“This is modern,” says Director Ndao from the Foreign Ministry."
+          },
+          {
+            "when": {
+              "seating": "nine"
+            },
+            "head": "Two people do not go to dinner",
+            "text": "They were not invited by the embassy of Bellaluxe. They have told this newspaper that they did not want to go anyway."
+          },
+          {
+            "when": {
+              "bed": "wedding"
+            },
+            "head": "Wedding invites woman whom nobody knows",
+            "text": "“She comes from Capital and has no bed,” says the bride’s mother. “Of course we invite her.”"
+          },
+          {
+            "when": {
+              "road": "goat"
+            },
+            "head": "Goat shows driver a new way",
+            "text": "It takes six minutes from the airport. The Ministry of Transport has called the goat."
+          }
+        ]
+      ]
+    },
+    "call": {
+      "from": "adviser",
+      "things": ["plane"],
+      "after": 3,
+      "ask": {
+        "text": "“I am on the plane,” says a woman’s voice. It is the Minister’s adviser. “I land at six. Tell me honestly: is everything ready?”"
+      },
+      "answers": [
+        {
+          "say": "“Yes. Everything is ready.”",
+          "then": "“Everything,” she repeats. You can hear that she writes it down.",
+          "got": "You told her: everything",
+          "set": {
+            "told": "yes"
+          }
+        },
+        {
+          "say": "“Almost everything.”",
+          "then": "“Which part is not ready?” she asks. Then the plane flies into a cloud, and the line is dead.",
+          "got": "You told her: almost everything",
+          "set": {
+            "told": "almost"
+          }
+        },
+        {
+          "say": "“No. But please come.”",
+          "then": "She says nothing for a moment. “Thank you,” she says then. “The last embassy said yes.”",
+          "got": "You told her the truth",
+          "c": 1,
+          "set": {
+            "told": "no"
+          }
+        }
+      ],
+      "away": {
+        "who": "maxim",
+        "late": "“I will ask,” says Maxim on the phone. Then he runs through the city until he finds you.",
+        "outcomes": [
+          {
+            "when": {
+              "phone": "no"
+            },
+            "say": [
+              "You are out, so Maxim answers. The adviser calls from the plane and asks whether everything is ready.",
+              "“No,” says Maxim. He is very proud of it."
+            ],
+            "got": "Maxim said no",
+            "set": {
+              "told": "no"
+            }
+          },
+          {
+            "when": {
+              "phone": ""
+            },
+            "say": [
+              "You are out, so Maxim answers. The adviser calls from the plane and asks whether everything is ready. Maxim is happy that somebody asks him.",
+              "He tells her everything: the diesel, the chairs, the wedding and the goat. It takes forty minutes."
+            ],
+            "got": "Maxim told her everything",
+            "set": {
+              "told": "all"
+            }
+          }
+        ]
+      }
+    },
+    "evening": []
+  }
+]

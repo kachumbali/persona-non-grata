@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { FaceChoice } from "./FaceChoice";
+import { faceOf } from "../faces";
+import { TickBox } from "./TickBox";
 import { InterpreterSelect } from "./InterpreterSelect";
 import { Button } from "@/components/ui/button";
 import { activeChapter } from "../chapters";
@@ -109,25 +112,20 @@ export function DemarcheBoard() {
                   <li key={line}>{line}</li>
                 ))}
               </ul>
-              <label className="block">
-                Colleague{" "}
-                <select
-                  aria-label="Démarche colleague"
+              {chosen.routes.some(
+                (route) => route.kind === "colleague" || route.kind === "note",
+              ) && (
+                <FaceChoice
+                  title="Who can help you?"
                   value={worker}
-                  onChange={(e) => setWorker(e.target.value)}
-                  className="mt-1 w-full border border-input bg-muted p-2"
-                >
-                  {campaign()
+                  onChange={setWorker}
+                  faces={campaign()
                     .characters.filter(
                       (person) => person.location === activeChapter().manifest.officeLocation,
                     )
-                    .map((person) => (
-                      <option key={person.id} value={person.id}>
-                        {person.name}
-                      </option>
-                    ))}
-                </select>
-              </label>
+                    .map((person) => faceOf(person.id))}
+                />
+              )}
               {(chosen.traitOptions?.some((option) =>
                 g.character?.traits.includes(option.requiresTrait),
               ) ||
@@ -160,14 +158,9 @@ export function DemarcheBoard() {
                   </select>
                 </label>
               )}
-              <label className="flex gap-2">
-                <input
-                  type="checkbox"
-                  checked={overload}
-                  onChange={(e) => setOverload(e.target.checked)}
-                />
-                Allow displaced routine work
-              </label>
+              <TickBox checked={overload} onChange={setOverload}>
+                Leave the routine work for this
+              </TickBox>
               {chosen.routes.some((route) => route.requiresLanguage) && (
                 <InterpreterSelect value={interpreter} onChange={setInterpreter} />
               )}

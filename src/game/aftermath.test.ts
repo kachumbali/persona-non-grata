@@ -190,8 +190,9 @@ describe("every reply matters", () => {
 describe("no repeated topics", () => {
   it("has small talk for every character, warm or cool, and no old topic", () => {
     for (const person of campaign().characters) {
-      const done = topicsFor(person.id).map((topic) => `${person.id}:${topic.id}`);
-      expect(pickTopic(person.id, 3, 1, done)).toBeUndefined();
+      const storyFlags = topicsFor(person.id).map((topic) => `dialogue:${person.id}:${topic.id}`);
+      const now = { day: 3, block: 1, storyFlags, completedEvents: [], pending: [] };
+      expect(pickTopic(person.id, now)).toBeUndefined();
       expect(idleLine(person.id, 60)).toBeTruthy();
       expect(idleLine(person.id, 40)).not.toBe(idleLine(person.id, 60));
     }

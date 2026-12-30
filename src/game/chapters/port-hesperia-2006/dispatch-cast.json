@@ -1,0 +1,402 @@
+{
+  "people": {
+    "anselm": {
+      "name": "Anselm",
+      "role": "Political officer",
+      "note": "Good with words. Promises too much.",
+      "portrait": "npc-anselm"
+    },
+    "bianca": {
+      "name": "Bianca",
+      "role": "Colonel, defence attaché",
+      "note": "Gets things done. Frightens people.",
+      "portrait": "npc-bianca"
+    },
+    "sola": {
+      "name": "Sola",
+      "role": "Head of the local staff",
+      "note": "Knows everyone in town. Never flatters.",
+      "portrait": "npc-sola"
+    },
+    "pavel": {
+      "name": "Pavel",
+      "role": "Head of administration",
+      "note": "Knows every rule. Is never in a hurry.",
+      "portrait": "npc-pavel"
+    },
+    "maxim": {
+      "name": "Maxim",
+      "role": "Intern",
+      "note": "Friendly to everybody. Says yes.",
+      "portrait": "npc-maxim"
+    },
+    "ketu": {
+      "name": "Ketu",
+      "role": "Embassy cook",
+      "note": "Can cook everything. Asks why.",
+      "portrait": "npc-ketu"
+    },
+    "ines": {
+      "name": "Ines",
+      "role": "Consul",
+      "note": "Looks after the visa queue.",
+      "portrait": "npc-ines"
+    },
+    "ndao": {
+      "name": "Director Ndao",
+      "role": "Foreign Ministry",
+      "note": "Signs the permits.",
+      "portrait": "npc-protocol"
+    },
+    "bako": {
+      "name": "Bako",
+      "role": "Deputy Foreign Minister",
+      "note": "Does not do small things.",
+      "portrait": "npc-golf"
+    },
+    "ruth": {
+      "name": "Ruth Vale",
+      "role": "Journalist",
+      "note": "Writes for the biggest newspaper.",
+      "portrait": "npc-journalist"
+    },
+    "celeste": {
+      "name": "Celeste Norren",
+      "role": "Leads the EU meeting",
+      "note": "Counts who is in the room.",
+      "portrait": "npc-eu"
+    },
+    "chen": {
+      "name": "Dr Chen",
+      "role": "United Nations",
+      "note": "Works with six agencies.",
+      "portrait": "npc-un"
+    },
+    "marcel": {
+      "name": "Marcel Deux",
+      "role": "Can get anything",
+      "note": "Sits in his bar.",
+      "portrait": "npc-fixer"
+    },
+    "harbour": {
+      "name": "The harbour master",
+      "role": "Port of Port Hesperia",
+      "note": "Loves ships.",
+      "portrait": "diplomat-5"
+    },
+    "police": {
+      "name": "The police officer",
+      "role": "Harbour police",
+      "note": "Has the keys.",
+      "portrait": "diplomat-7"
+    },
+    "manager": {
+      "name": "The hotel manager",
+      "role": "Grand Hotel",
+      "note": "Has one room too few.",
+      "portrait": "player-23"
+    },
+    "shop": {
+      "name": "The shop owner",
+      "role": "Harbour shop",
+      "note": "Likes it loud.",
+      "portrait": "diplomat-1"
+    },
+    "driver": {
+      "name": "Our driver",
+      "role": "Embassy",
+      "note": "Says that there is no problem.",
+      "portrait": "young-02"
+    },
+    "taxi": {
+      "name": "The taxi driver",
+      "role": "Knows every street",
+      "note": "Has ideas.",
+      "portrait": "player-22"
+    },
+    "airport": {
+      "name": "The airport director",
+      "role": "Port Hesperia Airport",
+      "note": "Very exact.",
+      "portrait": "player-19"
+    },
+    "fish": {
+      "name": "The fish seller",
+      "role": "Fish shop",
+      "note": "Has a good customer.",
+      "portrait": "player-24"
+    },
+    "adviser": {
+      "name": "The adviser",
+      "role": "Works for our Minister",
+      "note": "Writes everything down.",
+      "portrait": "player-11"
+    }
+  },
+  "faces": ["player-15", "player-18", "diplomat-8", "player-20", "player-10", "diplomat-3"],
+  "places": {
+    "embassy": {
+      "name": "Our embassy",
+      "x": 16,
+      "y": 42,
+      "picture": "embassy"
+    },
+    "street": {
+      "name": "In front of our embassy",
+      "x": 16,
+      "y": 42,
+      "picture": "town",
+      "zoom": {
+        "x": 6,
+        "y": 32,
+        "scale": 2.6
+      }
+    },
+    "ministry": {
+      "name": "Foreign Ministry",
+      "x": 39,
+      "y": 24,
+      "picture": "ministry"
+    },
+    "un": {
+      "name": "UN House",
+      "x": 68,
+      "y": 33,
+      "picture": "un"
+    },
+    "eu": {
+      "name": "EU Delegation",
+      "x": 90,
+      "y": 42,
+      "picture": "eu"
+    },
+    "golf": {
+      "name": "Golf club",
+      "x": 85,
+      "y": 13,
+      "picture": "golf"
+    },
+    "press": {
+      "name": "Press club",
+      "x": 71,
+      "y": 80,
+      "picture": "press"
+    },
+    "bar": {
+      "name": "Marcel’s bar",
+      "x": 92,
+      "y": 86,
+      "picture": "bar"
+    },
+    "road": {
+      "name": "Airport road",
+      "x": 30,
+      "y": 72,
+      "picture": "town",
+      "zoom": {
+        "x": 26,
+        "y": 84,
+        "scale": 2.1
+      }
+    },
+    "airport": {
+      "name": "Airport",
+      "x": 58,
+      "y": 8,
+      "picture": "town",
+      "zoom": {
+        "x": 100,
+        "y": 0,
+        "scale": 3.6
+      }
+    },
+    "harbour": {
+      "name": "Harbour",
+      "x": 12,
+      "y": 13,
+      "picture": "town",
+      "zoom": {
+        "x": 2,
+        "y": 4,
+        "scale": 3.4
+      }
+    },
+    "hotel": {
+      "name": "Grand Hotel",
+      "x": 50,
+      "y": 60,
+      "picture": "town",
+      "zoom": {
+        "x": 52,
+        "y": 66,
+        "scale": 2.4
+      }
+    },
+    "fish": {
+      "name": "Fish shop",
+      "x": 14,
+      "y": 88,
+      "picture": "town",
+      "zoom": {
+        "x": 4,
+        "y": 98,
+        "scale": 2.4
+      }
+    },
+    "dining": {
+      "name": "Our dining room",
+      "x": 16,
+      "y": 42,
+      "picture": "eu",
+      "zoom": {
+        "x": 47,
+        "y": 78,
+        "scale": 1.6
+      }
+    }
+  },
+  "numbers": {
+    "c": {
+      "name": "Capital",
+      "what": "What our own government at home thinks of you.",
+      "levels": [
+        {
+          "to": 0,
+          "text": "They have called you home."
+        },
+        {
+          "to": 2,
+          "text": "They are looking for somebody else for your job."
+        },
+        {
+          "to": 4,
+          "text": "They want a second report about everything."
+        },
+        {
+          "to": 6,
+          "text": "They read your reports. Not all of them."
+        },
+        {
+          "to": 8,
+          "text": "They have started to spell your name right."
+        },
+        {
+          "to": 10,
+          "text": "They call you their best embassy."
+        }
+      ]
+    },
+    "o": {
+      "name": "Ombrazia",
+      "what": "What the country you live in thinks of you.",
+      "levels": [
+        {
+          "to": 0,
+          "text": "You have to leave the country."
+        },
+        {
+          "to": 2,
+          "text": "Nobody here calls you back."
+        },
+        {
+          "to": 4,
+          "text": "They are polite to you, but slow."
+        },
+        {
+          "to": 6,
+          "text": "They answer your letters."
+        },
+        {
+          "to": 8,
+          "text": "They greet you in the street."
+        },
+        {
+          "to": 10,
+          "text": "They have given you your own parking space."
+        }
+      ]
+    }
+  },
+  "start": {
+    "c": 4,
+    "o": 4
+  },
+  "hello": {
+    "who": "sola",
+    "say": [
+      "“Good morning. I am Sola. The Ambassador is away, so from today you run the embassy.”",
+      "“In two weeks our Minister comes to visit. Her adviser comes first, on the evening of Day 3. She will test everything: the plane, the road, the light, the dinner, the bed and the newspaper.”",
+      "“You cannot do all of it yourself, so send us. But first look at the fax machine. It has been beeping since six.”"
+    ]
+  },
+  "newspaper": "The Hesperian Herald",
+  "tips": [
+    {
+      "id": "fax",
+      "who": "sola",
+      "text": "“Important faxes come in code. Turn the key, and you can read them. Then decide what we answer. Every answer comes back to us one day.”"
+    },
+    {
+      "id": "town",
+      "who": "sola",
+      "text": "“Every number is a job. Open one, read it, and choose who goes.”"
+    },
+    {
+      "id": "sent",
+      "who": "sola",
+      "text": "“Everybody can do one job a day. You can still change your mind.”"
+    },
+    {
+      "id": "left",
+      "who": "sola",
+      "text": "“There are more jobs than people. That is normal. Decide which job can wait.”"
+    },
+    {
+      "id": "you",
+      "who": "sola",
+      "text": "“Now it is your turn. Do a job that nobody does, or visit somebody in the city. People do not forget what you say to them, and they help those they like.”"
+    },
+    {
+      "id": "numbers",
+      "who": "sola",
+      "text": "“Capital is our government at home. Ombrazia is the country we live in. If one of the two falls to zero, you have to go.”"
+    },
+    {
+      "id": "list",
+      "who": "sola",
+      "text": "“Look at the list at the top. It shows what is ready for the adviser, and what is not.”"
+    },
+    {
+      "id": "evening",
+      "who": "sola",
+      "text": "“Everybody wants to talk to you, but there is only time for one. It changes what happens tomorrow.”"
+    }
+  ],
+  "extras": [
+    {
+      "when": {
+        "cake": "ndao"
+      },
+      "place": "ministry",
+      "say": "Ketu’s ginger cake helps. Director Ndao asks for the recipe, in writing.",
+      "o": 2
+    },
+    {
+      "when": {
+        "bianca": "rested"
+      },
+      "who": "bianca",
+      "say": "She has slept for eight hours. People say that she almost smiled.",
+      "o": 1
+    }
+  ],
+  "capacities": [
+    {
+      "who": "sola",
+      "when": {
+        "sola": "two"
+      },
+      "jobs": 2
+    }
+  ]
+}

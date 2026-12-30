@@ -10,10 +10,13 @@ import {
 import { activeChapter } from "../chapters";
 import { PLACE_BLOCKS, type CampaignCharacter } from "../chapters/types";
 import { firstName } from "../economy";
-import { absentFrom, awayText, nowPhrase, peopleAt } from "../presence";
+import { absentFrom, awayText, nowPhrase } from "../presence";
 import { relationshipState } from "../relationships";
 import { campaign, pairKey, type StoryEvent } from "../rules";
 import { useGame } from "../store";
+import { staffState } from "../staff";
+import { characterOf, outside, peopleHere, teamPack } from "../team";
+import { StaffPoints } from "./StaffPoints";
 import { Portrait } from "./Portrait";
 
 /** Everybody in the building, who is out until when, and what the place is for. */
@@ -21,7 +24,11 @@ export function PeopleHere({ business }: { business: StoryEvent[] }) {
   const g = useGame();
   const [open, setOpen] = useState(false);
   const place = campaign().locations.find((l) => l.id === g.location);
-  const people = peopleAt(g.location, g.block);
+  const people = peopleHere(g);
+  const onJobs = g.team ? outside(teamPack(), g.team).map(characterOf) : [];
+  const working = campaign().characters.filter(
+    (c) => c.location === g.location && onJobs.includes(c.id),
+  );
   const absent = absentFrom(g.location, g.block);
   const atEu = g.location === "eu";
   const representation = activeChapter().euRepresentation;
@@ -55,31 +62,35 @@ export function PeopleHere({ business }: { business: StoryEvent[] }) {
           {people.length > 0 ? (
             <section aria-label={atEu ? "EU representatives present" : "People here"}>
               <div className="grid gap-2 sm:grid-cols-2">
-                {people.map((person) => (
-                  <button
-                    key={person.id}
-                    type="button"
-                    className="flex items-center gap-2 border border-border bg-muted p-2 text-left hover:bg-accent focus-visible:outline-2 focus-visible:outline-accent"
-                    aria-label={`Talk to ${person.name}`}
-                    onClick={() => {
-                      setOpen(false);
-                      g.selectNpc(person.id);
-                    }}
-                  >
-                    <Portrait portrait={person.portrait} size={40} />
-                    <span>
-                      <strong className="block text-sm">{person.name}</strong>
-                      <span className="block text-xs">
-                        {(atEu && representation[person.id]) || person.role}
-                      </span>
-                      {notes(person).length > 0 && (
-                        <span className="block text-xs text-destructive">
-                          {notes(person).join(" · ")}
+                {people.map((person) => {
+                  const staff = staffState(g, person.id);
+                  return (
+                    <button
+                      key={person.id}
+                      type="button"
+                      className="flex items-center gap-2 border border-border bg-muted p-2 text-left hover:bg-accent focus-visible:outline-2 focus-visible:outline-accent"
+                      aria-label={`Talk to ${person.name}`}
+                      onClick={() => {
+                        setOpen(false);
+                        g.selectNpc(person.id);
+                      }}
+                    >
+                      <Portrait portrait={person.portrait} size={40} />
+                      <span>
+                        <strong className="block text-sm">{person.name}</strong>
+                        <span className="block text-xs">
+                          {(atEu && representation[person.id]) || person.role}
                         </span>
-                      )}
-                    </span>
-                  </button>
-                ))}
+                        {notes(person).length > 0 && (
+                          <span className="block text-xs text-destructive">
+                            {notes(person).join(" · ")}
+                          </span>
+                        )}
+                        {staff && <StaffPoints state={staff} />}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </section>
           ) : (
@@ -103,6 +114,12 @@ export function PeopleHere({ business }: { business: StoryEvent[] }) {
             <p className="text-sm text-muted-foreground">
               <strong className="text-foreground">Not here now:</strong>{" "}
               {absent.map((c) => `${c.name} (${awayText(c.id, g.block)})`).join("; ")}.
+            </p>
+          )}
+          {working.length > 0 && (
+            <p className="text-sm text-muted-foreground">
+              <strong className="text-foreground">Out on a job:</strong>{" "}
+              {working.map((c) => c.name).join(", ")}.
             </p>
           )}
           {atEu && (

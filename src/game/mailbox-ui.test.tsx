@@ -25,7 +25,7 @@ describe("mail scheduling", () => {
     render(<Mailbox channel="fax" />);
     fireEvent.click(screen.getByRole("button", { name: /URGENT: Political situation/i }));
     fireEvent.click(screen.getByRole("button", { name: /send the report yourself/i }));
-    expect(screen.getByRole("alert")).toHaveTextContent("only 4 DP");
+    expect(screen.getByRole("alert")).toHaveTextContent("You do not have enough points left");
     expect(useGame.getState().pending.map((p) => p.id)).toEqual(["busy"]);
   });
 });

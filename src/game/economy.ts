@@ -106,6 +106,7 @@ export function playerTime(p: PendingDecision): number {
 export function participantTime(p: PendingDecision, id: string, block: number): number {
   if (id === "self") return playerTime(p);
   if (p.interpreter === id) return 1;
+  if (p.helper) return p.helper === id && block !== 3 ? 1 : 0;
   if (p.worker !== id && p.partner !== id) return 0;
   if (p.languageLesson && p.worker === id) return 1;
   if (p.kind === "social") return block === 3 ? 0 : (p.guestTime ?? 1);
@@ -123,12 +124,16 @@ export function baselineTime(id: string, block: number): number {
 export function capacityLedger(plan: PendingDecision[], block: number, playerDP = PLAYER_DP) {
   return ["self", ...campaign().characters.map((c) => c.id)].map((id) => {
     const used = plan.reduce((n, p) => n + participantTime(p, id, block), 0);
-    const baseline = baselineTime(id, block);
+    // Whoever is sent to a job of the team leaves the routine work to the others.
+    const out = plan.some((p) => p.job && p.worker === id);
+    const baseline = out ? 0 : baselineTime(id, block);
     const capacity = id === "self" ? playerDP : STAFF_DP;
     const displaced = Math.max(0, baseline + used - capacity);
     return { id, used, baseline, free: Math.max(0, capacity - baseline - used), displaced };
   });
 }
+/** Why the player cannot do one more thing now. The screens show it before a click where they can. */
+export const NO_POINTS = "You do not have enough points left for that in this part of the day.";
 export function validatePlan(
   plan: PendingDecision[],
   block: number,
@@ -156,7 +161,7 @@ export function validatePlan(
   for (const row of capacityLedger(plan, block, playerDP)) {
     const capacity = row.id === "self" ? playerDP : STAFF_DP;
     if (row.used > capacity)
-      return `${row.id === "self" ? "You have" : row.id + " has"} only ${capacity} DP this block.`;
+      return row.id === "self" ? NO_POINTS : `${firstName(row.id)} has no time left for that.`;
     if (row.id === "self") continue;
     const colleague =
       campaign().characters.find((c) => c.id === row.id)?.location ===
@@ -167,7 +172,7 @@ export function validatePlan(
     for (const p of plan) {
       const time = participantTime(p, row.id, block);
       if (time && row.baseline + scheduled + time > capacity && !p.overload)
-        return `${firstName(row.id)} has routine duties this block. Tick ‘Allow displaced routine work’ to take ${firstName(row.id)} off them.`;
+        return `${firstName(row.id)} has routine duties this block. Tick ‘Leave the routine work for this’ if it can wait.`;
       scheduled += time;
     }
   }

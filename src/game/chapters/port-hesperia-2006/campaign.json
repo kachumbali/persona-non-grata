@@ -418,42 +418,58 @@
       "name": "Embassy kitchen",
       "setting": "local",
       "cost": 20,
-      "description": "Staff coffee and a lunch assembled by Ketu."
+      "description": "Staff coffee and a lunch assembled by Ketu.",
+      "guests": "staff",
+      "open": ["morning", "midday", "afternoon", "evening"],
+      "view": { "x": 16, "y": 42, "picture": "embassy" }
     },
     {
       "id": "classic",
       "name": "Chez Marcel",
       "setting": "classic",
       "cost": 140,
-      "description": "Classic French and Italian dining. Quiet tables, serious cutlery."
+      "description": "Classic French and Italian dining. Quiet tables, serious cutlery.",
+      "open": ["morning", "midday", "afternoon", "evening"],
+      "view": { "x": 58, "y": 88, "picture": "town", "zoom": { "x": 68, "y": 90, "scale": 3 } }
     },
     {
       "id": "local",
       "name": "Auntie’s Courtyard",
       "setting": "local",
       "cost": 40,
-      "description": "Local cuisine, open-air tables and conversations that travel."
+      "description": "Local cuisine, open-air tables and conversations that travel.",
+      "open": ["morning", "midday", "afternoon", "evening"],
+      "view": { "x": 51, "y": 62, "picture": "town", "zoom": { "x": 51, "y": 65, "scale": 2.8 } }
     },
     {
       "id": "bling",
       "name": "The Gilded Palm",
       "setting": "bling",
       "cost": 450,
-      "description": "Rooftop chandeliers, imported everything, a very visible bill."
+      "description": "Rooftop chandeliers, imported everything, a very visible bill.",
+      "guests": "outside",
+      "open": ["midday", "evening"],
+      "view": { "x": 91, "y": 47, "picture": "town", "zoom": { "x": 100, "y": 34, "scale": 3 } }
     },
     {
       "id": "sushi",
       "name": "Mizu",
       "setting": "sushi",
       "cost": 150,
-      "description": "Sushi, minimalist surroundings and ambitious small plates."
+      "description": "Sushi, minimalist surroundings and ambitious small plates.",
+      "open": ["midday", "evening"],
+      "view": { "x": 16, "y": 80, "picture": "town", "zoom": { "x": 12, "y": 96, "scale": 3 } }
     },
     {
       "id": "shady",
       "name": "The Quiet Amendment",
       "setting": "shady",
       "cost": 80,
-      "description": "A discreet bar with food and excessively well-informed regulars."
+      "description": "A discreet bar with food and excessively well-informed regulars.",
+      "notFor": ["protocol", "golf", "port-officer"],
+      "open": ["midday", "afternoon", "evening"],
+      "location": "bar",
+      "view": { "x": 92, "y": 82, "picture": "bar" }
     }
   ],
   "locations": [

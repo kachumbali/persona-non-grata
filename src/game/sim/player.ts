@@ -4,6 +4,7 @@
  * PressReview) and goes through the real store, so the rules validate it exactly as they would for
  * a person. No React, no DOM.
  */
+import { outingNow, tableScene, unsuitable } from "../invites";
 import { isPresent, peopleAt } from "../presence";
 import { activeCrisis, blockEvent, type Crisis } from "../crisis";
 import { eligible, type ChoiceGate } from "../character";
@@ -11,7 +12,7 @@ import { dueInvitations, type Invitation, type InvitationResponse } from "../cal
 import { activeChapter } from "../chapters";
 import { demarches, statusOf, tick } from "../demarche";
 import {
-  conversationDp,
+  busyAfter,
   idleLine,
   pickTopic,
   splitEffects,
@@ -109,13 +110,7 @@ export function optionValue(c: Valued): number {
 
 /** Same time costs as the interruption screen. */
 export const eventDP = (eventId: string, c: StoryChoice): number =>
-  c.replace || eventId === "rivalry"
-    ? 2
-    : c.worker
-      ? 0
-      : eventId === "invitation" && c.id === "decline"
-        ? 0
-        : 1;
+  c.replace || eventId === "rivalry" ? 2 : 0;
 
 export class Player {
   /** Set when answering mail stopped for lack of DP in this block (diagnostics for ignored mail). */
@@ -505,13 +500,18 @@ export class Player {
     return ok;
   }
 
-  // ---- social (PlanningDesk) --------------------------------------------------------------
+  // ---- social (Contacts, the table) --------------------------------------------------------------
   /** The venue a guest would like best that the bot can pay for, falling back to the embassy. */
   venueFor(guestId: string, maxCost = Infinity): string {
     const guest = campaign().characters.find((c) => c.id === guestId);
     const block = this.s.block;
     const options = campaign()
-      .venues.filter((v) => hospitalityCost(v.id, 1, block) <= maxCost)
+      .venues.filter(
+        (v) =>
+          hospitalityCost(v.id, 1, block) <= maxCost &&
+          !unsuitable(v.id, guestId, block) &&
+          (v.id !== "embassy" || this.s.location === this.office),
+      )
       .map((v) => ({
         id: v.id,
         trust: guest ? socialTrust(guest.id, v.id, false) : 0,
@@ -520,61 +520,35 @@ export class Player {
       .sort((a, b) => b.trust - a.trust || a.cost - b.cost);
     return options[0]?.id ?? "embassy";
   }
+  /** Call somebody and ask them out for right now; go if they come. */
   outing(guestId: string, venueId: string, drinks: boolean): boolean {
-    const s = this.s;
-    const block = blocks()[s.block];
-    if (!block) return false;
-    const guest = campaign().characters.find((c) => c.id === guestId);
-    const venue = campaign().venues.find((v) => v.id === venueId);
-    const cost = hospitalityCost(venueId, guestId ? 1 : 0, s.block);
-    const time =
-      s.block === 0 || s.block === 2
-        ? venueId === "embassy"
-          ? 1
-          : 2
-        : s.block === 1 && !guestId && venueId === "embassy"
-          ? 1
-          : 2;
-    const trust = socialTrust(guestId, venueId, false);
-    const sceneView = guestId ? hospitalityScene(guestId, venueId, s.storyFlags) : undefined;
-    const choices = sceneView?.scene.choices ?? [];
-    const choice = choices.length
-      ? choices[(s.seed + s.day + s.block) % choices.length]
-      : undefined;
-    const ok = this.queueWithOverload((overload) => ({
-      id: "social",
-      kind: "social",
-      source: block.social,
-      text: guestId
-        ? `${block.social} with ${guest?.name} at ${venue?.name}: ${choice?.result ?? (trust > 0 ? "a warmer relationship" : "an uncomfortable outing")}. Hospitality cost ${cost}.`
-        : `${block.social} alone. Some welcome quiet.`,
-      effects: {},
-      cashCost: cost,
-      timeCost: time,
-      venue: venueId,
-      socialScene:
-        sceneView && choice ? { scene: sceneView.scene.id, choice: choice.id } : undefined,
-      flag: choice?.flag,
-      teaches: choice?.teaches,
-      drinks: venueId !== "embassy" && drinks,
-      overload,
-      worker: guestId || undefined,
-      trust,
-      energy: s.block === 1 || s.block === 3 ? 12 : 5,
-      composure: guestId ? 2 : 8,
-    }));
-    if (ok) this.take(`action:social:${venueId}`);
-    else this.note(this.refusal);
+    const { day, block } = this.s;
+    if (!this.s.invite({ guest: guestId, venue: venueId, day, block, by: "call" })) {
+      this.note(this.s.planError);
+      return false;
+    }
+    const asked = this.s.outings.at(-1)!;
+    if (asked.state === "offer") this.s.acceptOffer(asked.id);
+    return this.keepAppointment(drinks);
+  }
+  /** Go to the meal that was arranged for this part of the day, if there is one. */
+  keepAppointment(drinks: boolean): boolean {
+    const outing = outingNow(this.s);
+    if (!outing) return false;
+    const inHouse = campaign().venues.find((v) => v.id === outing.venue)?.guests === "staff";
+    if (inHouse && this.s.location !== this.office) this.travel(this.office);
+    const choices = tableScene(this.s, outing.guest, outing.venue, outing.block)?.choices ?? [];
+    const choice = choices[(this.s.seed + this.s.day + this.s.block) % choices.length];
+    const ok = !!choice && this.s.goOut(outing.id, choice.id, drinks);
+    if (ok) this.take(`action:social:${outing.venue}`);
+    else this.note(this.s.planError);
     return ok;
   }
 
   // ---- conversations (Conversation) -------------------------------------------------------
   /** True when this person still has a topic to raise (otherwise there is only small talk). */
   hasTopic(npcId: string): boolean {
-    const done = this.s.storyFlags
-      .filter((flag) => flag.startsWith("dialogue:"))
-      .map((flag) => flag.slice("dialogue:".length));
-    return !!pickTopic(npcId, this.s.day, this.s.block, done);
+    return !!pickTopic(npcId, { ...this.s, pending: [] });
   }
   /** Talk to someone at the current location. Walks the dialogue nodes like a person would. */
   converse(npcId: string, style: Style): boolean {
@@ -582,13 +556,7 @@ export class Player {
     const npc = campaign().characters.find((c) => c.id === npcId);
     if (!npc || npc.location !== s.location || !isPresent(npcId, s.block)) return false;
     this.s.selectNpc(npcId);
-    const done = [
-      ...s.storyFlags
-        .filter((flag) => flag.startsWith("dialogue:"))
-        .map((flag) => flag.slice("dialogue:".length)),
-      ...s.pending.flatMap((p) => (p.dialogueTopic ? [p.dialogueTopic] : [])),
-    ];
-    const topic: Topic | undefined = pickTopic(npc.id, s.day, s.block, done);
+    const topic: Topic | undefined = pickTopic(npc.id, s);
     const generic = campaign().dialogue as Record<string, { text: string; choices: TalkChoice[] }>;
     const topicKey = topic ? `${npc.id}:${topic.id}` : "generic";
     if (topic) this.see(`topic:${topicKey}`);
@@ -618,17 +586,18 @@ export class Player {
           break;
         }
         const { meters, energy, cash } = splitEffects(choice.effects);
-        const dp = conversationDp(choice);
+        const helper = busyAfter(choice, npc.id);
         const queued = this.queueWithOverload((overload) => ({
           id: pendingId,
           kind: "dialogue",
-          timeCost: dp,
+          timeCost: 0,
+          helper,
           cashCost: cash || undefined,
           source: `Conversation with ${npc.name}${topic ? ` · ${topic.id}` : ""}`,
           text: choice.result ?? "Conversation completed.",
           effects: meters,
           worker: npc.id,
-          overload: dp > 0 && overload,
+          overload: !!helper && overload,
           dialogueTopic: topic ? topicKey : undefined,
           flag: choice.flag,
           favour: choice.favour,
@@ -679,7 +648,7 @@ export class Player {
             source: "Gossip",
             text: item.text,
             effects: {},
-            timeCost: 1,
+            timeCost: 0,
             worker: listener,
             overload,
             gossipId: item.id,
@@ -828,7 +797,7 @@ export class Player {
         overload,
         trust: choice.trust,
         pair: choice.pair,
-        timeCost: 1,
+        timeCost: 0,
         location: event.location,
       }));
       if (ok) {

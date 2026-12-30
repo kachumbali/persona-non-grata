@@ -1,0 +1,664 @@
+{
+  "silent": "{name} does not pick up. You can write a text instead.",
+  "away": "{name} is still out on a job for you, and does not pick up.",
+  "people": {
+    "anselm": {
+      "yes": "With pleasure. I will bring my speech. It is only eleven pages.",
+      "busy": "I am rehearsing the speech then. Could we say {when}?",
+      "place": "People should see us together. What about {place}?",
+      "no": "I am very busy with the speech. Perhaps we have a coffee first.",
+      "missed": "I waited for forty minutes. I read my speech to the waiter. He was moved, or tired.",
+      "table": {
+        "text": "Anselm has put his speech between the plates. “Page six is about me,” he says. “I mean, about young voices.”",
+        "choices": [
+          {
+            "id": "cut",
+            "label": "“It is good. Make it two pages.”",
+            "result": "Anselm crosses out nine pages. Then he asks you to sign the two that are left.",
+            "later": "“The speech has two pages now,” says Anselm. “The Minister’s office says that they understand it. I am not sure that this is good.”",
+            "trust": 1,
+            "effects": {
+              "confidence": 1
+            }
+          },
+          {
+            "id": "praise",
+            "label": "“I would like to hear page six.”",
+            "result": "He reads it aloud. Three other tables listen. One of them claps, and Anselm bows.",
+            "later": "“Do you remember page six?” asks Anselm. “I have written a page seven about how you liked it.”",
+            "trust": 4
+          }
+        ]
+      }
+    },
+    "pavel": {
+      "yes": "I will come. Please ask for the receipt before we order.",
+      "busy": "I am counting the chairs then. I could come {when}.",
+      "place": "That place has no paper receipts. I suggest {place}.",
+      "no": "The last principal invited me twice. I still have the bill. Let us start with a coffee.",
+      "missed": "You did not come. I have written a receipt for one empty chair."
+    },
+    "sola": {
+      "yes": "Yes, thank you. My queue can wait for one hour. It has practice.",
+      "busy": "I have the registry then. {when} is better.",
+      "place": "I would like to eat something that I can recognise. What about {place}?",
+      "no": "Thank you, but there is too much on my desk. A coffee is possible.",
+      "missed": "I closed the registry for you, and you did not come. Forty people have asked me why.",
+      "table": {
+        "text": "Sola has brought no papers. She puts one key on the table. “This is the drawer that is not on the list,” she says.",
+        "choices": [
+          {
+            "id": "open",
+            "label": "“What is in it?”",
+            "result": "“Everything that people asked us to lose,” she says. She has kept all of it, in order of date.",
+            "later": "“I looked in the drawer again,” says Sola. “Two people from the Ministry are very polite to me now.”",
+            "trust": 2,
+            "effects": {
+              "goodwill": 1
+            }
+          },
+          {
+            "id": "keep",
+            "label": "“Keep it. I do not need to know.”",
+            "result": "She puts the key away and orders dessert for both of you. You have passed some kind of test.",
+            "later": "“You did not ask about the drawer,” says Sola. “So I can tell you that it is nearly full.”",
+            "trust": 5
+          }
+        ]
+      }
+    },
+    "development": {
+      "yes": "I would love to. Can we talk about wells?",
+      "busy": "I am at a well then. Could we do it {when}?",
+      "place": "Who earns money when we eat there? I prefer {place}.",
+      "no": "I am not sure that we agree about wells. Let us have a coffee first.",
+      "missed": "I waited for you. I gave your lunch to somebody who was hungry. It was a good lunch.",
+      "table": {
+        "text": "Elise draws a well on the paper tablecloth. Then she draws the Minister, very small, next to it.",
+        "choices": [
+          {
+            "id": "beside",
+            "label": "“The Minister stands next to it. Not in front.”",
+            "result": "Elise writes your sentence on the tablecloth and takes the tablecloth home.",
+            "later": "“The tablecloth is on my wall now,” says Elise. “The village has asked for a copy.”",
+            "trust": 4
+          },
+          {
+            "id": "photo",
+            "label": "“One photo in front, and Capital pays for two wells.”",
+            "result": "She thinks about it. “Three wells,” she says. You shake hands over the salt.",
+            "later": "“Capital has asked what a well costs,” says Elise. “Nobody has ever asked me that before.”",
+            "trust": 1,
+            "effects": {
+              "confidence": 1
+            }
+          }
+        ]
+      }
+    },
+    "bianca": {
+      "yes": "I will be there. I will sit with my back to the wall.",
+      "busy": "I am inspecting the seven cars then. Come back to me {when}.",
+      "place": "I do not know the exits there. We meet at {place}.",
+      "no": "I eat in the Motor Pool. You can bring me a coffee there first.",
+      "missed": "I secured the place for you. For one hour. Nobody came in, and that includes you.",
+      "table": {
+        "text": "The Colonel moves the pepper and the salt. “This is the motorcade,” she says. “The olive is the goat.”",
+        "choices": [
+          {
+            "id": "goat",
+            "label": "“Why do we need the goat?”",
+            "result": "“A driver in this town stops for a goat, but not for a flag.” You cannot say that she is wrong.",
+            "later": "“I have tested the goat,” says the Colonel. “The traffic stopped. So did the goat.”",
+            "trust": 4
+          },
+          {
+            "id": "fewer",
+            "label": "“We only need four cars.”",
+            "result": "She eats three cars, one after the other. They were breadsticks. “Four,” she says.",
+            "later": "“Four cars,” says the Colonel. “Capital has thanked me for the money we save. I have told them that it was your idea.”",
+            "trust": -1,
+            "effects": {
+              "confidence": 2
+            }
+          }
+        ]
+      }
+    },
+    "ines": {
+      "yes": "Yes, please. Four hundred people know my name, and none of them asks me to lunch.",
+      "busy": "I cannot leave the queue then. {when} is possible.",
+      "place": "I smell of ink already, so please, no chandeliers. What about {place}?",
+      "no": "The queue is longer than my patience today. Maybe a coffee some time.",
+      "missed": "You did not come. I went back to the queue. They were very kind about it.",
+      "table": {
+        "text": "Ines puts her phone on the table with the screen down. It rings four times. She eats a little faster every time.",
+        "choices": [
+          {
+            "id": "listen",
+            "label": "“Tell me about the worst day.”",
+            "result": "She tells you about a man who applied for a visa for his boat. She laughs for the first time this week.",
+            "later": "“The man with the boat was there again,” says Ines. “The boat has a photo now. It is not smiling, so the photo is valid.”",
+            "trust": 4
+          },
+          {
+            "id": "queue",
+            "label": "“What would make the queue shorter?”",
+            "result": "“A second chair,” she says. You find one. The queue is thirty people shorter by the evening.",
+            "later": "“The second chair works,” says Ines. “Now the queue wants a second consul.”",
+            "trust": 2,
+            "effects": {
+              "goodwill": 1
+            }
+          }
+        ]
+      }
+    },
+    "press": {
+      "yes": "Yes! I will take a photo of the food. Nobody touches it before that.",
+      "busy": "I am filming the parrot then. What about {when}?",
+      "place": "The light is terrible there. Let us go to {place}.",
+      "no": "I only have time for a very short coffee. I can make it look like a long one.",
+      "missed": "I waited, and I posted a picture of your empty chair. It is our most popular post this year.",
+      "table": {
+        "text": "Lucien stands on his chair to take a picture of the plates. “Diplomacy is a hashtag,” he says from up there.",
+        "choices": [
+          {
+            "id": "post",
+            "label": "“Post it. But without me in it.”",
+            "result": "He posts the soup. Eleven hundred people like it. It is more than the Minister ever had.",
+            "later": "“The soup has its own followers now,” says Lucien. “They are asking what it thinks about the visit.”",
+            "trust": 2,
+            "effects": {
+              "goodwill": 1
+            }
+          },
+          {
+            "id": "off",
+            "label": "“Sit down and eat. No phone.”",
+            "result": "He sits down. After ten minutes he says that food also has a taste. He seems surprised.",
+            "later": "“I ate without a phone again,” says Lucien. “At home, and alone. Nobody can prove it.”",
+            "trust": 4
+          }
+        ]
+      }
+    },
+    "maxim": {
+      "yes": "Yes! I have made a checklist for it. Point one is hunger.",
+      "busy": "I am laminating then. I am free {when}.",
+      "place": "I do not know how to eat there. Can we go to {place}?",
+      "no": "I am not sure that I am allowed to. Can we practise with a coffee?",
+      "missed": "I waited until they closed. I have ticked “arrive” but not “lunch”.",
+      "table": {
+        "text": "Maxim has laminated the menu before you arrive. “Now you can wipe it,” he says. The waiter wants it back.",
+        "choices": [
+          {
+            "id": "career",
+            "label": "“What do you want to be one day?”",
+            "result": "“An ambassador,” says Maxim. “Or the person who has the keys.” You tell him that it is the same person.",
+            "later": "“I asked Pavel for the keys,” says Maxim. “He gave me one. We do not know what it opens.”",
+            "trust": 4
+          },
+          {
+            "id": "menu",
+            "label": "“Give the menu back.”",
+            "result": "He gives it back with a small speech. The waiter keeps it, because it is the first clean one.",
+            "later": "“They have asked me to do the other menus,” says Maxim. “I am now an exporter.”",
+            "trust": 2,
+            "effects": {
+              "goodwill": 1
+            }
+          }
+        ]
+      }
+    },
+    "ketu": {
+      "yes": "I will come. If the soup is bad, I will go into the kitchen.",
+      "busy": "I have a sauce on the fire then. Ask me again for {when}.",
+      "place": "They cook with powder there. We go to {place}.",
+      "no": "I cook for you every day. When you have finished a plate, we can have a coffee.",
+      "missed": "You did not come. I ate your fish. It was better than you deserve."
+    },
+    "protocol": {
+      "yes": "I accept. I will arrive four minutes late, as is correct.",
+      "busy": "That is not possible. The calendar allows {when}.",
+      "place": "A Director cannot be seen there. {place} is suitable.",
+      "no": "We have not been introduced for long enough. One coffee would be the correct first step.",
+      "missed": "You were not there. I have written it down. The form for this has two pages.",
+      "table": {
+        "text": "Director Ndao moves his fork one centimetre to the left. Then he looks at yours. He waits.",
+        "choices": [
+          {
+            "id": "fork",
+            "label": "Move your fork, too.",
+            "result": "“Thank you,” he says. He talks for an hour about a seating plan from 1987. It ended a border conflict.",
+            "later": "“I have told a colleague about your fork,” says the Director. “He did not believe me at first.”",
+            "trust": 5
+          },
+          {
+            "id": "forms",
+            "label": "“Which form do people always forget?”",
+            "result": "“The one that asks for the other forms,” he says. He draws it for you on a napkin, and stamps the napkin.",
+            "later": "“You have used the right form,” says the Director. “I had to read it twice. It was a pleasure.”",
+            "trust": 1,
+            "effects": {
+              "goodwill": 2
+            }
+          }
+        ]
+      }
+    },
+    "eu": {
+      "yes": "The Delegation is happy to accept. I will write the minutes.",
+      "busy": "We have a coordination meeting then. I propose {when}.",
+      "place": "I would like to propose an amendment: {place}.",
+      "no": "I think that we should coordinate first. Perhaps over a coffee.",
+      "missed": "The guest was present. The host was not. The minutes are already with all the member states.",
+      "table": {
+        "text": "Celeste Norren has printed an agenda for the meal. Point four is “dessert (to be confirmed)”.",
+        "choices": [
+          {
+            "id": "skip",
+            "label": "“Can we start with point four?”",
+            "result": "She looks at the agenda for a long time. Then she orders two chocolate cakes, and leaves it out of the minutes.",
+            "later": "“About our dessert,” says Celeste. “It does not appear in the minutes. I think about it often.”",
+            "trust": 4
+          },
+          {
+            "id": "team",
+            "label": "“Let us call it a Team Europe lunch.”",
+            "result": "She is so pleased that she sends a photo to Brussels. Brussels sends it to your Capital.",
+            "later": "“Our Team Europe lunch was a success,” says Celeste. “Four member states have asked why they were not hungry.”",
+            "trust": 1,
+            "effects": {
+              "confidence": 2
+            }
+          }
+        ]
+      }
+    },
+    "fixer": {
+      "yes": "Of course. I already knew that you would ask.",
+      "busy": "I am somewhere else then. Do not ask where. {when} is good.",
+      "place": "Too many honest people there. We meet at {place}.",
+      "no": "My friend, I do not know you well enough to be seen with you. First a coffee.",
+      "missed": "You did not come. That is fine. Now you owe me a lunch, and I have a good memory.",
+      "table": {
+        "text": "Marcel does not order. The food comes anyway. “They know what I like,” he says. “They also know what you like.”",
+        "choices": [
+          {
+            "id": "know",
+            "label": "“What else do they know?”",
+            "result": "He tells you who had lunch here yesterday, and who paid. You will never look at the customs office in the same way.",
+            "later": "“The people from yesterday have asked about you,” says Marcel. “I said that you are boring. You are welcome.”",
+            "trust": 3,
+            "effects": {
+              "goodwill": 1
+            }
+          },
+          {
+            "id": "pay",
+            "label": "Pay for everything, and ask for nothing.",
+            "result": "Marcel is worried. Nobody has ever done that. He calls you a dangerous person, and he means it kindly.",
+            "later": "“You still have not asked for anything,” says Marcel. “I do not sleep well.”",
+            "trust": 5
+          }
+        ]
+      }
+    },
+    "journalist": {
+      "yes": "Yes. You pay, I write. That is how it works.",
+      "busy": "I have a deadline then. Try {when}.",
+      "place": "The walls have no ears there. That is no use to me. {place}.",
+      "no": "I only have lunch with people who say something. Start with a coffee.",
+      "missed": "You did not come. It is a short story, but I have found a place for it on page two."
+    },
+    "golf": {
+      "yes": "I would be delighted. It will be a short lunch. Two hours, or three.",
+      "busy": "I am on the ninth green then. My caddie says {when}.",
+      "place": "A Minister needs a proper table. {place} knows me.",
+      "no": "My secretary says that I am not available. My caddie says that I am, but only for a coffee.",
+      "missed": "I waited, and then I played nine holes without you. I won. It was not the same.",
+      "table": {
+        "text": "Minister Bako puts a golf ball on the table. It rolls slowly to your side. “In politics,” he says, “the table is never flat.”",
+        "choices": [
+          {
+            "id": "roll",
+            "label": "Roll it back.",
+            "result": "It takes ten minutes, and it is the most serious game of your life. He lets you win once.",
+            "later": "“I have told the President about our table,” says Minister Bako. “We now play in the cabinet.”",
+            "trust": 5
+          },
+          {
+            "id": "visit",
+            "label": "“When do we visit your voters?”",
+            "result": "He stops the ball with one finger. “Before the port,” he says. “Then everybody is happy, and I am first.”",
+            "later": "“My voters have asked about you,” says Minister Bako. “They hope that you bring a road.”",
+            "trust": 1,
+            "effects": {
+              "goodwill": 2
+            }
+          }
+        ]
+      }
+    },
+    "un": {
+      "yes": "With pleasure. It is nice to eat with only one agency.",
+      "busy": "Six agencies want to see me then. Is {when} possible?",
+      "place": "I sign reports about places like that. Can we meet at {place}?",
+      "no": "I must be careful who I eat with this week. But everybody can have a coffee.",
+      "missed": "I waited for you. Two agencies saw it and offered to coordinate my lunch.",
+      "table": {
+        "text": "Dr Chen takes off her badge and puts it into her bag. “For one hour,” she says, “I have no mandate.”",
+        "choices": [
+          {
+            "id": "rest",
+            "label": "Talk about anything but work.",
+            "result": "She tells you about her garden. She has six tomatoes. She has not given any of them a logo.",
+            "later": "“The tomatoes are red,” says Dr Chen. “I ate one alone. I did not consult anybody.”",
+            "trust": 5
+          },
+          {
+            "id": "logo",
+            "label": "“Whose logo comes first?”",
+            "result": "She draws a circle. “In a circle nobody is first,” she says. You have just solved a problem from 1998.",
+            "later": "“They have accepted the circle,” says Dr Chen. “Now they are fighting about the top of it.”",
+            "trust": 2,
+            "effects": {
+              "goodwill": 1
+            }
+          }
+        ]
+      }
+    },
+    "amb-valdoria": {
+      "yes": "A pleasure. I will reserve a chair for each of us.",
+      "busy": "I am timing a speech then. Let us say {when}.",
+      "place": "One does not take an ambassador there. {place}, perhaps?",
+      "no": "We have not met often enough. Let us begin with a coffee.",
+      "missed": "Your chair was empty, and I had to move it. An empty chair says a lot about a country.",
+      "table": {
+        "text": "Ambassador Velen puts a small clock next to her glass. “Toasts are ninety seconds,” she says. “Yours starts now.”",
+        "choices": [
+          {
+            "id": "toast",
+            "label": "Raise your glass to Valdoria.",
+            "result": "You need eighty-eight seconds. She writes the number down. It is a record for a guest.",
+            "later": "“Eighty-eight seconds,” says Ambassador Velen. “I have told the others. They are practising.”",
+            "trust": 5
+          },
+          {
+            "id": "clock",
+            "label": "“What happens if somebody talks too long?”",
+            "result": "“The band starts to play,” she says. You ask for the phone number of the band. Capital will want it, too.",
+            "later": "“Your Capital has booked the band,” says Ambassador Velen. “For whose speech, I wonder?”",
+            "trust": 2,
+            "effects": {
+              "confidence": 1
+            }
+          }
+        ]
+      }
+    },
+    "amb-asteria": {
+      "yes": "Yes. I hope that they have enough cups.",
+      "busy": "They are painting my dining room then. What about {when}?",
+      "place": "I cannot count the cups there. They have chandeliers. {place}?",
+      "no": "I invite you to a coffee first. It has one agenda item.",
+      "missed": "I was there, and you were not. That is one cup too many.",
+      "table": {
+        "text": "Niko Arden has counted the cups on every table. “Thirty-one,” he says. “There should be thirty-two.”",
+        "choices": [
+          {
+            "id": "find",
+            "label": "Look for the missing cup.",
+            "result": "You find it under a plant. He thanks you in the name of Denmark. It sounds official.",
+            "later": "“There are thirty-two cups again,” says Niko Arden. “I sleep better. I wanted you to know.”",
+            "trust": 5
+          },
+          {
+            "id": "vote",
+            "label": "“How will Denmark vote on the footnote?”",
+            "result": "“For it,” he says, “if somebody reads it aloud.” You promise to do that. Capital is grateful.",
+            "later": "“You read the footnote very well,” says Niko Arden. “I nearly understood it.”",
+            "trust": 1,
+            "effects": {
+              "confidence": 2
+            }
+          }
+        ]
+      }
+    },
+    "port-officer": {
+      "yes": "Yes, if we leave no rubbish.",
+      "busy": "I have an inspection then. I can come {when}.",
+      "place": "That is not a place for an inspector. I know a better one: {place}.",
+      "no": "I do not eat with people who only want a photo. We can have a coffee and talk.",
+      "missed": "I waited for you. Then I inspected the kitchen. They are closed now.",
+      "table": {
+        "text": "Mira Sene looks under the table before she sits down. “Habit,” she says. “You would not believe what is under tables.”",
+        "choices": [
+          {
+            "id": "crews",
+            "label": "“How are the people who clean the port?”",
+            "result": "She talks about the crews, one by one, with all their names. Nobody from an embassy has ever asked.",
+            "later": "“I told the crews that you asked about them,” says Mira Sene. “They want to know if you are ill.”",
+            "trust": 5
+          },
+          {
+            "id": "bins",
+            "label": "“Which photo would you like to see?”",
+            "result": "“An empty bin,” she says. “It means that somebody has emptied it.” You write that down for the Minister.",
+            "later": "“I have seen the photo of the empty bin,” says Mira Sene. “It is on the wall in my office. It is art.”",
+            "trust": 2,
+            "effects": {
+              "goodwill": 1
+            }
+          }
+        ]
+      }
+    },
+    "bar-insurer": {
+      "yes": "Gladly. A lunch is a small risk. I have checked.",
+      "busy": "A ship is late then, and so am I. {when}?",
+      "place": "I know what happens there at night. Better {place}.",
+      "no": "I do not know your risks yet. A coffee is cheap enough to try.",
+      "missed": "You did not come. I had no insurance against that. I have now.",
+      "table": {
+        "text": "Sofia da Costa has two names on a card: an insurer and a musician. “One chair,” she says. “Who gets it?”",
+        "choices": [
+          {
+            "id": "music",
+            "label": "“The musician.”",
+            "result": "“Good,” she says. “The insurer would talk about the musician’s piano all night.”",
+            "later": "“The musician came,” says Sofia da Costa. “The insurer stood outside and listened. He cried a little.”",
+            "trust": 4
+          },
+          {
+            "id": "insurer",
+            "label": "“The insurer. Then ask him about our port.”",
+            "result": "She writes your question on the back of the card. The answer is one page long, and it is yes.",
+            "later": "“The insurer sends you his regards,” says Sofia da Costa. “He has never done that. He charged me for it.”",
+            "trust": 1,
+            "effects": {
+              "goodwill": 2
+            }
+          }
+        ]
+      }
+    },
+    "un-coordinator": {
+      "yes": "Yes, please. I have been looking for bins since six.",
+      "busy": "I am at customs then. They say {when}.",
+      "place": "We could buy forty bins for that money. {place}?",
+      "no": "I should not go to lunch before the bins arrive. A coffee is possible.",
+      "missed": "I waited for you like I wait for the bins. The report says that you arrived.",
+      "table": {
+        "text": "Idra Venn shows you two lists. In one, four hundred bins have arrived. In the other, there is one bin.",
+        "choices": [
+          {
+            "id": "one",
+            "label": "“Tell me about the one bin.”",
+            "result": "It is blue. He visits it on Fridays. He shows you a photo, and he is nearly smiling.",
+            "later": "“The bin has a lid now,” says Idra Venn. “Customs found it. We had a small party.”",
+            "trust": 5
+          },
+          {
+            "id": "lists",
+            "label": "“Which list does my Capital read?”",
+            "result": "“The long one,” he says. You send Capital the short one. They are shocked, and they thank you.",
+            "later": "“Your Capital has called me about the bins,” says Idra Venn. “It was the first call in two years.”",
+            "trust": 2,
+            "effects": {
+              "confidence": 1
+            }
+          }
+        ]
+      }
+    },
+    "eu-germany": {
+      "yes": "I accept. I will send you a confirmation of my confirmation.",
+      "busy": "That is in my calendar as “paperwork”. {when} is in it as “free”.",
+      "place": "I have read the rules for expenses. {place} is within them.",
+      "no": "I suggest that we start with a coffee. There is a form, but it is short.",
+      "missed": "You were not there. I have used the stopwatch. It was fifty-one minutes.",
+      "table": {
+        "text": "Klaus Weber folds his napkin into three equal parts. “Henri folds his into a swan,” he says. He sounds sad.",
+        "choices": [
+          {
+            "id": "swan",
+            "label": "“Do you miss the swans?”",
+            "result": "He says nothing for a while. Then he shows you, under the table, that he can do it, too.",
+            "later": "“I sent Henri a swan,” says Klaus Weber. “With a cover letter. He has not signed for it yet.”",
+            "trust": 5
+          },
+          {
+            "id": "template",
+            "label": "“Can I use your template for the logo?”",
+            "result": "His face lights up. Nobody has ever asked. The joint logo is ready a week early, and Capital notices.",
+            "later": "“You used my template,” says Klaus Weber. “In the right version. I have told my family.”",
+            "trust": 1,
+            "effects": {
+              "confidence": 2
+            }
+          }
+        ]
+      }
+    },
+    "eu-france": {
+      "yes": "But of course. A meal without me is only food.",
+      "busy": "I am in a fight with a printer then. {when}, if I win.",
+      "place": "My poor friend, no. We eat at {place}.",
+      "no": "A lunch is a serious thing. Let us find out over a coffee if we are ready.",
+      "missed": "You did not come. I ate for two. France never leaves a table unhappy.",
+      "table": {
+        "text": "Henri de Valois sends the wine back. Then he sends the glass back. Then he folds his napkin into a swan.",
+        "choices": [
+          {
+            "id": "klaus",
+            "label": "“Klaus still has one of your swans.”",
+            "result": "He looks out of the window. “He kept it?” he asks. He orders dessert for the first time in a year.",
+            "later": "“Klaus has sent me a swan,” says Henri de Valois. “It is a very correct swan. I have put it next to my bed.”",
+            "trust": 5
+          },
+          {
+            "id": "sign",
+            "label": "“France can sign first, if France signs today.”",
+            "result": "He signs on the table, between the cheese and the coffee. Capital has waited for this for a month.",
+            "later": "“I signed first,” says Henri de Valois. “I think about it every morning. It is a good way to wake up.”",
+            "trust": 0,
+            "effects": {
+              "confidence": 2
+            }
+          }
+        ]
+      }
+    },
+    "eu-malta": {
+      "yes": "Yes! And I also accept for Cyprus and Luxembourg.",
+      "busy": "I am three countries then. {when} I am only one.",
+      "place": "Small missions have small budgets. {place}?",
+      "no": "I have to ask the other two. For a coffee I can decide alone.",
+      "missed": "You did not come. Three countries were disappointed at the same time.",
+      "table": {
+        "text": "Tanya Farrugia orders for one person. Then she orders for Cyprus. Then she looks at the cake for Luxembourg.",
+        "choices": [
+          {
+            "id": "order",
+            "label": "Order for Luxembourg, too.",
+            "result": "The table is full, and she eats everything. She says that she has a mandate for it.",
+            "later": "“Luxembourg thanks you for the cake,” says Tanya Farrugia. “It has asked if there are more meetings like that.”",
+            "trust": 5
+          },
+          {
+            "id": "voice",
+            "label": "“What do small countries want to say?”",
+            "result": "“That we are here,” she says, and taps it on the table. It is a good rhythm. You put it into your next speech.",
+            "later": "“They tapped my rhythm in the meeting,” says Tanya Farrugia. “All of them. The big ones were a little late.”",
+            "trust": 2,
+            "effects": {
+              "goodwill": 1
+            }
+          }
+        ]
+      }
+    },
+    "eu-sweden": {
+      "yes": "Gladly. I will bring a pencil. It is strictly informal.",
+      "busy": "I play cards then. Strictly informally. {when} is free.",
+      "place": "Too much gold for a Tuesday. Let us go to {place}.",
+      "no": "I would like to see you at one meeting first. Or at one coffee.",
+      "missed": "You were absent. I have made a small note with my pencil. It is quite dark.",
+      "table": {
+        "text": "Lars Lindqvist puts a pack of cards on the table. “This is not a game,” he says. “It is an informal exchange.”",
+        "choices": [
+          {
+            "id": "play",
+            "label": "Play.",
+            "result": "You lose four times. He is so happy that he tells you what the other missions said about you. It is mostly nice.",
+            "later": "“The others want to play against you, too,” says Lars Lindqvist. “I told them how badly you play.”",
+            "trust": 5
+          },
+          {
+            "id": "list",
+            "label": "“Who is always absent?”",
+            "result": "He shows you his list. You are on it twice. You promise to come, and he takes out his rubber.",
+            "later": "“You are not on the list any more,” says Lars Lindqvist. “It took a whole rubber.”",
+            "trust": 2,
+            "effects": {
+              "confidence": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "again": {
+    "text": "You both know the menu now. {name} looks at you over it and waits. What do you talk about?",
+    "coffee": "{name} holds the cup with both hands and looks at you. What do you talk about?",
+    "choices": [
+      {
+        "id": "them",
+        "label": "Ask how {name} is",
+        "result": "It takes a while, and then there is a lot to say. Nobody looks at the clock.",
+        "trust": 1
+      },
+      {
+        "id": "work",
+        "label": "Talk about work",
+        "result": "You talk about the visit until it is time to go. It is useful. It is not a party.",
+        "trust": -1,
+        "work": true,
+        "effects": {
+          "confidence": 1
+        }
+      },
+      {
+        "id": "quiet",
+        "label": "Say nothing and enjoy the break",
+        "result": "You say very little, and it is not strange at all.",
+        "composure": 6
+      }
+    ]
+  }
+}

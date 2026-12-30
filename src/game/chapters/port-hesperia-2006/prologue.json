@@ -1,0 +1,129 @@
+{
+  "steps": [
+    {
+      "id": "call",
+      "picture": "bedroom",
+      "where": "Capital, five in the morning",
+      "things": ["phone"],
+      "lines": [
+        "The phone rings. “This is the Ministry,” says a voice. “Our Ambassador in Port Hesperia is gone. The Ambassador went out for some fresh air. That was nine days ago.”",
+        "“Every evening at seven somebody calls the embassy and wants to talk to the cat. So we are not worried. But somebody has to run the embassy now, and we have chosen you.”"
+      ],
+      "answers": [
+        {
+          "say": "“When do I leave?”",
+          "then": "“In forty minutes,” says the voice. “The car in front of your house has been waiting since four.”"
+        },
+        {
+          "say": "“Why me?”",
+          "then": "“You picked up the phone,” says the voice. “The car in front of your house has been waiting since four.”"
+        }
+      ]
+    },
+    {
+      "id": "plane",
+      "picture": "airfield",
+      "where": "The airport, forty minutes later",
+      "things": ["suitcase"],
+      "lines": [
+        "The Minister has taken the government’s plane. She is at a conference about saving fuel. So you fly with the post plane.",
+        "The other passengers are eleven goats. They are a present from our government to Ombrazia. All of them have diplomatic passports. Yours is not ready yet."
+      ],
+      "next": "Get on the plane"
+    },
+    {
+      "id": "folder",
+      "picture": "cabin",
+      "where": "Somewhere over the sea",
+      "things": ["pages"],
+      "lines": [
+        "Everything you need to know about your new job is in one folder. It has three pages. You open it.",
+        "A goat looks at the folder, too. Then it starts to eat it. You can save only one page."
+      ],
+      "answers": [
+        {
+          "say": "Save the page about the money",
+          "then": "On the back of the page there is a cheque for the embassy. The goat has eaten one corner of it, but not the number.",
+          "got": "ƒ600 more for the embassy",
+          "effect": { "funds": 600 }
+        },
+        {
+          "say": "Save the page about the people",
+          "then": "“Director Ndao at the Foreign Ministry likes complete forms,” it says. “He does not like surprises.” Now you know what to say to him.",
+          "got": "Director Ndao will like you a little more",
+          "effect": { "trust": { "protocol": 8 } }
+        },
+        {
+          "say": "Save the page with the rules",
+          "then": "The Ministry has forty rules. Rule one says: “Never lose the folder.” You decide to write to the Ministry only about rule two.",
+          "got": "HQ +4",
+          "effect": { "confidence": 4 }
+        }
+      ]
+    },
+    {
+      "id": "orders",
+      "picture": "cabin",
+      "where": "A little later, over the same sea",
+      "things": ["phone"],
+      "lines": [
+        "The pilot gives you a phone. It is the Ministry again. “We forgot something. Our Minister visits Port Hesperia on Day 15. Before that, on the evening of Day 3, her adviser comes and checks everything.”",
+        "“And please do not tell anybody that the Ambassador is gone. The Ambassador is only away.”"
+      ],
+      "next": "“Only away. I understand.”"
+    },
+    {
+      "id": "storm",
+      "picture": "storm",
+      "where": "Ten minutes before the landing",
+      "things": ["permit"],
+      "lines": [
+        "The plane shakes, and the goats are very quiet. The pilot turns around to you. You would like him to look out of the front window.",
+        "“The airport says that we have no landing permit!” he shouts. “What do I tell them?”"
+      ],
+      "answers": [
+        {
+          "say": "“Tell them that we are a ship.”",
+          "then": "“Ships go to the harbour,” says the airport. The pilot looks at the harbour, but there are real ships in it. So he lands on the golf course next to it. The whole airport is still laughing.",
+          "got": "Host +3",
+          "effect": { "goodwill": 3 }
+        },
+        {
+          "say": "“Tell them about our eleven diplomats.”",
+          "then": "“May we speak to one of them?” asks the airport. The pilot holds the phone in front of a goat. The airport says sorry to the goat, but the runway is busy now. So you land on the golf course.",
+          "got": "HQ +3",
+          "effect": { "confidence": 3 }
+        },
+        {
+          "say": "“Tell them nothing. Just land.”",
+          "then": "The pilot has waited for this sentence all his life. He takes the golf course, because it is nearer. You arrive half an hour early and well rested.",
+          "got": "More energy, but Host −2",
+          "effect": { "goodwill": -2, "energy": 15 }
+        }
+      ]
+    },
+    {
+      "id": "golf",
+      "picture": "golf",
+      "where": "Port Hesperia, the golf course",
+      "things": ["golf", "goat"],
+      "lines": [
+        "The plane stops at hole nine. A man in a white cap takes the little flag out of the hole. Then he waits politely until eleven goats have walked past him.",
+        "“You are in my way,” he says to you. Later somebody tells you that he is the Deputy Foreign Minister."
+      ],
+      "next": "Say good morning to him"
+    },
+    {
+      "id": "arrival",
+      "picture": "golf",
+      "where": "Hole nine",
+      "secretary": true,
+      "lines": [
+        "Between the goats stands somebody with two phones and a sign. Your name is on the sign, and it is almost right.",
+        "“Welcome! I am {name}, your secretary. I know what has to be ready, and when, and who is angry about it. Ask me whenever you do not know what to do.”",
+        "“The car is over there. Your team is already waiting in your office.”"
+      ],
+      "next": "Go to the embassy"
+    }
+  ]
+}

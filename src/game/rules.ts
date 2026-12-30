@@ -285,6 +285,8 @@ export interface PendingDecision {
   timeCost?: number | undefined;
   cashCost?: number | undefined;
   guestTime?: number | undefined;
+  /** The colleague who has work to do after a conversation; it takes one of their points. */
+  helper?: string | undefined;
   overload?: boolean | undefined;
   /** A conversation reply that prepares a mission step. */
   groundwork?: { task: string; step: string } | undefined;
@@ -293,6 +295,8 @@ export interface PendingDecision {
   venue?: string | undefined;
   /** The authored reply included in this social outing, validated against the chapter pack. */
   socialScene?: { scene: string; choice: string } | undefined;
+  /** The arranged meal that this was, by its number. It has happened and cannot be taken back. */
+  outing?: number | undefined;
   remainingBlocks?: number | undefined;
   special?: "supplement" | undefined;
   formal?: boolean | undefined;
@@ -319,6 +323,10 @@ export interface PendingDecision {
   examAnswers?: { question: string; answer: number }[] | undefined;
   /** The answer to a crisis: the stakes to save, one of them optionally by favour. */
   crisis?: { id: string; saved: string[]; favour?: string | undefined } | undefined;
+  /** A colleague is on the way to this job of the team; its result is a scene (team.ts). */
+  job?: string | undefined;
+  /** The player has already done this: it only takes time. */
+  done?: boolean | undefined;
 }
 export interface StoryChoice extends ChoiceGate {
   id: string;

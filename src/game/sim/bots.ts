@@ -289,6 +289,7 @@ export const socialiser: Bot = {
   plan: (p) => {
     const s = p.s;
     p.skipPress();
+    p.keepAppointment(true);
     answerForTheStaff(p);
     if (p.s.day >= 5) missionWork(p, { suitable: true, max: 2, self: true });
     p.handleDemarche("eu");
@@ -338,6 +339,7 @@ export const reckless: Bot = {
   plan: (p) => {
     const s = p.s;
     p.skipPress();
+    p.keepAppointment(true);
     answerAtRandom(p);
     p.handleDemarche("reckless");
     // Nobody repeats a topic, so it starts at the ministry and moves on to whoever still has one.

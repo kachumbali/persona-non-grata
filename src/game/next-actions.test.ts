@@ -109,7 +109,7 @@ describe("next actions", () => {
   it("offers company in a quiet evening before going home", () => {
     at(3, 3, { handled: allRead(), missionSteps: emptyProgress() });
     const list = nextActions(useGame.getState(), chapter);
-    const dinner = list.findIndex((a) => a.target.kind === "social");
+    const dinner = list.findIndex((a) => a.target.kind === "invite");
     const end = list.findIndex((a) => a.id === "end-block");
     expect(list.some((a) => a.id.startsWith("talk-"))).toBe(true);
     expect(dinner).toBeGreaterThanOrEqual(0);
@@ -119,12 +119,24 @@ describe("next actions", () => {
   it("offers dinner once, first to someone with a scene of their own", () => {
     at(3, 3, { handled: allRead() });
     const dinner = () =>
-      nextActions(useGame.getState(), chapter).find((a) => a.target.kind === "social");
+      nextActions(useGame.getState(), chapter).find((a) => a.target.kind === "invite");
     const first = dinner()!.target;
-    if (first.kind !== "social") throw new Error("not a dinner");
+    if (first.kind !== "invite") throw new Error("not a dinner");
     expect(chapter.hospitality.map((s) => s.guest)).toContain(first.guest);
     useGame.setState({ pending: [{ ...busy(1), kind: "social" }] });
     expect(dinner()).toBeUndefined();
+  });
+
+  it("puts a guest who waits at a table first, and an open suggestion on the list", () => {
+    const outing = {
+      ...{ id: 1, guest: "sola", venue: "local", day: 3, block: 1 },
+      ...{ by: "call" as const, state: "agreed" as const, reply: "Yes." },
+    };
+    at(3, 1, { handled: allRead(), outings: [outing] });
+    const meal = nextActions(useGame.getState(), chapter).find((a) => a.target.kind === "meal");
+    expect(meal?.title).toBe("Meet Sola for lunch at Auntie’s Courtyard");
+    at(3, 1, { handled: allRead(), outings: [{ ...outing, block: 3, state: "offer" }] });
+    expect(nextActions(useGame.getState(), chapter).map((a) => a.title)).toContain("Answer Sola");
   });
 
   it("suggests only people who are in and still have a topic", () => {

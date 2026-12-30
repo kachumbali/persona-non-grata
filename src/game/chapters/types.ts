@@ -2,6 +2,7 @@ import type { Aftermath } from "../aftermath";
 import type { Invitation } from "../calendar";
 import type { ChoiceGate } from "../character";
 import type { Topic } from "../dialogues";
+import type { DispatchPack, Place } from "../dispatch/types";
 import type { Clipping } from "../press";
 import type { Action, Effects, Email, MeterKey, Meters, StoryChoice, StoryEvent } from "../rules";
 
@@ -286,6 +287,48 @@ export interface CampaignVenue {
   setting: string;
   cost: number;
   description: string;
+  /** Who can be taken there: colleagues only, or only people from outside the embassy. */
+  guests?: "staff" | "outside";
+  /** People who must not be seen there, by id. */
+  notFor?: string[];
+  open: PlaceBlock[];
+  /** The place on the town map that it belongs to, if it can be visited anyway. */
+  location?: string;
+  /** Its sign on the town map and its picture. */
+  view: Omit<Place, "name">;
+}
+export interface InviteLines {
+  yes: string;
+  /** No time then: `{when}` is the time they suggest. */
+  busy: string;
+  /** They do not like the place: `{place}` is the one they suggest. */
+  place: string;
+  /** They do not trust the player enough. */
+  no: string;
+  /** The player did not come. */
+  missed: string;
+  /** The first meal together; who has a scene in hospitality.json does not need one. */
+  table?: { text: string; choices: TableChoice[] };
+}
+export interface TableChoice {
+  id: string;
+  label: string;
+  result: string;
+  trust?: number;
+  effects?: Effects;
+  composure?: number;
+  /** It is about work: colleagues do not like that at dinner. */
+  work?: boolean;
+  /** What the guest says about it at the next meal. */
+  later?: string;
+}
+export interface InviteData {
+  /** Nobody answers the call; the guest is out on a job. */
+  silent: string;
+  away: string;
+  people: Record<string, InviteLines>;
+  /** Every other meal, and a coffee. */
+  again: { text: string; coffee: string; choices: TableChoice[] };
 }
 export interface HospitalityChoice {
   id: string;
@@ -361,11 +404,10 @@ export interface PostingBriefingData {
 /** When a first-day tip is of use; the conditions are in tips.ts. */
 export const TIP_MOMENTS = ["town", "office", "planned", "away", "midday", "afternoon"] as const;
 export type TipMoment = (typeof TIP_MOMENTS)[number];
-/** One sentence from a colleague on the first day. */
+/** One thing the secretary explains on the first day. */
 export interface BriefingTip {
   id: string;
   when: TipMoment;
-  npc: string;
   text: string;
 }
 export interface ConversationPayoff {
@@ -439,6 +481,8 @@ export interface ChapterPack {
   manifest: ChapterManifest;
   campaign: Campaign;
   hospitality: HospitalityScene[];
+  /** What people answer when the player invites them, and what happens at the table. */
+  invites?: InviteData;
   dialogues: Record<string, Topic[]>;
   emails: Email[];
   invitations: Invitation[];
@@ -456,4 +500,86 @@ export interface ChapterPack {
   aftermaths?: Aftermath[];
   /** Small talk for a character with no new topic, by character id. */
   idle?: Record<string, { warm: string; cool: string }>;
+  /** The jobs the team is sent to (src/game/team.ts); a chapter without them leaves these out. */
+  dispatch?: DispatchPack;
+  secretary?: SecretaryData;
+  prologue?: PrologueData;
+  cables?: CableData;
+}
+
+/** The player's secretary: one of two people, chosen at random when a posting starts. */
+export interface SecretaryPerson {
+  id: string;
+  name: string;
+  gender: "female" | "male";
+  portrait: string;
+  /** Used when the player has chosen the same portrait. */
+  spare: string;
+}
+/** Every screen the secretary has something to say about. */
+export const SCREENS = [
+  "town",
+  "embassy",
+  "ministry",
+  "un",
+  "eu",
+  "golf",
+  "pressclub",
+  "bar",
+  "pc-mail",
+  "pc-team",
+  "pc-tasks",
+  "pc-agenda",
+  "pc-watch",
+  "pc-demarches",
+  "pc-cable",
+  "fax",
+  "phone",
+  "press",
+] as const;
+export type ScreenId = (typeof SCREENS)[number];
+
+export interface SecretaryData {
+  people: SecretaryPerson[];
+  notes: Record<ScreenId, string>;
+  /** How the morning meeting begins, by day; `later` for all the others. */
+  meeting: Record<string, string>;
+  invite: string;
+  call: { text: string; send: string; look: string; leave: string };
+  texts: Record<SecretaryText, string>;
+}
+export type SecretaryText = "faxes" | "open" | "newJob" | "talks" | "cable" | "lapsed" | "found";
+
+/** What a choice on the plane changes before the first morning. */
+export interface PrologueEffect {
+  funds?: number;
+  confidence?: number;
+  goodwill?: number;
+  energy?: number;
+  trust?: Record<string, number>;
+}
+export const PROLOGUE_PICTURES = ["bedroom", "airfield", "cabin", "storm", "golf"] as const;
+export interface PrologueStep {
+  id: string;
+  picture: (typeof PROLOGUE_PICTURES)[number];
+  where: string;
+  things?: string[];
+  /** The secretary stands in the picture; `{name}` is their name. */
+  secretary?: boolean;
+  lines: string[];
+  /** Either a button that goes on, or answers with what follows from them. */
+  next?: string;
+  answers?: { say: string; then: string; got?: string; effect?: PrologueEffect }[];
+}
+export interface PrologueData {
+  steps: PrologueStep[];
+}
+
+/** The evening cable: how each job sounds when the player makes it sound better. */
+export interface CableData {
+  shine: Record<string, string>;
+  /** For everything else; `{title}` is what it was. */
+  other: string;
+  quiet: { title: string; plain: string; shine: string };
+  replies: { plain: string[]; shine: string[] };
 }

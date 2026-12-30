@@ -31,13 +31,13 @@ it("lets Personnel fill in a file that can be sent at once", () => {
   }
 });
 it("keeps the current topic and its result visible after a reply is queued", () => {
-  useGame.setState({ selectedNpc: "anselm", day: 1, block: 0 });
+  useGame.setState({ selectedNpc: "anselm", day: 3, block: 0 });
   render(<Conversation />);
   fireEvent.click(screen.getByRole("button", { name: /Who is the promising young voice/ }));
   fireEvent.click(screen.getByRole("button", { name: /I'll quote you at the reception/ }));
   const confirm = screen.queryByRole("button", { name: "Yes, assign" });
   if (confirm) fireEvent.click(confirm);
-  expect(screen.getByRole("status")).toHaveTextContent("1 DP committed");
+  expect(screen.getByRole("status")).toHaveTextContent("end of this part of the day");
   expect(screen.getByRole("status")).toHaveTextContent("Anselm glows");
   expect(screen.getByRole("dialog", { name: /Anselm/ })).toBeInTheDocument();
 });

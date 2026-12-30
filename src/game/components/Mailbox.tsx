@@ -1,3 +1,4 @@
+import { Refusal } from "./Refusal";
 import { eligible, gateLabel, withInterpreter } from "../character";
 import { InterpreterSelect } from "./InterpreterSelect";
 import { computeStats } from "../rules";
@@ -182,11 +183,7 @@ export function Mailbox({
                     </span>
                   </div>
                 )}
-                {g.planError && (
-                  <p role="alert" className="mt-2 text-sm text-destructive">
-                    {g.planError}
-                  </p>
-                )}
+                {g.planError && <Refusal>{g.planError}</Refusal>}
               </div>
             </article>
           ) : (

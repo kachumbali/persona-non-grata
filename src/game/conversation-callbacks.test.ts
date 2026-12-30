@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { conversationDp, splitEffects, topicsFor } from "./dialogues";
+import { busyAfter, splitEffects, topicsFor } from "./dialogues";
 import {
   campaign,
   emails,
@@ -112,7 +112,8 @@ describe("remembered conversation choices", () => {
       useGame.getState().queue({
         id: "conversation-anselm-ghostwriter",
         kind: "dialogue",
-        timeCost: conversationDp(choice),
+        timeCost: 0,
+        helper: busyAfter(choice, "anselm"),
         cashCost: cash || undefined,
         source: "Conversation with Anselm",
         text: choice.result!,

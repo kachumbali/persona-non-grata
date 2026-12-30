@@ -1424,6 +1424,21 @@
     }
   },
   {
+    "flag": "mira-truck",
+    "days": 2,
+    "source": "The glove",
+    "text": "Mira still has your name on her glove. She has told the crews that one embassy asked what they need. They now wave at your car.",
+    "effects": { "goodwill": 1 },
+    "trust": { "port-officer": 2 }
+  },
+  {
+    "flag": "mira-lighthouse",
+    "days": 2,
+    "source": "The lighthouse",
+    "text": "Mira has told the ministry about your lighthouse. Director Ndao asks in writing when it opens. Capital is proud that somebody asked.",
+    "effects": { "confidence": 1 }
+  },
+  {
     "flag": "mira-logo",
     "days": 2,
     "source": "The logo",

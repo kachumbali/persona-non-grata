@@ -8,8 +8,8 @@ import { activeCrisis, blockEvent } from "./crisis";
 import type { ChapterPack } from "./chapters";
 import type { MissionStep } from "./chapters/types";
 import { demarches, statusOf, tick } from "./demarche";
-import { doneTopics, pickTopic } from "./dialogues";
-import { money, playerCapacity, playerTime } from "./economy";
+import { pickTopic } from "./dialogues";
+import { firstName, money, playerCapacity, playerTime } from "./economy";
 import { firstDayChecklist } from "./first-hour";
 import { arrivalParts, countNoun, waitingItems, type Waiting } from "./inbox";
 import { nextStep, stepContext, stepLabel, stepsOf, stepStatus } from "./mission";
@@ -22,8 +22,31 @@ import {
   type PendingDecision,
   type StoryEvent,
 } from "./rules";
-import { isPresent, peopleAt } from "./presence";
-import { checkQueue, TRAVEL_DP, type GameState } from "./store";
+import {
+  aMeal,
+  atVenue,
+  contacts,
+  mealName,
+  outingNow,
+  outingTime,
+  timesFor,
+  trustNeeded,
+  whenText,
+} from "./invites";
+import { isPresent } from "./presence";
+import { canWriteCable, checkQueue, TRAVEL_DP, type GameState } from "./store";
+import {
+  CABLE_DP,
+  FAX_DP,
+  faxes,
+  free,
+  JOB_DP,
+  meetingOpen,
+  openJobs,
+  peopleHere,
+  talks,
+  teamPack,
+} from "./team";
 
 export type ActionTarget =
   | { kind: "event" }
@@ -33,10 +56,15 @@ export type ActionTarget =
   | { kind: "phone-diary" }
   | { kind: "demarches" }
   | { kind: "tasks"; task: string; worker: string }
-  | { kind: "social"; guest: string; venue: string }
+  | { kind: "invite"; guest?: string }
+  | { kind: "meal"; outing: number }
   | { kind: "travel"; location: string }
   | { kind: "place" }
   | { kind: "talk"; npc: string }
+  | { kind: "meeting" }
+  | { kind: "job"; job: string }
+  | { kind: "cable" }
+  | { kind: "evening"; index: number }
   | { kind: "end-block" };
 
 export interface NextAction {
@@ -251,11 +279,8 @@ function mailActions(
 
 /** One person in the room who still has a topic of their own. */
 function talkAction(g: GameState, chapter: ChapterPack): NextAction[] {
-  const done = doneTopics(g);
-  const person = peopleAt(g.location, g.block).find(
-    (c) =>
-      !g.pending.some((p) => p.dialogueTopic?.startsWith(`${c.id}:`)) &&
-      pickTopic(c.id, g.day, g.block, done),
+  const person = peopleHere(g).find(
+    (c) => !g.pending.some((p) => p.dialogueTopic?.startsWith(`${c.id}:`)) && pickTopic(c.id, g),
   );
   if (!person) return [];
   const newcomer =
@@ -274,46 +299,125 @@ function talkAction(g: GameState, chapter: ChapterPack): NextAction[] {
   ];
 }
 
+/** What the team and the player's own desk still wait for today, most pressing first. */
+function teamActions(g: GameState, left: number, atOffice: boolean) {
+  const meeting: NextAction[] = [];
+  const now: NextAction[] = [];
+  const soon: NextAction[] = [];
+  const later: NextAction[] = [];
+  if (!g.team) return { meeting, now, soon, later };
+  const pack = teamPack();
+  const waiting = openJobs(pack, g.team, g.block).filter((job) => !job.who);
+  const idle = free(pack, g.team).length;
+  const part = (block: number) => ["the morning", "midday", "the afternoon"][block] ?? "today";
+  if (atOffice && meetingOpen(g.team, g.block))
+    meeting.push({
+      id: "team-meeting",
+      title: "Hold the morning meeting",
+      why: `Your team is waiting for you. There are ${inWords(waiting.length)} jobs to give out today.`,
+      cost: "0 DP",
+      target: { kind: "meeting" },
+    });
+  else
+    for (const job of waiting) {
+      const last = job.until === g.block;
+      if (!idle && left < JOB_DP) continue;
+      (last ? now : soon).push({
+        id: `job-${job.id}`,
+        title: `${idle ? "Send somebody" : "Do it yourself"}: ${job.title}`,
+        why: last
+          ? `After ${part(job.until)} it is too late.`
+          : `There is time until the end of ${part(job.until)}.`,
+        cost: idle ? "0 DP, or go yourself" : `from ${JOB_DP} DP`,
+        target: { kind: "job", job: job.id },
+      });
+    }
+  if (atOffice && left >= FAX_DP) {
+    const open = faxes(pack, g.team).filter((fax) => fax.open);
+    if (open[0])
+      (g.block === 3 ? now : soon).push({
+        id: `team-fax-${open[0].index}`,
+        title: `Answer the fax: ${open[0].subject}`,
+        why: "Capital wants an answer today.",
+        cost: `${FAX_DP} DP`,
+        target: { kind: "fax" },
+      });
+  }
+  if (atOffice)
+    for (const talk of talks(pack, g.team, g.block))
+      later.push({
+        id: `evening-${talk.who}`,
+        title: `Sit down with ${pack.people[talk.who]!.name}`,
+        why: `${talk.wants} There is time for one talk tonight.`,
+        cost: "Free",
+        target: { kind: "evening", index: talk.index },
+      });
+  if (atOffice && left >= CABLE_DP && canWriteCable(g))
+    later.push({
+      id: "cable",
+      title: "Write a cable to Capital",
+      why: "Tell them how today went. Capital likes to be told.",
+      cost: `${CABLE_DP} DP`,
+      target: { kind: "cable" },
+    });
+  return { meeting, now, soon, later };
+}
+
 const DINNER_DP = 2;
 
-/** An evening invitation the store would accept: a guest with a scene of their own comes first. */
+/** Somebody waits at a table, or has suggested another time. */
+function mealActions(g: GameState, left: number): { now: NextAction[]; soon: NextAction[] } {
+  const o = outingNow(g);
+  const now: NextAction[] =
+    o && outingTime(g, o.venue) <= left
+      ? [
+          {
+            id: `meal-${o.id}`,
+            title: `Meet ${firstName(o.guest)} for ${aMeal(o.block)} ${atVenue(o.venue)}`,
+            why: `${firstName(o.guest)} is waiting for you there now.`,
+            cost: `${outingTime(g, o.venue)} DP, ${money(hospitalityCost(o.venue, 1, o.block))}`,
+            target: { kind: "meal", outing: o.id },
+          },
+        ]
+      : [];
+  const soon = g.outings
+    .filter((x) => x.state === "offer")
+    .map((x): NextAction => ({
+      id: `offer-${x.id}`,
+      title: `Answer ${firstName(x.guest)}`,
+      why: `${firstName(x.guest)} suggests ${mealName(x.block)} ${whenText(g, x.day, x.block)}, ${atVenue(x.venue)}.`,
+      cost: "Free",
+      target: { kind: "invite", guest: x.guest },
+    }));
+  return { now, soon };
+}
+
+/** Company for the next meal: somebody with a scene of their own comes first. */
 function dinnerAction(g: GameState, chapter: ChapterPack, left: number): NextAction[] {
   if (g.block !== 3 || left < DINNER_DP || g.pending.some((p) => p.kind === "social")) return [];
-  const { characters, venues } = chapter.campaign;
+  if (g.outings.some((o) => o.day === g.day && o.block === g.block)) return [];
+  const { venues } = chapter.campaign;
   const trust = (id: string) => g.colleagues[id]?.trust ?? 50;
   const scene = (id: string) => !!hospitalityScene(id, venues[0]!.id, g.storyFlags);
-  const guests = characters
-    .filter((c) => scene(c.id) || c.location === chapter.manifest.officeLocation)
-    .sort((a, b) => Number(scene(b.id)) - Number(scene(a.id)) || trust(a.id) - trust(b.id));
-  for (const guest of guests)
-    for (const venue of [...venues].sort((a, b) => a.cost - b.cost)) {
-      const cost = hospitalityCost(venue.id, 1, g.block);
-      if (!guest.likes.includes(venue.setting)) continue;
-      const plan = checkQueue(g, {
-        id: "social",
-        kind: "social",
-        source: chapter.manifest.blocks[g.block]!.social,
-        text: "",
-        effects: {},
-        cashCost: cost,
-        timeCost: DINNER_DP,
-        venue: venue.id,
-        worker: guest.id,
-      }).plan;
-      if (!plan) continue;
-      return [
-        {
-          id: `dinner-${guest.id}`,
-          title: `Dine with ${guest.name} at ${venue.name}`,
-          why: scene(guest.id)
-            ? "Some things are only said over food."
-            : "A place they like. They will trust you more.",
-          cost: `${DINNER_DP} DP, ${money(cost)}`,
-          target: { kind: "social", guest: guest.id, venue: venue.id },
-        },
-      ];
-    }
-  return [];
+  const guest = contacts(g)
+    .filter(
+      (c) =>
+        trust(c.id) >= trustNeeded(c.id, g.block) &&
+        timesFor(g, c.id, "call").some((t) => t.block === g.block && !t.problem),
+    )
+    .sort((a, b) => Number(scene(b.id)) - Number(scene(a.id)) || trust(a.id) - trust(b.id))[0];
+  if (!guest) return [];
+  return [
+    {
+      id: `dinner-${guest.id}`,
+      title: `Ask ${firstName(guest.id)} out for dinner`,
+      why: scene(guest.id)
+        ? "Some things are only said over food."
+        : "Nobody likes to eat alone. They will trust you more.",
+      cost: "The call is free",
+      target: { kind: "invite", guest: guest.id },
+    },
+  ];
 }
 
 export interface OpenCall {
@@ -528,12 +632,17 @@ export function nextActions(g: GameState, chapter: ChapterPack): NextAction[] {
   const company: NextAction[] =
     g.day < manifest.days ? [...talkAction(g, chapter), ...dinnerAction(g, chapter, left)] : [];
 
-  const urgent = [...popups, ...due];
+  const team = teamActions(g, left, atOffice);
+  const meals = mealActions(g, left);
+  const urgent = [...team.meeting, ...popups, ...meals.now, ...team.now, ...due];
   const rest: NextAction[] = [
+    ...meals.soon,
     ...unread,
+    ...team.soon,
     ...steps.map(({ since: _since, ...action }) => action),
     ...instructions,
     ...leads,
+    ...team.later,
     ...company,
   ];
 

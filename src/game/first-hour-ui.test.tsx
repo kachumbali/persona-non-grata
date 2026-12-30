@@ -210,8 +210,8 @@ describe("first-day tips", () => {
   it("starts on the town with one sentence and no briefing in the way", () => {
     render(<GameScreen />);
     expect(screen.queryByRole("dialog")).toBeNull();
-    const aside = screen.getByRole("complementary", { name: "A word from Pavel Oskarsen" });
-    expect(aside).toHaveTextContent("The Ambassador is away");
+    const aside = screen.getByRole("complementary", { name: /^A word from (Clara|Theo) Winkel$/ });
+    expect(aside).toHaveTextContent("A trip costs one Diplo-Point");
     fireEvent.click(within(aside).getByRole("button", { name: "Got it" }));
     expect(screen.queryByRole("complementary")).toBeNull();
     expect(useGame.getState().firstHour.opened).toEqual(["tip:town"]);

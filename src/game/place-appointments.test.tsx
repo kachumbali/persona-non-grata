@@ -15,7 +15,9 @@ describe("outside appointments", () => {
   it("lets the player book golf at the venue and reserves two blocks", () => {
     render(<PlaceScene onLeave={() => {}} />);
     fireEvent.click(screen.getByRole("button", { name: /plan an appointment/i }));
-    fireEvent.click(screen.getByRole("button", { name: /seek an informal appointment/i }));
+    fireEvent.click(
+      screen.getByRole("button", { name: /^Keep the appointment · 2 DP now and 2 DP after/ }),
+    );
     const appointment = useGame.getState().pending.find((p) => p.id === "player-work");
     expect(appointment?.location).toBe("golf");
     expect(appointment?.timeCost).toBe(2);
