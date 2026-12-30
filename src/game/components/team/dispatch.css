@@ -417,6 +417,10 @@
   object-position: bottom;
   image-rendering: pixelated;
 }
+/* These are painted, not drawn in pixels. */
+.dp-things img:is([data-thing^="goat"], [data-thing^="plane"]) {
+  image-rendering: auto;
+}
 .dp-people .dp-things {
   flex: 1 1 0;
   height: 100%;
@@ -1061,6 +1065,7 @@
   }
 }
 .flight-painting {
+  position: relative;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1069,57 +1074,36 @@
   width: 100%;
   height: 100%;
 }
-.dawn-sky {
-  fill: oklch(0.36 0.07 280);
-}
-.dawn-light {
-  fill: oklch(0.67 0.12 50 / 0.45);
-}
-.dawn-hills {
-  fill: oklch(0.27 0.04 265);
-}
-.dawn-house {
-  fill: oklch(0.2 0.03 265);
-}
-.dawn-field {
-  fill: oklch(0.33 0.02 250);
-}
-.dawn-lamp,
-.dawn-line {
-  stroke: var(--accent);
-  stroke-width: 12;
-}
-.dawn-line {
-  stroke: oklch(0.85 0.01 220);
-  stroke-dasharray: 90 60;
-}
 .flight-plane {
   position: absolute;
-  top: 30%;
-  left: 62%;
-  height: 38%;
+  left: 63%;
+  bottom: 28%;
+  height: 74%;
   translate: -50% 0;
-  image-rendering: pixelated;
 }
 .flight-picture[data-picture="golf"] .flight-plane {
-  top: 14%;
-  left: 74%;
-  height: 40%;
-  rotate: 14deg;
+  left: 66%;
+  bottom: 44%;
+  height: 36%;
 }
 .flight-goats {
   position: absolute;
-  bottom: 38%;
-  left: 4%;
+  bottom: 12%;
+  left: 2%;
   display: flex;
   align-items: flex-end;
-  gap: 5%;
-  width: 92%;
-  height: 16%;
+  justify-content: space-between;
+  width: 96%;
+  height: 34%;
+}
+.flight-picture[data-picture="golf"] .flight-goats {
+  bottom: 39%;
+  left: 47%;
+  width: 34%;
+  height: 13%;
 }
 .flight-goats img {
   height: 100%;
-  image-rendering: pixelated;
   animation: goat-hop 1.6s steps(2) infinite;
 }
 @keyframes goat-hop {
@@ -1163,149 +1147,34 @@
     transform: rotate(2deg) translateY(-5px);
   }
 }
-.cabin-wall {
-  fill: oklch(0.55 0.035 190);
+/* Lightning, seen through the windows. */
+.cabin-flash {
+  fill: oklch(0.93 0.06 95);
+  opacity: 0;
 }
-.cabin-rib {
-  fill: none;
-  stroke: oklch(0.43 0.035 190);
-  stroke-width: 14;
-}
-.cabin-ring {
-  fill: oklch(0.72 0.025 200);
-  stroke: var(--bevel-dark);
-  stroke-width: 6;
-}
-.cabin-sky {
-  fill: oklch(0.72 0.09 235);
-}
-[data-picture="storm"] .cabin-sky {
-  fill: oklch(0.34 0.04 265);
+[data-picture="storm"] .cabin-flash {
   animation: storm-flash 2.6s steps(1) infinite;
 }
 @keyframes storm-flash {
   0%,
   62%,
   70% {
-    fill: oklch(0.34 0.04 265);
-  }
-  60%,
-  67% {
-    fill: oklch(0.9 0.06 95);
-  }
-}
-.cabin-cloud {
-  fill: oklch(0.96 0.01 220);
-}
-[data-picture="storm"] .cabin-cloud {
-  fill: oklch(0.47 0.03 265);
-}
-.cabin-clouds {
-  animation: clouds-by 7s linear infinite;
-}
-[data-picture="storm"] .cabin-clouds {
-  animation-duration: 1.4s;
-}
-@keyframes clouds-by {
-  to {
-    transform: translateX(-240px);
-  }
-}
-.cabin-bolt {
-  display: none;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 9;
-}
-[data-picture="storm"] .cabin-bolt {
-  display: block;
-  animation: bolt 2.6s steps(1) infinite;
-}
-@keyframes bolt {
-  0%,
-  71% {
     opacity: 0;
   }
   60%,
   67% {
-    opacity: 1;
+    opacity: 0.85;
   }
 }
-.cabin-shine,
-.cabin-label {
-  fill: none;
-  stroke: oklch(0.95 0.01 220 / 0.7);
-  stroke-width: 7;
+.cabin-clouds {
+  animation: clouds-by 42s linear infinite;
 }
-.cabin-floor {
-  fill: oklch(0.46 0.05 65);
+[data-picture="storm"] .cabin-clouds {
+  animation-duration: 8s;
 }
-.cabin-plank {
-  fill: none;
-  stroke: oklch(0.34 0.045 60);
-  stroke-width: 5;
-}
-.cabin-sacks path {
-  fill: oklch(0.72 0.06 85);
-  stroke: oklch(0.42 0.05 70);
-  stroke-width: 6;
-}
-.cabin .flight-goats {
-  bottom: 36%;
-  left: 16%;
-  width: 66%;
-  height: 19%;
-}
-.cabin-hay,
-.cabin-case {
-  position: absolute;
-  bottom: 34%;
-  height: 13%;
-  image-rendering: pixelated;
-}
-.cabin-hay {
-  left: 6%;
-}
-.cabin-case {
-  right: 5%;
-}
-.night-wall {
-  fill: oklch(0.24 0.035 265);
-}
-.night-window rect {
-  fill: oklch(0.36 0.07 265);
-  stroke: oklch(0.17 0.025 265);
-  stroke-width: 14;
-}
-.night-moon {
-  fill: oklch(0.95 0.04 95);
-}
-.night-city {
-  fill: oklch(0.2 0.03 265);
-}
-.night-frame {
-  stroke: oklch(0.17 0.025 265);
-  stroke-width: 9;
-}
-.night-bed {
-  fill: oklch(0.42 0.03 250);
-}
-.night-blanket {
-  fill: oklch(0.34 0.08 280);
-}
-.night-table {
-  fill: oklch(0.3 0.04 55);
-}
-.night-phone {
-  fill: var(--accent);
-}
-.night-glow {
-  fill: oklch(0.84 0.16 95 / 0.24);
-  animation: phone-glow 0.8s steps(2) infinite;
-}
-@keyframes phone-glow {
-  50% {
-    opacity: 0.2;
+@keyframes clouds-by {
+  to {
+    transform: translateX(-1439px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1314,10 +1183,6 @@
   .dp-fax,
   .secretary * {
     animation: none !important;
-  }
-  /* Without the lightning the storm is a dark sky. */
-  .cabin-bolt {
-    display: none !important;
   }
 }
 /* On a phone the BlockBerry covers the picture: one voice after the other. */
